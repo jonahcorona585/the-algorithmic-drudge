@@ -19,33 +19,40 @@ let imageResolveRun=0;
 async function resolveUniqueArticleImages(){
  if(!cached||!Array.isArray(cached.forecasts))return;
  const run=++imageResolveRun;
- // One shared URL registry for the entire site, not just the visible category.
  const items=cached.forecasts;
- const used=new Set();
- for(const f of items){
-  const key=String(f.headline||"").trim().toLowerCase();
-  if(!key)continue;
-  let chosen=articleImageCache.get(key)||null;
-  if(chosen&&used.has(chosen.url))chosen=null;
+ const usedFiles=new Set(),usedUrls=new Set();
+ const identityOf=x=>String(x?.pageid||x?.title||x?.source||x?.url||"").trim().toLowerCase();
+ for(let index=0;index<items.length;index++){
+  const f=items[index];
+  const key=String(f.headline||"").trim().toLowerCase()||String(f.category||"general")+"-"+index;
+  let chosen=null;
+  const cachedMatch=articleImageCache.get(key);
+  if(cachedMatch&&!usedFiles.has(cachedMatch.identity)&&!usedUrls.has(cachedMatch.url))chosen=cachedMatch;
   if(!chosen){
-   const words=String(f.headline||"").replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(w=>w.length>3);
-   const queries=[words.slice(0,9).join(" "),words.slice(0,5).join(" "),String(f.category||"")+" "+words.slice(0,3).join(" ")].filter(Boolean);
+   const words=String(f.headline||f.dek||f.category||"editorial").replace(/[^\\p{L}\\p{N} ]/gu," ").split(/\\s+/).filter(w=>w.length>2);
+   const queries=[words.slice(0,9).join(" "),words.slice(0,5).join(" "),String(f.category||"")+" "+words.slice(0,4).join(" "),String(f.category||"")+" editorial photograph"].filter(Boolean);
    try{
     for(const query of [...new Set(queries)]){
-     const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch="+encodeURIComponent(query+" filetype:bitmap")+"&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*";
+     const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch="+encodeURIComponent(query+" filetype:bitmap")+"&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*";
      const response=await fetch(endpoint,{cache:"force-cache"});
-     if(!response.ok)throw new Error("Commons image search unavailable");
+     if(!response.ok)continue;
      const data=await response.json();
      const pages=Object.values(data?.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
-     const match=pages.map(p=>({url:p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url,credit:p.imageinfo?.[0]?.extmetadata?.Artist?.value||p.imageinfo?.[0]?.extmetadata?.Credit?.value||"Wikimedia Commons",license:p.imageinfo?.[0]?.extmetadata?.LicenseShortName?.value||"See source license",source:p.imageinfo?.[0]?.descriptionurl||""})).find(x=>x.url&&!used.has(x.url));
+     const match=pages.map(p=>{
+      const info=p.imageinfo?.[0]||{};
+      const item={pageid:p.pageid,title:p.title,url:info.thumburl||info.url,credit:info.extmetadata?.Artist?.value||info.extmetadata?.Credit?.value||"Wikimedia Commons",license:info.extmetadata?.LicenseShortName?.value||"See source license",source:info.descriptionurl||""};
+      item.identity=identityOf(item);
+      return item;
+     }).find(x=>x.url&&x.identity&&!usedFiles.has(x.identity)&&!usedUrls.has(x.url));
      if(match){chosen=match;articleImageCache.set(key,match);break;}
     }
    }catch(error){console.warn("Unique article image lookup failed:",f.headline,error);}
   }
   if(chosen){
-   used.add(chosen.url);f.image_url=chosen.url;f.image_credit=chosen.credit;f.image_license=chosen.license;f.image_source_url=chosen.source;f.image_alt=String(f.headline||"Article photograph");
+   usedFiles.add(chosen.identity);usedUrls.add(chosen.url);
+   f.image_url=chosen.url;f.image_credit=chosen.credit;f.image_license=chosen.license;f.image_source_url=chosen.source;f.image_alt=String(f.headline||"Article photograph");
   }else{
-   // Do not repeat any site image when a distinct relevant result is unavailable.
+   // Never silently fall back to a previously assigned or generator-supplied image.
    f.image_url="";f.image="";
   }
  }
