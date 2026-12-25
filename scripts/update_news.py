@@ -12,7 +12,7 @@ FEEDS = {
  "Entertainment": ["https://feeds.npr.org/1048/rss.xml","https://www.theguardian.com/culture/rss"],
  "Science": ["https://feeds.npr.org/1007/rss.xml","https://www.theguardian.com/science/rss"],
  "Sports": ["https://feeds.npr.org/1055/rss.xml","https://www.theguardian.com/sport/rss"],
- "New York": ["https://www.theguardian.com/us-news/new-york/rss"]}
+ "New York": ["https://www.theguardian.com/us-news/new-york/rss"],\n "Rochester NY": ["https://www.rochesterfirst.com/feed/"]}
 UA="TheGrudgeReportResearch/2.0 (research inputs; original forecast publication)"
 def now(): return datetime.now(timezone.utc)
 def parse_date(s):
@@ -42,7 +42,7 @@ def call_ai(stories):
     key=os.getenv("OPENAI_API_KEY")
     if not key: return [],"Forecast desk awaiting AI key. Research feeds are private inputs; no source articles are published."
     system="""You are the editorial intelligence desk of THE GRUDGE REPORT, an original predictive-news publication. Supplied RSS items are PRIVATE RESEARCH INPUTS ONLY. Never copy, republish, summarize, or rewrite their articles as our content.
-Analyze combined signals and identify up to 6 specific, falsifiable developments plausibly likely in the NEXT 60 MINUTES. Prefer events with concrete causal evidence and a credible near-term trigger. Do not manufacture breaking events, quotes, named sources, statistics, official decisions, or details absent from input. If evidence is weak, return fewer articles or none.
+Analyze combined signals and identify up to 6 specific, falsifiable developments plausibly likely in the NEXT 60 MINUTES. Give Rochester NY local reporting its own distinct forecast when Rochester-specific inputs support one. Label its category exactly "Rochester NY". Prefer events with concrete causal evidence and a credible near-term trigger. Do not manufacture breaking events, quotes, named sources, statistics, official decisions, or details absent from input. If evidence is weak, return fewer articles or none.
 For each forecast, write an original newsroom-style forecast article of 180-300 words. It must be explicitly forward-looking and conditional, not falsely report the predicted event has happened. Distinguish observed facts from inference. Explain what may happen, why now, what signals support it, what could prevent it, and what readers should watch next. No quotes. Do not simply rephrase a source headline. Include original headline, one-sentence dek, article body, category, confidence 1-99, expected target time, and 1-3 exact source URLs copied from input with source titles. Confidence is an editorial estimate, not a statistically validated probability.
 Output valid JSON only: {"forecasts":[{"headline":"...","dek":"...","article":"...","category":"...","confidence":50,"sources":[{"title":"...","url":"..."}]}],"signal":"one sentence"}."""
     payload={"model":os.getenv("OPENAI_MODEL","gpt-4o-mini"),"temperature":0.35,"response_format":{"type":"json_object"},"messages":[{"role":"system","content":system},{"role":"user","content":json.dumps(stories[:65],ensure_ascii=False)}]}
