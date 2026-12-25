@@ -40,9 +40,27 @@ def fetch_feed(url,category,limit=18):
         if title and link.startswith("http"):
             out.append({"title":title[:300],"url":link,"summary":desc[:600],"source":urllib.parse.urlparse(link).netloc,"published_at":parse_date(published),"category":category})
     return out
+ARCHIVE_QUERIES = {
+ "Politics": '"politics" OR "election" OR "Congress" OR "White House" OR "Supreme Court"',
+ "World": '"world affairs" OR "diplomacy" OR "international relations" OR "global conflict"',
+ "Business": '"business" OR "corporate earnings" OR "inflation" OR "jobs report" OR "economy"',
+ "Technology": '"technology" OR "artificial intelligence" OR "cybersecurity" OR "semiconductors"',
+ "Crime": '"crime" OR "criminal investigation" OR "public safety" OR "court ruling"',
+ "Entertainment": '"entertainment" OR "film" OR "television" OR "music" OR "streaming"',
+ "Science": '"science" OR "scientific research" OR "climate science" OR "space exploration"',
+ "Sports": '"sports" OR "professional sports" OR "college sports" OR "team performance"',
+ "New York": '"New York" AND (government OR transit OR housing OR education OR economy OR infrastructure)',
+ "Rochester NY": '"Rochester NY" AND (city OR county OR schools OR business OR public safety OR development)'
+}
+def fetch_archive_rss(category):
+    """Search a rolling 90-day archive of category-specific past reporting."""
+    query=ARCHIVE_QUERIES[category] + " when:90d"
+    url="https://news.google.com/rss/search?q="+urllib.parse.quote_plus(query)+"&hl=en-US&gl=US&ceid=US:en"
+    return fetch_feed(url,category,limit=100)
+
 STOPWORDS=set("""about after again against all also among another any are around back been before being between both business could during each few from further have having here into just more most much must near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might could would likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including amid via first second third fourth fifth sixth seventh eighth ninth tenth agent agents announcement announced coverage developing development headlines headline story stories source sources read-more click here share subscribe newsletter exclusive breaking watch video photos image images newsweek reuters ap cnn bbc guardian npr bloomberg wsj times post daily gazette democrat chronicle""".split())
 def clean_theme(title,category):
-    words=re.findall(r"[A-Za-z][A-Za-z'-]{3,}",title)
+    words=re.findall(r"[A-Za-z][A-Za-z'-]{3,}",title+" "+story.get("summary",""))
     chosen=[]
     for word in words:
         w=word.lower()
@@ -96,14 +114,9 @@ def local_forecast(stories):
         if not value: return "the issue"
         return value[0].upper()+value[1:]
     def source_anchor(story,theme):
-        title=re.sub(r"\s+"," ",story.get("title","")).strip()
-        summary=re.sub(r"\s+"," ",story.get("summary","")).strip()
-        # Use the research item as a factual anchor, but do not reproduce its headline.
-        anchor=summary if len(summary)>=45 else title
-        anchor=re.sub(r"\s*[-|]\s*(Reuters|AP|Associated Press|CNN|BBC|NPR|The Guardian|WSJ|Bloomberg).*?$","",anchor,flags=re.I)
-        anchor=re.sub(r"\s+"," ",anchor).strip(" .;:-")
-        if len(anchor)>220: anchor=anchor[:217].rsplit(" ",1)[0]+"..."
-        return anchor or theme
+        # Keep source headlines and excerpts private; publish only a synthesized topic anchor.
+        category=(story.get("category") or "the subject").lower()
+        return f"the recurring {category} reporting theme of {theme}"
     output=[]; research_counts={}
     hour=now().strftime("%Y-%m-%d-%H")
     for category,(domain,method,checks) in category_lenses.items():
