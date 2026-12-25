@@ -51,30 +51,32 @@
    host.style.display="none";
   }
  }
- function place(container,selector,positions,start){
-  const root=document.querySelector(container);if(!root)return start;
-  const cards=Array.from(root.querySelectorAll(selector));
-  positions.forEach((position)=>{
+ function addPositions(root,selector,positions,start){
+  const area=document.querySelector(root);if(!area)return start;
+  const cards=Array.from(area.querySelectorAll(selector));
+  positions.forEach(position=>{
    if(position>cards.length)return;
-   const number=start;start++;
-   const wrap=document.createElement("div");wrap.id="ad-feed-"+String(number).padStart(2,"0");
-   wrap.className="ad-slot ad-feed";wrap.setAttribute("aria-label","Advertisement");
-   cards[position-1].after(wrap);render(wrap.id,"feed"+String(number).padStart(2,"0"),true);
+   const idNumber=start++,id="ad-feed-"+String(idNumber).padStart(2,"0");
+   const wrap=document.createElement("div");wrap.id=id;wrap.className="ad-slot ad-feed";wrap.setAttribute("aria-label","Advertisement");
+   cards[position-1].after(wrap);render(id,"feed"+String(idNumber).padStart(2,"0"),true);
   });
   return start;
  }
  window.renderAdSlot=render;
  window.renderNewsAds=function(){
   document.querySelectorAll(".ad-feed").forEach(x=>x.remove());
+  const active=document.querySelector(".page-panel.active");if(!active)return;
   let n=1;
-  n=place("#forecasts",".forecast-card",[2,4,6],n);
-  n=place("#lottery-games",".feature-card",[3,6,9],n);
-  n=place("#horoscope-grid",".zodiac-card",[4,8,12],n);
-  n=place("#rochester-forecasts",".forecast-card",[1,2,3,4,5,6],n);
-  /* Two optional positions in the editorial explainer complete the 17 in-content slots. */
-  const method=document.querySelector(".method");
-  if(method){
-   [1,2].forEach((i)=>{const ps=method.querySelectorAll("p");if(ps[i-1]){const id="ad-feed-"+String(n).padStart(2,"0");const wrap=document.createElement("div");wrap.id=id;wrap.className="ad-slot ad-feed";ps[i-1].after(wrap);render(id,"feed"+String(n).padStart(2,"0"),true);n++;}});
+  if(active.id==="page-home"){
+   n=addPositions("#forecasts",".forecast-card",[2,4,6],n);
+   const method=active.querySelector(".method");
+   if(method){[1,2].forEach(i=>{const p=method.querySelectorAll("p")[i-1];if(!p)return;const idNumber=n++,id="ad-feed-"+String(idNumber).padStart(2,"0");const wrap=document.createElement("div");wrap.id=id;wrap.className="ad-slot ad-feed";p.after(wrap);render(id,"feed"+String(idNumber).padStart(2,"0"),true);});}
+  }else if(active.id==="page-lottery"){
+   n=addPositions("#lottery-games",".feature-card",[3,6,9],n);
+  }else if(active.id==="page-horoscope"){
+   n=addPositions("#horoscope-grid",".zodiac-card",[4,8,12],n);
+  }else if(active.id==="page-rochester"){
+   n=addPositions("#rochester-forecasts",".forecast-card",[1,2,3,4,5,6],n);
   }
  };
  document.addEventListener("DOMContentLoaded",function(){
