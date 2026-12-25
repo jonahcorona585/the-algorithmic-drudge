@@ -453,16 +453,23 @@ def fetch_commons_images(forecasts):
       "Technology":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Computer_1.jpg/960px-Computer_1.jpg","alt":"Laptop with technology and open-source stickers","credit":"Leo Jiménez","license":"CC BY 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Computer_1.jpg"}],
       "Crime":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Boone_County_Sheriff_car_in_downtown_Harrison%2C_Arkansas.jpg/960px-Boone_County_Sheriff_car_in_downtown_Harrison%2C_Arkansas.jpg","alt":"Sheriff patrol car on a town street","credit":"Brandonrush","license":"CC0 1.0","source_url":"https://commons.wikimedia.org/wiki/File:Boone_County_Sheriff_car_in_downtown_Harrison,_Arkansas.jpg"}],
       "Entertainment":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Cinema-long-exposure-hdr-0a.jpg/960px-Cinema-long-exposure-hdr-0a.jpg","alt":"Movie theater during a film screening","credit":"Adamantios","license":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Cinema-long-exposure-hdr-0a.jpg"}],
+      "World":[
+        {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/United_Nations_General_Assembly_2024.jpg/960px-United_Nations_General_Assembly_2024.jpg","alt":"United Nations General Assembly hall in 2024","credit":"Mojnsen","license":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:United_Nations_General_Assembly_2024.jpg"},
+        {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Earth_viewed_from_space.jpg/960px-Earth_viewed_from_space.jpg","alt":"Earth viewed from space","credit":"NASA","license":"Public domain","source_url":"https://commons.wikimedia.org/wiki/File:Earth_viewed_from_space.jpg"}
+      ],
       "Sports":[
-        {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Basketball_Court.jpg/960px-Basketball_Court.jpg","alt":"Outdoor basketball court","credit":"Wilson Liew","license":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Basketball_Court.jpg"},
+        {"url":"https://upload.wikimedia.org/wikipedia/commons/f/f5/WorcesterArenaInterior.jpg","alt":"Basketball game inside the University of Worcester Arena","credit":"Bblfan","license":"CC0 1.0","source_url":"https://commons.wikimedia.org/wiki/File:WorcesterArenaInterior.jpg"},
         {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/East-West_Stadium_during_a_football_game%2C_November_2018.jpg/960px-East-West_Stadium_during_a_football_game%2C_November_2018.jpg","alt":"Football game at East-West Stadium","credit":"NaturalSoundsYEAH!","license":"CC0 1.0","source_url":"https://commons.wikimedia.org/wiki/File:East-West_Stadium_during_a_football_game,_November_2018.jpg"},
         {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Pexels-jonathan-petersson-399187.jpg/960px-Pexels-jonathan-petersson-399187.jpg","alt":"Football field illuminated at night","credit":"Jonathan Petersson","license":"CC0 1.0","source_url":"https://commons.wikimedia.org/wiki/File:Pexels-jonathan-petersson-399187.jpg"}
       ],
-      "New York":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/New_York_City_Skyline.jpg/960px-New_York_City_Skyline.jpg","alt":"Manhattan skyline across the harbor","credit":"Akelley16","license":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:New_York_City_Skyline.jpg"}],
+      "New York":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/New_York_City_skyline_from_ferry.jpg/960px-New_York_City_skyline_from_ferry.jpg","alt":"Color view of the Manhattan skyline from the Staten Island Ferry","credit":"FrameOverdose","license":"CC0 1.0","source_url":"https://commons.wikimedia.org/wiki/File:New_York_City_skyline_from_ferry.jpg"}],
       "Rochester NY":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Rochester_skyline.png/960px-Rochester_skyline.png","alt":"Downtown Rochester skyline along the Genesee River","credit":"Bpp88520","license":"CC0 1.0","source_url":"https://commons.wikimedia.org/wiki/File:Rochester_skyline.png"}]
     }
+    # Prefer verified editorial photos over misleading search hits such as Capitol-riot
+    # photos for general politics or blank maps for world diplomacy.
+    force_static={"Politics","World","Business","Technology","Entertainment","Science","Sports","New York","Rochester NY"}
     for category,items in static_fallbacks.items():
-        if not images.get(category): images[category]=items
+        if category in force_static or not images.get(category): images[category]=items
     for idx,item in enumerate(forecasts):
         category=item.get("category","news")
         choices=images.get(category,[])
