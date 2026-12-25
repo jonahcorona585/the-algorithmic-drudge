@@ -1,4 +1,4 @@
-/* The Grudge Report ad inventory. No third-party ads load until a publisher account is approved and configured. */
+/* The Grudge Report ad inventory. Perch Ads is connected in the lead banner; other slots remain unfilled until separately configured. */
 (function(){
  const cfg=window.AD_CONFIG||{};
  const validClient=/^ca-pub-\d{10,20}$/.test(cfg.adsenseClient||"");
@@ -24,6 +24,15 @@
    const s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";
    s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+encodeURIComponent(cfg.adsenseClient);
    document.head.appendChild(s);adsenseLoaded=true;
+ }
+ function renderPerch(){
+   const host=document.getElementById("ad-top");if(!host)return;
+   host.replaceChildren();
+   const script=document.createElement("script");
+   script.async=true;
+   script.src="https://www.perchads.com/embed.js";
+   script.setAttribute("data-space","pftrhxh739");
+   host.appendChild(script);
  }
  function render(id,slot,compact=false){
    const host=document.getElementById(id);if(!host)return;
@@ -58,7 +67,7 @@
    }
  };
  document.addEventListener("DOMContentLoaded",function(){
-   render("ad-top","topBanner");
+   renderPerch();
    render("ad-mid","forecastBreak");
    render("ad-bottom","footer");
  });
