@@ -60,3 +60,23 @@ The agents do not auto-post, send unsolicited email, purchase traffic, or claim 
 
 ### Ad policy and transparency
 Every placement is labeled as advertising. Sponsored stories must be disclosed. Ads must not resemble editorial headlines or AI forecasts. Add a privacy policy and cookie/consent controls appropriate to the ad network and your audience before enabling personalized advertising. Ad network approval and traffic are not guaranteed, and revenue is not guaranteed.
+
+
+## Twenty-position advertising inventory
+
+The homepage reserves up to **20 placements**: one masthead banner, one below the forecast desk, up to 17 in-feed positions (after every fifth headline, capped at 17), and one below the news feed. The layout inserts clearly labeled ad containers; it does not scrape or copy ads from other websites.
+
+### Programmatic ad serving
+
+Google AdSense can serve ads from its advertiser network and handle publisher earnings after the account and site are approved. The site currently has no approved publisher ID or ad-unit IDs configured, so the 20 positions show clearly labeled availability placeholders / house promotions rather than claiming to earn revenue.
+
+1. Apply for AdSense and add `https://jonahcorona585.github.io/the-algorithmic-drudge/` as a site.
+2. Complete Google's ownership verification, payment profile, privacy disclosures and site review.
+3. Create responsive display ad units and copy their numeric slot IDs into the matching fields in `ads-config.js`; enter the approved `ca-pub-...` publisher ID.
+4. Google-served ads will only load when both the publisher ID and the relevant slot ID are valid.
+
+Do not copy, scrape, hotlink, or re-sell creatives from other publishers' websites. Advertisers supply creatives to an authorized ad network or directly under a placement agreement. Google may limit or reject ad serving if advertising exceeds publisher content, content is thin/replicated, or the site otherwise fails policy review. The current news feed relies heavily on linked third-party headlines and summaries, so the publication should add substantial original reporting, analysis, and context before expecting AdSense approval.
+
+Google's guidance: [AdSense eligibility](https://support.google.com/adsense/answer/9724), [site readiness](https://support.google.com/adsense/answer/7299563), [ad placement policies](https://support.google.com/adsense/answer/1346295), and [ads vs. publisher content](https://support.google.com/publisherpolicies/answer/11169917).
+
+Programmatic network earnings are paid by the network according to its payment terms and threshold; this is separate from direct advertiser invoices or Stripe Payment Links. Direct checkout remains disabled until the Stripe account is activated and a live payment link is configured.
