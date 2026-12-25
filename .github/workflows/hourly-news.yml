@@ -27,6 +27,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-4o-mini
+          ENABLE_AI_IMAGES: ${{ vars.ENABLE_AI_IMAGES }}
         run: python scripts/update_news.py
       - name: Commit latest snapshot
         run: |
