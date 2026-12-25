@@ -364,18 +364,27 @@ def fetch_sports_schedule():
     return events_out,errors
 
 def sports_forecast_articles(events):
+    """Publish only future, not-yet-started matchup forecasts; never turn a live/final game into a pregame pick."""
     articles=[]
     for game in events:
         try:
-            when=datetime.fromisoformat(game["date"].replace("Z","+00:00"))
-            local=when.astimezone(ZoneInfo("America/New_York")).strftime("%A, %b %-d · %-I:%M %p ET")
-        except Exception: local=game.get("date","Time not confirmed")
-        away=game["away"]; home=game["home"]
+            when=datetime.fromisoformat(str(game["date"]).replace("Z","+00:00"))
+            if when.tzinfo is None: when=when.replace(tzinfo=timezone.utc)
+        except Exception:
+            continue
+        # ESPN state is the source of truth for whether a game has started.
+        # Requiring both a future timestamp and pregame state prevents stale predictions.
+        if str(game.get("state","")).lower() != "pre" or when <= now():
+            continue
+        away=game.get("away"); home=game.get("home")
+        if not away or not home or not game.get("league") or not game.get("event_id"):
+            continue
+        local=when.astimezone(ZoneInfo("America/New_York")).strftime("%A, %b %-d · %-I:%M %p ET")
         rec=game.get("records",{})
         ar=rec.get(game.get("away_abbr","")); hr=rec.get(game.get("home_abbr",""))
-        # Transparent low-complexity lean: only compare published win-loss records when both exist.
+        # Transparent low-complexity lean: compare complete published records only.
         def win_rate(record):
-            m=re.match(r"(\d+)-(\d+)(?:-(\d+))?",record or "")
+            m=re.fullmatch(r"(\d+)-(\d+)(?:-(\d+))?",str(record or "").strip())
             if not m: return None
             wins,losses,draws=int(m.group(1)),int(m.group(2)),int(m.group(3) or 0)
             total=wins+losses+draws
@@ -384,22 +393,23 @@ def sports_forecast_articles(events):
         edge=abs(av-hv) if av is not None and hv is not None else None
         if edge is not None and edge>=0.08:
             lean=away if av>hv else home
-            reason=f"{lean} has the stronger record-based rating ({(max(av,hv)*100):.1f}% points rate versus {(min(av,hv)*100):.1f}%). This comparison uses published team records only."
+            reason=f"{lean} has the stronger published record percentage ({(max(av,hv)*100):.1f}% versus {(min(av,hv)*100):.1f}%). This is a standings comparison, not a full team-strength model."
         elif edge is not None:
             lean="No clear lean"
-            reason=f"The published records are close ({ar} for {away}; {hr} for {home}), so the model does not force a winner."
+            reason=f"The published records are close ({away}: {ar}; {home}: {hr}), so the model withholds a directional pick."
         else:
             lean="No clear lean"
-            reason="The schedule feed does not provide comparable records for both teams, so the model withholds a directional pick."
-        broadcasts=", ".join(sorted(set(n for group in game.get("broadcasts",[]) for n in group))) or "No confirmed broadcast listing in the schedule feed"
+            reason="Comparable current records are unavailable for both teams, so the model withholds a directional pick."
+        broadcasts=", ".join(sorted(set(n for group in game.get("broadcasts",[]) for n in group))) or "No confirmed broadcast listing"
+        venue=game.get("venue") or "Venue not listed"
         articles.append({
           "category":"Sports","league":game["league"],"event_id":game["event_id"],
-          "headline":f"{game['league']} forecast: {away} at {home}",
-          "dek":f"{local} · {game['venue'] or 'Venue not listed'} · scheduled matchup",
-          "article":f"**The matchup**\n{away} visits {home} in a scheduled {game['league']} game. The current listing gives the start time as {local}. Venue: {game['venue'] or 'not listed'}. Broadcast: {broadcasts}.\n\n**The pregame read**\n{reason} This is a preliminary lean, not a guarantee or a live-game assessment. It uses only the standings/records available in the schedule feed; it does not claim to account for late injuries, confirmed starting lineups, weather, or last-minute changes.\n\n**What could swing it**\nCheck the official team availability report and confirmed lineup before kickoff or tipoff. A key scratch, workload restriction, pitching change, quarterback change, or other late roster update can materially change the matchup.\n\n**Prediction**\nModel lean: {lean}. Treat this as a low-confidence pregame projection until lineup and matchup-specific performance data are checked closer to game time.",
-          "confidence":min(45,round(20+edge*100)) if edge is not None and edge>=0.08 else 15,
+          "headline":f"{game['league']} pregame outlook: {away} vs. {home}",
+          "dek":f"{local} · {venue} · scheduled matchup",
+          "article":f"**The matchup**\n{away} face {home} in a scheduled {game['league']} game. The listed start is {local} at {venue}. Broadcast listing: {broadcasts}.\n\n**The pregame read**\n{reason} The model uses only the published team records available in the schedule feed. It does not have verified late injury reports, confirmed starting lineups, player-level matchup data, or last-minute changes, so this is deliberately a low-confidence indicator rather than a win probability.\n\n**What could change the outlook**\nA confirmed absence, lineup change, minutes restriction, quarterback change, or other late roster update could materially alter the matchup. Check the teams' official availability reports and final lineups before the scheduled start.\n\n**Model outlook**\n{lean}. This is a pregame projection generated before the listed start time, not a live-game call or a reported result.",
+          "confidence":min(35,round(15+edge*50)) if edge is not None and edge>=0.08 else 10,
           "target_time":when.isoformat(),"created_at":now().isoformat(),
-          "label":"LOW-CONFIDENCE RECORD-BASED PREGAME LEAN — NOT A RESULT",
+          "label":"LOW-CONFIDENCE PREGAME OUTLOOK — NOT A RESULT OR WIN PROBABILITY",
           "image_url":game.get("home_logo") or game.get("away_logo",""),
           "image_alt":f"{away} and {home} team logos",
           "sports_event":game
