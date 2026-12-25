@@ -67,23 +67,106 @@ def fetch_archive_rss(category):
 
 STOPWORDS=set("""about after again against all also among another any are around back been before being between both business could during each few from further have having here into just more most much must near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might could would likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including amid via first second third fourth fifth sixth seventh eighth ninth tenth agent agents announcement announced coverage developing development headlines headline story stories source sources read-more click here share subscribe newsletter exclusive breaking watch video photos image images newsweek reuters ap cnn bbc guardian npr bloomberg wsj times post daily gazette democrat chronicle""".split())
 def clean_theme(title,category,summary=''):
-    noise=set("""about after again against also amid another around back been before being between both could during each from further have into just more most much near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including via first second third fourth fifth sixth seventh eighth ninth tenth hundreds thousands every potent storm knocks power facing develops developed development announces announced announcement rolls rolled slithering proved contained disclose disclosed subject reportedly approves approved year years political cartoon cartoons alarm building jerusalem embassy fights delayed cancelled forecasters warn warning falling temperatures intense rain homes businesses without coverage reading gift avoid were was are is has have had does did can could may might must should would its their them our your you they we he she it who whom whose why how what when where while also than then there here onto upon per amid says said tells told according reports reporter daily live watch video photos photo image images news update updates headlines breaking exclusive opinion analysis newsletter podcast affiliate sponsor sponsored advertisement ads""".split())
-    # Prefer the actual headline phrase; summaries often add unrelated names and boilerplate.
-    words=re.findall(r"[A-Za-z][A-Za-z'-]{2,}",title)
-    if len(words)<2:
-        words=re.findall(r"[A-Za-z][A-Za-z'-]{2,}",summary)
-    chosen=[]
-    for word in words:
-        w=word.lower().strip("'-")
-        if len(w)<4 or w in STOPWORDS or w in noise or w in chosen: continue
-        if any(w in prior or prior in w for prior in chosen): continue
-        if w.endswith(("ing","edly")) and w not in {"funding","housing","banking","streaming","trading","voting","testing","hearing","training"}: continue
-        if w.endswith("ed") and w not in {"united","armed","funded","approved"}: continue
-        chosen.append(w)
-    if len(chosen)<2:
-        defaults={"Politics":"congressional policy decisions","World":"international diplomacy","Business":"corporate earnings outlook","Technology":"technology industry outlook","Crime":"public safety decisions","Entertainment":"film and television releases","Science":"scientific research findings","Sports":"team performance outlook","New York":"New York state policy","Rochester NY":"Rochester community decisions"}
-        return defaults.get(category,category.lower()+" developments")
-    return " ".join(chosen[:3])
+    text=(title+" "+summary).lower()
+    topic_rules={
+      "Politics":[
+        (("epstein","oversight","congressional hearing"),"Congressional oversight and the Epstein case"),
+        (("immigration","border","asylum","migrant","detention"),"immigration and border policy"),
+        (("election","ballot","voting","campaign","candidate","primary"),"election administration and campaign strategy"),
+        (("congress","senate","house","bill","legislation","lawmakers"),"congressional negotiations and legislation"),
+        (("supreme court","court ruling","justices","judicial"),"Supreme Court decisions and their impact"),
+        (("budget","spending","deficit","appropriation","tax"),"federal budget and tax policy"),
+        (("trump","white house","president","administration"),"presidential policy and executive decisions"),
+        (("ukraine","russia","palestinian","israel","gaza","iran","china"),"US foreign policy and international security")
+      ],
+      "World":[
+        (("ukraine","russia","war","ceasefire","military"),"international security and ceasefire negotiations"),
+        (("israel","gaza","palestinian","middle east"),"Middle East diplomacy and humanitarian access"),
+        (("china","taiwan","beijing","indo-pacific"),"Indo-Pacific diplomacy and regional security"),
+        (("trade","tariff","sanction","export"),"global trade and sanctions policy"),
+        (("climate","flood","drought","heat","storm"),"international climate risks and disaster response"),
+        (("election","government","minister","parliament"),"government stability and international diplomacy")
+      ],
+      "Business":[
+        (("earnings","profit","revenue","quarter","shareholder"),"corporate earnings and business investment"),
+        (("inflation","price","cost of living","consumer"),"inflation and household purchasing power"),
+        (("jobs","employment","layoff","hiring","wage"),"employment trends and wage growth"),
+        (("fed","federal reserve","interest rate","borrowing"),"interest rates and borrowing costs"),
+        (("housing","mortgage","rent","real estate"),"housing costs and the property market"),
+        (("retail","sales","shopping","consumer spending"),"retail sales and consumer spending"),
+        (("energy","oil","gas","electricity"),"energy prices and operating costs")
+      ],
+      "Technology":[
+        (("artificial intelligence"," ai ","chatgpt","model","machine learning"),"artificial intelligence and business adoption"),
+        (("cyber","hack","breach","ransomware","security"),"cybersecurity and data protection"),
+        (("privacy","data","tracking","surveillance"),"consumer data privacy and platform rules"),
+        (("chip","semiconductor","processor"),"semiconductor supply and computing demand"),
+        (("social media","platform","app","online"),"digital platforms and content policy"),
+        (("robot","automation","autonomous"),"robotics and workplace automation"),
+        (("cloud","software","technology"),"software reliability and technology spending")
+      ],
+      "Crime":[
+        (("court","trial","judge","sentenc","prosecut"),"court proceedings and criminal justice"),
+        (("police","officer","law enforcement","department"),"policing policy and public safety"),
+        (("fraud","scam","financial crime","embezzle"),"fraud investigations and consumer protection"),
+        (("cyber","hack","ransomware","identity theft"),"cybercrime and digital security"),
+        (("shooting","violence","assault","homicide"),"violence prevention and community safety"),
+        (("drug","overdose","trafficking"),"drug enforcement and harm prevention")
+      ],
+      "Entertainment":[
+        (("film","movie","cinema","box office"),"film releases and box-office performance"),
+        (("television","tv ","series","streaming","netflix"),"television production and streaming competition"),
+        (("music","concert","album","tour","artist"),"music releases and live-event demand"),
+        (("award","oscar","grammy","emmy"),"awards season and audience attention"),
+        (("actor","actress","director","studio"),"studio decisions and production schedules")
+      ],
+      "Science":[
+        (("climate","warming","carbon","emission"),"climate research and emissions policy"),
+        (("space","nasa","moon","mars","satellite"),"space exploration and satellite research"),
+        (("energy","solar","wind","battery","renewable"),"renewable energy research and deployment"),
+        (("study","research","scientist","discovery","experiment"),"scientific findings and independent replication"),
+        (("ocean","wildlife","species","ecosystem"),"ecosystem research and conservation"),
+        (("physics","quantum","particle"),"physics research and experimental results")
+      ],
+      "Sports":[
+        (("injury","injured","availability","return"),"player availability and lineup decisions"),
+        (("trade","transfer","roster","signing"),"roster moves and team strategy"),
+        (("playoff","championship","standings","title race"),"playoff positioning and the standings race"),
+        (("coach","manager","fired","hired"),"coaching decisions and team performance"),
+        (("nba","basketball","nfl","football","nhl","hockey","mlb","baseball"),"team performance and matchup preparation")
+      ],
+      "New York":[
+        (("mta","subway","transit","rail","commute"),"New York transit service and infrastructure"),
+        (("housing","rent","apartment","homeless"),"New York housing policy and affordability"),
+        (("budget","tax","spending","funding"),"New York state budget and public funding"),
+        (("school","education","teacher","university"),"education funding and school policy"),
+        (("governor","albany","legislature","mayor"),"New York government decisions and public services")
+      ],
+      "Rochester NY":[
+        (("rochester","monroe county","city hall","mayor"),"Rochester city government and public services"),
+        (("school","district","education","teacher"),"Rochester-area schools and education funding"),
+        (("bus","transit","rgrta","transportation"),"Rochester transit and transportation access"),
+        (("housing","development","construction","neighborhood"),"Rochester housing and neighborhood development"),
+        (("police","crime","public safety","court"),"Rochester public safety and local justice"),
+        (("business","restaurant","retail","employer","jobs"),"Rochester small businesses and local jobs")
+      ]
+    }
+    for keywords,topic in topic_rules.get(category,[]):
+        if any(keyword in text for keyword in keywords): return topic
+    defaults={
+      "Politics":"congressional oversight and federal policy",
+      "World":"international diplomacy and regional security",
+      "Business":"corporate earnings and economic conditions",
+      "Technology":"technology adoption and digital security",
+      "Crime":"public safety and criminal justice",
+      "Entertainment":"film, television, and music industry decisions",
+      "Science":"scientific research and evidence",
+      "Sports":"team performance and player availability",
+      "New York":"New York state policy and public services",
+      "Rochester NY":"Rochester community services and local development"
+    }
+    return defaults.get(category,category.lower()+" developments")
+
 def select_research_angles(stories,category):
     items=[s for s in stories if s.get("category")==category]
     items=sorted(items,key=lambda x:x.get("published_at",""),reverse=True)
@@ -307,52 +390,45 @@ def fetch_commons_images(forecasts):
     """Find reusable Wikimedia Commons photos; retain source, license and attribution."""
     categories={}
     for item in forecasts:
-        if item.get("category")=="Sports" and item.get("sports_event"):
-            league=item["sports_event"].get("league","sports")
-            topic=league+" "+item["sports_event"].get("away","")+" "+item["sports_event"].get("home","")+" game"
-        else:
-            topic=item.get("research_theme") or item.get("category","news")
-            topic=item.get("category","news")+" "+topic
-        key=item.get("category","news")
-        categories.setdefault(key,topic)
+        category=item.get("category","news")
+        categories.setdefault(category,category)
     images={}
     allowed=("cc0","public domain","cc by","cc-by","cc by-sa","cc-by-sa","cc by 4.0","cc by-sa 4.0")
-    fallback_queries={
-      "Politics":"United States Capitol building government",
-      "World":"world city skyline international diplomacy",
-      "Business":"stock exchange trading floor business district",
-      "Technology":"computer technology data center electronics",
-      "Crime":"police patrol car public safety",
-      "Entertainment":"film production movie theater television studio",
-      "Science":"scientific laboratory research telescope",
-      "Sports":"professional sports stadium basketball football",
+    search_queries={
+      "Politics":"United States Capitol government politics",
+      "World":"international diplomacy world city",
+      "Business":"stock exchange business finance",
+      "Technology":"computer technology data center",
+      "Crime":"police public safety law enforcement",
+      "Entertainment":"film television music entertainment",
+      "Science":"scientific laboratory research",
+      "Sports":"professional sports stadium",
       "New York":"New York City skyline",
       "Rochester NY":"Rochester New York skyline"
     }
-    for category,query in categories.items():
+    for category in categories:
         try:
+            query=search_queries.get(category,category+" photography")
+            params={"action":"query","format":"json","generator":"search","gsrnamespace":6,"gsrsearch":"filetype:bitmap "+query,"gsrlimit":30,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200}
+            url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
+            data=fetch_json_url(url,timeout=12)
+            pages=(data.get("query",{}).get("pages",{}) or {}).values()
             candidates=[]
-            for search_query in (query,fallback_queries.get(category,category+" photography")):
-                params={"action":"query","format":"json","generator":"search","gsrnamespace":6,"gsrsearch":"filetype:bitmap "+search_query,"gsrlimit":20,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200}
-                url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
-                data=fetch_json_url(url,timeout=15)
-                pages=(data.get("query",{}).get("pages",{}) or {}).values()
-                for page in pages:
-                    info=(page.get("imageinfo") or [{}])[0]
-                    meta=info.get("extmetadata",{})
-                    lic=re.sub("<[^>]+>","",meta.get("LicenseShortName",{}).get("value","")).strip()
-                    liclow=lic.lower()
-                    if not any(term in liclow for term in allowed): continue
-                    img=info.get("thumburl") or info.get("url")
-                    if not img or not img.startswith("https://"): continue
-                    artist=re.sub("<[^>]+>","",meta.get("Artist",{}).get("value","")).strip()
-                    page_url=info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/"+urllib.parse.quote(page.get("title","").replace(" ","_")))
-                    if any(existing["url"]==img for existing in candidates): continue
-                    candidates.append({"url":img,"alt":page.get("title","").replace("File:","").replace("_"," "),"credit":artist or "Wikimedia Commons contributor","license":lic or "License details","source_url":page_url})
-                if candidates: break
+            for page in pages:
+                info=(page.get("imageinfo") or [{}])[0]
+                meta=info.get("extmetadata",{})
+                lic=re.sub("<[^>]+>","",meta.get("LicenseShortName",{}).get("value","")).strip()
+                liclow=lic.lower()
+                if not any(term in liclow for term in allowed): continue
+                img=info.get("thumburl") or info.get("url")
+                if not img or not img.startswith("https://"): continue
+                artist=re.sub("<[^>]+>","",meta.get("Artist",{}).get("value","")).strip()
+                page_url=info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/"+urllib.parse.quote(page.get("title","").replace(" ","_")))
+                candidates.append({"url":img,"alt":page.get("title","").replace("File:","").replace("_"," "),"credit":artist or "Wikimedia Commons contributor","license":lic or "License details","source_url":page_url})
             if candidates: images[category]=candidates
         except Exception as e:
             print("Commons image lookup failed",category,str(e)[:160])
+        time.sleep(3)
     for idx,item in enumerate(forecasts):
         category=item.get("category","news")
         if category=="Sports" and item.get("sports_event"):
