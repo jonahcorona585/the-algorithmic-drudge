@@ -15,7 +15,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: growth-ops
+  group: main-writers
   cancel-in-progress: false
 jobs:
   agents:
