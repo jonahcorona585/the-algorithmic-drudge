@@ -1,7 +1,7 @@
 /* Advertising adapters. Configure IDs/URLs in ads-config.js; never put secret keys in this file. */
 (function(){
  const cfg=window.AD_CONFIG||{};
- const validClient=/^ca-pub-\\d{10,20}$/.test(cfg.adsenseClient||"");
+ const validClient=/^ca-pub-\d{10,20}$/.test(cfg.adsenseClient||"");
  let adsenseLoaded=false;
  function safeUrl(value){try{const u=new URL(value,location.href);return ["https:","http:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
  function houseAd(){
@@ -24,7 +24,7 @@
    const host=document.getElementById(id);if(!host)return;
    host.replaceChildren();
    const adSlot=(cfg.adsenseSlots||{})[slot];
-   if(validClient&&/^\\d{5,20}$/.test(adSlot||"")){
+   if(validClient&&/^\d{5,20}$/.test(adSlot||"")){
      loadAdSense();const ins=document.createElement("ins");ins.className="adsbygoogle";
      ins.style.display="block";ins.style.minHeight=id==="ad-top"?"90px":"100px";
      ins.setAttribute("data-ad-client",cfg.adsenseClient);ins.setAttribute("data-ad-slot",adSlot);
