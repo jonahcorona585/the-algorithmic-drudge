@@ -1,4 +1,4 @@
-const DATA_URL = "data/latest.json";
+const DATA_URL = new URL("./data/latest.json", document.currentScript?.src || document.baseURI).href;
 let activeCategory="All",cached=null;
 const CATEGORY_ALIASES={tech:"Technology",politics:"Politics",world:"World",business:"Business",crime:"Crime",entertainment:"Entertainment",science:"Science",sports:"Sports","new york":"New York","rochester ny":"Rochester NY"};
 function normalizeCategory(value){const key=String(value||"").trim().toLowerCase();return CATEGORY_ALIASES[key]||String(value||"").trim();}
@@ -60,8 +60,8 @@ function render(){
  if(window.renderNewsAds)window.renderNewsAds();
 }
 async function load(){
- try{const r=await fetch(DATA_URL+"?t="+Date.now());if(!r.ok)throw new Error("No forecast snapshot");cached=await r.json();render();}
- catch(e){document.querySelector("#forecasts").innerHTML='<div class="empty">The forecast desk is awaiting its first successful research and forecast run. External source articles are never displayed as our content.</div>';document.querySelector("#updated").textContent="AWAITING FORECAST RUN";}
+ try{const r=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("Forecast data request failed ("+r.status+")");const payload=await r.json();if(!payload||!Array.isArray(payload.forecasts))throw new Error("Forecast data file is missing its articles array");cached=payload;render();}
+ catch(e){console.error("Grudge Report load/render error:",e);document.querySelector("#forecasts").innerHTML='<div class="empty"><strong>Forecast desk could not display its articles.</strong><br>'+esc(e?.message||"Unknown loading error")+' · Please refresh shortly.</div>';document.querySelector("#updated").textContent="FORECAST DATA LOAD ERROR";}
 }
 document.querySelector(".nav")?.addEventListener("click",event=>{const b=event.target.closest("button[data-category]");if(!b)return;activeCategory=normalizeCategory(b.dataset.category);document.querySelectorAll(".nav button").forEach(x=>{const selected=x===b;x.classList.toggle("active",selected);x.setAttribute("aria-pressed",String(selected));});render();});
 document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-pressed",String(normalizeCategory(b.dataset.category)==="All")));
