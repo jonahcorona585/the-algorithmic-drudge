@@ -236,9 +236,14 @@ def local_forecast(stories):
             ]
             analysis=analyses[(seed//7+idx)%len(analyses)]
             action=actions[(seed//11+idx)%len(actions)]
+            research_detail=re.sub(r"<[^>]+>"," ",story.get("summary",""))
+            research_detail=re.sub(r"\s+"," ",research_detail).strip()[:420]
+            if not research_detail:
+                research_detail=f"Recent reporting has raised questions about {theme}; this forecast tracks the next independently verifiable decision."
+            research_context=f"Recent research has focused on {theme}. The specific reporting context is: {research_detail}"
             article=(
               f"**The decision to watch**\\n"
-              f"The forecast centers on {theme}. For {info['audience']}, the practical question is whether the next step changes a rule, a cost, a service, a safety measure, or a measurable result. The strongest evidence will be {info['evidence']}. A discussion, social post, or unapproved proposal is not proof that implementation has begun.\\n\\n"
+              f"{research_context}. This is background for a forward-looking scenario, not a claim that a new decision is confirmed. For {info['audience']}, the practical question is whether the next step changes a rule, a cost, a service, a safety measure, or a measurable result. The strongest evidence will be {info['evidence']}. A discussion, social post, or unapproved proposal is not proof that implementation has begun.\\n\\n"
               f"**Most plausible next step**\\n"
               f"{analysis} The clearest near-term scenario is a limited, observable step rather than an immediate sweeping change: a published timetable, a formal vote, a signed agreement, a verified test, or a confirmed lineup, depending on the issue. If that milestone does not appear, readers should treat larger claims about immediate impact cautiously.\\n\\n"
               f"**Who could feel the effect**\\n"
