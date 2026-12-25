@@ -18,7 +18,9 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site/data
-          cp index.html styles.css app.js ads.js ads-config.js advertise.html privacy.html _site/
+          cp index.html styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js _site/
+          cp -R assets _site/assets
+          mkdir -p _site/assets/generated
           cp data/latest.json _site/data/latest.json
       - uses: actions/upload-pages-artifact@v3
         with:
