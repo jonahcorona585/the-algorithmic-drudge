@@ -11,6 +11,43 @@ function forecastImage(f){
  const credit=f.image_credit?'<small class="image-credit">Image: '+esc(f.image_credit)+' · '+esc(f.image_license||"")+(f.image_source_url?' · <a href="'+esc(f.image_source_url)+'" target="_blank" rel="noopener">source/license</a>':"")+'</small>':"";
  return '<figure class="forecast-figure"><img class="forecast-image" src="'+esc(src)+'" alt="'+esc(f.image_alt||"Relevant editorial image")+'" loading="lazy" onerror="this.closest(\'figure\').remove()">'+credit+'</figure>';
 }
+
+// Resolve one Commons photograph per distinct article headline. Never reuse a URL
+// within the selected category; keep successful matches cached between refreshes.
+const articleImageCache=new Map();
+let imageResolveRun=0;
+async function resolveUniqueArticleImages(){
+ if(!cached||!Array.isArray(cached.forecasts))return;
+ const run=++imageResolveRun, category=activeCategory;
+ const items=cached.forecasts.filter(f=>normalizeCategory(f.category)===category);
+ const used=new Set();
+ for(const f of items){
+  const key=String(f.headline||"").trim().toLowerCase();
+  if(!key)continue;
+  let chosen=articleImageCache.get(key)||null;
+  if(chosen&&used.has(chosen.url))chosen=null;
+  if(!chosen){
+   const terms=String(f.headline||"").replace(/[^\\p{L}\\p{N} ]/gu," ").split(/\\s+/).filter(w=>w.length>3).slice(0,9).join(" ");
+   try{
+    const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch="+encodeURIComponent(terms+" filetype:bitmap")+"&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*";
+    const response=await fetch(endpoint,{cache:"force-cache"});
+    if(!response.ok)throw new Error("Commons image search unavailable");
+    const data=await response.json();
+    const pages=Object.values(data?.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
+    const match=pages.map(p=>({url:p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url,credit:p.imageinfo?.[0]?.extmetadata?.Artist?.value||p.imageinfo?.[0]?.extmetadata?.Credit?.value||"Wikimedia Commons",license:p.imageinfo?.[0]?.extmetadata?.LicenseShortName?.value||"See source license",source:p.imageinfo?.[0]?.descriptionurl||""})).find(x=>x.url&&!used.has(x.url));
+    if(match){chosen=match;articleImageCache.set(key,match);}
+   }catch(error){console.warn("Unique article image lookup failed:",f.headline,error);}
+  }
+  if(chosen){
+   used.add(chosen.url);f.image_url=chosen.url;f.image_credit=chosen.credit;f.image_license=chosen.license;f.image_source_url=chosen.source;f.image_alt=String(f.headline||"Article photograph");
+  }else{
+   // Do not repeat a category image when a distinct relevant result is unavailable.
+   f.image_url="";f.image="";
+  }
+ }
+ if(run===imageResolveRun&&category===activeCategory)render();
+}
+
 function formatArticle(value){
  const normalized=String(value||"").replace(/\\n/g,"\n");
  return esc(normalized).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");
@@ -66,7 +103,7 @@ function render(){
  if(window.renderNewsAds)window.renderNewsAds();
 }
 async function load(){
- try{const r=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("Forecast data request failed ("+r.status+")");const payload=await r.json();if(!payload||!Array.isArray(payload.forecasts))throw new Error("Forecast data file is missing its articles array");cached=payload;render();}
+ try{const r=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("Forecast data request failed ("+r.status+")");const payload=await r.json();if(!payload||!Array.isArray(payload.forecasts))throw new Error("Forecast data file is missing its articles array");cached=payload;render();resolveUniqueArticleImages();}
  catch(e){console.error("Grudge Report load/render error:",e);document.querySelector("#forecasts").innerHTML='<div class="empty"><strong>Forecast desk could not display its articles.</strong><br>'+esc(e?.message||"Unknown loading error")+' · Please refresh shortly.</div>';document.querySelector("#updated").textContent="FORECAST DATA LOAD ERROR";}
 }
 function selectCategory(button){
@@ -75,7 +112,7 @@ function selectCategory(button){
  document.querySelectorAll(".nav button[data-category]").forEach(x=>{const selected=x===button;x.classList.toggle("active",selected);x.setAttribute("aria-pressed",String(selected));});
  const desk=document.querySelector("#forecasts");
  if(!cached){if(desk)desk.innerHTML='<div class="loading">Loading the latest forecast articles…</div>';return;}
- try{render();}catch(error){console.error("Category render failed:",error);if(desk)desk.innerHTML='<div class="empty"><strong>'+esc(activeCategory)+' forecasts could not be rendered.</strong><br>'+esc(error?.message||"Please refresh and try again.")+'</div>';}
+ try{render();resolveUniqueArticleImages();}catch(error){console.error("Category render failed:",error);if(desk)desk.innerHTML='<div class="empty"><strong>'+esc(activeCategory)+' forecasts could not be rendered.</strong><br>'+esc(error?.message||"Please refresh and try again.")+'</div>';}
 }
 document.querySelectorAll(".nav button[data-category]").forEach(button=>{
  button.setAttribute("aria-pressed",String(normalizeCategory(button.dataset.category)==="All"));
