@@ -12,11 +12,11 @@ permissions:
   contents: write
 concurrency:
   group: main-writers
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
