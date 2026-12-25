@@ -201,7 +201,7 @@ def local_forecast(stories):
       "New York":{"audience":"New York residents","evidence":"the published state or city budget, agency notice, meeting agenda, approval status, and effective date","actions":["Find the state or city agency responsible and read its latest public notice.","Confirm whether the measure is proposed, approved, funded, or already in effect.","Record the public meeting, application deadline, or effective date residents need to act on."]},
       "Rochester NY":{"audience":"Rochester and Monroe County residents","evidence":"the responsible local agency's notice, exact affected area, meeting agenda, service schedule, and budget","actions":["Check the City of Rochester, Monroe County, school district, or named agency for the original notice.","Confirm the affected street, neighborhood, school, or service area instead of assuming a citywide impact.","Find the next public meeting, service date, deadline, or resident contact channel and verify the practical impact."]}
     }
-    headline_patterns=["The next decision on {topic}","Why {topic} could matter next","The next milestone for {topic}","What to watch as {topic} develops","How {topic} could affect {audience}"]
+    headline_patterns=["Where {topic} is likely to move next","The next measurable test for {topic}","What could change for {audience} as {topic} develops","The decision that could reshape {topic}","The pressure point in {topic}","A practical forecast for {topic}","What would make {topic} change course","The signal that matters most for {topic}","How {audience} could be affected by {topic}","The next decision that could move {topic}"]
     def title_topic(value):
         value=re.sub(r"\s+"," ",value).strip(" -:|,.;")
         if not value: return "The Issue"
@@ -222,7 +222,7 @@ def local_forecast(stories):
         for idx in range(10):
             story,theme=angles[idx % len(angles)]
             seed=int(hashlib.sha256((category+theme+hour+str(idx)).encode()).hexdigest()[:8],16)
-            topic=title_topic(theme)
+            topic=theme[:1].upper()+theme[1:]
             headline=headline_patterns[(seed+idx)%len(headline_patterns)].format(topic=topic,audience=info["audience"])
             if headline in used: headline=f"The next practical question about {topic}"
             used.add(headline)
