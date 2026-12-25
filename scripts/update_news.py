@@ -59,8 +59,7 @@ def fetch_archive_rss(category):
     return fetch_feed(url,category,limit=100)
 
 STOPWORDS=set("""about after again against all also among another any are around back been before being between both business could during each few from further have having here into just more most much must near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might could would likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including amid via first second third fourth fifth sixth seventh eighth ninth tenth agent agents announcement announced coverage developing development headlines headline story stories source sources read-more click here share subscribe newsletter exclusive breaking watch video photos image images newsweek reuters ap cnn bbc guardian npr bloomberg wsj times post daily gazette democrat chronicle""".split())
-def clean_theme(title,category,summary=''):
-    # Keep concrete subject words; discard headline glue, verbs, generic descriptors and feed debris.
+def clean_theme(title,category):
     noise=set("""about after again against also amid another around back been before being between both could during each from further have into just more most much near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including via first second third fourth fifth sixth seventh eighth ninth tenth potent storm knocks power facing develops developed development announces announced announcement rolls rolled slithering proved contained disclose disclosed subject reportedly approves approved year years political cartoon cartoons alarm building jerusalem embassy fights delayed cancelled forecasters warn warning falling temperatures intense rain homes businesses without coverage reading gift avoid""".split())
     words=re.findall(r"[A-Za-z][A-Za-z'-]{2,}",title)
     chosen=[]
@@ -78,7 +77,7 @@ def select_research_angles(stories,category):
     items=sorted(items,key=lambda x:x.get("published_at",""),reverse=True)
     selected=[]; seen=set()
     for story in items:
-        theme=clean_theme(story.get("title",""),category,story.get("summary",""))
+        theme=clean_theme(story.get("title",""),category)
         key=tuple(theme.split()[:2])
         if key in seen: continue
         seen.add(key); selected.append((story,theme))
@@ -96,24 +95,18 @@ def local_forecast(stories):
     """Create ten distinct, practical scenario articles per category from private research."""
     import hashlib
     lenses={
-      "Politics":{"domain":"government decisions","audience":"voters and taxpayers","evidence":"the bill text, committee calendar, vote record, agency rule, and implementation deadline","actions":["Open the bill or rule text and identify the section that changes.","Check the committee calendar and the recorded vote; a scheduled hearing is not passage.","Find the agency named to enforce the measure and the date it takes effect."]},
-      "World":{"domain":"diplomacy and international policy","audience":"residents and decision-makers","evidence":"the official statement, signed agreement, meeting record, and any implementation timetable","actions":["Compare the statements issued by each government; note where their wording differs.","Check whether a proposed measure is signed, funded, and assigned to an agency.","Look for a confirmed meeting date or published implementation step before assuming a deal is in force."]},
-      "Business":{"domain":"company performance and the economy","audience":"workers, customers, and investors","evidence":"reported revenue, operating margin, cash flow, company guidance, and the next earnings date","actions":["Compare the latest reported revenue and operating margin with the same period last year.","Read management's guidance and identify any stated change to prices, hiring, or capital spending.","Check the next earnings date; do not treat a share-price move as proof that the underlying business changed."]},
-      "Technology":{"domain":"technology products and digital services","audience":"customers and organizations choosing technology","evidence":"independent reliability tests, security documentation, privacy terms, compatibility, and total cost","actions":["Check whether independent tests support the product's performance claims.","Read the privacy and security documentation for data collection, retention, and access controls.","Calculate the full cost of deployment, support, and maintenance before replacing an existing system."]},
-      "Crime":{"domain":"public safety and the justice system","audience":"residents and people affected by public-safety decisions","evidence":"dated police or prosecutor statements, court filings, hearing dates, and official safety notices","actions":["Use the responsible police department or prosecutor's dated public statement for confirmed details.","Check the court docket for filed charges, hearing dates, and case status; an allegation is not a finding.","Follow location-specific safety guidance from local authorities and avoid sharing unverified names or claims."]},
-      "Entertainment":{"domain":"film, television, music, and streaming","audience":"audiences and creative workers","evidence":"confirmed release dates, distribution agreements, ticket sales, verified audience figures, and renewal decisions","actions":["Check the distributor's release calendar rather than relying on an unconfirmed premiere date.","Compare verified ticket or audience figures across equivalent time periods.","Look for a formal renewal, cancellation, or production notice before treating online discussion as a business decision."]},
-      "Science":{"domain":"scientific research and discovery","audience":"readers assessing new research","evidence":"the original study, methods, sample size, limitations, peer review, and independent replication","actions":["Read the study's methods and limitations, not just its abstract or press release.","Check the sample size and whether the result was observed in people, animals, or laboratory conditions.","Look for independent replication before treating an early result as an established conclusion or practical treatment."]},
-      "Sports":{"domain":"teams, players, and competition","audience":"fans following team and player performance","evidence":"official availability reports, confirmed lineups, player roles, recent minutes, and season-long performance","actions":["Check the team's official injury and availability report before assessing a player's role.","Compare recent minutes and production with the player's season average and the opponent's matchup.","Recalculate expectations if the starting lineup, playing time, or game conditions change."]},
-      "New York":{"domain":"New York policy and public services","audience":"New York residents","evidence":"the published state or city budget, agency notice, meeting agenda, approval status, and effective date","actions":["Find the state or city agency responsible and read its latest public notice.","Confirm whether the measure is proposed, approved, funded, or already in effect.","Record the public meeting, application deadline, or effective date that residents need to act on."]},
-      "Rochester NY":{"domain":"Rochester-area services and community decisions","audience":"Rochester and Monroe County residents","evidence":"the responsible local agency's notice, exact affected area, meeting agenda, service schedule, and budget","actions":["Check the City of Rochester, Monroe County, school district, or named agency for the original notice.","Confirm the affected street, neighborhood, school, or service area instead of assuming the change applies citywide.","Find the next public meeting, service date, deadline, or resident contact channel and use it to verify the practical impact."]}
+      "Politics":{"audience":"voters and taxpayers","evidence":"the bill text, committee calendar, vote record, agency rule, and implementation deadline","actions":["Open the bill or rule text and identify the section that changes.","Check the committee calendar and the recorded vote; a scheduled hearing is not passage.","Find the agency named to enforce the measure and the date it takes effect."]},
+      "World":{"audience":"residents and decision-makers","evidence":"the official statement, signed agreement, meeting record, and implementation timetable","actions":["Compare statements issued by each government and note where their wording differs.","Check whether a proposed measure is signed, funded, and assigned to an agency.","Look for a confirmed meeting date or published implementation step before assuming a deal is in force."]},
+      "Business":{"audience":"workers, customers, and investors","evidence":"reported revenue, operating margin, cash flow, company guidance, and the next earnings date","actions":["Compare the latest reported revenue and operating margin with the same period last year.","Read company guidance and identify any stated change to prices, hiring, or capital spending.","Check the next earnings date; a share-price move alone does not prove the business changed."]},
+      "Technology":{"audience":"customers and organizations choosing technology","evidence":"independent reliability tests, security documentation, privacy terms, compatibility, and total cost","actions":["Check whether independent tests support the product's performance claims.","Read privacy and security documentation for data collection, retention, and access controls.","Calculate deployment, support, and maintenance costs before replacing an existing system."]},
+      "Crime":{"audience":"residents and people affected by public-safety decisions","evidence":"dated police or prosecutor statements, court filings, hearing dates, and official safety notices","actions":["Use the responsible police department's or prosecutor's dated statement for confirmed details.","Check the court docket for filed charges, hearing dates, and case status; an allegation is not a finding.","Follow location-specific safety guidance from local authorities and avoid sharing unverified names or claims."]},
+      "Entertainment":{"audience":"audiences and creative workers","evidence":"confirmed release dates, distribution agreements, ticket sales, verified audience figures, and renewal decisions","actions":["Check the distributor's release calendar instead of relying on an unconfirmed premiere date.","Compare verified ticket or audience figures across equivalent time periods.","Look for a formal renewal, cancellation, or production notice before treating online discussion as a business decision."]},
+      "Science":{"audience":"readers assessing new research","evidence":"the original study, methods, sample size, limitations, peer review, and independent replication","actions":["Read the study's methods and limitations, not just its abstract or press release.","Check the sample size and whether the result was observed in people, animals, or laboratory conditions.","Look for independent replication before treating an early result as established."]},
+      "Sports":{"audience":"fans following team and player performance","evidence":"official availability reports, confirmed lineups, player roles, recent minutes, and season-long performance","actions":["Check the team's official injury and availability report before assessing a player's role.","Compare recent minutes and production with season averages and the opponent's matchup.","Recalculate expectations if the starting lineup, playing time, or game conditions change."]},
+      "New York":{"audience":"New York residents","evidence":"the published state or city budget, agency notice, meeting agenda, approval status, and effective date","actions":["Find the state or city agency responsible and read its latest public notice.","Confirm whether the measure is proposed, approved, funded, or already in effect.","Record the public meeting, application deadline, or effective date residents need to act on."]},
+      "Rochester NY":{"audience":"Rochester and Monroe County residents","evidence":"the responsible local agency's notice, exact affected area, meeting agenda, service schedule, and budget","actions":["Check the City of Rochester, Monroe County, school district, or named agency for the original notice.","Confirm the affected street, neighborhood, school, or service area instead of assuming a citywide impact.","Find the next public meeting, service date, deadline, or resident contact channel and verify the practical impact."]}
     }
-    headline_patterns=[
-      "The next test for {topic}",
-      "What {topic} could mean for {audience}",
-      "The decision that could change {topic}",
-      "Three signals to watch in {topic}",
-      "Where {topic} goes from here"
-    ]
+    headline_patterns=["The next test for {topic}","What {topic} could mean for {audience}","The decision that could change {topic}","Three signals to watch in {topic}","Where {topic} goes from here"]
     def title_topic(value):
         value=re.sub(r"\s+"," ",value).strip(" -:|,.;")
         return value[:1].upper()+value[1:] if value else "the issue"
@@ -123,50 +116,125 @@ def local_forecast(stories):
         angles,count=select_research_angles(stories,category)
         research_counts[category]=count
         if not angles: continue
-        used_headlines=set()
+        used=set()
         for idx in range(10):
             story,theme=angles[idx % len(angles)]
             seed=int(hashlib.sha256((category+theme+hour+str(idx)).encode()).hexdigest()[:8],16)
             topic=title_topic(theme)
             headline=headline_patterns[(seed+idx)%len(headline_patterns)].format(topic=topic,audience=info["audience"])
-            if headline in used_headlines:
-                headline=f"The next practical question about {topic}"
-            used_headlines.add(headline)
+            if headline in used: headline=f"The next practical question about {topic}"
+            used.add(headline)
             actions=info["actions"]
-            # Each article has a different reader task and a distinct analytical angle.
-            action_order=[(idx+j)%len(actions) for j in range(len(actions))]
-            action_text=" ".join(actions[j] for j in action_order)
-            angles_text=[
-              f"The immediate test is whether a documented decision changes the situation—not whether discussion around {theme} gets louder.",
-              f"The strongest near-term signal will be a measurable change in {theme}: a published decision, a verified result, or a clearly dated action.",
-              f"There are two credible paths. A confirmed step on {theme} could move the issue forward; without one, expectations may run ahead of the evidence.",
-              f"The key uncertainty is practical: who has authority to act on {theme}, what must happen first, and when the result can be checked."
+            action_text=" ".join(actions[(idx+j)%len(actions)] for j in range(len(actions)))
+            analyses=[
+              f"The immediate test is whether a documented decision changes {theme}, not whether public discussion gets louder.",
+              f"The strongest near-term signal will be a measurable change related to {theme}: a published decision, verified result, or dated action.",
+              f"Two paths remain plausible. A confirmed step on {theme} could move the issue forward; without one, expectations may run ahead of evidence.",
+              f"The key questions are who has authority to act on {theme}, what must happen first, and when the result can be checked."
             ]
-            analysis=angles_text[(seed//7+idx)%len(angles_text)]
+            analysis=analyses[(seed//7+idx)%len(analyses)]
             article=(
               f"**The issue in focus**\n"
-              f"Recent research for {category} points to {theme} as a subject drawing attention. This forecast focuses on the decision or result that would make it consequential for {info['audience']}. The useful evidence is {info['evidence']}. Commentary alone cannot confirm that a change has occurred.\n\n"
+              f"Recent research for {category} points to {theme} as a subject drawing attention. This forecast examines the decision or result that would make it consequential for {info['audience']}. The useful evidence is {info['evidence']}. Commentary alone cannot confirm that a change has occurred.\n\n"
               f"**The most plausible next development**\n"
-              f"{analysis} If the responsible people or organizations take a verifiable step, the next question will be whether it changes policy, cost, access, safety, performance, or timing. If no such step appears, the practical impact is likely to remain limited in the near term. A new filing, official update, or independently checked result could change that assessment.\n\n"
+              f"{analysis} If the responsible people or organizations take a verifiable step, the next question is whether it changes policy, cost, access, safety, performance, or timing. If no such step appears, the practical impact is likely to remain limited in the near term. A new filing, official update, or independently checked result could change that assessment.\n\n"
               f"**What readers can do now**\n"
-              f"{action_text} These steps give readers a way to check the issue directly and avoid relying on rumor, assumptions, or recycled commentary.\n\n"
+              f"{action_text} These steps let readers check the issue directly instead of relying on rumor, assumptions, or recycled commentary.\n\n"
               f"**What would change the forecast**\n"
-              f"A dated primary document, confirmed decision, or independently verified result would strengthen this scenario. A correction, missed deadline, contrary result, or lack of official action would weaken it. The next update should explain which of those signals appeared and what they mean in practical terms."
+              f"A dated primary document, confirmed decision, or independently verified result would strengthen this scenario. A correction, missed deadline, contrary result, or lack of official action would weaken it. The next update should explain which signal appeared and what it means in practical terms."
             )
-            output.append({
-              "headline":headline[:180],
-              "dek":f"What the next verifiable decision on {theme} could mean for {info['audience']}.",
-              "article":article,
-              "category":category,
-              "confidence":28 if count<25 else 34,
-              "target_time":(now()+timedelta(minutes=60)).isoformat(),
-              "created_at":now().isoformat(),
-              "label":"ALGORITHMIC FORECAST — NOT CONFIRMED NEWS",
-              "research_articles":count,
-              "research_window":"rolling 90-day sample",
-              "research_theme":theme,
-              "research_anchor":f"Private {category.lower()} research theme: {theme}",
-              "editorial_quality":"specific, actionable, category-focused scenario; not a factual report"
-            })
+            output.append({"headline":headline[:180],"dek":f"What the next verifiable decision on {theme} could mean for {info['audience']}.","article":article,"category":category,"confidence":28 if count<25 else 34,"target_time":(now()+timedelta(minutes=60)).isoformat(),"created_at":now().isoformat(),"label":"ALGORITHMIC FORECAST — NOT CONFIRMED NEWS","research_articles":count,"research_window":"rolling 90-day sample","research_theme":theme,"research_anchor":f"Private {category.lower()} research theme: {theme}","editorial_quality":"specific, actionable, category-focused scenario; not a factual report"})
     return output,"Free local rules-based pattern engine; practical conditional scenarios anchored to retrieved reporting, not confirmed events.",research_counts
 
+STOCK_UNIVERSE = {
+ "AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMZN": "Amazon",
+ "GOOGL": "Alphabet", "META": "Meta Platforms", "TSLA": "Tesla",
+ "JPM": "JPMorgan Chase", "XOM": "Exxon Mobil", "SPY": "SPDR S&P 500 ETF",
+ "QQQ": "Invesco QQQ Trust"
+}
+def fetch_stock_projections():
+    """Build transparent, volatility-banded estimates from Stooq daily closes."""
+    forecasts=[]; failures=[]; latest_date=""
+    for symbol,name in STOCK_UNIVERSE.items():
+        try:
+            stooq_symbol=symbol.lower()+".us"
+            url="https://stooq.com/q/d/l/?"+urllib.parse.urlencode({"s":stooq_symbol,"i":"d"})
+            req=urllib.request.Request(url,headers={"User-Agent":UA})
+            with urllib.request.urlopen(req,timeout=7) as response:
+                rows=list(csv.DictReader(response.read().decode("utf-8","replace").splitlines()))
+            prices=[]
+            for row in rows:
+                try:
+                    close=float(row.get("Close",""))
+                    date=row.get("Date","")
+                    if close>0 and date: prices.append((date,close))
+                except (TypeError,ValueError): continue
+            prices=sorted(prices,key=lambda x:x[0])[-126:]
+            if len(prices)<61:
+                raise ValueError("insufficient daily history")
+            closes=[p[1] for p in prices]
+            returns=[math.log(closes[i]/closes[i-1]) for i in range(1,len(closes))]
+            r20=statistics.mean(returns[-20:])
+            r60=statistics.mean(returns[-60:])
+            r120=statistics.mean(returns[-120:]) if len(returns)>=120 else r60
+            # Blend several horizons, then dampen and cap the drift to avoid extrapolating spikes.
+            drift=max(-0.012,min(0.012,(0.50*r20+0.30*r60+0.20*r120)*0.45))
+            volatility=max(0.002,statistics.stdev(returns[-20:]))
+            latest=closes[-1]; price_date=prices[-1][0]
+            horizons=[("1d",1),("1w",5),("1m",21)]
+            item={"symbol":symbol,"name":name,"latest_close":round(latest,2),"price_date":price_date}
+            for label,sessions in horizons:
+                projected=latest*math.exp(drift*sessions)
+                spread=volatility*math.sqrt(sessions)
+                item["projected_"+label]=round(projected,2)
+                item["change_"+label+"_pct"]=round((projected/latest-1)*100,2)
+                item["low_"+label]=round(projected*math.exp(-spread),2)
+                item["high_"+label]=round(projected*math.exp(spread),2)
+            signs=[1 if x>0 else -1 if x<0 else 0 for x in (r20,r60,r120)]
+            if all(x>0 for x in signs) or all(x<0 for x in signs): trend="ALIGNED"
+            elif signs[0]==signs[1] or signs[1]==signs[2]: trend="MIXED"
+            else: trend="CONFLICTING"
+            item["trend_signal"]=trend
+            forecasts.append(item)
+            latest_date=max(latest_date,price_date)
+        except Exception as e:
+            failures.append(symbol+": "+str(e)[:120])
+    return forecasts,latest_date,failures
+
+def main():
+    research=[]; failures=[]
+    for category,urls in FEEDS.items():
+        for url in urls:
+            try: research.extend(fetch_feed(url,category))
+            except Exception as e: failures.append(url+" — "+str(e)[:120])
+    archive_counts={}; archive_errors={}
+    for category in FEEDS:
+        try:
+            archive=fetch_archive_rss(category)
+            research.extend(archive)
+            archive_counts[category]=len(archive)
+        except Exception as e:
+            archive_counts[category]=0
+            archive_errors[category]=str(e)[:240]
+            failures.append("Archive RSS "+category+" — "+str(e)[:240])
+    unique={s["url"]:s for s in research}; research=sorted(unique.values(),key=lambda x:x["published_at"],reverse=True)
+    engine_state="local_pattern_engine"
+    if not research:
+        forecasts=[]; signal="No research inputs were available; no forecast articles were generated."
+        engine_state="no_research"; research_counts={}
+    else:
+        try: forecasts,signal,research_counts=local_forecast(research)
+        except Exception as e:
+            forecasts=[]; signal="Local forecast generation failed; no articles were published."
+            engine_state="local_engine_error"; research_counts={}
+            detail=f"{type(e).__name__}: {str(e)[:900]}"
+            print("FORECAST ERROR:", detail)
+            failures.append("Forecast: "+detail)
+    
+    stock_forecasts,stock_data_as_of,stock_failures=fetch_stock_projections()
+    print("Stock projections:",len(stock_forecasts),"; market-data errors:",len(stock_failures))
+    payload={"generated_at":now().isoformat(),"forecast_window":"NEXT 60 MINUTES","forecast_engine_note":"Free local rules-based pattern engine; not a generative AI model.","signal":signal,"forecasts":forecasts,"forecast_engine":engine_state,"research_counts":research_counts,"archive_research_counts":archive_counts,"articles_per_category":10,"total_forecasts":len(forecasts),"stock_forecasts":stock_forecasts,"stock_data_as_of":stock_data_as_of,"stock_model":"Blended 20/60/120-session log-return drift with volatility-adjusted illustrative ranges; not investment advice."}
+    os.makedirs("data",exist_ok=True)
+    with open("data/latest.json","w",encoding="utf-8") as f: json.dump(payload,f,ensure_ascii=False,indent=2)
+    print("Research inputs:",len(research),"; archived research by category:",archive_counts,"; archive errors:",archive_errors,"; forecast articles:",len(forecasts),"; forecast articles by category:",{c:sum(1 for f in forecasts if f["category"]==c) for c in FEEDS},"; feed errors:",len(failures))
+if __name__=="__main__": main()
