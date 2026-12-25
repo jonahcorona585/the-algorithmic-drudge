@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fetch public RSS reporting, classify stories, and generate evidence-linked 60-minute forecasts."""
-import os, json, re, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
+import os, json, re, time, urllib.request, urllib.error, urllib.parse, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from collections import Counter
@@ -47,7 +47,7 @@ def fetch_feed(url, category):
         desc=re.sub(r"\s+"," ",desc).strip()
         published=text_of(item,["pubDate","published","updated","{http://www.w3.org/2005/Atom}published"])
         if title and link.startswith("http"):
-            out.append({"title":title[:300],"url":link,"summary":desc[:600],"source":urllib.request.urlparse(link).netloc if hasattr(urllib.request,"urlparse") else link.split("/")[2],"published_at":parse_date(published),"category":category})
+            out.append({"title":title[:300],"url":link,"summary":desc[:600],"source":urllib.parse.urlparse(link).netloc,"published_at":parse_date(published),"category":category})
     return out
 
 def call_ai(stories):
