@@ -13,7 +13,7 @@
   "st-patricks":{file:"Ireland_flag.gif",page:"https://commons.wikimedia.org/wiki/File:Ireland_flag.gif",credit:"DehMadLad1 · CC BY-SA 3.0"},
   "easter":{file:"EasterCat.gif",page:"https://commons.wikimedia.org/wiki/File:EasterCat.gif",credit:"MarkBaluk · CC BY-SA 3.0"},
   "memorial":{file:"Animated-Flag-USA.gif",page:"https://commons.wikimedia.org/wiki/File:Animated-Flag-USA.gif",credit:"Dave Johnston · reuse permitted"},
-  "independence":{file:"Animated_Fireworks.gif",page:"https://commons.wikimedia.org/wiki/File:Animated_Fireworks.gif",credit:"Sistromc · Public domain"},
+  "independence":{file:"Fogos_de_artif%C3%ADcio_-_Ano_novo_de_2024_em_Belford_Roxo_01-01-2024.gif",page:"https://commons.wikimedia.org/wiki/File:Fogos_de_artif%C3%ADcio_-_Ano_novo_de_2024_em_Belford_Roxo_01-01-2024.gif",credit:"Vitorperrut555 · CC BY 4.0"},
   "labor":{file:"Animated-Flag-USA.gif",page:"https://commons.wikimedia.org/wiki/File:Animated-Flag-USA.gif",credit:"Dave Johnston · reuse permitted"},
   "halloween":{file:"Absurdopedia-pumpkin.gif",page:"https://commons.wikimedia.org/wiki/File:Absurdopedia-pumpkin.gif",credit:"Тэйтанка-птекила · CC BY-SA 3.0"},
   "thanksgiving":{file:"President_Bill_Clinton_pardons_the_Thanksgiving_Turkey.gif",page:"https://commons.wikimedia.org/wiki/File:President_Bill_Clinton_pardons_the_Thanksgiving_Turkey.gif",credit:"U.S. National Archives · public domain"}
