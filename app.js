@@ -1,18 +1,25 @@
 const DATA_URL = new URL("./data/latest.json", document.currentScript?.src || document.baseURI).href;
 let activeCategory="All",cached=null;
-const CATEGORY_ALIASES={tech:"Technology",politics:"Politics",world:"World",business:"Business",crime:"Crime",entertainment:"Entertainment",science:"Science",sports:"Sports","new york":"New York","rochester ny":"Rochester NY"};
+const CATEGORY_ALIASES={tech:"Technology",politics:"Politics",world:"World",business:"Business",crime:"Crime",entertainment:"Entertainment",science:"Science",sports:"Sports","new york":"New York",rochester:"Rochester NY","rochester ny":"Rochester NY"};
 function normalizeCategory(value){const key=String(value||"").trim().toLowerCase();return CATEGORY_ALIASES[key]||String(value||"").trim();}
 const LOTTERY=[["Mega Millions","5 numbers · 1–70 + Mega Ball 1–24","https://nylottery.ny.gov/draw-game/?game=megamillions",5,70,1,24],["Powerball","5 numbers · 1–69 + Powerball 1–26","https://nylottery.ny.gov/draw-game/?game=powerball",5,69,1,26],["New York LOTTO","6 numbers · check official rules","https://nylottery.ny.gov/draw-game/?game=lotto",6,59,0,0],["Millionaire for Life","Check official game rules and number ranges","https://nylottery.ny.gov/draw-game/?game=millionaireforlife",5,58,1,5],["Take 5","5 numbers · 1–39","https://nylottery.ny.gov/draw-game/?game=take5",5,39,0,0],["NUMBERS","3 digits · 000–999","https://nylottery.ny.gov/draw-game/?game=numbers",3,9,0,0],["Win4","4 digits · 0000–9999","https://nylottery.ny.gov/draw-game/?game=win4",4,9,0,0],["Quick Draw","10 numbers · 1–80 (selection suggestion)","https://nylottery.ny.gov/draw-game/?game=quickdraw",10,80,0,0],["Pick 10","10 numbers · 1–80","https://nylottery.ny.gov/draw-game/?game=pick10",10,80,0,0]];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateLabel=value=>{if(!value)return "TIME NOT AVAILABLE";const d=new Date(value);return Number.isNaN(d.getTime())?"TIME NOT AVAILABLE":d.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});};
 function forecastImage(f){
- const src=typeof f.image_url==="string"&&/^https:\/\//i.test(f.image_url)?f.image_url:(typeof f.image==="string"&&/^assets\\/generated\\/[a-z0-9-]+\\.png$/i.test(f.image)?f.image:"");
+ const src=typeof f.image_url==="string"&&/^https:\/\//i.test(f.image_url)?f.image_url:(typeof f.image==="string"&&/^assets\/generated\/[a-z0-9-]+\.png$/i.test(f.image)?f.image:"");
  if(!src)return "";
  const credit=f.image_credit?'<small class="image-credit">Image: '+esc(f.image_credit)+' · '+esc(f.image_license||"")+(f.image_source_url?' · <a href="'+esc(f.image_source_url)+'" target="_blank" rel="noopener">source/license</a>':"")+'</small>':"";
  return '<figure class="forecast-figure"><img class="forecast-image" src="'+esc(src)+'" alt="'+esc(f.image_alt||"Relevant editorial image")+'" loading="lazy" onerror="this.closest(\'figure\').remove()">'+credit+'</figure>';
 }
 function formatArticle(value){
- return esc(value||"").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");
+ const normalized=String(value||"").replace(/\\n/g,"\n");
+ return esc(normalized).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");
+}
+function researchSourceHTML(f){
+ const source=f?.research_source;
+ if(!source||!/^https?:\/\//i.test(String(source.url||"")))return "";
+ const label=source.title||source.publisher||"Original reporting";
+ return '<p class="evidence">RESEARCH BASIS: <a href="'+esc(source.url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>'+(source.publisher?' · '+esc(source.publisher):'')+'</p>';
 }
 function sportsScheduleHTML(data){
  const nowMs=Date.now();
@@ -43,7 +50,7 @@ function render(){
   const isSports=normalizeCategory(f.category)==="Sports";
   const validPregame=Boolean(f.sports_event)&&String(f.sports_event.state||"").toLowerCase()==="pre"&&Number.isFinite(Date.parse(f.sports_event.date))&&Date.parse(f.sports_event.date)>nowMs;
   if(activeCategory==="Sports")return isSports;
-  if(activeCategory==="All")return !isSports||validPregame||isSports;
+  if(activeCategory==="All")return true;
   return normalizeCategory(f.category)===activeCategory;
  });
  document.querySelector("#updated").textContent="LAST RESEARCH RUN: "+dateLabel(cached.generated_at).toUpperCase();
@@ -52,7 +59,7 @@ function render(){
  const sectionTitle=activeCategory==="All"?"ALL FORECAST SECTIONS":activeCategory==="Sports"?"SPORTS MATCHUP PROJECTIONS":activeCategory.toUpperCase()+" FORECASTS";
  const heading='<div class="section-bar"><h2>'+esc(sectionTitle)+'</h2><span>'+forecasts.length+' FORECAST ARTICLE'+(forecasts.length===1?"":"S")+' · NEXT 60 MINUTES</span></div>';
  const sportsBlock=(activeCategory==="All"||activeCategory==="Sports")?sportsScheduleHTML(cached):"";
- desk.innerHTML=sportsBlock+heading+(forecasts.length?forecasts.map(f=>'<article class="forecast-card"><div class="meta">'+esc(f.label||"ALGORITHMIC FORECAST")+' · '+esc(f.category||"GENERAL")+' · FUTURE SCENARIO</div>'+forecastImage(f)+'<h3>'+esc(f.headline)+'</h3>'+(f.dek?'<p class="forecast-dek">'+esc(f.dek)+'</p>':"")+'<div class="forecast-body">'+formatArticle(f.article||"")+'</div><div class="confidence"><span>'+(f.sports_event?'MODEL SIGNAL '+Math.round(Number(f.confidence||0))+'/100 · NOT WIN PROBABILITY':Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL')</span>Expected window: '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No forecast article is available for '+esc(activeCategory)+' in the latest research cycle. This section will populate when relevant research signals are available; other sections remain accessible.</div>');
+ desk.innerHTML=sportsBlock+heading+(forecasts.length?forecasts.map(f=>'<article class="forecast-card"><div class="meta">'+esc(f.label||"ALGORITHMIC FORECAST")+' · '+esc(f.category||"GENERAL")+' · FUTURE SCENARIO</div>'+forecastImage(f)+'<h3>'+esc(f.headline)+'</h3>'+(f.dek?'<p class="forecast-dek">'+esc(f.dek)+'</p>':"")+'<div class="forecast-body">'+formatArticle(f.article||"")+'</div>'+researchSourceHTML(f)+'<div class="confidence"><span>'+(f.sports_event?'MODEL SIGNAL '+Math.round(Number(f.confidence||0))+'/100 · NOT WIN PROBABILITY':Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL')+'</span>Expected window: '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No forecast article is available for '+esc(activeCategory)+' in the latest research cycle. This section will populate when relevant research signals are available; other sections remain accessible.</div>');
  renderRochester();
  renderStocks();
  const latest=document.querySelector("#news");
@@ -96,6 +103,6 @@ function renderStocks(){
  if(!items.length){el.innerHTML='<div class="empty">No verified daily price history was available for this update. The desk will retry on the next hourly run; no stock prices are being invented.</div>';return;}
  el.innerHTML=items.map(s=>'<article class="stock-card"><div class="stock-card-top"><div><span class="stock-symbol">'+esc(s.symbol)+'</span><h2>'+esc(s.name||s.symbol)+'</h2></div><div class="stock-latest"><small>LATEST CLOSE · '+esc(s.price_source||"FREE MARKET DATA")+'</small><strong>'+money(s.latest_close)+'</strong></div></div><div class="stock-projections">'+projectedCell("NEXT SESSION",s.projected_1d,s.change_1d_pct,s.low_1d,s.high_1d)+projectedCell("5 SESSIONS",s.projected_1w,s.change_1w_pct,s.low_1w,s.high_1w)+projectedCell("21 SESSIONS",s.projected_1m,s.change_1m_pct,s.low_1m,s.high_1m)+'</div><div class="stock-signal">TREND ALIGNMENT: <b>'+esc(s.trend_signal||"UNAVAILABLE")+'</b> · '+esc(s.price_date||"")+'</div></article>').join("");
 }
-function renderRochester(){const el=document.querySelector("#rochester-forecasts");if(!el||!cached)return;const items=(cached.forecasts||[]).filter(f=>normalizeCategory(f.category)==="Rochester NY");el.innerHTML=items.length?items.map(f=>'<article class="forecast-card"><div class="meta">ROCHESTER · ALGORITHMIC FORECAST</div><h3>'+esc(f.headline)+'</h3><p class="forecast-dek">'+esc(f.dek||"")+'</p><div class="forecast-body">'+esc(f.article||"")+'</div><div class="confidence">'+Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL · '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No Rochester-specific future headline forecasts were produced in this cycle. The local research feeds are being monitored; no current news stories are substituted for predictions.</div>';}
+function renderRochester(){const el=document.querySelector("#rochester-forecasts");if(!el||!cached)return;const items=(cached.forecasts||[]).filter(f=>normalizeCategory(f.category)==="Rochester NY");el.innerHTML=items.length?items.map(f=>'<article class="forecast-card"><div class="meta">ROCHESTER · ALGORITHMIC FORECAST</div><h3>'+esc(f.headline)+'</h3><p class="forecast-dek">'+esc(f.dek||"")+'</p><div class="forecast-body">'+formatArticle(f.article||"")+'</div>'+researchSourceHTML(f)+'<div class="confidence">'+Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL · '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No Rochester-specific future headline forecasts were produced in this cycle. The local research feeds are being monitored; no current news stories are substituted for predictions.</div>';}
 document.querySelectorAll(".feature-nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".feature-nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".page-panel").forEach(p=>p.classList.remove("active"));document.querySelector("#page-"+b.dataset.page)?.classList.add("active");if(window.renderNewsAds)window.renderNewsAds();}));
 renderLottery();renderHoroscopes();
