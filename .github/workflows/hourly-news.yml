@@ -29,11 +29,14 @@ jobs:
           OPENAI_MODEL: gpt-4o-mini
           ENABLE_AI_IMAGES: ${{ vars.ENABLE_AI_IMAGES }}
         run: python scripts/update_news.py
-      - name: Commit latest snapshot
+      - name: Commit latest snapshot without overwriting newer site changes
         run: |
+          cp data/latest.json /tmp/latest.json
+          git fetch origin main
+          git reset --hard origin/main
+          cp /tmp/latest.json data/latest.json
           git config user.name "algorithmic-drudge-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/latest.json
           git diff --cached --quiet || git commit -m "Hourly news and forecast update"
-          git pull --rebase origin main
           git push
