@@ -189,7 +189,7 @@ def select_research_angles(stories,category):
     items=sorted(items,key=lambda x:x.get("published_at",""),reverse=True)
     selected=[]; seen=set()
     for story in items:
-        theme=clean_theme(story.get("title",""),category,story.get("summary",""))
+        theme=clean_theme(story.get("title",""),category)
         key=tuple(theme.split()[:2])
         if key in seen: continue
         seen.add(key); selected.append((story,theme))
@@ -252,7 +252,8 @@ def local_forecast(stories):
             research_detail=re.sub(r"\s+"," ",research_detail).strip()[:420]
             if not research_detail:
                 research_detail=f"Recent reporting has raised questions about {theme}; this forecast tracks the next independently verifiable decision."
-            research_context=f"Recent research has focused on {theme}. The specific reporting context is: {research_detail}"
+            research_title=re.sub(r"\\s+"," ",story.get("title","")).strip()[:220]
+            research_context=f"Reporting being monitored: {research_title}. Reported context: {research_detail}. The forecast below tests what verifiable next step could follow from this specific reporting—not a claim that it has happened."
             article=(
               f"**The decision to watch**\\n"
               f"{research_context}. This is background for a forward-looking scenario, not a claim that a new decision is confirmed. For {info['audience']}, the practical question is whether the next step changes a rule, a cost, a service, a safety measure, or a measurable result. The strongest evidence will be {info['evidence']}. A discussion, social post, or unapproved proposal is not proof that implementation has begun.\\n\\n"
