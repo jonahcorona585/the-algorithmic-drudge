@@ -3,6 +3,10 @@ let activeCategory="All",cached=null;
 const LOTTERY=[["Mega Millions","5 numbers · 1–70 + Mega Ball 1–24","https://nylottery.ny.gov/draw-game/?game=megamillions",5,70,1,24],["Powerball","5 numbers · 1–69 + Powerball 1–26","https://nylottery.ny.gov/draw-game/?game=powerball",5,69,1,26],["New York LOTTO","6 numbers · check official rules","https://nylottery.ny.gov/draw-game/?game=lotto",6,59,0,0],["Millionaire for Life","Check official game rules and number ranges","https://nylottery.ny.gov/draw-game/?game=millionaireforlife",5,58,1,5],["Take 5","5 numbers · 1–39","https://nylottery.ny.gov/draw-game/?game=take5",5,39,0,0],["NUMBERS","3 digits · 000–999","https://nylottery.ny.gov/draw-game/?game=numbers",3,9,0,0],["Win4","4 digits · 0000–9999","https://nylottery.ny.gov/draw-game/?game=win4",4,9,0,0],["Quick Draw","10 numbers · 1–80 (selection suggestion)","https://nylottery.ny.gov/draw-game/?game=quickdraw",10,80,0,0],["Pick 10","10 numbers · 1–80","https://nylottery.ny.gov/draw-game/?game=pick10",10,80,0,0]];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateLabel=value=>{if(!value)return "TIME NOT AVAILABLE";const d=new Date(value);return Number.isNaN(d.getTime())?"TIME NOT AVAILABLE":d.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});};
+function forecastImage(f){
+ if(typeof f.image!=="string"||!/^assets\/generated\/[a-z0-9-]+\.png$/i.test(f.image))return "";
+ return '<img class="forecast-image" src="'+esc(f.image)+'" alt="AI-generated editorial illustration for this forecast" loading="lazy">';
+}
 function render(){
  if(!cached)return;
  const forecasts=(cached.forecasts||[]).filter(f=>activeCategory==="All"||f.category===activeCategory);
