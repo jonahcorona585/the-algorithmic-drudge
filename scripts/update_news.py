@@ -225,7 +225,7 @@ def fetch_sports_schedule():
                     away=next((x for x in teams if x.get("homeAway")=="away"),{})
                     if not home or not away: continue
                     status=event.get("status",{}).get("type",{})
-                    if status.get("completed") or status.get("state")=="post": continue
+                    if status.get("completed") or status.get("state")!="pre": continue
                     records={}
                     for side in (away,home):
                         recs=side.get("records") or []
@@ -276,7 +276,7 @@ def sports_forecast_articles(events):
         broadcasts=", ".join(sorted(set(n for group in game.get("broadcasts",[]) for n in group))) or "No confirmed broadcast listing in the schedule feed"
         articles.append({
           "category":"Sports","league":game["league"],"event_id":game["event_id"],
-          "headline":f"{game['league']}: {away} at {home — }".replace(" at  "," at ") if False else f"{game['league']} forecast: {away} at {home}",
+          "headline":f"{game['league']} forecast: {away} at {home}",
           "dek":f"{local} · {game['venue'] or 'Venue not listed'} · scheduled matchup",
           "article":f"**The matchup**\n{away} visits {home} in a scheduled {game['league']} game. The current listing gives the start time as {local}. Venue: {game['venue'] or 'not listed'}. Broadcast: {broadcasts}.\n\n**The pregame read**\n{reason} This is a preliminary lean, not a guarantee or a live-game assessment. It uses only the standings/records available in the schedule feed; it does not claim to account for late injuries, confirmed starting lineups, weather, or last-minute changes.\n\n**What could swing it**\nCheck the official team availability report and confirmed lineup before kickoff or tipoff. A key scratch, workload restriction, pitching change, quarterback change, or other late roster update can materially change the matchup.\n\n**Prediction**\nModel lean: {lean}. Treat this as a low-confidence pregame projection until lineup and matchup-specific performance data are checked closer to game time.",
           "confidence":42 if av is not None and hv is not None else 25,
