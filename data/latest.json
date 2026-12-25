@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-12-25T13:21:42.182Z",
+  "forecast_window": "NEXT 60 MINUTES",
+  "signal": "The research desk is initializing. The first hourly run will populate verified reporting.",
+  "news": [],
+  "forecasts": [],
+  "feed_count": 9,
+  "story_count": 0,
+  "forecast_engine": "awaiting_api_key",
+  "errors": []
+}
