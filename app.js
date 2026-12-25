@@ -63,8 +63,18 @@ async function load(){
  try{const r=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("Forecast data request failed ("+r.status+")");const payload=await r.json();if(!payload||!Array.isArray(payload.forecasts))throw new Error("Forecast data file is missing its articles array");cached=payload;render();}
  catch(e){console.error("Grudge Report load/render error:",e);document.querySelector("#forecasts").innerHTML='<div class="empty"><strong>Forecast desk could not display its articles.</strong><br>'+esc(e?.message||"Unknown loading error")+' · Please refresh shortly.</div>';document.querySelector("#updated").textContent="FORECAST DATA LOAD ERROR";}
 }
-document.querySelector(".nav")?.addEventListener("click",event=>{const b=event.target.closest("button[data-category]");if(!b)return;activeCategory=normalizeCategory(b.dataset.category);document.querySelectorAll(".nav button").forEach(x=>{const selected=x===b;x.classList.toggle("active",selected);x.setAttribute("aria-pressed",String(selected));});render();});
-document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-pressed",String(normalizeCategory(b.dataset.category)==="All")));
+function selectCategory(button){
+ if(!button||!button.dataset.category)return;
+ activeCategory=normalizeCategory(button.dataset.category);
+ document.querySelectorAll(".nav button[data-category]").forEach(x=>{const selected=x===button;x.classList.toggle("active",selected);x.setAttribute("aria-pressed",String(selected));});
+ const desk=document.querySelector("#forecasts");
+ if(!cached){if(desk)desk.innerHTML='<div class="loading">Loading the latest forecast articles…</div>';return;}
+ try{render();}catch(error){console.error("Category render failed:",error);if(desk)desk.innerHTML='<div class="empty"><strong>'+esc(activeCategory)+' forecasts could not be rendered.</strong><br>'+esc(error?.message||"Please refresh and try again.")+'</div>';}
+}
+document.querySelectorAll(".nav button[data-category]").forEach(button=>{
+ button.setAttribute("aria-pressed",String(normalizeCategory(button.dataset.category)==="All"));
+ button.addEventListener("click",()=>selectCategory(button));
+});
 load();setInterval(load,5*60*1000);
 
 function seedRand(seed){let x=seed>>>0;return()=>{x=(x+0x6D2B79F5)|0;let t=Math.imul(x^(x>>>15),1|x);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296;};}
