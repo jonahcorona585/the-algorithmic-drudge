@@ -6,8 +6,24 @@ const LOTTERY=[["Mega Millions","5 numbers · 1–70 + Mega Ball 1–24","https:
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateLabel=value=>{if(!value)return "TIME NOT AVAILABLE";const d=new Date(value);return Number.isNaN(d.getTime())?"TIME NOT AVAILABLE":d.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});};
 function forecastImage(f){
- if(typeof f.image!=="string"||!/^assets\/generated\/[a-z0-9-]+\.png$/i.test(f.image))return "";
- return '<img class="forecast-image" src="'+esc(f.image)+'" alt="Editorial illustration for this forecast" loading="lazy">';
+ const src=typeof f.image_url==="string"&&/^https:\/\//i.test(f.image_url)?f.image_url:(typeof f.image==="string"&&/^assets\\/generated\\/[a-z0-9-]+\\.png$/i.test(f.image)?f.image:"");
+ if(!src)return "";
+ const credit=f.image_credit?'<small class="image-credit">Image: '+esc(f.image_credit)+' · '+esc(f.image_license||"")+(f.image_source_url?' · <a href="'+esc(f.image_source_url)+'" target="_blank" rel="noopener">source/license</a>':"")+'</small>':"";
+ return '<figure class="forecast-figure"><img class="forecast-image" src="'+esc(src)+'" alt="'+esc(f.image_alt||"Relevant editorial image")+'" loading="lazy" onerror="this.closest(\'figure\').remove()">'+credit+'</figure>';
+}
+function formatArticle(value){
+ return esc(value||"").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");
+}
+function sportsScheduleHTML(data){
+ const games=(data?.sports_schedule||[]);
+ if(!games.length)return '<section class="sports-schedule"><h2>UPCOMING MATCHUPS</h2><p>No upcoming games are confirmed in the schedule feed right now. The desk will check again next hour.</p></section>';
+ const rows=games.map(g=>{
+  const d=new Date(g.date);
+  const time=Number.isNaN(d.getTime())?"Time pending":new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(d);
+  const channels=[...new Set((g.broadcasts||[]).flat())].join(", ")||"Broadcast not confirmed";
+  return '<article class="sports-game"><div class="meta">'+esc(g.league)+' · '+esc(time)+'</div><h3>'+esc(g.away)+' at '+esc(g.home)+'</h3><p>'+esc(g.venue||"Venue not listed")+' · '+esc(channels)+'</p><span class="sports-status">'+esc(g.status||"Scheduled")+'</span></article>';
+ }).join("");
+ return '<section class="sports-schedule"><div class="section-bar"><h2>REAL UPCOMING SPORTS MATCHUPS</h2><span>'+games.length+' SCHEDULED GAMES · LOCAL TIMES</span></div><div class="sports-game-grid">'+rows+'</div><p class="sports-note">Schedule and start times are fetched from ESPN’s public scoreboard and may change. Predictions below are pregame projections, not results.</p></section>';
 }
 function emptyState(engine){
  const messages={
@@ -25,7 +41,8 @@ function render(){
  const desk=document.querySelector("#forecasts");
  const sectionTitle=activeCategory==="All"?"ALL FORECAST SECTIONS":activeCategory.toUpperCase()+" FORECASTS";
  const heading='<div class="section-bar"><h2>'+esc(sectionTitle)+'</h2><span>'+forecasts.length+' FORECAST ARTICLE'+(forecasts.length===1?"":"S")+' · NEXT 60 MINUTES</span></div>';
- desk.innerHTML=heading+(forecasts.length?forecasts.map(f=>'<article class="forecast-card"><div class="meta">ALGORITHMIC FORECAST · '+esc(f.category||"GENERAL")+' · FUTURE SCENARIO</div>'+forecastImage(f)+'<h3>'+esc(f.headline)+'</h3>'+(f.dek?'<p class="forecast-dek">'+esc(f.dek)+'</p>':"")+'<div class="forecast-body">'+esc(f.article||"")+'</div><div class="confidence"><span>'+Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL</span>Expected window: '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No forecast article is available for '+esc(activeCategory)+' in the latest research cycle. This section will populate when relevant research signals are available; other sections remain accessible.</div>');
+ const sportsBlock=(activeCategory==="All"||activeCategory==="Sports")?sportsScheduleHTML(cached):"";
+ desk.innerHTML=sportsBlock+heading+(forecasts.length?forecasts.map(f=>'<article class="forecast-card"><div class="meta">'+esc(f.label||"ALGORITHMIC FORECAST")+' · '+esc(f.category||"GENERAL")+' · FUTURE SCENARIO</div>'+forecastImage(f)+'<h3>'+esc(f.headline)+'</h3>'+(f.dek?'<p class="forecast-dek">'+esc(f.dek)+'</p>':"")+'<div class="forecast-body">'+formatArticle(f.article||"")+'</div><div class="confidence"><span>'+Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL</span>Expected window: '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No forecast article is available for '+esc(activeCategory)+' in the latest research cycle. This section will populate when relevant research signals are available; other sections remain accessible.</div>');
  renderRochester();
  renderStocks();
  const latest=document.querySelector("#news");
