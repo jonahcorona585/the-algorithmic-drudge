@@ -51,41 +51,61 @@ def extract_themes(stories, category):
                 counts[word]=counts.get(word,0)+1
     return [w for w,n in sorted(counts.items(),key=lambda x:(-x[1],x[0])) if n>=1][:5]
 def local_forecast(stories):
-    """Create transparent, template-based conditional outlooks without paid model calls."""
-    category_guides={
-      "Politics":("public policy and government decisions","the next round of statements, procedural steps, or stakeholder responses","a change in public messaging or a clarification of the process"),
-      "World":("international developments and diplomatic pressure","additional public positioning, coordination, or cautious diplomatic signals","whether the parties move toward talks or reinforce existing positions"),
-      "Business":("business conditions and market sentiment","fresh commentary, revised expectations, or a measured response from companies and investors","whether new information changes near-term expectations"),
-      "Technology":("technology adoption, product development, and regulation","further product detail, industry reaction, or a response from regulators","whether practical constraints slow the next step"),
-      "Crime":("public-safety developments and investigative processes","a procedural update, a request for information, or additional public-safety guidance","whether authorities provide verified new information"),
-      "Entertainment":("entertainment releases, audience response, and industry activity","additional promotion, scheduling detail, or reaction from audiences and industry participants","whether attention builds or shifts to another release"),
-      "Science":("scientific research and the path from findings to practical use","expert interpretation, follow-up analysis, or a clearer explanation of limitations","whether independent evidence supports the initial interpretation"),
-      "Sports":("competition, team decisions, and player availability","a lineup or availability clarification, tactical adjustment, or reaction to recent performance","whether confirmed participation changes the competitive outlook"),
-      "New York":("New York public policy, services, and regional developments","a local response, procedural clarification, or additional public guidance","whether the next update changes the expected regional impact"),
-      "Rochester NY":("Rochester-area services, community decisions, and local activity","a municipal or community response, practical clarification, or further local planning","whether residents receive a concrete next step or timeline")
+    """Write varied, narrative-led forecast features from private research themes."""
+    import hashlib
+    category_lenses={
+      "Politics":("the machinery of government","a small procedural detail","the public argument may get louder while the actual decision moves slowly","the people who have to turn a promise into policy"),
+      "World":("the diplomatic chessboard","a carefully chosen phrase","the public posture may harden even as quieter channels stay open","the gap between what leaders say and what negotiators can deliver"),
+      "Business":("the mood inside boardrooms and trading floors","one number that refuses to stay in the background","confidence can turn before the underlying business does","the difference between a compelling story and a durable business shift"),
+      "Technology":("the race to make new technology useful","a feature or limitation hiding in plain sight","the launch excitement may give way to harder questions about adoption","the distance between a clever demonstration and something people rely on"),
+      "Crime":("the painstaking work of public safety and investigation","a detail that still needs to be established","the next meaningful development may be procedural rather than dramatic","the importance of verified information over online speculation"),
+      "Entertainment":("the unpredictable business of keeping an audience interested","a creative choice that starts a much bigger conversation","attention may move from the announcement to the audience response","the difference between a loud opening and lasting cultural impact"),
+      "Science":("the long road from a promising result to a useful discovery","a limitation that deserves as much attention as the headline finding","the next step may be replication, not a victory lap","the patient work required to turn an intriguing result into reliable knowledge"),
+      "Sports":("the chess match beneath the scoreboard","a matchup or availability question","one adjustment could matter more than the pregame noise","the difference between a promising setup and execution under pressure"),
+      "New York":("the everyday machinery of a city and state","a practical detail residents will notice first","the next development may arrive through a service, schedule, or local decision","how a broad policy becomes something people actually experience"),
+      "Rochester NY":("the small decisions that shape a community","a practical detail close to home","the next clue may come from a local service or neighborhood response","what a citywide discussion means on an ordinary street")
     }
+    headline_patterns=[
+      "The detail that could change the {theme} conversation",
+      "Why {theme} may be heading for an unexpected turn",
+      "The overlooked question hanging over {theme}",
+      "A new pressure point is emerging around {theme}",
+      "The next chapter of {theme} could look very different",
+      "What happens if the {theme} debate takes a sharper turn?"
+    ]
+    hook_patterns=[
+      "The most consequential turn is not always the loudest one. In {category}, the small detail can end up moving the larger story.",
+      "Every big story has a second story running underneath it. In {category}, that quieter layer may soon become the one worth watching.",
+      "There is a point in every unfolding story when the familiar script stops being useful. {category} may be approaching one of those moments.",
+      "The obvious outcome is not always the interesting one. A less predictable path is beginning to take shape in {category}.",
+      "Sometimes the next chapter begins with a question nobody was asking yesterday. That is the intriguing possibility now facing {category}."
+    ]
     output=[]
-    for category,(domain,likely,watch) in category_guides.items():
+    hour=now().strftime("%Y-%m-%d-%H")
+    for category,(domain,detail,scenario,tension) in category_lenses.items():
         themes=extract_themes(stories,category)
         if not themes: continue
         theme=", ".join(themes[:3])
-        # Keep the wording abstract: source headlines and summaries remain private research only.
-        headline=f"What may come next for {theme.title()} in {category}"
-        dek=f"A pattern-based outlook on {domain.lower()}, using private research signals rather than republishing current news."
+        seed=int(hashlib.sha256((category+theme+hour).encode()).hexdigest()[:8],16)
+        headline=headline_patterns[seed%len(headline_patterns)].format(theme=theme.title())
+        hook=hook_patterns[(seed//7)%len(hook_patterns)].format(category=category)
+        angle=detail[0].upper()+detail[1:]
         article=(
-          f"The next hour may bring another incremental development in {domain}. "
-          f"Recent private research inputs contain recurring discussion around {theme}, but those inputs are not confirmation that any particular event has occurred or will occur. "
-          f"The most defensible near-term possibility is {likely}. That could take the form of a clarification, a response, or a small procedural step rather than a dramatic breakthrough.\n\n"
-          f"The pattern behind this outlook is cautious: when attention clusters around a small set of related themes, the next visible movement is often an explanation of what happens next. "
-          f"That is a general historical tendency, not a measured probability for this specific situation. The available feed sample may be incomplete, delayed, or weighted toward developments receiving unusually high coverage. "
-          f"It cannot establish private intentions, verify an unpublished decision, or prove that a new announcement is imminent.\n\n"
-          f"The key signal to watch is {watch}. If no new information appears, the most likely outcome may simply be continued discussion with no meaningful change during this forecast window. "
-          f"Contrary evidence, a lack of follow-through, or an unexpected outside event could quickly make this outlook irrelevant. "
-          f"This is a rules-based editorial scenario generated from recurring research themes, not a claim of breaking news and not a statistically validated prediction."
+          f"{hook} The conversation around {theme} offers a useful starting point, but the more revealing question is what happens after the first reaction fades. "
+          f"The story may turn on {detail}, not simply on who gets the last word.\n\n"
+          f"One plausible path is that {scenario}. That would shift attention toward {tension}. It is a scenario, not a scheduled event: the available research themes point to areas of attention, not a guaranteed announcement or outcome. "
+          f"If the next development is modest, it could still matter by clarifying who has the next move, what remains unresolved, and which assumptions no longer hold.\n\n"
+          f"{angle}. That is where the story could become more interesting. A public response might settle one question while opening another; a practical constraint could outweigh a bold promise; or an unexpected voice could redirect the discussion entirely. "
+          f"The strongest version of this story is not necessarily the most dramatic one, but the one that changes how people understand the issue.\n\n"
+          f"For now, the useful signals are follow-through, specifics, and evidence that changes the balance of the conversation. If those signals fail to appear, the apparent momentum may evaporate. "
+          f"If they do, a development that first looked routine could become the detail everyone returns to."
         )
         output.append({
-          "headline":headline[:240],"dek":dek[:400],"article":article,
-          "category":category,"confidence":28 if len(themes)<3 else 34,
+          "headline":headline[:240],
+          "dek":f"An unexpected angle on {domain}, and the detail that could shape its next chapter.",
+          "article":article,
+          "category":category,
+          "confidence":28 if len(themes)<3 else 34,
           "target_time":(now()+timedelta(minutes=60)).isoformat(),
           "created_at":now().isoformat(),
           "label":"ALGORITHMIC FORECAST — NOT CONFIRMED NEWS"
