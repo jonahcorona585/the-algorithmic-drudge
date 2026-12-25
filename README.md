@@ -1,6 +1,6 @@
-# The Algorithmic Drudge
+# The Grudge Report
 
-**Yesterday's news. One hour early.**
+**The news. With an attitude.**
 
 An independent AI-assisted news intelligence publication. It separates verified reporting from probabilistic forecasts, links to original sources, and is designed to evaluate its predictions over time. Not affiliated with Drudge Report.
 
