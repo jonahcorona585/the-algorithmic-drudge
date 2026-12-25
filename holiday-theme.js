@@ -9,8 +9,8 @@
  const holidayArtwork={
   "christmas":{file:"Christmas_snow_animation.gif",page:"https://commons.wikimedia.org/wiki/File:Christmas_snow_animation.gif",credit:"Oxana59 · CC0"},
   "new-year":{file:"Happy_New_Year%21.gif",page:"https://commons.wikimedia.org/wiki/File:Happy_New_Year%21.gif",credit:"BFlores (WMF) · CC0"},
-  "valentines":{file:"%EC%82%AC%EB%9E%91.gif",page:"https://commons.wikimedia.org/wiki/File:%EC%82%AC%EB%9E%91.gif",credit:"sarang=사랑 · Public domain"},
-  "st-patricks":{file:"Ireland_flag.gif",page:"https://commons.wikimedia.org/wiki/File:Ireland_flag.gif",credit:"DehMadLad1 · CC BY-SA 3.0"},
+  "valentines":{file:"Beating_Heart.gif",page:"https://commons.wikimedia.org/wiki/File:Beating_Heart.gif",credit:"Mraid123 · CC BY-SA 4.0"},
+  "st-patricks":{file:"Clover.gif",page:"https://commons.wikimedia.org/wiki/File:Clover.gif",credit:"Bautsch · CC0"},
   "easter":{file:"EasterCat.gif",page:"https://commons.wikimedia.org/wiki/File:EasterCat.gif",credit:"MarkBaluk · CC BY-SA 3.0"},
   "memorial":{file:"Animated-Flag-USA.gif",page:"https://commons.wikimedia.org/wiki/File:Animated-Flag-USA.gif",credit:"Dave Johnston · reuse permitted"},
   "independence":{file:"Fogos_de_artif%C3%ADcio_-_Ano_novo_de_2024_em_Belford_Roxo_01-01-2024.gif",page:"https://commons.wikimedia.org/wiki/File:Fogos_de_artif%C3%ADcio_-_Ano_novo_de_2024_em_Belford_Roxo_01-01-2024.gif",credit:"Vitorperrut555 · CC BY 4.0"},
