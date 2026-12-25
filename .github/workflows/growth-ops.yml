@@ -11,6 +11,7 @@ on:
       - "scripts/pricing_agent.py"
       - "data/advertiser_prospects.json"
       - "data/audience_metrics.json"
+      - ".github/workflows/growth-ops.yml"
 permissions:
   contents: write
 concurrency:
