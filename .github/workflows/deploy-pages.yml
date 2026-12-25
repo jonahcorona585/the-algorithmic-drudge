@@ -21,6 +21,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate category content and browser script
+        run: |
+          node --check app.js
+          python - <<'PY'
+          import json
+          from collections import Counter
+          with open("data/latest.json", encoding="utf-8") as f:
+              payload = json.load(f)
+          forecasts = payload.get("forecasts", [])
+          counts = Counter(item.get("category") for item in forecasts)
+          required = {
+              "Politics": 10,
+              "World": 10,
+              "Crime": 10,
+              "Sports": 10,
+              "Rochester NY": 10,
+          }
+          missing = {name: (counts.get(name, 0), minimum) for name, minimum in required.items() if counts.get(name, 0) < minimum}
+          if missing:
+              raise SystemExit(f"Refusing to deploy: required category content is missing or below minimum: {missing}")
+          broken = [item.get("headline", "<untitled>") for item in forecasts if not item.get("headline") or len((item.get("article") or "").strip()) < 500]
+          if broken:
+              raise SystemExit(f"Refusing to deploy: forecast articles are incomplete: {broken[:8]}")
+          print("Validated category coverage:", dict(counts))
+          PY
       - name: Assemble static site
         run: |
           mkdir -p _site/data
