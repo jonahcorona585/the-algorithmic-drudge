@@ -8,7 +8,7 @@ FEEDS = {
  "World": ["https://feeds.npr.org/1004/rss.xml","https://www.theguardian.com/world/rss"],
  "Business": ["https://feeds.npr.org/1006/rss.xml","https://feeds.a.dj.com/rss/RSSMarketsMain.xml"],
  "Technology": ["https://feeds.npr.org/1019/rss.xml","https://www.theguardian.com/technology/rss"],
- "Crime": ["https://www.theguardian.com/us-news/us-crime/rss"],
+ "Crime": ["https://www.theguardian.com/us-news/us-crime/rss","https://news.google.com/rss/search?q=crime+public+safety+investigation+United+States&hl=en-US&gl=US&ceid=US:en"],
  "Entertainment": ["https://feeds.npr.org/1048/rss.xml","https://www.theguardian.com/culture/rss"],
  "Science": ["https://feeds.npr.org/1007/rss.xml","https://www.theguardian.com/science/rss"],
  "Sports": ["https://feeds.npr.org/1055/rss.xml","https://www.theguardian.com/sport/rss"],
