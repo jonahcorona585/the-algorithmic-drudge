@@ -2,7 +2,12 @@ name: Deploy news site to GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'data/latest.json'
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Hourly news research"]
+    types: [completed]
 permissions:
   contents: read
   pages: write
@@ -12,6 +17,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
