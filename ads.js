@@ -30,7 +30,10 @@
   host.replaceChildren();
   const script=document.createElement("script");script.async=true;
   script.src="https://www.perchads.com/embed.js";script.setAttribute("data-space","pftrhxh739");
+  const fallback=()=>{if(host.childElementCount<=1&&host.contains(script)){host.replaceChildren(houseAd());}};
+  script.onerror=fallback;
   host.appendChild(script);
+  window.setTimeout(fallback,5000);
  }
  function render(id,slot,compact=false){
   const host=document.getElementById(id);if(!host)return;
@@ -48,7 +51,9 @@
   }else if(slot==="topBanner"||slot==="forecastBreak"||slot==="footer"){
    host.appendChild(houseAd());
   }else{
-   host.style.display="none";
+   /* Keep unsold inventory visible as a clearly labeled house ad instead of
+      silently hiding it. This is promotional space, not paid advertiser fill. */
+   host.appendChild(houseAd());
   }
  }
  function addPositions(root,selector,positions,start){
