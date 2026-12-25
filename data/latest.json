@@ -1,7 +1,10 @@
 {
-  "generated_at": "2026-12-25T14:31:35.076230+00:00",
+  "generated_at": "2026-12-25T14:41:10.442095+00:00",
   "forecast_window": "NEXT 60 MINUTES",
-  "signal": "Research feeds checked; AI forecast publication is not configured.",
+  "signal": "AI forecast generation failed; no articles were published.",
   "forecasts": [],
-  "forecast_engine": "awaiting_api_key"
+  "forecast_engine": "error",
+  "stock_forecasts": [],
+  "stock_data_as_of": "",
+  "stock_model": "Blended 20/60/120-session log-return drift with volatility-adjusted illustrative ranges; not investment advice."
 }
