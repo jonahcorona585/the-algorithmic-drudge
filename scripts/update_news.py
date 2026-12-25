@@ -99,82 +99,77 @@ def select_research_angles(stories,category):
     return selected,len(items)
 
 def local_forecast(stories):
-    """Create ten distinct narrative-led forecast features per category from historical research."""
+    """Generate ten research-anchored, practical forecast articles per category."""
     import hashlib
     category_lenses={
-      "Politics":("the machinery of government","a small procedural detail","the public argument may get louder while the actual decision moves slowly","the people who have to turn a promise into policy"),
-      "World":("the diplomatic chessboard","a carefully chosen phrase","the public posture may harden even as quieter channels stay open","the gap between what leaders say and what negotiators can deliver"),
-      "Business":("the mood inside boardrooms and trading floors","one number that refuses to stay in the background","confidence can turn before the underlying business does","the difference between a compelling story and a durable business shift"),
-      "Technology":("the race to make new technology useful","a feature or limitation hiding in plain sight","the launch excitement may give way to harder questions about adoption","the distance between a clever demonstration and something people rely on"),
-      "Crime":("the painstaking work of public safety and investigation","a detail that still needs to be established","the next meaningful development may be procedural rather than dramatic","the importance of verified information over online speculation"),
-      "Entertainment":("the unpredictable business of keeping an audience interested","a creative choice that starts a much bigger conversation","attention may move from the announcement to the audience response","the difference between a loud opening and lasting cultural impact"),
-      "Science":("the long road from a promising result to a useful discovery","a limitation that deserves as much attention as the headline finding","the next step may be replication, not a victory lap","the patient work required to turn an intriguing result into reliable knowledge"),
-      "Sports":("the chess match beneath the scoreboard","a matchup or availability question","one adjustment could matter more than the pregame noise","the difference between a promising setup and execution under pressure"),
-      "New York":("the everyday machinery of a city and state","a practical detail residents will notice first","the next development may arrive through a service, schedule, or local decision","how a broad policy becomes something people actually experience"),
-      "Rochester NY":("the small decisions that shape a community","a practical detail close to home","the next clue may come from a local service or neighborhood response","what a citywide discussion means on an ordinary street")
+      "Politics":("government decisions","Check the published bill text, committee calendar, vote count, and implementation deadline. Compare the public claim with the primary document before drawing a conclusion.","Track the next scheduled hearing or vote; identify the agency responsible for implementation; check whether funding and deadlines are specified."),
+      "World":("diplomacy and international affairs","Compare the official statements from each government with the text of any agreement, meeting schedule, or announced measure. A change in wording is not the same as a signed commitment.","Watch for a confirmed meeting or signed document; check whether allies support the proposal; distinguish a temporary pause from a durable agreement."),
+      "Business":("companies and the economy","Compare revenue growth with operating margins and cash flow. Check the next earnings release, guidance, and any disclosed change in costs before treating a market narrative as a business result.","Check the next earnings date and company guidance; compare year-over-year sales and margins; look for a measurable change in hiring, prices, or capital spending."),
+      "Technology":("technology and digital services","Test the product against measurable requirements: reliability, security, privacy, compatibility, and total cost. A demonstration does not establish that a tool is ready for routine use.","Check independent reliability tests; review privacy and security documentation; compare the product's full operating cost with the problem it claims to solve."),
+      "Crime":("public safety and the justice system","Rely on dated statements from the responsible police department, court, or prosecutor. Do not treat an allegation, online post, or early report as a finding of fact.","Check the latest official public-safety notice; verify court dates and filed documents; use practical prevention steps recommended by local authorities without spreading unconfirmed details."),
+      "Entertainment":("film, television, music, and streaming","Separate a project's announcement from evidence of audience demand. Release dates, distribution plans, verified audience figures, and renewal decisions are more useful than online buzz alone.","Check the confirmed release or tour schedule; compare verified audience or ticket figures when available; watch for distribution, renewal, or production announcements."),
+      "Science":("scientific research and discovery","Check the original study's methods, sample size, limitations, and whether independent teams have reproduced the result. A promising early finding is not yet a proven treatment or settled conclusion.","Read the study abstract and limitations; look for independent replication; check whether the result has moved from a laboratory setting into a properly tested real-world application."),
+      "Sports":("teams, players, and competition","Confirm player availability from official team reports and compare recent performance with the opponent and expected role. A projection should change when the lineup, minutes, or conditions change.","Check the official injury and lineup report; compare recent performance with season-long results; reassess the matchup when roles, minutes, or conditions change."),
+      "New York":("New York policy and public services","Use the published state or city budget, agency notice, meeting agenda, and implementation date to establish what would actually change for residents. A proposal is not an enacted policy.","Check the relevant agency's public notice; confirm whether the measure is proposed, approved, or funded; record the deadline and the office responsible for carrying it out."),
+      "Rochester NY":("Rochester-area services and community decisions","Check the City of Rochester, Monroe County, school district, or responsible agency for the exact location, public meeting, service schedule, budget, and contact point. This turns a broad local debate into something residents can verify.","Look up the responsible local agency and its latest notice; confirm the affected street, neighborhood, school, or service area; check the next public meeting, deadline, or resident contact channel.")
     }
-    headlines=[
-      "The detail that could change {theme}",
-      "Why {theme} may be heading for an unexpected turn",
-      "The overlooked question hanging over {theme}",
-      "A new pressure point is emerging around {theme}",
-      "The next chapter of {theme} could look very different",
-      "What happens if {theme} takes a sharper turn?",
-      "The quiet shift that could reshape {theme}",
-      "A surprising test may be coming for {theme}",
-      "The bigger story hiding inside {theme}",
-      "Where {theme} could go from here"
+    headline_patterns=[
+      "The next decision on {topic} could matter more than the headlines",
+      "What to watch next as {topic} develops",
+      "The practical question now facing {topic}",
+      "Why the next step on {topic} matters",
+      "{topic}: the evidence and decisions that could shape what happens next"
     ]
-    openings=[
-      "The most consequential turn is not always the loudest one. In {category}, the small detail can end up moving the larger story.",
-      "Every big story has a second story running underneath it. In {category}, that quieter layer may soon become the one worth watching.",
-      "There is a point in every unfolding story when the familiar script stops being useful. {category} may be approaching one of those moments.",
-      "The obvious outcome is not always the interesting one. A less predictable path is beginning to take shape in {category}.",
-      "Sometimes the next chapter begins with a question nobody was asking yesterday. That is the intriguing possibility now facing {category}."
-    ]
-    turns=[
-      "The first possibility is a measured continuation: familiar positions remain in place, but a practical decision begins to narrow the choices.",
-      "A second path is less comfortable. An unexpected response could expose a weak assumption and force the main players to change course.",
-      "There is also a quieter outcome: the immediate debate cools, while the underlying pressure continues to build beyond public view.",
-      "The surprising scenario is that a smaller side issue becomes the hinge. It may draw attention precisely because the headline dispute appears settled.",
-      "A pause could be mistaken for resolution. If the underlying incentives remain unchanged, the same question may return in a different form."
-    ]
-    endings=[
-      "The signal worth watching is follow-through, not volume. A concrete step would matter more than another round of confident statements.",
-      "If the next evidence points the other way, this scenario should be revised rather than defended. The story is still moving.",
-      "The outcome may be less dramatic than the speculation, but its practical consequences could last longer.",
-      "That is the twist to watch: the detail that appears secondary today could determine which version of the story survives.",
-      "For now, the most revealing clue may be what happens next away from the spotlight."
-    ]
+    def sentence_case_topic(value):
+        value=re.sub(r"\s+"," ",value).strip(" -:|,.;")
+        if not value: return "the issue"
+        return value[0].upper()+value[1:]
+    def source_anchor(story,theme):
+        title=re.sub(r"\s+"," ",story.get("title","")).strip()
+        summary=re.sub(r"\s+"," ",story.get("summary","")).strip()
+        # Use the research item as a factual anchor, but do not reproduce its headline.
+        anchor=summary if len(summary)>=45 else title
+        anchor=re.sub(r"\s*[-|]\s*(Reuters|AP|Associated Press|CNN|BBC|NPR|The Guardian|WSJ|Bloomberg).*?$","",anchor,flags=re.I)
+        anchor=re.sub(r"\s+"," ",anchor).strip(" .;:-")
+        if len(anchor)>220: anchor=anchor[:217].rsplit(" ",1)[0]+"..."
+        return anchor or theme
     output=[]; research_counts={}
     hour=now().strftime("%Y-%m-%d-%H")
-    for category,(domain,detail,scenario,tension) in category_lenses.items():
+    for category,(domain,method,checks) in category_lenses.items():
         angles,count=select_research_angles(stories,category)
         research_counts[category]=count
         if not angles: continue
-        # Ten stories/angles per category. If the archive has fewer than ten unique items,
-        # diversify the editorial treatment while preserving the evidence limitation in metadata.
         for idx in range(10):
             story,theme=angles[idx % len(angles)]
             seed=int(hashlib.sha256((category+theme+hour+str(idx)).encode()).hexdigest()[:8],16)
-            subject=theme.title()
-            headline=headlines[(seed+idx)%len(headlines)].format(theme=subject)
-            hook=openings[(seed//7+idx)%len(openings)].format(category=category)
-            pivot=turns[(seed//13+idx)%len(turns)]
-            ending=endings[(seed//19+idx)%len(endings)]
-            angle=detail[0].upper()+detail[1:]
+            topic=sentence_case_topic(theme)
+            anchor=source_anchor(story,theme)
+            headline=headline_patterns[(seed+idx)%len(headline_patterns)].format(topic=topic)
+            check_items=checks.split("; ")
+            check_one=check_items[0].rstrip(".")
+            check_two=check_items[1].rstrip(".")
+            check_three=check_items[2].rstrip(".")
             article=(
-              f"{hook} The historical reporting pattern around {theme} offers a starting point, but the more revealing question is what happens after the first reaction fades. "
-              f"The story may turn on {detail}, not simply on who gets the last word.\n\n"
-              f"One plausible path is that {scenario}. That would shift attention toward {tension}. {pivot} "
-              f"These are conditional scenarios inferred from recurring coverage themes, not claims that a specific event is scheduled or certain.\n\n"
-              f"{angle}. That is where the story could become more interesting. A public response might settle one question while opening another; a practical constraint could outweigh a bold promise; "
-              f"or an unexpected voice could redirect the discussion entirely. The strongest version of this story is not necessarily the most dramatic one, but the one that changes how people understand the issue.\n\n"
-              f"{ending} If those signals fail to appear, the apparent momentum may evaporate. If they do, a development that first looked routine could become the detail everyone returns to."
+              f"**What the research points to**\n"
+              f"The recent reporting sample for {category.lower()} has repeatedly focused on {theme}. "
+              f"One concrete item in that sample concerns: {anchor}. This is the evidence starting point for this forecast; "
+              f"it does not establish that a further event has happened or is certain to happen.\n\n"
+              f"**What could happen next**\n"
+              f"The next meaningful development is likely to depend on a verifiable decision, result, or response rather than another round of commentary. "
+              f"If the people or organizations involved take a measurable step on {theme}, attention could shift toward {domain}. "
+              f"If no such step appears, the subject may remain a discussion point without producing an immediate practical change. "
+              f"A second possibility is that a new document, result, or official update changes how the issue is understood.\n\n"
+              f"**What to check or do**\n"
+              f"{method} In practical terms: {check_one}; {check_two}; and {check_three}. "
+              f"These checks help separate a confirmed development from a prediction and give readers a clear way to assess new information.\n\n"
+              f"**The signal that would change this forecast**\n"
+              f"A dated primary document, independently verified result, or confirmed action would strengthen this scenario. "
+              f"A correction, missing evidence, changed deadline, or contrary result would weaken it. "
+              f"The next update should follow those specific signals—not repeat the same broad argument."
             )
             output.append({
               "headline":headline[:240],
-              "dek":f"An original forecast exploring {domain}, informed by a rolling sample of past reporting.",
+              "dek":f"A practical, research-anchored forecast about {domain}, with specific evidence and checks to watch.",
               "article":article,
               "category":category,
               "confidence":28 if count<25 else 34,
@@ -183,9 +178,11 @@ def local_forecast(stories):
               "label":"ALGORITHMIC FORECAST — NOT CONFIRMED NEWS",
               "research_articles":count,
               "research_window":"rolling 90-day sample",
-              "research_theme":theme
+              "research_theme":theme,
+              "research_anchor":anchor,
+              "editorial_quality":"research-anchored practical scenario; verify source details before relying on them"
             })
-    return output,"Free local rules-based pattern engine; category forecasts are conditional scenarios, not confirmed events.",research_counts
+    return output,"Free local rules-based pattern engine; articles are conditional scenarios anchored to retrieved reporting, not confirmed events.",research_counts
 
 STOCK_UNIVERSE = {
  "AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMZN": "Amazon",
