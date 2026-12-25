@@ -211,7 +211,7 @@ def local_forecast(stories):
       "New York":{"audience":"New York residents","evidence":"the published state or city budget, agency notice, meeting agenda, approval status, and effective date","actions":["Find the state or city agency responsible and read its latest public notice.","Confirm whether the measure is proposed, approved, funded, or already in effect.","Record the public meeting, application deadline, or effective date residents need to act on."]},
       "Rochester NY":{"audience":"Rochester and Monroe County residents","evidence":"the responsible local agency's notice, exact affected area, meeting agenda, service schedule, and budget","actions":["Check the City of Rochester, Monroe County, school district, or named agency for the original notice.","Confirm the affected street, neighborhood, school, or service area instead of assuming a citywide impact.","Find the next public meeting, service date, deadline, or resident contact channel and verify the practical impact."]}
     }
-    headline_patterns=["Where {topic} is likely to move next","The next measurable test for {topic}","What could change for {audience} as {topic} develops","The decision that could reshape {topic}","The pressure point in {topic}","A practical forecast for {topic}","What would make {topic} change course","The signal that matters most for {topic}","How {audience} could be affected by {topic}","The next decision that could move {topic}"]
+    headline_patterns=["Where {topic} could head next","The next measurable test for {topic}","What {topic} could mean for {audience}","The decision that could reshape {topic}","The pressure point in {topic}","A practical forecast for {topic}","What would make {topic} change course","The signal that matters most for {topic}","How {audience} could be affected by {topic}","The next decision to watch on {topic}"]
     def title_topic(value):
         value=re.sub(r"\s+"," ",value).strip(" -:|,.;")
         if not value: return "The Issue"
@@ -248,8 +248,13 @@ def local_forecast(stories):
             ]
             analysis=analyses[(seed//7+idx)%len(analyses)]
             action=actions[(seed//11+idx)%len(actions)]
-            research_detail=re.sub(r"<[^>]+>"," ",story.get("summary",""))
-            research_detail=re.sub(r"\s+"," ",research_detail).strip()[:420]
+            research_detail=__import__("html").unescape(re.sub(r"<[^>]+>"," ",story.get("summary","")))
+            research_detail=re.sub(r"\s+"," ",research_detail).strip()
+            research_detail=re.split(r"(?i)\b(?:continue reading|read more|sign up to our newsletter|you can unsubscribe)\b",research_detail)[0].strip()
+            research_detail=re.sub(r"\s+"," ",research_detail).strip()
+            if len(research_detail)>420:
+                cut=research_detail.rfind(". ",0,420)
+                research_detail=research_detail[:cut+1] if cut>180 else research_detail[:417].rsplit(" ",1)[0]+"…"
             if not research_detail:
                 research_detail=f"Recent reporting has raised questions about {theme}; this forecast tracks the next independently verifiable decision."
             research_title=re.sub(r"\s+"," ",story.get("title","")).strip()[:220]
