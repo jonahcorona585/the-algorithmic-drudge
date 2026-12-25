@@ -21,7 +21,8 @@ function sportsScheduleHTML(data){
   const d=new Date(g.date);
   const time=Number.isNaN(d.getTime())?"Time pending":new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(d);
   const channels=[...new Set((g.broadcasts||[]).flat())].join(", ")||"Broadcast not confirmed";
-  return '<article class="sports-game"><div class="meta">'+esc(g.league)+' · '+esc(time)+'</div><h3>'+esc(g.away)+' at '+esc(g.home)+'</h3><p>'+esc(g.venue||"Venue not listed")+' · '+esc(channels)+'</p><span class="sports-status">'+esc(g.status||"Scheduled")+'</span></article>';
+  const records=g.records||{};const awayRecord=records[g.away_abbr]||"Record unavailable";const homeRecord=records[g.home_abbr]||"Record unavailable";
+  return '<article class="sports-game"><div class="meta">'+esc(g.league)+' · '+esc(time)+'</div><h3>'+esc(g.away)+' at '+esc(g.home)+'</h3><p class="sports-records">'+esc(g.away_abbr)+' '+esc(awayRecord)+' · '+esc(g.home_abbr)+' '+esc(homeRecord)+'</p><p>'+esc(g.venue||"Venue not listed")+' · '+esc(channels)+'</p><span class="sports-status">'+esc(g.status||"Scheduled")+'</span></article>';
  }).join("");
  return '<section class="sports-schedule"><div class="section-bar"><h2>REAL UPCOMING SPORTS MATCHUPS</h2><span>'+games.length+' SCHEDULED GAMES · LOCAL TIMES</span></div><div class="sports-game-grid">'+rows+'</div><p class="sports-note">Schedule and start times are fetched from ESPN’s public scoreboard and may change. Predictions below are pregame projections, not results.</p></section>';
 }
@@ -35,11 +36,11 @@ function emptyState(engine){
 }
 function render(){
  if(!cached)return;
- const forecasts=(cached.forecasts||[]).filter(f=>activeCategory==="All"||normalizeCategory(f.category)===activeCategory);
+ const forecasts=(cached.forecasts||[]).filter(f=>activeCategory==="All"||(normalizeCategory(f.category)===activeCategory&&(activeCategory!=="Sports"||Boolean(f.sports_event))));
  document.querySelector("#updated").textContent="LAST RESEARCH RUN: "+dateLabel(cached.generated_at).toUpperCase();
 
  const desk=document.querySelector("#forecasts");
- const sectionTitle=activeCategory==="All"?"ALL FORECAST SECTIONS":activeCategory.toUpperCase()+" FORECASTS";
+ const sectionTitle=activeCategory==="All"?"ALL FORECAST SECTIONS":activeCategory==="Sports"?"SPORTS MATCHUP PROJECTIONS":activeCategory.toUpperCase()+" FORECASTS";
  const heading='<div class="section-bar"><h2>'+esc(sectionTitle)+'</h2><span>'+forecasts.length+' FORECAST ARTICLE'+(forecasts.length===1?"":"S")+' · NEXT 60 MINUTES</span></div>';
  const sportsBlock=(activeCategory==="All"||activeCategory==="Sports")?sportsScheduleHTML(cached):"";
  desk.innerHTML=sportsBlock+heading+(forecasts.length?forecasts.map(f=>'<article class="forecast-card"><div class="meta">'+esc(f.label||"ALGORITHMIC FORECAST")+' · '+esc(f.category||"GENERAL")+' · FUTURE SCENARIO</div>'+forecastImage(f)+'<h3>'+esc(f.headline)+'</h3>'+(f.dek?'<p class="forecast-dek">'+esc(f.dek)+'</p>':"")+'<div class="forecast-body">'+formatArticle(f.article||"")+'</div><div class="confidence"><span>'+Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL</span>Expected window: '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No forecast article is available for '+esc(activeCategory)+' in the latest research cycle. This section will populate when relevant research signals are available; other sections remain accessible.</div>');
