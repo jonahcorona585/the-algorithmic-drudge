@@ -25,9 +25,6 @@ jobs:
           python-version: "3.12"
       - name: Research current reporting and forecast
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: gpt-4o-mini
-          ENABLE_AI_IMAGES: ${{ vars.ENABLE_AI_IMAGES }}
         run: python scripts/update_news.py
       - name: Commit latest snapshot without overwriting newer site changes
         run: |
