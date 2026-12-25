@@ -201,12 +201,17 @@ def local_forecast(stories):
       "New York":{"audience":"New York residents","evidence":"the published state or city budget, agency notice, meeting agenda, approval status, and effective date","actions":["Find the state or city agency responsible and read its latest public notice.","Confirm whether the measure is proposed, approved, funded, or already in effect.","Record the public meeting, application deadline, or effective date residents need to act on."]},
       "Rochester NY":{"audience":"Rochester and Monroe County residents","evidence":"the responsible local agency's notice, exact affected area, meeting agenda, service schedule, and budget","actions":["Check the City of Rochester, Monroe County, school district, or named agency for the original notice.","Confirm the affected street, neighborhood, school, or service area instead of assuming a citywide impact.","Find the next public meeting, service date, deadline, or resident contact channel and verify the practical impact."]}
     }
-    headline_patterns=["The next test for {topic}","What {topic} could mean for {audience}","The decision that could change {topic}","Three signals to watch in {topic}","Where {topic} goes from here"]
+    headline_patterns=["The next decision on {topic}","Why {topic} could matter next","The next milestone for {topic}","What to watch as {topic} develops","How {topic} could affect {audience}"]
     def title_topic(value):
         value=re.sub(r"\s+"," ",value).strip(" -:|,.;")
         if not value: return "The Issue"
         acronyms={"us":"US","uk":"UK","eu":"EU","un":"UN","nato":"NATO","ai":"AI","fbi":"FBI","nfl":"NFL","nba":"NBA","nhl":"NHL","mlb":"MLB","ny":"NY","gdp":"GDP"}
-        return " ".join(acronyms.get(word.lower(),word.capitalize()) for word in value.split())
+        words=[]
+        for word in value.split():
+            fixed=acronyms.get(word.lower())
+            if fixed: words.append(fixed); continue
+            words.append("-".join(part.capitalize() for part in word.split("-")))
+        return " ".join(words)
     output=[]; research_counts={}
     hour=now().strftime("%Y-%m-%d-%H")
     for category,info in lenses.items():
@@ -224,21 +229,24 @@ def local_forecast(stories):
             actions=info["actions"]
             action_text=" ".join(actions[(idx+j)%len(actions)] for j in range(len(actions)))
             analyses=[
-              f"The immediate test is whether a documented decision changes {theme}, not whether public discussion gets louder.",
-              f"The strongest near-term signal will be a measurable change related to {theme}: a published decision, verified result, or dated action.",
-              f"Two paths remain plausible. A confirmed step on {theme} could move the issue forward; without one, expectations may run ahead of evidence.",
-              f"The key questions are who has authority to act on {theme}, what must happen first, and when the result can be checked."
+              f"The next meaningful move is likely to be a concrete decision about {theme}. The forecast strengthens if the responsible organization publishes a dated action, assigns responsibility, and identifies what changes for the people affected.",
+              f"The near-term outcome depends on whether the discussion around {theme} turns into an enforceable decision or measurable result. A proposal without funding, a vote, a timetable, or an accountable agency is not yet a change on the ground.",
+              f"Two outcomes remain plausible for {theme}. A documented decision with a clear timetable would make a near-term impact more likely; a delay, missing approval, or lack of funding would point to more of the same.",
+              f"The key uncertainty is who can make the next decision on {theme}, what approval is required, and when the public can verify the result."
             ]
             analysis=analyses[(seed//7+idx)%len(analyses)]
+            action=actions[(seed//11+idx)%len(actions)]
             article=(
-              f"**The issue in focus**\n"
-              f"Recent research for {category} points to {theme} as a subject drawing attention. This forecast examines the decision or result that would make it consequential for {info['audience']}. The useful evidence is {info['evidence']}. Commentary alone cannot confirm that a change has occurred.\n\n"
-              f"**The most plausible next development**\n"
-              f"{analysis} If the responsible people or organizations take a verifiable step, the next question is whether it changes policy, cost, access, safety, performance, or timing. If no such step appears, the practical impact is likely to remain limited in the near term. A new filing, official update, or independently checked result could change that assessment.\n\n"
-              f"**What readers can do now**\n"
-              f"{action_text} These steps let readers check the issue directly instead of relying on rumor, assumptions, or recycled commentary.\n\n"
-              f"**What would change the forecast**\n"
-              f"A dated primary document, confirmed decision, or independently verified result would strengthen this scenario. A correction, missed deadline, contrary result, or lack of official action would weaken it. The next update should explain which signal appeared and what it means in practical terms."
+              f"**The decision to watch**\\n"
+              f"The forecast centers on {theme}. For {info['audience']}, the practical question is whether the next step changes a rule, a cost, a service, a safety measure, or a measurable result. The strongest evidence will be {info['evidence']}. A discussion, social post, or unapproved proposal is not proof that implementation has begun.\\n\\n"
+              f"**Most plausible next step**\\n"
+              f"{analysis} The clearest near-term scenario is a limited, observable step rather than an immediate sweeping change: a published timetable, a formal vote, a signed agreement, a verified test, or a confirmed lineup, depending on the issue. If that milestone does not appear, readers should treat larger claims about immediate impact cautiously.\\n\\n"
+              f"**Who could feel the effect**\\n"
+              f"The first people affected would be {info['audience']}. The practical impact will depend on the details: eligibility, location, price, timing, enforcement, or performance. Those details matter because they determine who qualifies, what changes, and when it happens.\\n\\n"
+              f"**What to check now**\\n"
+              f"{action} Then compare the next official update with the current rule, schedule, price, or published result. This gives readers a concrete way to tell whether the forecast is developing or losing support.\\n\\n"
+              f"**What would change this outlook**\\n"
+              f"A dated primary document, confirmed decision, or independently verified result would strengthen the scenario. A missed deadline, rejected proposal, contrary result, or continued absence of an accountable next step would weaken it. The next update should identify that specific milestone and explain its practical consequence."
             )
             output.append({"headline":headline[:180],"dek":f"What the next verifiable decision on {theme} could mean for {info['audience']}.","article":article,"category":category,"confidence":28 if count<25 else 34,"target_time":(now()+timedelta(minutes=60)).isoformat(),"created_at":now().isoformat(),"label":"ALGORITHMIC FORECAST — NOT CONFIRMED NEWS","research_articles":count,"research_window":"rolling 90-day sample","research_theme":theme,"research_anchor":f"Private {category.lower()} research theme: {theme}","editorial_quality":"specific, actionable, category-focused scenario; not a factual report"})
     return output,"Free local rules-based pattern engine; practical conditional scenarios anchored to retrieved reporting, not confirmed events.",research_counts
