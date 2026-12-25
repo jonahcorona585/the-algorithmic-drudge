@@ -61,7 +61,7 @@ def fetch_archive_rss(category):
 STOPWORDS=set("""about after again against all also among another any are around back been before being between both business could during each few from further have having here into just more most much must near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might could would likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including amid via first second third fourth fifth sixth seventh eighth ninth tenth agent agents announcement announced coverage developing development headlines headline story stories source sources read-more click here share subscribe newsletter exclusive breaking watch video photos image images newsweek reuters ap cnn bbc guardian npr bloomberg wsj times post daily gazette democrat chronicle""".split())
 def clean_theme(title,category):
     noise=set("""about after again against also amid another around back been before being between both could during each from further have into just more most much near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including via first second third fourth fifth sixth seventh eighth ninth tenth potent storm knocks power facing develops developed development announces announced announcement rolls rolled slithering proved contained disclose disclosed subject reportedly approves approved year years political cartoon cartoons alarm building jerusalem embassy fights delayed cancelled forecasters warn warning falling temperatures intense rain homes businesses without coverage reading gift avoid""".split())
-    words=re.findall(r"[A-Za-z][A-Za-z'-]{2,}",title)
+    words=re.findall(r"[A-Za-z][A-Za-z'-]{2,}",title+" "+summary)
     chosen=[]
     for word in words:
         w=word.lower().strip("'-")
@@ -200,7 +200,6 @@ def fetch_stock_projections():
         except Exception as e:
             failures.append(symbol+": "+str(e)[:120])
     return forecasts,latest_date,failures
-
 def main():
     research=[]; failures=[]
     for category,urls in FEEDS.items():
@@ -217,24 +216,47 @@ def main():
             archive_counts[category]=0
             archive_errors[category]=str(e)[:240]
             failures.append("Archive RSS "+category+" — "+str(e)[:240])
-    unique={s["url"]:s for s in research}; research=sorted(unique.values(),key=lambda x:x["published_at"],reverse=True)
+    unique={item["url"]:item for item in research}
+    research=sorted(unique.values(),key=lambda item:item["published_at"],reverse=True)
     engine_state="local_pattern_engine"
     if not research:
         forecasts=[]; signal="No research inputs were available; no forecast articles were generated."
         engine_state="no_research"; research_counts={}
     else:
-        try: forecasts,signal,research_counts=local_forecast(research)
+        try:
+            forecasts,signal,research_counts=local_forecast(research)
         except Exception as e:
             forecasts=[]; signal="Local forecast generation failed; no articles were published."
             engine_state="local_engine_error"; research_counts={}
             detail=f"{type(e).__name__}: {str(e)[:900]}"
-            print("FORECAST ERROR:", detail)
+            print("FORECAST ERROR:",detail)
             failures.append("Forecast: "+detail)
-    
     stock_forecasts,stock_data_as_of,stock_failures=fetch_stock_projections()
     print("Stock projections:",len(stock_forecasts),"; market-data errors:",len(stock_failures))
-    payload={"generated_at":now().isoformat(),"forecast_window":"NEXT 60 MINUTES","forecast_engine_note":"Free local rules-based pattern engine; not a generative AI model.","signal":signal,"forecasts":forecasts,"forecast_engine":engine_state,"research_counts":research_counts,"archive_research_counts":archive_counts,"articles_per_category":10,"total_forecasts":len(forecasts),"stock_forecasts":stock_forecasts,"stock_data_as_of":stock_data_as_of,"stock_model":"Blended 20/60/120-session log-return drift with volatility-adjusted illustrative ranges; not investment advice."}
+    payload={
+      "generated_at":now().isoformat(),
+      "forecast_window":"NEXT 60 MINUTES",
+      "forecast_engine_note":"Free local rules-based pattern engine; not a generative AI model.",
+      "signal":signal,
+      "forecasts":forecasts,
+      "forecast_engine":engine_state,
+      "research_counts":research_counts,
+      "archive_research_counts":archive_counts,
+      "archive_research_errors":archive_errors,
+      "articles_per_category":10,
+      "total_forecasts":len(forecasts),
+      "stock_forecasts":stock_forecasts,
+      "stock_data_as_of":stock_data_as_of,
+      "stock_model":"Blended 20/60/120-session log-return drift with volatility-adjusted illustrative ranges; not investment advice."
+    }
     os.makedirs("data",exist_ok=True)
-    with open("data/latest.json","w",encoding="utf-8") as f: json.dump(payload,f,ensure_ascii=False,indent=2)
-    print("Research inputs:",len(research),"; archived research by category:",archive_counts,"; archive errors:",archive_errors,"; forecast articles:",len(forecasts),"; forecast articles by category:",{c:sum(1 for f in forecasts if f["category"]==c) for c in FEEDS},"; feed errors:",len(failures))
-if __name__=="__main__": main()
+    with open("data/latest.json","w",encoding="utf-8") as f:
+        json.dump(payload,f,ensure_ascii=False,indent=2)
+    print("Research inputs:",len(research),
+          "; archived research by category:",archive_counts,
+          "; archive errors:",archive_errors,
+          "; forecast articles:",len(forecasts),
+          "; forecast articles by category:",{c:sum(1 for item in forecasts if item["category"]==c) for c in FEEDS},
+          "; feed errors:",len(failures))
+if __name__=="__main__":
+    main()
