@@ -4,16 +4,17 @@ import os, json, re, base64, csv, math, statistics, time, urllib.request, urllib
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 FEEDS = {
- "Politics": "(\"election\" OR \"Congress\" OR \"White House\" OR \"public policy\" OR \"Supreme Court\")",
- "World": "(\"international relations\" OR \"diplomacy\" OR \"conflict\" OR \"trade agreement\" OR \"United Nations\")",
- "Business": "(\"corporate earnings\" OR \"consumer spending\" OR \"inflation\" OR \"jobs report\" OR \"business investment\")",
- "Technology": "(\"artificial intelligence\" OR \"cybersecurity\" OR \"semiconductor\" OR \"technology regulation\" OR \"software\")",
- "Crime": "(\"criminal investigation\" OR \"public safety\" OR \"court ruling\" OR \"law enforcement\" OR \"crime prevention\")",
- "Entertainment": "(\"film industry\" OR \"television\" OR \"music industry\" OR \"streaming\" OR \"celebrity\")",
- "Science": "(\"scientific research\" OR \"climate science\" OR \"space exploration\" OR \"medical research\" OR \"discovery\")",
- "Sports": "(\"professional sports\" OR \"college sports\" OR \"team performance\" OR \"player injury\" OR \"league\")",
+ "Politics": ["https://feeds.npr.org/1014/rss.xml","https://www.theguardian.com/us-news/rss"],
+ "World": ["https://feeds.npr.org/1004/rss.xml","https://www.theguardian.com/world/rss"],
+ "Business": ["https://feeds.npr.org/1006/rss.xml","https://feeds.a.dj.com/rss/RSSMarketsMain.xml"],
+ "Technology": ["https://feeds.npr.org/1019/rss.xml","https://www.theguardian.com/technology/rss"],
+ "Crime": ["https://www.theguardian.com/us-news/us-crime/rss","https://news.google.com/rss/search?q=US+crime+investigation+court+public+safety&hl=en-US&gl=US&ceid=US:en","https://news.google.com/rss/search?q=Rochester+New+York+crime+police+court&hl=en-US&gl=US&ceid=US:en"],
+ "Entertainment": ["https://feeds.npr.org/1048/rss.xml","https://www.theguardian.com/culture/rss"],
+ "Science": ["https://feeds.npr.org/1007/rss.xml","https://www.theguardian.com/science/rss"],
+ "Sports": ["https://feeds.npr.org/1055/rss.xml","https://www.theguardian.com/sport/rss"],
  "New York": ["https://www.theguardian.com/us-news/new-york/rss"],
- "Rochester NY": ["https://www.rochesterfirst.com/feed/"]}
+ "Rochester NY": ["https://www.rochesterfirst.com/feed/"]
+}
 UA="TheGrudgeReportResearch/2.0 (research inputs; original forecast publication)"
 def now(): return datetime.now(timezone.utc)
 def parse_date(s):
