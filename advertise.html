@@ -11,7 +11,7 @@
 <footer><strong>THE ALGORITHMIC DRUDGE</strong><span>INDEPENDENT BY DESIGN. SKEPTICAL BY DEFAULT.</span></footer>
 <script src="ads-config.js"></script><script>
 const c=window.AD_CONFIG||{},links=c.stripePaymentLinks||{};
-function setBuy(id,key){const el=document.getElementById(id),url=links[key]||"";if(/^https:\/\/buy\\.stripe\\.com\//.test(url)){el.href=url;el.target="_blank";el.rel="noopener noreferrer";el.hidden=false;document.getElementById(id.replace("-buy","-price")).textContent="Secure checkout powered by Stripe."}}
+function setBuy(id,key){const el=document.getElementById(id),url=links[key]||"";if(/^https:\/\/buy\.stripe\.com\//.test(url)){el.href=url;el.target="_blank";el.rel="noopener noreferrer";el.hidden=false;document.getElementById(id.replace("-buy","-price")).textContent="Secure checkout powered by Stripe."}}
 setBuy("weekly-buy","weeklyBanner");setBuy("monthly-buy","monthlyBanner");setBuy("story-buy","sponsoredStory");
-if(c.sponsorContactEmail&&/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(c.sponsorContactEmail)){const p=document.getElementById("contact-line");p.textContent="Advertising inquiries: "+c.sponsorContactEmail;const a=document.createElement("a");a.href="mailto:"+c.sponsorContactEmail;a.textContent=" Email us.";p.appendChild(a)}
+if(c.sponsorContactEmail&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.sponsorContactEmail)){const p=document.getElementById("contact-line");p.textContent="Advertising inquiries: "+c.sponsorContactEmail;const a=document.createElement("a");a.href="mailto:"+c.sponsorContactEmail;a.textContent=" Email us.";p.appendChild(a)}
 </script></body></html>
