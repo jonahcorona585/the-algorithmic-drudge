@@ -1,5 +1,5 @@
 const DATA_URL = new URL("./data/latest.json", document.currentScript?.src || document.baseURI).href;
-let activeCategory="All",cached=null;
+let activeCategory="Politics",cached=null;
 const CATEGORY_ALIASES={tech:"Technology",politics:"Politics",world:"World",business:"Business",crime:"Crime",entertainment:"Entertainment",science:"Science",sports:"Sports","new york":"New York",rochester:"Rochester NY","rochester ny":"Rochester NY"};
 function normalizeCategory(value){const key=String(value||"").trim().toLowerCase();return CATEGORY_ALIASES[key]||String(value||"").trim();}
 const LOTTERY=[["Mega Millions","5 numbers · 1–70 + Mega Ball 1–24","https://nylottery.ny.gov/draw-game/?game=megamillions",5,70,1,24],["Powerball","5 numbers · 1–69 + Powerball 1–26","https://nylottery.ny.gov/draw-game/?game=powerball",5,69,1,26],["New York LOTTO","6 numbers · check official rules","https://nylottery.ny.gov/draw-game/?game=lotto",6,59,0,0],["Millionaire for Life","Check official game rules and number ranges","https://nylottery.ny.gov/draw-game/?game=millionaireforlife",5,58,1,5],["Take 5","5 numbers · 1–39","https://nylottery.ny.gov/draw-game/?game=take5",5,39,0,0],["NUMBERS","3 digits · 000–999","https://nylottery.ny.gov/draw-game/?game=numbers",3,9,0,0],["Win4","4 digits · 0000–9999","https://nylottery.ny.gov/draw-game/?game=win4",4,9,0,0],["Quick Draw","10 numbers · 1–80 (selection suggestion)","https://nylottery.ny.gov/draw-game/?game=quickdraw",10,80,0,0],["Pick 10","10 numbers · 1–80","https://nylottery.ny.gov/draw-game/?game=pick10",10,80,0,0]];
@@ -50,15 +50,14 @@ function render(){
   const isSports=normalizeCategory(f.category)==="Sports";
   const validPregame=Boolean(f.sports_event)&&String(f.sports_event.state||"").toLowerCase()==="pre"&&Number.isFinite(Date.parse(f.sports_event.date))&&Date.parse(f.sports_event.date)>nowMs;
   if(activeCategory==="Sports")return isSports;
-  if(activeCategory==="All")return true;
   return normalizeCategory(f.category)===activeCategory;
  });
  document.querySelector("#updated").textContent="LAST RESEARCH RUN: "+dateLabel(cached.generated_at).toUpperCase();
 
  const desk=document.querySelector("#forecasts");
- const sectionTitle=activeCategory==="All"?"ALL FORECAST SECTIONS":activeCategory==="Sports"?"SPORTS MATCHUP PROJECTIONS":activeCategory.toUpperCase()+" FORECASTS";
+ const sectionTitle=activeCategory==="Sports"?"SPORTS MATCHUP PROJECTIONS":activeCategory.toUpperCase()+" FORECASTS";
  const heading='<div class="section-bar"><h2>'+esc(sectionTitle)+'</h2><span>'+forecasts.length+' FORECAST ARTICLE'+(forecasts.length===1?"":"S")+' · NEXT 60 MINUTES</span></div>';
- const sportsBlock=(activeCategory==="All"||activeCategory==="Sports")?sportsScheduleHTML(cached):"";
+ const sportsBlock=activeCategory==="Sports"?sportsScheduleHTML(cached):"";
  desk.innerHTML=sportsBlock+heading+(forecasts.length?forecasts.map(f=>'<article class="forecast-card"><div class="meta">'+esc(f.label||"ALGORITHMIC FORECAST")+' · '+esc(f.category||"GENERAL")+' · FUTURE SCENARIO</div>'+forecastImage(f)+'<h3>'+esc(f.headline)+'</h3>'+(f.dek?'<p class="forecast-dek">'+esc(f.dek)+'</p>':"")+'<div class="forecast-body">'+formatArticle(f.article||"")+'</div>'+researchSourceHTML(f)+'<div class="confidence"><span>'+(f.sports_event?'MODEL SIGNAL '+Math.round(Number(f.confidence||0))+'/100 · NOT WIN PROBABILITY':Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL')+'</span>Expected window: '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No forecast article is available for '+esc(activeCategory)+' in the latest research cycle. This section will populate when relevant research signals are available; other sections remain accessible.</div>');
  renderRochester();
  renderStocks();
