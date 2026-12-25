@@ -200,7 +200,143 @@ def fetch_stock_projections():
         except Exception as e:
             failures.append(symbol+": "+str(e)[:120])
     return forecasts,latest_date,failures
-def main():
+
+def fetch_json_url(url,timeout=18):
+    req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"application/json"})
+    with urllib.request.urlopen(req,timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+def fetch_sports_schedule():
+    """Fetch real upcoming game times and matchup details from ESPN's public scoreboard."""
+    leagues=[("NBA","basketball","nba"),("NFL","football","nfl"),("NHL","hockey","nhl"),("MLB","baseball","mlb")]
+    events_out=[]; errors={}
+    start=now().date()
+    for label,sport,league in leagues:
+        league_events=[]
+        for offset in range(0,4):
+            day=(start+timedelta(days=offset)).strftime("%Y%m%d")
+            url=f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard?dates={day}&limit=100"
+            try:
+                payload=fetch_json_url(url)
+                for event in payload.get("events",[]):
+                    comp=(event.get("competitions") or [{}])[0]
+                    teams=comp.get("competitors") or []
+                    home=next((x for x in teams if x.get("homeAway")=="home"),{})
+                    away=next((x for x in teams if x.get("homeAway")=="away"),{})
+                    if not home or not away: continue
+                    status=event.get("status",{}).get("type",{})
+                    if status.get("completed") or status.get("state")=="post": continue
+                    records={}
+                    for side in (away,home):
+                        recs=side.get("records") or []
+                        if recs: records[side.get("team",{}).get("abbreviation","")]=recs[0].get("summary")
+                    league_events.append({
+                      "league":label,"event_id":str(event.get("id","")),
+                      "name":event.get("name") or f"{away.get('team',{}).get('displayName','Away')} at {home.get('team',{}).get('displayName','Home')}",
+                      "short_name":event.get("shortName",""),
+                      "date":event.get("date"),"status":status.get("detail") or status.get("shortDetail") or "Scheduled",
+                      "state":status.get("state","pre"),
+                      "away":away.get("team",{}).get("displayName","Away"),
+                      "away_abbr":away.get("team",{}).get("abbreviation",""),
+                      "away_logo":away.get("team",{}).get("logo",""),
+                      "home":home.get("team",{}).get("displayName","Home"),
+                      "home_abbr":home.get("team",{}).get("abbreviation",""),
+                      "home_logo":home.get("team",{}).get("logo",""),
+                      "venue":comp.get("venue",{}).get("fullName",""),
+                      "records":records,
+                      "broadcasts":[b.get("names",[]) for b in (comp.get("broadcasts") or []) if b.get("names")]
+                    })
+            except Exception as e:
+                errors[f"{label}:{day}"]=str(e)[:180]
+        events_out.extend(league_events)
+    events_out.sort(key=lambda x:x.get("date") or "")
+    return events_out,errors
+
+def sports_forecast_articles(events):
+    articles=[]
+    for game in events:
+        try:
+            when=datetime.fromisoformat(game["date"].replace("Z","+00:00"))
+            local=when.astimezone().strftime("%A, %b %-d · %-I:%M %p %Z")
+        except Exception: local=game.get("date","Time not confirmed")
+        away=game["away"]; home=game["home"]
+        rec=game.get("records",{})
+        ar=rec.get(game.get("away_abbr","")); hr=rec.get(game.get("home_abbr",""))
+        # Transparent low-complexity lean: only compare published win-loss records when both exist.
+        def win_rate(record):
+            m=re.match(r"(\d+)-(\d+)",record or "")
+            return int(m.group(1))/(int(m.group(1))+int(m.group(2))) if m and int(m.group(1))+int(m.group(2)) else None
+        av,hv=win_rate(ar),win_rate(hr)
+        if av is not None and hv is not None and abs(av-hv)>=0.08:
+            lean=away if av>hv else home
+            reason=f"{lean} has the stronger published win percentage ({ar if lean==away else hr}) compared with {hr if lean==away else ar}."
+        else:
+            lean=home
+            reason="The available records do not show a clear separation, so the model uses home venue as a slight tiebreaker rather than claiming a strong edge."
+        broadcasts=", ".join(sorted(set(n for group in game.get("broadcasts",[]) for n in group))) or "No confirmed broadcast listing in the schedule feed"
+        articles.append({
+          "category":"Sports","league":game["league"],"event_id":game["event_id"],
+          "headline":f"{game['league']}: {away} at {home — }".replace(" at  "," at ") if False else f"{game['league']} forecast: {away} at {home}",
+          "dek":f"{local} · {game['venue'] or 'Venue not listed'} · scheduled matchup",
+          "article":f"**The matchup**\n{away} visits {home} in a scheduled {game['league']} game. The current listing gives the start time as {local}. Venue: {game['venue'] or 'not listed'}. Broadcast: {broadcasts}.\n\n**The pregame read**\n{reason} This is a preliminary lean, not a guarantee or a live-game assessment. It uses only the standings/records available in the schedule feed; it does not claim to account for late injuries, confirmed starting lineups, weather, or last-minute changes.\n\n**What could swing it**\nCheck the official team availability report and confirmed lineup before kickoff or tipoff. A key scratch, workload restriction, pitching change, quarterback change, or other late roster update can materially change the matchup.\n\n**Prediction**\nModel lean: {lean}. Treat this as a low-confidence pregame projection until lineup and matchup-specific performance data are checked closer to game time.",
+          "confidence":42 if av is not None and hv is not None else 25,
+          "target_time":when.isoformat(),"created_at":now().isoformat(),
+          "label":"PREGAME SPORTS FORECAST — NOT A RESULT",
+          "image_url":game.get("home_logo") or game.get("away_logo",""),
+          "image_alt":f"{away} and {home} team logos",
+          "sports_event":game
+        })
+    return articles
+
+def fetch_commons_images(forecasts):
+    """Find reusable Wikimedia Commons photos; retain source, license and attribution."""
+    categories={}
+    for item in forecasts:
+        if item.get("category")=="Sports" and item.get("sports_event"):
+            league=item["sports_event"].get("league","sports")
+            topic=league+" "+item["sports_event"].get("away","")+" "+item["sports_event"].get("home","")+" game"
+        else:
+            topic=item.get("research_theme") or item.get("category","news")
+            topic=item.get("category","news")+" "+topic
+        key=item.get("category","news")
+        categories.setdefault(key,topic)
+    images={}
+    allowed=("cc0","public domain","cc by","cc-by","cc by-sa","cc-by-sa","cc by 4.0","cc by-sa 4.0")
+    for category,query in categories.items():
+        try:
+            params={"action":"query","format":"json","generator":"search","gsrnamespace":6,"gsrsearch":"filetype:bitmap "+query,"gsrlimit":12,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200}
+            url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
+            data=fetch_json_url(url,timeout=15)
+            pages=(data.get("query",{}).get("pages",{}) or {}).values()
+            candidates=[]
+            for page in pages:
+                info=(page.get("imageinfo") or [{}])[0]
+                meta=info.get("extmetadata",{})
+                lic=re.sub("<[^>]+>","",meta.get("LicenseShortName",{}).get("value","")).strip()
+                liclow=lic.lower()
+                if not any(term in liclow for term in allowed): continue
+                img=info.get("thumburl") or info.get("url")
+                if not img or not img.startswith("https://"): continue
+                artist=re.sub("<[^>]+>","",meta.get("Artist",{}).get("value","")).strip()
+                page_url=info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/"+urllib.parse.quote(page.get("title","").replace(" ","_")))
+                candidates.append({"url":img,"alt":page.get("title","").replace("File:","").replace("_"," "),"credit":artist or "Wikimedia Commons contributor","license":lic or "License details","source_url":page_url})
+            if candidates: images[category]=candidates
+        except Exception as e:
+            print("Commons image lookup failed",category,str(e)[:160])
+    for idx,item in enumerate(forecasts):
+        category=item.get("category","news")
+        if category=="Sports" and item.get("sports_event"):
+            # Team marks from the official scoreboard are already relevant and served by ESPN.
+            continue
+        choices=images.get(category,[])
+        if choices:
+            chosen=choices[idx%len(choices)]
+            item["image_url"]=chosen["url"]; item["image_alt"]=chosen["alt"]
+            item["image_credit"]=chosen["credit"]; item["image_license"]=chosen["license"]
+            item["image_source_url"]=chosen["source_url"]
+    return {k:len(v) for k,v in images.items()}
+
+\ndef main():
     research=[]; failures=[]
     for category,urls in FEEDS.items():
         for url in urls:
@@ -231,7 +367,7 @@ def main():
             detail=f"{type(e).__name__}: {str(e)[:900]}"
             print("FORECAST ERROR:",detail)
             failures.append("Forecast: "+detail)
-    stock_forecasts,stock_data_as_of,stock_failures=fetch_stock_projections()
+    sports_events,sports_errors=fetch_sports_schedule()\n    sports_articles=sports_forecast_articles(sports_events)\n    if sports_articles:\n        forecasts=[f for f in forecasts if f.get("category")!="Sports"]+sports_articles\n    image_counts=fetch_commons_images(forecasts)\n    stock_forecasts,stock_data_as_of,stock_failures=fetch_stock_projections()
     print("Stock projections:",len(stock_forecasts),"; market-data errors:",len(stock_failures))
     payload={
       "generated_at":now().isoformat(),
@@ -245,7 +381,7 @@ def main():
       "archive_research_errors":archive_errors,
       "articles_per_category":10,
       "total_forecasts":len(forecasts),
-      "stock_forecasts":stock_forecasts,
+      "sports_schedule":sports_events,\n      "sports_schedule_errors":sports_errors,\n      "sports_event_count":len(sports_events),\n      "sports_forecast_count":len(sports_articles),\n      "image_search_counts":image_counts,\n      "stock_forecasts":stock_forecasts,
       "stock_data_as_of":stock_data_as_of,
       "stock_model":"Blended 20/60/120-session log-return drift with volatility-adjusted illustrative ranges; not investment advice."
     }
