@@ -20,6 +20,9 @@ async function resolveUniqueArticleImages(){
  if(!cached||!Array.isArray(cached.forecasts))return;
  const run=++imageResolveRun;
  const items=cached.forecasts;
+ // Discard legacy/source-provided URLs before rendering; only the unique resolver may attach photos.
+ for(const f of items){f.image_url="";f.image="";}
+ render();
  const usedFiles=new Set(),usedUrls=new Set();
  const identityOf=x=>String(x?.sha1||x?.pageid||x?.title||x?.source||x?.url||"").trim().toLowerCase();
  for(let index=0;index<items.length;index++){
