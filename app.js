@@ -15,7 +15,9 @@ function formatArticle(value){
  return esc(value||"").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");
 }
 function sportsScheduleHTML(data){
- const games=(data?.sports_schedule||[]);
+ const nowMs=Date.now();
+ const priority={NBA:0,NFL:1,NHL:2,MLB:3,"NCAA Basketball":4,"College Football":5,"Premier League":6};
+ const games=(data?.sports_schedule||[]).filter(g=>String(g.state||"").toLowerCase()==="pre"&&Number.isFinite(Date.parse(g.date))&&Date.parse(g.date)>nowMs).sort((a,b)=>(priority[a.league]??9)-(priority[b.league]??9)||Date.parse(a.date)-Date.parse(b.date));
  if(!games.length)return '<section class="sports-schedule"><h2>UPCOMING MATCHUPS</h2><p>No upcoming games are confirmed in the schedule feed right now. The desk will check again next hour.</p></section>';
  const rows=games.map(g=>{
   const d=new Date(g.date);
@@ -36,7 +38,14 @@ function emptyState(engine){
 }
 function render(){
  if(!cached)return;
- const forecasts=(cached.forecasts||[]).filter(f=>activeCategory==="All"||(normalizeCategory(f.category)===activeCategory&&(activeCategory!=="Sports"||Boolean(f.sports_event))));
+ const nowMs=Date.now();
+ const forecasts=(cached.forecasts||[]).filter(f=>{
+  const isSports=normalizeCategory(f.category)==="Sports";
+  const validPregame=Boolean(f.sports_event)&&String(f.sports_event.state||"").toLowerCase()==="pre"&&Number.isFinite(Date.parse(f.sports_event.date))&&Date.parse(f.sports_event.date)>nowMs;
+  if(activeCategory==="Sports")return isSports&&validPregame;
+  if(activeCategory==="All")return !isSports||validPregame;
+  return normalizeCategory(f.category)===activeCategory;
+ });
  document.querySelector("#updated").textContent="LAST RESEARCH RUN: "+dateLabel(cached.generated_at).toUpperCase();
 
  const desk=document.querySelector("#forecasts");
