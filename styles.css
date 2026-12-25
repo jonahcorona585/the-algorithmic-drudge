@@ -100,3 +100,12 @@ body.holiday-thanksgiving{--holiday-accent:#9a4c1c}
 body.holiday-theme:not(.holiday-christmas) .masthead{border-bottom:3px solid color-mix(in srgb,var(--holiday-accent) 35%,white)}
 @media(prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}}
 @media(max-width:470px){.holiday-decor.active{gap:12px;min-height:36px}.holiday-decor .holiday-greeting{font-size:8px;letter-spacing:1px}}
+
+/* Original forecast articles are editorial stories, not headline snippets. */
+.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
+.forecast-card{padding:14px 0}
+.forecast-card h3{font-size:21px;line-height:1.16}
+.forecast-card .forecast-dek{font-family:Georgia,'Times New Roman',serif;font-size:13px;font-weight:700;color:#333;line-height:1.4}
+.forecast-body{font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.55;color:#222;white-space:pre-wrap;margin:9px 0 12px}
+.forecast-card .meta{line-height:1.4}
+@media(max-width:700px){.forecast-grid{grid-template-columns:1fr}}
