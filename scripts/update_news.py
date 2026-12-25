@@ -181,7 +181,7 @@ CATEGORY_RELEVANCE = {
 }
 
 def category_relevant(story, category):
-    text = (" " + re.sub(r"\\s+", " ", story.get("title", "").lower()) + " ")
+    text = (" " + re.sub(r"\s+", " ", story.get("title", "").lower()) + " ")
     return any(term in text for term in CATEGORY_RELEVANCE.get(category, ()))
 
 def select_research_angles(stories,category):
