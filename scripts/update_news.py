@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Research public reporting privately and publish original AI forecast articles only."""
 import os, json, re, base64, csv, math, statistics, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta\nfrom zoneinfo import ZoneInfo
 from email.utils import parsedate_to_datetime
 FEEDS = {
  "Politics": ["https://feeds.npr.org/1014/rss.xml","https://www.theguardian.com/us-news/rss"],
@@ -257,7 +257,7 @@ def sports_forecast_articles(events):
     for game in events:
         try:
             when=datetime.fromisoformat(game["date"].replace("Z","+00:00"))
-            local=when.astimezone().strftime("%A, %b %-d · %-I:%M %p %Z")
+            local=when.astimezone(ZoneInfo("America/New_York")).strftime("%A, %b %-d · %-I:%M %p ET")
         except Exception: local=game.get("date","Time not confirmed")
         away=game["away"]; home=game["home"]
         rec=game.get("records",{})
