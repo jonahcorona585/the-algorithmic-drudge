@@ -7,12 +7,12 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const dateLabel=value=>{if(!value)return "TIME NOT AVAILABLE";const d=new Date(value);return Number.isNaN(d.getTime())?"TIME NOT AVAILABLE":d.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});};
 function forecastImage(f){
  if(typeof f.image!=="string"||!/^assets\/generated\/[a-z0-9-]+\.png$/i.test(f.image))return "";
- return '<img class="forecast-image" src="'+esc(f.image)+'" alt="AI-generated editorial illustration for this forecast" loading="lazy">';
+ return '<img class="forecast-image" src="'+esc(f.image)+'" alt="Editorial illustration for this forecast" loading="lazy">';
 }
 function emptyState(engine){
  const messages={
-  awaiting_api_key:"Research feeds were checked, but AI article publishing is not configured yet. No forecasts are being presented as news.",
-  error:"The AI forecast engine did not complete this cycle. No forecast articles were published.",
+  awaiting_api_key:"Research feeds were checked, but Forecast publishing is not configured yet. No forecasts are being presented as news.",
+  error:"The local forecast engine did not complete this cycle. No forecast articles were published.",
   no_research:"No research inputs were available this cycle. No forecast articles were generated."
  };
  return '<div class="empty">'+esc(messages[engine]||"No original forecast articles are available for this cycle. Private research is not republished as news.")+'</div>';
@@ -34,7 +34,7 @@ function render(){
 }
 async function load(){
  try{const r=await fetch(DATA_URL+"?t="+Date.now());if(!r.ok)throw new Error("No forecast snapshot");cached=await r.json();render();}
- catch(e){document.querySelector("#forecasts").innerHTML='<div class="empty">The forecast desk is awaiting its first successful research and AI publishing run. External source articles are never displayed as our content.</div>';document.querySelector("#updated").textContent="AWAITING FORECAST RUN";}
+ catch(e){document.querySelector("#forecasts").innerHTML='<div class="empty">The forecast desk is awaiting its first successful research and forecast run. External source articles are never displayed as our content.</div>';document.querySelector("#updated").textContent="AWAITING FORECAST RUN";}
 }
 document.querySelector(".nav")?.addEventListener("click",event=>{const b=event.target.closest("button[data-category]");if(!b)return;activeCategory=normalizeCategory(b.dataset.category);document.querySelectorAll(".nav button").forEach(x=>{const selected=x===b;x.classList.toggle("active",selected);x.setAttribute("aria-pressed",String(selected));});render();});
 document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-pressed",String(normalizeCategory(b.dataset.category)==="All")));
@@ -59,6 +59,6 @@ function renderStocks(){
  if(!items.length){el.innerHTML='<div class="empty">No verified daily price history was available for this update. The desk will retry on the next hourly run; no stock prices are being invented.</div>';return;}
  el.innerHTML=items.map(s=>'<article class="stock-card"><div class="stock-card-top"><div><span class="stock-symbol">'+esc(s.symbol)+'</span><h2>'+esc(s.name||s.symbol)+'</h2></div><div class="stock-latest"><small>LATEST CLOSE</small><strong>'+money(s.latest_close)+'</strong></div></div><div class="stock-projections">'+projectedCell("NEXT SESSION",s.projected_1d,s.change_1d_pct,s.low_1d,s.high_1d)+projectedCell("5 SESSIONS",s.projected_1w,s.change_1w_pct,s.low_1w,s.high_1w)+projectedCell("21 SESSIONS",s.projected_1m,s.change_1m_pct,s.low_1m,s.high_1m)+'</div><div class="stock-signal">TREND ALIGNMENT: <b>'+esc(s.trend_signal||"UNAVAILABLE")+'</b> · '+esc(s.price_date||"")+'</div></article>').join("");
 }
-function renderRochester(){const el=document.querySelector("#rochester-forecasts");if(!el||!cached)return;const items=(cached.forecasts||[]).filter(f=>normalizeCategory(f.category)==="Rochester NY");el.innerHTML=items.length?items.map(f=>'<article class="forecast-card"><div class="meta">ROCHESTER · AI FUTURE PREDICTION</div><h3>'+esc(f.headline)+'</h3><p class="forecast-dek">'+esc(f.dek||"")+'</p><div class="forecast-body">'+esc(f.article||"")+'</div><div class="confidence">'+Math.round(Number(f.confidence||0))+'% EDITORIAL CONFIDENCE · '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No Rochester-specific future headline forecasts were produced in this cycle. The local research feeds are being monitored; no current news stories are substituted for predictions.</div>';}
+function renderRochester(){const el=document.querySelector("#rochester-forecasts");if(!el||!cached)return;const items=(cached.forecasts||[]).filter(f=>normalizeCategory(f.category)==="Rochester NY");el.innerHTML=items.length?items.map(f=>'<article class="forecast-card"><div class="meta">ROCHESTER · ALGORITHMIC FORECAST</div><h3>'+esc(f.headline)+'</h3><p class="forecast-dek">'+esc(f.dek||"")+'</p><div class="forecast-body">'+esc(f.article||"")+'</div><div class="confidence">'+Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL · '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No Rochester-specific future headline forecasts were produced in this cycle. The local research feeds are being monitored; no current news stories are substituted for predictions.</div>';}
 document.querySelectorAll(".feature-nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".feature-nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".page-panel").forEach(p=>p.classList.remove("active"));document.querySelector("#page-"+b.dataset.page)?.classList.add("active");if(window.renderNewsAds)window.renderNewsAds();}));
 renderLottery();renderHoroscopes();
