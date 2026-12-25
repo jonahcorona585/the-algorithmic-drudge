@@ -115,7 +115,7 @@ def local_forecast(stories):
       "Where {topic} goes from here"
     ]
     def title_topic(value):
-        value=re.sub(r"\\s+"," ",value).strip(" -:|,.;")
+        value=re.sub(r"\s+"," ",value).strip(" -:|,.;")
         return value[:1].upper()+value[1:] if value else "the issue"
     output=[]; research_counts={}
     hour=now().strftime("%Y-%m-%d-%H")
@@ -144,13 +144,13 @@ def local_forecast(stories):
             ]
             analysis=angles_text[(seed//7+idx)%len(angles_text)]
             article=(
-              f"**The issue in focus**\\n"
-              f"Recent research for {category} points to {theme} as a subject drawing attention. This forecast focuses on the decision or result that would make it consequential for {info['audience']}. The useful evidence is {info['evidence']}. Commentary alone cannot confirm that a change has occurred.\\n\\n"
-              f"**The most plausible next development**\\n"
-              f"{analysis} If the responsible people or organizations take a verifiable step, the next question will be whether it changes policy, cost, access, safety, performance, or timing. If no such step appears, the practical impact is likely to remain limited in the near term. A new filing, official update, or independently checked result could change that assessment.\\n\\n"
-              f"**What readers can do now**\\n"
-              f"{action_text} These steps give readers a way to check the issue directly and avoid relying on rumor, assumptions, or recycled commentary.\\n\\n"
-              f"**What would change the forecast**\\n"
+              f"**The issue in focus**\n"
+              f"Recent research for {category} points to {theme} as a subject drawing attention. This forecast focuses on the decision or result that would make it consequential for {info['audience']}. The useful evidence is {info['evidence']}. Commentary alone cannot confirm that a change has occurred.\n\n"
+              f"**The most plausible next development**\n"
+              f"{analysis} If the responsible people or organizations take a verifiable step, the next question will be whether it changes policy, cost, access, safety, performance, or timing. If no such step appears, the practical impact is likely to remain limited in the near term. A new filing, official update, or independently checked result could change that assessment.\n\n"
+              f"**What readers can do now**\n"
+              f"{action_text} These steps give readers a way to check the issue directly and avoid relying on rumor, assumptions, or recycled commentary.\n\n"
+              f"**What would change the forecast**\n"
               f"A dated primary document, confirmed decision, or independently verified result would strengthen this scenario. A correction, missed deadline, contrary result, or lack of official action would weaken it. The next update should explain which of those signals appeared and what they mean in practical terms."
             )
             output.append({
