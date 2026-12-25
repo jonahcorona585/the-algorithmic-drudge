@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Research public reporting privately and publish original AI forecast articles only."""
 import os, json, re, base64, csv, math, statistics, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
-from datetime import datetime, timezone, timedelta\nfrom zoneinfo import ZoneInfo
+from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 from email.utils import parsedate_to_datetime
 FEEDS = {
  "Politics": ["https://feeds.npr.org/1014/rss.xml","https://www.theguardian.com/us-news/rss"],
@@ -368,7 +369,12 @@ def main():
             detail=f"{type(e).__name__}: {str(e)[:900]}"
             print("FORECAST ERROR:",detail)
             failures.append("Forecast: "+detail)
-    sports_events,sports_errors=fetch_sports_schedule()\n    sports_articles=sports_forecast_articles(sports_events)\n    if sports_articles:\n        forecasts=[f for f in forecasts if f.get("category")!="Sports"]+sports_articles\n    image_counts=fetch_commons_images(forecasts)\n    stock_forecasts,stock_data_as_of,stock_failures=fetch_stock_projections()
+    sports_events,sports_errors=fetch_sports_schedule()
+    sports_articles=sports_forecast_articles(sports_events)
+    if sports_articles:
+        forecasts=[f for f in forecasts if f.get("category")!="Sports"]+sports_articles
+    image_counts=fetch_commons_images(forecasts)
+    stock_forecasts,stock_data_as_of,stock_failures=fetch_stock_projections()
     print("Stock projections:",len(stock_forecasts),"; market-data errors:",len(stock_failures))
     payload={
       "generated_at":now().isoformat(),
@@ -382,7 +388,12 @@ def main():
       "archive_research_errors":archive_errors,
       "articles_per_category":10,
       "total_forecasts":len(forecasts),
-      "sports_schedule":sports_events,\n      "sports_schedule_errors":sports_errors,\n      "sports_event_count":len(sports_events),\n      "sports_forecast_count":len(sports_articles),\n      "image_search_counts":image_counts,\n      "stock_forecasts":stock_forecasts,
+      "sports_schedule":sports_events,
+      "sports_schedule_errors":sports_errors,
+      "sports_event_count":len(sports_events),
+      "sports_forecast_count":len(sports_articles),
+      "image_search_counts":image_counts,
+      "stock_forecasts":stock_forecasts,
       "stock_data_as_of":stock_data_as_of,
       "stock_model":"Blended 20/60/120-session log-return drift with volatility-adjusted illustrative ranges; not investment advice."
     }
