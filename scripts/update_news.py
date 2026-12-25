@@ -274,7 +274,7 @@ STOCK_UNIVERSE = {
  "QQQ": "Invesco QQQ Trust"
 }
 def fetch_stock_projections():
-    """Build transparent, volatility-banded estimates from Stooq daily closes."""
+    """Build transparent estimates from free Stooq closes, falling back to Yahoo Finance chart data."""
     forecasts=[]; failures=[]; latest_date=""
     for symbol,name in STOCK_UNIVERSE.items():
         try:
@@ -284,6 +284,7 @@ def fetch_stock_projections():
             with urllib.request.urlopen(req,timeout=7) as response:
                 rows=list(csv.DictReader(response.read().decode("utf-8","replace").splitlines()))
             prices=[]
+            price_source="Stooq"
             for row in rows:
                 try:
                     close=float(row.get("Close",""))
@@ -292,7 +293,22 @@ def fetch_stock_projections():
                 except (TypeError,ValueError): continue
             prices=sorted(prices,key=lambda x:x[0])[-126:]
             if len(prices)<61:
-                raise ValueError("insufficient daily history")
+                # Free fallback: Yahoo Finance's public chart endpoint; no API key.
+                yahoo_url=f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=6mo&interval=1d"
+                payload=fetch_json_url(yahoo_url,timeout=12)
+                result=((payload.get("chart") or {}).get("result") or [None])[0]
+                if not result: raise ValueError("Stooq and Yahoo Finance returned no daily history")
+                timestamps=result.get("timestamp") or []
+                quote=((result.get("indicators") or {}).get("quote") or [{}])[0]
+                closes_y=quote.get("close") or []
+                prices=[]
+                for stamp,close in zip(timestamps,closes_y):
+                    if close is None: continue
+                    prices.append((datetime.fromtimestamp(stamp,timezone.utc).date().isoformat(),float(close)))
+                prices=sorted(prices,key=lambda x:x[0])[-126:]
+                price_source="Yahoo Finance"
+            if len(prices)<61:
+                raise ValueError("insufficient daily history from free sources")
             closes=[p[1] for p in prices]
             returns=[math.log(closes[i]/closes[i-1]) for i in range(1,len(closes))]
             r20=statistics.mean(returns[-20:])
@@ -303,7 +319,7 @@ def fetch_stock_projections():
             volatility=max(0.002,statistics.stdev(returns[-20:]))
             latest=closes[-1]; price_date=prices[-1][0]
             horizons=[("1d",1),("1w",5),("1m",21)]
-            item={"symbol":symbol,"name":name,"latest_close":round(latest,2),"price_date":price_date}
+            item={"symbol":symbol,"name":name,"latest_close":round(latest,2),"price_date":price_date,"price_source":price_source}
             for label,sessions in horizons:
                 projected=latest*math.exp(drift*sessions)
                 spread=volatility*math.sqrt(sessions)
