@@ -67,17 +67,22 @@ def fetch_archive_rss(category):
 
 STOPWORDS=set("""about after again against all also among another any are around back been before being between both business could during each few from further have having here into just more most much must near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might could would likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including amid via first second third fourth fifth sixth seventh eighth ninth tenth agent agents announcement announced coverage developing development headlines headline story stories source sources read-more click here share subscribe newsletter exclusive breaking watch video photos image images newsweek reuters ap cnn bbc guardian npr bloomberg wsj times post daily gazette democrat chronicle""".split())
 def clean_theme(title,category,summary=''):
-    noise=set("""about after again against also amid another around back been before being between both could during each from further have into just more most much near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including via first second third fourth fifth sixth seventh eighth ninth tenth hundreds thousands every potent storm knocks power facing develops developed development announces announced announcement rolls rolled slithering proved contained disclose disclosed subject reportedly approves approved year years political cartoon cartoons alarm building jerusalem embassy fights delayed cancelled forecasters warn warning falling temperatures intense rain homes businesses without coverage reading gift avoid""".split())
-    words=re.findall(r"[A-Za-z][A-Za-z'-]{2,}",title+" "+summary)
+    noise=set("""about after again against also amid another around back been before being between both could during each from further have into just more most much near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including via first second third fourth fifth sixth seventh eighth ninth tenth hundreds thousands every potent storm knocks power facing develops developed development announces announced announcement rolls rolled slithering proved contained disclose disclosed subject reportedly approves approved year years political cartoon cartoons alarm building jerusalem embassy fights delayed cancelled forecasters warn warning falling temperatures intense rain homes businesses without coverage reading gift avoid were was are is has have had does did can could may might must should would its their them our your you they we he she it who whom whose why how what when where while also than then there here onto upon per amid says said tells told according reports reporter daily live watch video photos photo image images news update updates headlines breaking exclusive opinion analysis newsletter podcast affiliate sponsor sponsored advertisement ads""".split())
+    # Prefer the actual headline phrase; summaries often add unrelated names and boilerplate.
+    words=re.findall(r"[A-Za-z][A-Za-z'-]{2,}",title)
+    if len(words)<2:
+        words=re.findall(r"[A-Za-z][A-Za-z'-]{2,}",summary)
     chosen=[]
     for word in words:
         w=word.lower().strip("'-")
         if len(w)<4 or w in STOPWORDS or w in noise or w in chosen: continue
+        if any(w in prior or prior in w for prior in chosen): continue
         if w.endswith(("ing","edly")) and w not in {"funding","housing","banking","streaming","trading","voting","testing","hearing","training"}: continue
         if w.endswith("ed") and w not in {"united","armed","funded","approved"}: continue
         chosen.append(w)
-    if not chosen:
-        return category.lower()+" policy and public decisions" if category in {"Politics","New York","Rochester NY"} else category.lower()+" developments"
+    if len(chosen)<2:
+        defaults={"Politics":"congressional policy decisions","World":"international diplomacy","Business":"corporate earnings outlook","Technology":"technology industry outlook","Crime":"public safety decisions","Entertainment":"film and television releases","Science":"scientific research findings","Sports":"team performance outlook","New York":"New York state policy","Rochester NY":"Rochester community decisions"}
+        return defaults.get(category,category.lower()+" developments")
     return " ".join(chosen[:3])
 def select_research_angles(stories,category):
     items=[s for s in stories if s.get("category")==category]
@@ -312,24 +317,39 @@ def fetch_commons_images(forecasts):
         categories.setdefault(key,topic)
     images={}
     allowed=("cc0","public domain","cc by","cc-by","cc by-sa","cc-by-sa","cc by 4.0","cc by-sa 4.0")
+    fallback_queries={
+      "Politics":"United States Capitol building government",
+      "World":"world city skyline international diplomacy",
+      "Business":"stock exchange trading floor business district",
+      "Technology":"computer technology data center electronics",
+      "Crime":"police patrol car public safety",
+      "Entertainment":"film production movie theater television studio",
+      "Science":"scientific laboratory research telescope",
+      "Sports":"professional sports stadium basketball football",
+      "New York":"New York City skyline",
+      "Rochester NY":"Rochester New York skyline"
+    }
     for category,query in categories.items():
         try:
-            params={"action":"query","format":"json","generator":"search","gsrnamespace":6,"gsrsearch":"filetype:bitmap "+query,"gsrlimit":12,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200}
-            url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
-            data=fetch_json_url(url,timeout=15)
-            pages=(data.get("query",{}).get("pages",{}) or {}).values()
             candidates=[]
-            for page in pages:
-                info=(page.get("imageinfo") or [{}])[0]
-                meta=info.get("extmetadata",{})
-                lic=re.sub("<[^>]+>","",meta.get("LicenseShortName",{}).get("value","")).strip()
-                liclow=lic.lower()
-                if not any(term in liclow for term in allowed): continue
-                img=info.get("thumburl") or info.get("url")
-                if not img or not img.startswith("https://"): continue
-                artist=re.sub("<[^>]+>","",meta.get("Artist",{}).get("value","")).strip()
-                page_url=info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/"+urllib.parse.quote(page.get("title","").replace(" ","_")))
-                candidates.append({"url":img,"alt":page.get("title","").replace("File:","").replace("_"," "),"credit":artist or "Wikimedia Commons contributor","license":lic or "License details","source_url":page_url})
+            for search_query in (query,fallback_queries.get(category,category+" photography")):
+                params={"action":"query","format":"json","generator":"search","gsrnamespace":6,"gsrsearch":"filetype:bitmap "+search_query,"gsrlimit":20,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200}
+                url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
+                data=fetch_json_url(url,timeout=15)
+                pages=(data.get("query",{}).get("pages",{}) or {}).values()
+                for page in pages:
+                    info=(page.get("imageinfo") or [{}])[0]
+                    meta=info.get("extmetadata",{})
+                    lic=re.sub("<[^>]+>","",meta.get("LicenseShortName",{}).get("value","")).strip()
+                    liclow=lic.lower()
+                    if not any(term in liclow for term in allowed): continue
+                    img=info.get("thumburl") or info.get("url")
+                    if not img or not img.startswith("https://"): continue
+                    artist=re.sub("<[^>]+>","",meta.get("Artist",{}).get("value","")).strip()
+                    page_url=info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/"+urllib.parse.quote(page.get("title","").replace(" ","_")))
+                    if any(existing["url"]==img for existing in candidates): continue
+                    candidates.append({"url":img,"alt":page.get("title","").replace("File:","").replace("_"," "),"credit":artist or "Wikimedia Commons contributor","license":lic or "License details","source_url":page_url})
+                if candidates: break
             if candidates: images[category]=candidates
         except Exception as e:
             print("Commons image lookup failed",category,str(e)[:160])
