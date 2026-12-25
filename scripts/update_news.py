@@ -143,12 +143,13 @@ def clean_theme(title,category,summary=''):
         (("governor","albany","legislature","mayor"),"New York government decisions and public services")
       ],
       "Rochester NY":[
-        (("rochester","monroe county","city hall","mayor"),"Rochester city government and public services"),
+        (("city hall","city council","city government","mayor","county legislature","county executive","public budget"),"Rochester city government and public services"),
         (("school","district","education","teacher"),"Rochester-area schools and education funding"),
         (("bus","transit","rgrta","transportation"),"Rochester transit and transportation access"),
         (("housing","development","construction","neighborhood"),"Rochester housing and neighborhood development"),
         (("police","crime","public safety","court"),"Rochester public safety and local justice"),
-        (("business","restaurant","retail","employer","jobs"),"Rochester small businesses and local jobs")
+        (("business","restaurant","retail","employer","jobs","shopping","mall","store","stores"),"Rochester-area retail and local business activity"),
+        (("snow","winter weather","lake effect","weather advisory","weather warning","flood","storm"),"Rochester-area weather and public-service readiness")
       ]
     }
     for keywords,topic in topic_rules.get(category,[]):
@@ -181,7 +182,7 @@ CATEGORY_RELEVANCE = {
 }
 
 def category_relevant(story, category):
-    text = (" " + re.sub(r"\s+", " ", story.get("title", "").lower()) + " ")
+    text = (" " + re.sub(r"\s+", " ", (story.get("title", "") + " " + story.get("summary", "")).lower()) + " ")
     return any(term in text for term in CATEGORY_RELEVANCE.get(category, ()))
 
 def select_research_angles(stories,category):
@@ -189,7 +190,7 @@ def select_research_angles(stories,category):
     items=sorted(items,key=lambda x:x.get("published_at",""),reverse=True)
     selected=[]; seen=set()
     for story in items:
-        theme=clean_theme(story.get("title",""),category)
+        theme=clean_theme(story.get("title",""),category,story.get("summary",""))
         key=tuple(theme.split()[:2])
         if key in seen: continue
         seen.add(key); selected.append((story,theme))
@@ -260,16 +261,16 @@ def local_forecast(stories):
             research_title=re.sub(r"\s+"," ",story.get("title","")).strip()[:220]
             research_context=f"Reporting being monitored: {research_title}. Reported context: {research_detail}. The forecast below tests what verifiable next step could follow from this specific reporting—not a claim that it has happened."
             article=(
-              f"**What the reporting establishes**\\n"
-              f"{research_context} The reported material is the starting evidence, not proof that a further event will occur. This forecast separates that reported context from the possible next step.\\n\\n"
-              f"**The next decision or measurable test**\\n"
-              f"{analysis} For this issue, the useful near-term signal is {info['evidence']}. A broad announcement or online reaction is not enough; readers should look for a dated document, named decision-maker, measurable result, or confirmed schedule.\\n\\n"
-              f"**Practical checks for readers**\\n"
-              f"{action_text} These checks help {info['audience']} distinguish an announced possibility from an implemented change. Where the reporting does not identify a deadline or responsible organization, that missing information is itself an important uncertainty.\\n\\n"
-              f"**What strengthens or weakens the forecast**\\n"
+              f"**What the reporting establishes**\n"
+              f"{research_context} The reported material is the starting evidence, not proof that a further event will occur. This forecast separates that reported context from the possible next step.\n\n"
+              f"**The next decision or measurable test**\n"
+              f"{analysis} For this issue, the useful near-term signal is {info['evidence']}. A broad announcement or online reaction is not enough; readers should look for a dated document, named decision-maker, measurable result, or confirmed schedule.\n\n"
+              f"**Practical checks for readers**\n"
+              f"{action_text} These checks help {info['audience']} distinguish an announced possibility from an implemented change. Where the reporting does not identify a deadline or responsible organization, that missing information is itself an important uncertainty.\n\n"
+              f"**What strengthens or weakens the forecast**\n"
               f"A primary-source update that confirms the relevant approval, timetable, result, or official status would strengthen this scenario. A rejected proposal, missed deadline, contrary measurement, or absence of an accountable next step would weaken it. Until that evidence appears, the forecast should be treated as a conditional scenario—not a confirmed development."
             )
-            output.append({"headline":headline[:180],"dek":f"What the next verifiable decision on {theme} could mean for {info['audience']}.","article":article,"category":category,"confidence":28 if count<25 else 34,"target_time":(now()+timedelta(minutes=60)).isoformat(),"created_at":now().isoformat(),"label":"ALGORITHMIC FORECAST — NOT CONFIRMED NEWS","research_articles":count,"research_window":"rolling 90-day sample","research_theme":theme,"research_anchor":f"Private {category.lower()} research theme: {theme}","editorial_quality":"specific, actionable, category-focused scenario; not a factual report"})
+            output.append({"headline":headline[:180],"dek":f"What the next verifiable decision on {theme} could mean for {info['audience']}.","article":article,"category":category,"confidence":28 if count<25 else 34,"target_time":(now()+timedelta(minutes=60)).isoformat(),"created_at":now().isoformat(),"label":"ALGORITHMIC FORECAST — NOT CONFIRMED NEWS","research_articles":count,"research_window":"rolling 90-day sample","research_theme":theme,"research_anchor":f"Private {category.lower()} research theme: {theme}","research_source":{"title":research_title,"url":story.get("url",""),"publisher":story.get("source",""),"published_at":story.get("published_at","")},"editorial_quality":"specific, actionable, category-focused scenario; not a factual report"})
     return output,"Free local rules-based pattern engine; category-filtered conditional scenarios anchored to relevant reporting, not confirmed events.",research_counts
 
 STOCK_UNIVERSE = {
