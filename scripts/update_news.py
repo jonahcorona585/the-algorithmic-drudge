@@ -91,7 +91,7 @@ def select_research_angles(stories,category):
         if len(selected)>=10: break
     if len(selected)<10 and items:
         for idx,story in enumerate(items):
-            theme=clean_theme(story.get("title",""),category)
+            theme=clean_theme(story.get("title",""),category,story.get("summary",""))
             candidate=(story,theme)
             if candidate not in selected:
                 selected.append(candidate)
