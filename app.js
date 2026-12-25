@@ -13,6 +13,7 @@ function render(){
  forecasts.innerHTML=(cached.forecasts||[]).length?(cached.forecasts||[]).map(f=>`<article class="forecast-card"><div class="meta">AI FORECAST · ${esc(f.category||"GENERAL")}</div><h3>${esc(f.headline)}</h3><p>${esc(f.rationale||"A developing signal worth watching.")}</p><div class="confidence"><span>${Math.round(Number(f.confidence||0))}% EST. CONFIDENCE</span>Target: ${esc(dateLabel(f.target_time))}</div><div class="evidence">${(f.sources||[]).slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title||"Evidence")}</a>`).join(" · ")}</div></article>`).join(""):'<div class="empty">No validated forecasts yet. Add an AI API key to enable the forecast desk. We will not invent future events.</div>';
  const list=document.querySelector("#news");
  list.innerHTML=news.length?news.map(n=>`<article class="news-card"><div class="meta">${esc(n.category||"NEWS")}</div><h3><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a></h3><p>${esc(n.summary||"")}</p><div class="source">${esc(n.source||"Source")} · ${esc(dateLabel(n.published_at))}</div></article>`).join(""):'<div class="empty">No stories in this category in the latest feed snapshot.</div>';
+ if(window.renderNewsAds) window.renderNewsAds();
 }
 async function load(){
  try{const r=await fetch(DATA_URL+"?t="+Date.now());if(!r.ok)throw new Error("No published news snapshot");cached=await r.json();render();}
