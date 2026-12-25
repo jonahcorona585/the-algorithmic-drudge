@@ -216,7 +216,8 @@ def fetch_sports_schedule():
         league_events=[]
         for offset in range(0,4):
             day=(start+timedelta(days=offset)).strftime("%Y%m%d")
-            extra="&groups=50&limit=400" if league=="mens-college-basketball" else "&limit=100"\n            url=f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard?dates={day}{extra}"
+            extra="&groups=50&limit=400" if league=="mens-college-basketball" else "&limit=100"
+            url=f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard?dates={day}{extra}"
             try:
                 payload=fetch_json_url(url)
                 for event in payload.get("events",[]):
