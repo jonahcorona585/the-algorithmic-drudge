@@ -24,7 +24,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Research current reporting and forecast
-        env:
         run: python scripts/update_news.py
       - name: Commit latest snapshot without overwriting newer site changes
         run: |
