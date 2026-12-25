@@ -28,15 +28,18 @@ async function resolveUniqueArticleImages(){
   let chosen=articleImageCache.get(key)||null;
   if(chosen&&used.has(chosen.url))chosen=null;
   if(!chosen){
-   const terms=String(f.headline||"").replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(w=>w.length>3).slice(0,9).join(" ");
+   const words=String(f.headline||"").replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(w=>w.length>3);
+   const queries=[words.slice(0,9).join(" "),words.slice(0,5).join(" "),String(f.category||"")+" "+words.slice(0,3).join(" ")].filter(Boolean);
    try{
-    const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch="+encodeURIComponent(terms+" filetype:bitmap")+"&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*";
-    const response=await fetch(endpoint,{cache:"force-cache"});
-    if(!response.ok)throw new Error("Commons image search unavailable");
-    const data=await response.json();
-    const pages=Object.values(data?.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
-    const match=pages.map(p=>({url:p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url,credit:p.imageinfo?.[0]?.extmetadata?.Artist?.value||p.imageinfo?.[0]?.extmetadata?.Credit?.value||"Wikimedia Commons",license:p.imageinfo?.[0]?.extmetadata?.LicenseShortName?.value||"See source license",source:p.imageinfo?.[0]?.descriptionurl||""})).find(x=>x.url&&!used.has(x.url));
-    if(match){chosen=match;articleImageCache.set(key,match);}
+    for(const query of [...new Set(queries)]){
+     const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch="+encodeURIComponent(query+" filetype:bitmap")+"&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*";
+     const response=await fetch(endpoint,{cache:"force-cache"});
+     if(!response.ok)throw new Error("Commons image search unavailable");
+     const data=await response.json();
+     const pages=Object.values(data?.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
+     const match=pages.map(p=>({url:p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url,credit:p.imageinfo?.[0]?.extmetadata?.Artist?.value||p.imageinfo?.[0]?.extmetadata?.Credit?.value||"Wikimedia Commons",license:p.imageinfo?.[0]?.extmetadata?.LicenseShortName?.value||"See source license",source:p.imageinfo?.[0]?.descriptionurl||""})).find(x=>x.url&&!used.has(x.url));
+     if(match){chosen=match;articleImageCache.set(key,match);break;}
+    }
    }catch(error){console.warn("Unique article image lookup failed:",f.headline,error);}
   }
   if(chosen){
