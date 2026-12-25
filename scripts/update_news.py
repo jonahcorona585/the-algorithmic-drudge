@@ -67,7 +67,7 @@ def fetch_gdelt(category):
     query=GDELT_QUERIES[category]
     params={"query":query,"mode":"ArtList","format":"json","maxrecords":"250","timespan":"3m","sort":"datedesc"}
     # GDELT asks clients to leave at least five seconds between requests.
-    time.sleep(5.2)
+    time.sleep(8.5)
     url="https://api.gdeltproject.org/api/v2/doc/doc?"+urllib.parse.urlencode(params)
     req=urllib.request.Request(url,headers={"User-Agent":UA})
     with urllib.request.urlopen(req,timeout=25) as response:
@@ -120,14 +120,14 @@ def local_forecast(stories):
     """Create ten distinct narrative-led forecast features per category from historical research."""
     import hashlib
     category_lenses={
- "Politics": "(\"election\" OR \"Congress\" OR \"White House\" OR \"public policy\" OR \"Supreme Court\")",
- "World": "(\"international relations\" OR \"diplomacy\" OR \"conflict\" OR \"trade agreement\" OR \"United Nations\")",
- "Business": "(\"corporate earnings\" OR \"consumer spending\" OR \"inflation\" OR \"jobs report\" OR \"business investment\")",
- "Technology": "(\"artificial intelligence\" OR \"cybersecurity\" OR \"semiconductor\" OR \"technology regulation\" OR \"software\")",
- "Crime": "(\"criminal investigation\" OR \"public safety\" OR \"court ruling\" OR \"law enforcement\" OR \"crime prevention\")",
- "Entertainment": "(\"film industry\" OR \"television\" OR \"music industry\" OR \"streaming\" OR \"celebrity\")",
- "Science": "(\"scientific research\" OR \"climate science\" OR \"space exploration\" OR \"medical research\" OR \"discovery\")",
- "Sports": "(\"professional sports\" OR \"college sports\" OR \"team performance\" OR \"player injury\" OR \"league\")",
+      "Politics":("the machinery of government","a small procedural detail","the public argument may get louder while the actual decision moves slowly","the people who have to turn a promise into policy"),
+      "World":("the diplomatic chessboard","a carefully chosen phrase","the public posture may harden even as quieter channels stay open","the gap between what leaders say and what negotiators can deliver"),
+      "Business":("the mood inside boardrooms and trading floors","one number that refuses to stay in the background","confidence can turn before the underlying business does","the difference between a compelling story and a durable business shift"),
+      "Technology":("the race to make new technology useful","a feature or limitation hiding in plain sight","the launch excitement may give way to harder questions about adoption","the distance between a clever demonstration and something people rely on"),
+      "Crime":("the painstaking work of public safety and investigation","a detail that still needs to be established","the next meaningful development may be procedural rather than dramatic","the importance of verified information over online speculation"),
+      "Entertainment":("the unpredictable business of keeping an audience interested","a creative choice that starts a much bigger conversation","attention may move from the announcement to the audience response","the difference between a loud opening and lasting cultural impact"),
+      "Science":("the long road from a promising result to a useful discovery","a limitation that deserves as much attention as the headline finding","the next step may be replication, not a victory lap","the patient work required to turn an intriguing result into reliable knowledge"),
+      "Sports":("the chess match beneath the scoreboard","a matchup or availability question","one adjustment could matter more than the pregame noise","the difference between a promising setup and execution under pressure"),
       "New York":("the everyday machinery of a city and state","a practical detail residents will notice first","the next development may arrive through a service, schedule, or local decision","how a broad policy becomes something people actually experience"),
       "Rochester NY":("the small decisions that shape a community","a practical detail close to home","the next clue may come from a local service or neighborhood response","what a citywide discussion means on an ordinary street")
     }
