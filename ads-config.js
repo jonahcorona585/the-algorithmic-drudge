@@ -7,12 +7,10 @@ window.AD_CONFIG = {
     midpage: "REPLACE_WITH_MIDPAGE_SLOT_ID",
     footer: "REPLACE_WITH_FOOTER_SLOT_ID"
   },
-  /* Stripe Payment Links: create these in Stripe Dashboard → Payment Links.
-     The buyer pays Stripe directly; Stripe handles checkout and receipts. */
+  /* Add the live Stripe Payment Link after account activation.
+     Configure its $5 USD price per hour, adjustable quantity, and automatic_tax disabled. */
   stripePaymentLinks: {
-    weeklyBanner: "",
-    monthlyBanner: "",
-    sponsoredStory: ""
+    hourlyAdvertising: ""
   },
   sponsorContactEmail: ""
 };
