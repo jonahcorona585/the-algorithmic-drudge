@@ -395,16 +395,28 @@ def fetch_commons_images(forecasts):
     images={}
     allowed=("cc0","public domain","cc by","cc-by","cc by-sa","cc-by-sa","cc by 4.0","cc by-sa 4.0")
     search_queries={
-      "Politics":"United States Capitol government politics",
-      "World":"international diplomacy world city",
-      "Business":"stock exchange business finance",
-      "Technology":"computer technology data center",
-      "Crime":"police public safety law enforcement",
-      "Entertainment":"film television music entertainment",
-      "Science":"scientific laboratory research",
-      "Sports":"professional sports stadium",
-      "New York":"New York City skyline",
-      "Rochester NY":"Rochester New York skyline"
+      "Politics":"United States Capitol",
+      "World":"United Nations",
+      "Business":"stock market",
+      "Technology":"computer",
+      "Crime":"police car",
+      "Entertainment":"movie theater",
+      "Science":"laboratory",
+      "Sports":"sports stadium",
+      "New York":"New York skyline",
+      "Rochester NY":"Rochester skyline"
+    }
+    relevant_terms={
+      "Politics":("capitol","congress","white house","parliament","government","president","senate","politic"),
+      "World":("world","united nations","international","diplomacy","country","flag","summit","city"),
+      "Business":("stock","market","exchange","finance","business","wall street","bank","trading","econom"),
+      "Technology":("computer","technology","digital","data","internet","server","chip","software","robot"),
+      "Crime":("police","patrol","law enforcement","court","justice","safety","crime"),
+      "Entertainment":("film","movie","cinema","television","music","concert","theater","actor","studio"),
+      "Science":("science","laboratory","lab","research","scientist","experiment","telescope","space","nasa"),
+      "Sports":("sport","stadium","football","basketball","baseball","hockey","soccer","athlete","team","game"),
+      "New York":("new york","manhattan","brooklyn","empire state","york city","nyc"),
+      "Rochester NY":("rochester","monroe","new york","city hall","genesee")
     }
     for category in categories:
         try:
@@ -420,11 +432,14 @@ def fetch_commons_images(forecasts):
                 lic=re.sub("<[^>]+>","",meta.get("LicenseShortName",{}).get("value","")).strip()
                 liclow=lic.lower()
                 if not any(term in liclow for term in allowed): continue
+                title=page.get("title","").replace("File:","").replace("_"," ")
+                titlelow=title.lower()
+                if not any(term in titlelow for term in relevant_terms.get(category,())): continue
                 img=info.get("thumburl") or info.get("url")
                 if not img or not img.startswith("https://"): continue
                 artist=re.sub("<[^>]+>","",meta.get("Artist",{}).get("value","")).strip()
                 page_url=info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/"+urllib.parse.quote(page.get("title","").replace(" ","_")))
-                candidates.append({"url":img,"alt":page.get("title","").replace("File:","").replace("_"," "),"credit":artist or "Wikimedia Commons contributor","license":lic or "License details","source_url":page_url})
+                candidates.append({"url":img,"alt":title,"credit":artist or "Wikimedia Commons contributor","license":lic or "License details","source_url":page_url})
             if candidates: images[category]=candidates
         except Exception as e:
             print("Commons image lookup failed",category,str(e)[:160])
