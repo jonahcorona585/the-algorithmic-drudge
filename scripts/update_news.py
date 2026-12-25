@@ -336,7 +336,8 @@ def fetch_commons_images(forecasts):
             item["image_source_url"]=chosen["source_url"]
     return {k:len(v) for k,v in images.items()}
 
-\ndef main():
+
+def main():
     research=[]; failures=[]
     for category,urls in FEEDS.items():
         for url in urls:
