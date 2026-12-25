@@ -71,3 +71,32 @@ footer span{color:#bbb}footer a{color:#fff}
 .ad-feed{margin:9px 0}
 .ad-feed .ad-available{min-height:30px}
 .ad-house-compact{min-height:60px}
+
+
+/* Automatic U.S. holiday themes */
+body.holiday-theme{--red:var(--holiday-accent,#b00000)}
+.holiday-decor{display:none;position:relative;align-items:center;justify-content:center;gap:clamp(16px,5vw,58px);min-height:0;padding:0 0 8px;overflow:hidden}
+.holiday-decor.active{display:flex;min-height:42px}
+.holiday-decor .holiday-greeting{font:700 10px Georgia,serif;letter-spacing:1.8px;color:var(--holiday-accent,#b00000);text-transform:uppercase}
+.holiday-decor .holiday-icon{font-size:clamp(23px,4vw,34px);line-height:1;filter:drop-shadow(0 2px 1px #0002)}
+body.holiday-christmas{--holiday-accent:#a20d20}
+body.holiday-christmas .masthead{background:linear-gradient(180deg,#f4fbf7 0%,#fff 88%)}
+body.holiday-christmas .brand-red{color:#a20d20}
+body.holiday-christmas .ticker{background:#123d2d}
+body.holiday-christmas .holiday-decor{border-bottom:1px solid #d9e6dc}
+body.holiday-christmas .holiday-wreath{display:inline-grid;place-items:center;width:32px;height:32px;border:5px solid #246b42;border-radius:50%;font-size:17px;background:#f7fff8;box-shadow:inset 0 0 0 2px #d7b65b}
+.snow-layer{pointer-events:none;position:fixed;inset:0;z-index:20;overflow:hidden}
+.snowflake{position:absolute;top:-12px;left:var(--x);color:#9bb8c9;opacity:var(--opacity);font-size:var(--size);animation:snow-fall var(--duration) linear var(--delay) infinite}
+@keyframes snow-fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+body.holiday-new-year{--holiday-accent:#86621b}
+body.holiday-valentines{--holiday-accent:#b51e56}
+body.holiday-st-patricks{--holiday-accent:#18713b}
+body.holiday-easter{--holiday-accent:#8b5aa7}
+body.holiday-memorial{--holiday-accent:#244d86}
+body.holiday-independence{--holiday-accent:#b22234}
+body.holiday-labor{--holiday-accent:#315b75}
+body.holiday-halloween{--holiday-accent:#b84b12}
+body.holiday-thanksgiving{--holiday-accent:#9a4c1c}
+body.holiday-theme:not(.holiday-christmas) .masthead{border-bottom:3px solid color-mix(in srgb,var(--holiday-accent) 35%,white)}
+@media(prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}}
+@media(max-width:470px){.holiday-decor.active{gap:12px;min-height:36px}.holiday-decor .holiday-greeting{font-size:8px;letter-spacing:1px}}
