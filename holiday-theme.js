@@ -1,4 +1,4 @@
-/* Automatic U.S. holiday themes with original image artwork for every seasonal switch. */
+/* Automatic U.S. holiday themes with reusable, credited Wikimedia GIF artwork. */
 (function(){
  const now=new Date(),y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate();
  const nth=(month,weekday,n)=>{const first=new Date(y,month-1,1).getDay();return 1+(weekday-first+7)%7+(n-1)*7;};
@@ -37,7 +37,7 @@
   const frame=document.createElement("div");frame.className="holiday-art-frame";
   const img=document.createElement("img");img.className="holiday-art";
   const art=holidayArtwork[holiday.key];
-  img.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+art.file;
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;\n  img.src=reducedMotion?"assets/holidays/"+holiday.key+".svg":"https://commons.wikimedia.org/wiki/Special:FilePath/"+art.file;
   img.alt=holiday.label+" animated holiday image";
   img.width=1200;img.height=260;img.decoding="async";img.fetchPriority="high";
   img.onerror=()=>{img.onerror=null;img.src="assets/holidays/"+holiday.key+".svg";img.alt=holiday.label+" original holiday artwork";frame.classList.add("holiday-art-fallback");};
