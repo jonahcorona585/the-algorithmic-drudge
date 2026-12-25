@@ -167,8 +167,25 @@ def clean_theme(title,category,summary=''):
     }
     return defaults.get(category,category.lower()+" developments")
 
+CATEGORY_RELEVANCE = {
+    "Politics": ("congress","senate","house of representatives","white house","president","election","campaign","ballot","voting","legislation","lawmakers","supreme court","governor","political","democrat","republican","parliament","minister","federal government","executive order","immigration","border policy","epstein"),
+    "World": ("ukraine","russia","israel","gaza","palestinian","iran","china","taiwan","north korea","south korea","japan","india","pakistan","european union","nato","united nations","africa","middle east","indo-pacific","ceasefire","international","foreign ministry","diplomacy","global trade","sanctions"),
+    "Business": ("earnings","revenue","profit","quarterly results","stock market","shares","investors","company","corporate","business","inflation","interest rates","federal reserve","jobs report","employment","layoffs","retail sales","merger","acquisition","bank","mortgage","economy","tariff","oil prices"),
+    "Technology": ("artificial intelligence"," ai ","chatgpt","software","cybersecurity","cyber attack","data breach","semiconductor","chipmaker","smartphone","smart glasses","robotics","technology","tech company","social media platform","cloud computing","autonomous vehicle","computer","privacy policy","app developer"),
+    "Crime": ("police","sheriff","prosecutor","charged with","criminal","crime","arrest","indicted","indictment","court filing","trial","sentenced","homicide","robbery","burglary","fraud","assault","investigation","law enforcement","shooting","victim","suspect"),
+    "Entertainment": ("film","movie","box office","television","tv series","streaming","netflix","disney","hollywood","actor","actress","director","singer","album","concert","tour dates","grammy","oscar","emmy","broadway","music industry","record label"),
+    "Science": ("scientist","scientific","research study","peer-reviewed","experiment","clinical trial","nasa","space telescope","astronomy","physics","biology","chemistry","genetics","climate science","species","ecology","fossil","researchers","discovery","laboratory","university study"),
+    "Sports": ("nba","nfl","nhl","mlb","wnba","ncaa","premier league","soccer","football","basketball","baseball","hockey","tennis","golf","match","game","playoff","championship","coach","athlete","team","player","season","tournament","touchdown","goal","points","rebounds"),
+    "New York": ("new york","nyc","albany","new york state","new york city","mta","metropolitan transportation authority","long island","upstate new york","manhattan","brooklyn","queens","bronx","staten island","new york governor","new york legislature"),
+    "Rochester NY": ("rochester","monroe county","irondequoit","brighton ny","henrietta ny","greece ny","gates ny","webster ny","pittsford ny","fairport ny","victor ny","canandaigua","brockport","penfield ny","east rochester","rochester city school district","rochester police","rochester city hall")
+}
+
+def category_relevant(story, category):
+    text = (" " + re.sub(r"\\s+", " ", (story.get("title", "") + " " + story.get("summary", "")).lower()) + " ")
+    return any(term in text for term in CATEGORY_RELEVANCE.get(category, ()))
+
 def select_research_angles(stories,category):
-    items=[s for s in stories if s.get("category")==category]
+    items=[s for s in stories if s.get("category")==category and category_relevant(s,category)]
     items=sorted(items,key=lambda x:x.get("published_at",""),reverse=True)
     selected=[]; seen=set()
     for story in items:
@@ -177,13 +194,6 @@ def select_research_angles(stories,category):
         if key in seen: continue
         seen.add(key); selected.append((story,theme))
         if len(selected)>=10: break
-    if len(selected)<10 and items:
-        for idx,story in enumerate(items):
-            theme=clean_theme(story.get("title",""),category,story.get("summary",""))
-            candidate=(story,theme)
-            if candidate not in selected:
-                selected.append(candidate)
-            if len(selected)>=10: break
     return selected,len(items)
 
 def local_forecast(stories):
@@ -217,7 +227,9 @@ def local_forecast(stories):
     for category,info in lenses.items():
         angles,count=select_research_angles(stories,category)
         research_counts[category]=count
-        if not angles: continue
+        if not angles:
+            print("SKIPPING",category,"— no sufficiently relevant research items; refusing unrelated stories")
+            continue
         used=set()
         for idx in range(10):
             story,theme=angles[idx % len(angles)]
@@ -254,7 +266,7 @@ def local_forecast(stories):
               f"A dated primary document, confirmed decision, or independently verified result would strengthen the scenario. A missed deadline, rejected proposal, contrary result, or continued absence of an accountable next step would weaken it. The next update should identify that specific milestone and explain its practical consequence."
             )
             output.append({"headline":headline[:180],"dek":f"What the next verifiable decision on {theme} could mean for {info['audience']}.","article":article,"category":category,"confidence":28 if count<25 else 34,"target_time":(now()+timedelta(minutes=60)).isoformat(),"created_at":now().isoformat(),"label":"ALGORITHMIC FORECAST — NOT CONFIRMED NEWS","research_articles":count,"research_window":"rolling 90-day sample","research_theme":theme,"research_anchor":f"Private {category.lower()} research theme: {theme}","editorial_quality":"specific, actionable, category-focused scenario; not a factual report"})
-    return output,"Free local rules-based pattern engine; practical conditional scenarios anchored to retrieved reporting, not confirmed events.",research_counts
+    return output,"Free local rules-based pattern engine; category-filtered conditional scenarios anchored to relevant reporting, not confirmed events.",research_counts
 
 STOCK_UNIVERSE = {
  "AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMZN": "Amazon",
