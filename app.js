@@ -21,7 +21,7 @@ async function resolveUniqueArticleImages(){
  const run=++imageResolveRun;
  const items=cached.forecasts;
  const usedFiles=new Set(),usedUrls=new Set();
- const identityOf=x=>String(x?.pageid||x?.title||x?.source||x?.url||"").trim().toLowerCase();
+ const identityOf=x=>String(x?.sha1||x?.pageid||x?.title||x?.source||x?.url||"").trim().toLowerCase();
  for(let index=0;index<items.length;index++){
   const f=items[index];
   const key=String(f.headline||"").trim().toLowerCase()||String(f.category||"general")+"-"+index;
@@ -33,14 +33,14 @@ async function resolveUniqueArticleImages(){
    const queries=[words.slice(0,9).join(" "),words.slice(0,5).join(" "),String(f.category||"")+" "+words.slice(0,4).join(" "),String(f.category||"")+" editorial photograph"].filter(Boolean);
    try{
     for(const query of [...new Set(queries)]){
-     const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch="+encodeURIComponent(query+" filetype:bitmap")+"&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*";
+     const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch="+encodeURIComponent(query+" filetype:bitmap")+"&prop=imageinfo&iiprop=url|extmetadata|sha1&iiurlwidth=960&format=json&origin=*";
      const response=await fetch(endpoint,{cache:"force-cache"});
      if(!response.ok)continue;
      const data=await response.json();
      const pages=Object.values(data?.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
      const match=pages.map(p=>{
       const info=p.imageinfo?.[0]||{};
-      const item={pageid:p.pageid,title:p.title,url:info.thumburl||info.url,credit:info.extmetadata?.Artist?.value||info.extmetadata?.Credit?.value||"Wikimedia Commons",license:info.extmetadata?.LicenseShortName?.value||"See source license",source:info.descriptionurl||""};
+      const item={pageid:p.pageid,title:p.title,sha1:info.sha1||"",url:info.thumburl||info.url,credit:info.extmetadata?.Artist?.value||info.extmetadata?.Credit?.value||"Wikimedia Commons",license:info.extmetadata?.LicenseShortName?.value||"See source license",source:info.descriptionurl||""};
       item.identity=identityOf(item);
       return item;
      }).find(x=>x.url&&x.identity&&!usedFiles.has(x.identity)&&!usedUrls.has(x.url));
