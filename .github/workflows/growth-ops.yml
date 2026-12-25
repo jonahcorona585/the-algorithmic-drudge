@@ -1,0 +1,39 @@
+name: Audience growth and ad sales agents
+on:
+  schedule:
+    - cron: "17 12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/growth_agent.py"
+      - "scripts/sales_agent.py"
+      - "scripts/pricing_agent.py"
+      - "data/advertiser_prospects.json"
+      - "data/audience_metrics.json"
+permissions:
+  contents: write
+concurrency:
+  group: growth-ops
+  cancel-in-progress: false
+jobs:
+  agents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run growth, sales, and pricing agents
+        run: |
+          python scripts/growth_agent.py
+          python scripts/sales_agent.py
+          python scripts/pricing_agent.py
+      - name: Save agent reports
+        run: |
+          git config user.name "algorithmic-drudge-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add marketing/
+          git diff --cached --quiet || git commit -m "Daily growth and advertiser intelligence reports"
+          git push
