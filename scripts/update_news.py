@@ -24,11 +24,11 @@ def text_of(node,names):
         found=node.find(name)
         if found is not None and found.text: return found.text.strip()
     return ""
-def fetch_feed(url,category):
+def fetch_feed(url,category,limit=18):
     req=urllib.request.Request(url,headers={"User-Agent":UA})
     with urllib.request.urlopen(req,timeout=8) as response: raw=response.read()
     root=ET.fromstring(raw); items=root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry"); out=[]
-    for item in items[:18]:
+    for item in items[:limit]:
         title=text_of(item,["title","{http://www.w3.org/2005/Atom}title"]); link=text_of(item,["link"])
         if not link:
             node=item.find("{http://www.w3.org/2005/Atom}link")
@@ -50,42 +50,23 @@ def extract_themes(stories, category):
             if word not in STOPWORDS and not word.isdigit():
                 counts[word]=counts.get(word,0)+1
     return [w for w,n in sorted(counts.items(),key=lambda x:(-x[1],x[0])) if n>=1][:5]
-GDELT_QUERIES = {
- "Politics": "(\"election\" OR \"Congress\" OR \"White House\" OR \"public policy\" OR \"Supreme Court\")",
- "World": "(\"international relations\" OR \"diplomacy\" OR \"conflict\" OR \"trade agreement\" OR \"United Nations\")",
- "Business": "(\"corporate earnings\" OR \"consumer spending\" OR \"inflation\" OR \"jobs report\" OR \"business investment\")",
- "Technology": "(\"artificial intelligence\" OR \"cybersecurity\" OR \"semiconductor\" OR \"technology regulation\" OR \"software\")",
- "Crime": "(\"criminal investigation\" OR \"public safety\" OR \"court ruling\" OR \"law enforcement\" OR \"crime prevention\")",
- "Entertainment": "(\"film industry\" OR \"television\" OR \"music industry\" OR \"streaming\" OR \"celebrity\")",
- "Science": "(\"scientific research\" OR \"climate science\" OR \"space exploration\" OR \"medical research\" OR \"discovery\")",
- "Sports": "(\"professional sports\" OR \"college sports\" OR \"team performance\" OR \"player injury\" OR \"league\")",
+ARCHIVE_QUERIES = {
+ "Politics": '"politics" OR "election" OR "Congress" OR "White House" OR "Supreme Court"',
+ "World": '"world affairs" OR "diplomacy" OR "international relations" OR "global conflict"',
+ "Business": '"business" OR "corporate earnings" OR "inflation" OR "jobs report" OR "economy"',
+ "Technology": '"technology" OR "artificial intelligence" OR "cybersecurity" OR "semiconductors"',
+ "Crime": '"crime" OR "criminal investigation" OR "public safety" OR "court ruling"',
+ "Entertainment": '"entertainment" OR "film" OR "television" OR "music" OR "streaming"',
+ "Science": '"science" OR "scientific research" OR "climate science" OR "space exploration"',
+ "Sports": '"sports" OR "professional sports" OR "college sports" OR "team performance"',
  "New York": '"New York" AND (government OR transit OR housing OR education OR economy OR infrastructure)',
- "Rochester NY": '"Rochester New York" AND (city OR county OR schools OR business OR public safety OR development)'
+ "Rochester NY": '"Rochester NY" AND (city OR county OR schools OR business OR public safety OR development)'
 }
-def fetch_gdelt(category):
-    """Retrieve a rolling 90-day sample of past reporting for category-level pattern research."""
-    query=GDELT_QUERIES[category]
-    params={"query":query,"mode":"ArtList","format":"json","maxrecords":"250","timespan":"3m","sort":"datedesc"}
-    # GDELT asks clients to leave at least five seconds between requests.
-    time.sleep(8.5)
-    url="https://api.gdeltproject.org/api/v2/doc/doc?"+urllib.parse.urlencode(params)
-    req=urllib.request.Request(url,headers={"User-Agent":UA})
-    with urllib.request.urlopen(req,timeout=25) as response:
-        raw=response.read().decode("utf-8","replace")
-    try: data=json.loads(raw)
-    except json.JSONDecodeError:
-        raise RuntimeError("GDELT returned a non-JSON response: "+raw[:220])
-    out=[]
-    for item in data.get("articles",[]):
-        title=(item.get("title") or "").strip()
-        link=(item.get("url") or "").strip()
-        if not title or not link.startswith("http"): continue
-        seen=item.get("seendate") or ""
-        try:
-            published=datetime.strptime(seen,"%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc).isoformat()
-        except Exception: published=now().isoformat()
-        out.append({"title":title[:300],"url":link,"summary":"","source":item.get("domain",""),"published_at":published,"category":category,"research_window":"90 days","research_provider":"GDELT"})
-    return out
+def fetch_archive_rss(category):
+    """Search three months of category-specific past reporting through free Google News RSS."""
+    query=ARCHIVE_QUERIES[category] + " when:3m"
+    url="https://news.google.com/rss/search?q="+urllib.parse.quote_plus(query)+"&hl=en-US&gl=US&ceid=US:en"
+    return fetch_feed(url,category,limit=100)
 
 STOPWORDS=set("""about after again against all also among another any are around back been before being between both business could during each few from further have having here into just more most much must near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might could would likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue says told says including amid via first second third fourth fifth sixth seventh eighth ninth tenth """.split())
 def clean_theme(title,category):
@@ -269,13 +250,13 @@ def main():
     archive_counts={}; archive_errors={}
     for category in FEEDS:
         try:
-            archive=fetch_gdelt(category)
+            archive=fetch_archive_rss(category)
             research.extend(archive)
             archive_counts[category]=len(archive)
         except Exception as e:
             archive_counts[category]=0
             archive_errors[category]=str(e)[:240]
-            failures.append("GDELT "+category+" — "+str(e)[:240])
+            failures.append("Archive RSS "+category+" — "+str(e)[:240])
     unique={s["url"]:s for s in research}; research=sorted(unique.values(),key=lambda x:x["published_at"],reverse=True)
     engine_state="local_pattern_engine"
     if not research:
