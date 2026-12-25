@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Research public reporting privately and publish original AI forecast articles only."""
-import os, json, re, base64, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import os, json, re, base64, csv, math, statistics, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 FEEDS = {
@@ -75,6 +75,61 @@ def generate_article_image(forecast):
     with open(path,"wb") as image_file: image_file.write(base64.b64decode(image_data))
     return path
 
+STOCK_UNIVERSE = {
+ "AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMZN": "Amazon",
+ "GOOGL": "Alphabet", "META": "Meta Platforms", "TSLA": "Tesla",
+ "JPM": "JPMorgan Chase", "XOM": "Exxon Mobil", "SPY": "SPDR S&P 500 ETF",
+ "QQQ": "Invesco QQQ Trust"
+}
+def fetch_stock_projections():
+    """Build transparent, volatility-banded estimates from Stooq daily closes."""
+    forecasts=[]; failures=[]; latest_date=""
+    for symbol,name in STOCK_UNIVERSE.items():
+        try:
+            stooq_symbol=symbol.lower()+".us"
+            url="https://stooq.com/q/d/l/?"+urllib.parse.urlencode({"s":stooq_symbol,"i":"d"})
+            req=urllib.request.Request(url,headers={"User-Agent":UA})
+            with urllib.request.urlopen(req,timeout=14) as response:
+                rows=list(csv.DictReader(response.read().decode("utf-8","replace").splitlines()))
+            prices=[]
+            for row in rows:
+                try:
+                    close=float(row.get("Close",""))
+                    date=row.get("Date","")
+                    if close>0 and date: prices.append((date,close))
+                except (TypeError,ValueError): continue
+            prices=sorted(prices,key=lambda x:x[0])[-126:]
+            if len(prices)<61:
+                raise ValueError("insufficient daily history")
+            closes=[p[1] for p in prices]
+            returns=[math.log(closes[i]/closes[i-1]) for i in range(1,len(closes))]
+            r20=statistics.mean(returns[-20:])
+            r60=statistics.mean(returns[-60:])
+            r120=statistics.mean(returns[-120:]) if len(returns)>=120 else r60
+            # Blend several horizons, then dampen and cap the drift to avoid extrapolating spikes.
+            drift=max(-0.012,min(0.012,(0.50*r20+0.30*r60+0.20*r120)*0.45))
+            volatility=max(0.002,statistics.stdev(returns[-20:]))
+            latest=closes[-1]; price_date=prices[-1][0]
+            horizons=[("1d",1),("1w",5),("1m",21)]
+            item={"symbol":symbol,"name":name,"latest_close":round(latest,2),"price_date":price_date}
+            for label,sessions in horizons:
+                projected=latest*math.exp(drift*sessions)
+                spread=volatility*math.sqrt(sessions)
+                item["projected_"+label]=round(projected,2)
+                item["change_"+label+"_pct"]=round((projected/latest-1)*100,2)
+                item["low_"+label]=round(projected*math.exp(-spread),2)
+                item["high_"+label]=round(projected*math.exp(spread),2)
+            signs=[1 if x>0 else -1 if x<0 else 0 for x in (r20,r60,r120)]
+            if all(x>0 for x in signs) or all(x<0 for x in signs): trend="ALIGNED"
+            elif signs[0]==signs[1] or signs[1]==signs[2]: trend="MIXED"
+            else: trend="CONFLICTING"
+            item["trend_signal"]=trend
+            forecasts.append(item)
+            latest_date=max(latest_date,price_date)
+        except Exception as e:
+            failures.append(symbol+": "+str(e)[:120])
+    return forecasts,latest_date,failures
+
 def main():
     research=[]; failures=[]
     for category,urls in FEEDS.items():
@@ -97,7 +152,9 @@ def main():
         for forecast in forecasts:
             try: forecast["image"]=generate_article_image(forecast)
             except Exception as e: print("Article image generation skipped:",str(e)[:180])
-    payload={"generated_at":now().isoformat(),"forecast_window":"NEXT 60 MINUTES","signal":signal,"forecasts":forecasts,"forecast_engine":engine_state}
+    stock_forecasts,stock_data_as_of,stock_failures=fetch_stock_projections()
+    print("Stock projections:",len(stock_forecasts),"; market-data errors:",len(stock_failures))
+    payload={"generated_at":now().isoformat(),"forecast_window":"NEXT 60 MINUTES","signal":signal,"forecasts":forecasts,"forecast_engine":engine_state,"stock_forecasts":stock_forecasts,"stock_data_as_of":stock_data_as_of,"stock_model":"Blended 20/60/120-session log-return drift with volatility-adjusted illustrative ranges; not investment advice."}
     os.makedirs("data",exist_ok=True)
     with open("data/latest.json","w",encoding="utf-8") as f: json.dump(payload,f,ensure_ascii=False,indent=2)
     print("Research inputs:",len(research),"; original forecast articles:",len(forecasts),"; feed errors:",len(failures))
