@@ -12,6 +12,7 @@
     <a class="brand" href="./">THE ALGORITHMIC <span>DRUDGE</span></a>
     <div class="tagline">YESTERDAY'S NEWS. ONE HOUR EARLY.</div>
     <div class="ticker"><b>THE SIGNAL:</b> <span id="ticker">Scanning the headlines for what happens next.</span></div>
+    <div id="ad-top" class="ad-slot ad-leaderboard" aria-label="Advertisement"></div>
   </header>
   <nav class="nav" aria-label="News categories">
     <button class="active" data-category="All">ALL</button><button data-category="Politics">POLITICS</button><button data-category="World">WORLD</button><button data-category="Business">BUSINESS</button><button data-category="Technology">TECH</button><button data-category="Crime">CRIME</button><button data-category="Entertainment">ENTERTAINMENT</button><button data-category="Science">SCIENCE</button><button data-category="Sports">SPORTS</button><button data-category="New York">NEW YORK</button>
@@ -22,14 +23,18 @@
       <div class="forecast-clock"><span class="pulse"></span><span id="forecast-status">FORECAST DESK</span><small id="forecast-window">NEXT 60 MINUTES</small></div>
     </section>
     <section id="forecasts" class="forecast-grid"><div class="loading">Gathering signals and evaluating the next hour…</div></section>
+    <div id="ad-mid" class="ad-slot ad-mid" aria-label="Advertisement"></div>
     <div class="section-bar"><h2>THE NEWS RIGHT NOW</h2><span>VERIFIED REPORTING · SOURCE LINKS INCLUDED</span></div>
     <section id="news" class="news-grid"><div class="loading">Loading current reporting…</div></section>
+    <div id="ad-bottom" class="ad-slot ad-bottom" aria-label="Advertisement"></div>
     <section class="method">
       <h2>HOW THE FORECAST DESK WORKS</h2>
       <p>We compare developing reports across sources, look for corroborating evidence and ask an AI model to estimate what may happen next. Forecast confidence is an estimate, not a guarantee. We publish the evidence and later score each forecast against what actually happened.</p>
       <p class="disclaimer">Independent publication. Not affiliated with, endorsed by, or associated with Drudge Report. Headlines marked FORECAST are AI-generated projections, not claims that an event has occurred.</p>
     </section>
   </main>
-  <footer><strong>THE ALGORITHMIC DRUDGE</strong><span>INDEPENDENT BY DESIGN. SKEPTICAL BY DEFAULT.</span></footer>
+  <footer><strong>THE ALGORITHMIC DRUDGE</strong><span><a href="advertise.html">ADVERTISE</a> · INDEPENDENT BY DESIGN. SKEPTICAL BY DEFAULT.</span></footer>
+  <script src="ads-config.js"></script>
+  <script src="ads.js"></script>
   <script src="app.js"></script>
 </body></html>
