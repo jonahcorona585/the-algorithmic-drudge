@@ -145,7 +145,13 @@ def main():
         try: forecasts,signal=call_ai(research)
         except Exception as e:
             forecasts=[]; signal="AI forecast generation failed; no articles were published."
-            engine_state="error"; failures.append("AI forecast: "+str(e)[:300])
+            engine_state="error"
+            detail=f"{type(e).__name__}: {str(e)[:900]}"
+            print("AI FORECAST ERROR:", detail)
+            if hasattr(e, "read"):
+                try: print("AI ERROR RESPONSE:", e.read().decode("utf-8", "replace")[:1800])
+                except Exception: pass
+            failures.append("AI forecast: "+detail)
     if engine_state=="awaiting_api_key":
         signal="Research feeds checked; AI forecast publication is not configured."
     if forecasts and os.getenv("ENABLE_AI_IMAGES","").lower()=="true":
