@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Research public reporting privately and publish original AI forecast articles only."""
-import os, json, re, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import os, json, re, base64, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 FEEDS = {
@@ -43,18 +43,38 @@ def call_ai(stories):
     key=os.getenv("OPENAI_API_KEY")
     if not key: return [],"Forecast desk awaiting AI key. Research feeds are private inputs; no source articles are published."
     system="""You are the editorial intelligence desk of THE GRUDGE REPORT, an original predictive-news publication. Supplied reporting is PRIVATE RESEARCH INPUT ONLY. Use it to study historical patterns, prior developments, timelines, and current signals. Never reproduce or paraphrase any source headline, article, or reporting as a published item. The public site must contain only forward-looking AI predictions. Do not include source names, links, citations, or URLs in the article text or output.
-Analyze combined signals and identify up to 6 specific, falsifiable developments plausibly likely in the NEXT 60 MINUTES. Give Rochester NY local reporting its own distinct forecast when Rochester-specific inputs support one. Label its category exactly "Rochester NY". Prefer events with concrete causal evidence and a credible near-term trigger. Do not manufacture breaking events, quotes, named sources, statistics, official decisions, or details absent from input. If evidence is weak, return fewer articles or none.
-For each forecast, write an original newsroom-style forecast article of 180-300 words. It must be explicitly forward-looking and conditional, not falsely report the predicted event has happened. Distinguish observed facts from inference. Explain what may happen, why now, what signals support it, what could prevent it, and what readers should watch next. No quotes. Do not simply rephrase a source headline. Include an original future-facing prediction headline, one-sentence dek, article body, category, and confidence 1-99. Headlines must describe a possible future development, never restate an actual event or existing news headline. Do not output sources, source titles, citations, or URLs. Confidence is an editorial estimate, not a statistically validated probability.
-Output valid JSON only: {"forecasts":[{"headline":"...","dek":"...","article":"...","category":"...","confidence":50}],"signal":"one sentence"}."""
+Analyze combined signals and identify up to 10 specific, falsifiable developments plausibly likely in the NEXT 60 MINUTES. Aim for one distinct forecast in EACH supported section: Politics, World, Business, Technology, Crime, Entertainment, Science, Sports, New York, and Rochester NY. Only write a section forecast when evidence is strong enough; never pad weak sections. Give Rochester NY local reporting its own distinct forecast when Rochester-specific inputs support one. Label its category exactly "Rochester NY". Prefer events with concrete causal evidence and a credible near-term trigger. Do not manufacture breaking events, quotes, named sources, statistics, official decisions, or details absent from input. If evidence is weak, return fewer articles or none.
+For each forecast, write an original newsroom-style forecast article of 180-300 words. Also provide an image_prompt for a bespoke editorial illustration representing the forecast, with no text, logos, watermarks, or depiction of a real person. It must be explicitly forward-looking and conditional, not falsely report the predicted event has happened. Distinguish observed facts from inference. Explain what may happen, why now, what signals support it, what could prevent it, and what readers should watch next. No quotes. Do not simply rephrase a source headline. Include an original future-facing prediction headline, one-sentence dek, article body, category, and confidence 1-99. Headlines must describe a possible future development, never restate an actual event or existing news headline. Do not output sources, source titles, citations, or URLs. Confidence is an editorial estimate, not a statistically validated probability.
+Output valid JSON only: {"forecasts":[{"headline":"...","dek":"...","article":"...","category":"...","confidence":50,"image_prompt":"..."}],"signal":"one sentence"}."""
     payload={"model":os.getenv("OPENAI_MODEL","gpt-4o-mini"),"temperature":0.35,"response_format":{"type":"json_object"},"messages":[{"role":"system","content":system},{"role":"user","content":json.dumps(stories[:65],ensure_ascii=False)}]}
     req=urllib.request.Request("https://api.openai.com/v1/chat/completions",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json","User-Agent":UA})
     with urllib.request.urlopen(req,timeout=75) as response: result=json.loads(response.read())
     parsed=json.loads(result["choices"][0]["message"]["content"]); forecasts=[]
-    for f in parsed.get("forecasts",[])[:6]:
+    seen_categories=set()
+    for f in parsed.get("forecasts",[])[:10]:
         headline=str(f.get("headline","")).strip(); article=str(f.get("article","")).strip(); dek=str(f.get("dek","")).strip()
-        if not headline or len(article)<500: continue
-        forecasts.append({"headline":headline[:240],"dek":dek[:400],"article":article[:5000],"category":str(f.get("category","General"))[:40],"confidence":max(1,min(99,int(f.get("confidence",35)))),"target_time":(now()+timedelta(minutes=60)).isoformat(),"created_at":now().isoformat(),"label":"AI FORECAST — NOT CONFIRMED NEWS"})
+        category=str(f.get("category","General"))[:40]
+        if not headline or len(article)<500 or category in seen_categories: continue
+        seen_categories.add(category)
+        forecasts.append({"headline":headline[:240],"dek":dek[:400],"article":article[:5000],"category":category,"confidence":max(1,min(99,int(f.get("confidence",35)))),"target_time":(now()+timedelta(minutes=60)).isoformat(),"created_at":now().isoformat(),"label":"AI FORECAST — NOT CONFIRMED NEWS","image_prompt":str(f.get("image_prompt",""))[:900]})
     return forecasts,str(parsed.get("signal","Monitoring developing signals."))[:300]
+def generate_article_image(forecast):
+    """Generate one editorial image per article only after an explicit repository-variable opt-in."""
+    if os.getenv("ENABLE_AI_IMAGES","").lower() != "true" or not os.getenv("OPENAI_API_KEY"):
+        return ""
+    prompt=forecast.get("image_prompt","").strip()
+    if not prompt: return ""
+    slug=re.sub(r"[^a-z0-9]+","-",forecast.get("headline","forecast").lower()).strip("-")[:65] or "forecast"
+    os.makedirs("assets/generated",exist_ok=True)
+    path=f"assets/generated/{slug}.png"
+    payload={"model":"gpt-image-1","prompt":"Create a polished, original editorial illustration for a predictive-news article. Depict a plausible future scenario, not a claim that it has happened. "+prompt,"size":"1024x1024","quality":"low"}
+    req=urllib.request.Request("https://api.openai.com/v1/images/generations",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.getenv("OPENAI_API_KEY"),"Content-Type":"application/json","User-Agent":UA})
+    with urllib.request.urlopen(req,timeout=120) as response: result=json.loads(response.read())
+    image_data=result.get("data",[{}])[0].get("b64_json","")
+    if not image_data: return ""
+    with open(path,"wb") as image_file: image_file.write(base64.b64decode(image_data))
+    return path
+
 def main():
     research=[]; failures=[]
     for category,urls in FEEDS.items():
@@ -65,6 +85,10 @@ def main():
     try: forecasts,signal=call_ai(research)
     except Exception as e:
         forecasts=[]; signal="AI forecast generation failed; no articles were published."; failures.append("AI forecast: "+str(e)[:300])
+    if forecasts and os.getenv("ENABLE_AI_IMAGES","").lower()=="true":
+        for forecast in forecasts:
+            try: forecast["image"]=generate_article_image(forecast)
+            except Exception as e: print("Article image generation skipped:",str(e)[:180])
     payload={"generated_at":now().isoformat(),"forecast_window":"NEXT 60 MINUTES","signal":"Private research analyzed; original AI predictions only.","forecasts":forecasts,"forecast_engine":"enabled" if os.getenv("OPENAI_API_KEY") else "awaiting_api_key"}
     os.makedirs("data",exist_ok=True)
     with open("data/latest.json","w",encoding="utf-8") as f: json.dump(payload,f,ensure_ascii=False,indent=2)
