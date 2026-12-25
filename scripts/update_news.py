@@ -395,16 +395,16 @@ def fetch_commons_images(forecasts):
     images={}
     allowed=("cc0","public domain","cc by","cc-by","cc by-sa","cc-by-sa","cc by 4.0","cc by-sa 4.0")
     search_queries={
-      "Politics":"United States Capitol OR parliament OR Congress",
-      "World":"world map OR United Nations OR international city",
-      "Business":"Wall Street OR stock market OR business district",
-      "Technology":"computer OR laptop OR data center",
-      "Crime":"police car OR police officer OR courthouse",
-      "Entertainment":"movie theater OR film camera OR concert",
-      "Science":"laboratory OR telescope OR scientific research",
-      "Sports":"sports stadium OR football field OR basketball court",
-      "New York":"New York City skyline OR Manhattan OR Empire State Building",
-      "Rochester NY":"Rochester New York OR Genesee River OR Rochester skyline"
+      "Politics":"United States Capitol",
+      "World":"world map",
+      "Business":"stock market",
+      "Technology":"computer",
+      "Crime":"police car",
+      "Entertainment":"movie theater",
+      "Science":"laboratory",
+      "Sports":"sports stadium",
+      "New York":"New York City skyline",
+      "Rochester NY":"Rochester New York"
     }
     relevant_terms={
       "Politics":("capitol","congress","white house","parliament","government","president","senate","politic"),
