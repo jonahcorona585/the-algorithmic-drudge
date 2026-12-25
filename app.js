@@ -27,7 +27,7 @@ async function resolveUniqueArticleImages(){
   let chosen=articleImageCache.get(key)||null;
   if(chosen&&used.has(chosen.url))chosen=null;
   if(!chosen){
-   const terms=String(f.headline||"").replace(/[^\\p{L}\\p{N} ]/gu," ").split(/\\s+/).filter(w=>w.length>3).slice(0,9).join(" ");
+   const terms=String(f.headline||"").replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(w=>w.length>3).slice(0,9).join(" ");
    try{
     const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch="+encodeURIComponent(terms+" filetype:bitmap")+"&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*";
     const response=await fetch(endpoint,{cache:"force-cache"});
