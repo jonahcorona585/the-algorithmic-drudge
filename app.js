@@ -19,8 +19,7 @@ function render(){
  if(!cached)return;
  const forecasts=(cached.forecasts||[]).filter(f=>activeCategory==="All"||f.category===activeCategory);
  document.querySelector("#updated").textContent="LAST RESEARCH RUN: "+dateLabel(cached.generated_at).toUpperCase();
- document.querySelector("#ticker").textContent=cached.signal||"Researching signals to forecast what happens next.";
- document.querySelector("#forecast-window").textContent=cached.forecast_window||"NEXT 60 MINUTES";
+
  const desk=document.querySelector("#forecasts");
  desk.innerHTML=forecasts.length?forecasts.map(f=>'<article class="forecast-card"><div class="meta">ORIGINAL AI FORECAST · '+esc(f.category||"GENERAL")+' · FUTURE PREDICTION</div>'+forecastImage(f)+'<h3>'+esc(f.headline)+'</h3>'+(f.dek?'<p class="forecast-dek">'+esc(f.dek)+'</p>':"")+'<div class="forecast-body">'+esc(f.article||"")+'</div><div class="confidence"><span>'+Math.round(Number(f.confidence||0))+'% EDITORIAL CONFIDENCE</span>Expected window: '+esc(dateLabel(f.target_time))+'</div></article>').join(""):emptyState(cached.forecast_engine);
  renderRochester();
