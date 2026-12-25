@@ -1,6 +1,6 @@
 # Advertiser prospect desk
 
-Generated: 2026-12-25T13:38:06.686715+00:00
+Generated: 2026-12-25T13:40:28.485966+00:00
 
 Initial research list only. No business has been contacted and no audience/reach claim is implied.
 

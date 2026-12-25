@@ -1,6 +1,6 @@
 # Advertising rate review
 
-Generated: 2026-12-25T13:38:06.703070+00:00
+Generated: 2026-12-25T13:40:28.508937+00:00
 
 No verified audience count supplied; keep the launch rate at $5/hour.
 
