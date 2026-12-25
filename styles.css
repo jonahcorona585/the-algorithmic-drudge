@@ -109,3 +109,28 @@ body.holiday-theme:not(.holiday-christmas) .masthead{border-bottom:3px solid col
 .forecast-body{font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.55;color:#222;white-space:pre-wrap;margin:9px 0 12px}
 .forecast-card .meta{line-height:1.4}
 @media(max-width:700px){.forecast-grid{grid-template-columns:1fr}}
+
+.feature-nav{max-width:1120px;margin:0 auto;padding:7px 14px;display:flex;gap:5px;overflow-x:auto;border-bottom:1px solid #aaa}
+.feature-nav button{background:#111;color:#fff;border:0;padding:9px 12px;font-size:10px;font-weight:900;white-space:nowrap;cursor:pointer}
+.feature-nav button.active,.feature-nav button:hover{background:var(--red)}
+.page-panel{display:none}.page-panel.active{display:block}
+.feature-heading{padding:19px 0 12px;border-bottom:3px double #111}
+.feature-heading h1{font:900 clamp(26px,5vw,42px) Georgia,serif;margin:4px 0}
+.feature-heading p{font-size:12px;color:#555;line-height:1.5;margin:5px 0}
+.feature-heading .disclaimer{background:#fff7e8;border-left:3px solid #b36b00;padding:8px 10px;color:#654600}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:15px 0}
+.feature-card{border:1px solid #bbb;padding:13px;min-width:0}
+.feature-card h2{font:700 20px Georgia,serif;margin:5px 0}
+.feature-card p{font-size:11px;color:#555}
+.feature-card>a,.official-link a{font-size:10px;color:var(--red);font-weight:bold}
+.number-picks{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+.number-picks span{width:31px;height:31px;border-radius:50%;background:#111;color:white;display:grid;place-items:center;font-weight:900;font-size:12px}
+.pick-extra{font-size:10px;margin:0 0 10px}.pick-extra b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#b00000;color:white;margin-left:6px}
+.official-link,.section-note{font-size:10px;color:#666;padding:10px 0;border-top:1px solid #ddd}
+.zodiac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:15px 0}
+.zodiac-card{display:flex;gap:12px;border:1px solid #ccc;padding:12px;min-width:0}
+.zodiac-symbol{font-size:28px;color:var(--red)}
+.zodiac-card h2{font:700 18px Georgia,serif;margin:0}.zodiac-card small{font-size:9px;color:#777}
+.zodiac-card p{font:13px/1.45 Georgia,serif;margin:7px 0 0}
+@media(max-width:700px){.feature-grid,.zodiac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:470px){.feature-grid,.zodiac-grid{grid-template-columns:1fr}.feature-card{padding:12px}}
