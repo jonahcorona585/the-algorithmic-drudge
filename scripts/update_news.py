@@ -395,16 +395,16 @@ def fetch_commons_images(forecasts):
     images={}
     allowed=("cc0","public domain","cc by","cc-by","cc by-sa","cc-by-sa","cc by 4.0","cc by-sa 4.0")
     search_queries={
-      "Politics":"United States Capitol",
-      "World":"United Nations",
-      "Business":"stock market",
-      "Technology":"computer",
-      "Crime":"police car",
-      "Entertainment":"movie theater",
-      "Science":"laboratory",
-      "Sports":"sports stadium",
-      "New York":"New York skyline",
-      "Rochester NY":"Rochester skyline"
+      "Politics":"United States Capitol OR parliament OR Congress",
+      "World":"world map OR United Nations OR international city",
+      "Business":"Wall Street OR stock market OR business district",
+      "Technology":"computer OR laptop OR data center",
+      "Crime":"police car OR police officer OR courthouse",
+      "Entertainment":"movie theater OR film camera OR concert",
+      "Science":"laboratory OR telescope OR scientific research",
+      "Sports":"sports stadium OR football field OR basketball court",
+      "New York":"New York City skyline OR Manhattan OR Empire State Building",
+      "Rochester NY":"Rochester New York OR Genesee River OR Rochester skyline"
     }
     relevant_terms={
       "Politics":("capitol","congress","white house","parliament","government","president","senate","politic"),
@@ -421,7 +421,7 @@ def fetch_commons_images(forecasts):
     for category in categories:
         try:
             query=search_queries.get(category,category+" photography")
-            params={"action":"query","format":"json","generator":"search","gsrnamespace":6,"gsrsearch":"filetype:bitmap "+query,"gsrlimit":30,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200}
+            params={"action":"query","format":"json","generator":"search","gsrnamespace":6,"gsrsearch":"filetype:bitmap "+query,"gsrlimit":50,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200}
             url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
             data=fetch_json_url(url,timeout=12)
             pages=(data.get("query",{}).get("pages",{}) or {}).values()
