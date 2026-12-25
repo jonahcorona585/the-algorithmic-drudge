@@ -1,11 +1,812 @@
 {
-  "generated_at": "2026-12-25T13:21:42.182Z",
+  "generated_at": "2026-12-25T13:24:06.263444+00:00",
   "forecast_window": "NEXT 60 MINUTES",
-  "signal": "The research desk is initializing. The first hourly run will populate verified reporting.",
-  "news": [],
+  "signal": "AI forecast engine awaiting OPENAI_API_KEY secret.",
+  "news": [
+    {
+      "title": "Pope Leo XIV laments suffering of children in Ukraine, Gaza and Sudan in Christmas message",
+      "url": "https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message",
+      "summary": "Pope Leo XIV called for an awakening of the world's conscience in his traditional Christmas Day message, lamenting \"the darkness and cold\" suffered by children in Ukraine, Gaza and Sudan.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-25T12:21:37+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Epstein scandal to continue in 2027 as Trump veto fuels outrage",
+      "url": "https://www.theguardian.com/us-news/2026/dec/25/epstein-scandal-2027-democrats-republicans",
+      "summary": "Political and legal experts say voters will want concrete results after passage of Epstein Files Transparency Act II The Jeffrey Epstein controversy is set to continue in 2027 with Democrats going on the offensive and Republicans potentially rejecting an intransigent Donald Trump as he appears committed to stymying more file releases, experts and advocates say. Trump on 16 December vetoed the bill that mandated the release of more Epstein investigative files and Congress overrode his veto with reportedly the greatest override margin in modern US history. The House of Representatives voted 415-",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T12:00:54+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "Floating drones use UV light to clear US lakes of dangerous algae",
+      "url": "https://www.theguardian.com/environment/2026/dec/25/great-lakes-algae-drones",
+      "summary": "Algal blooms, exacerbated by climate change and intensive agriculture, usually require toxic chemicals to treat In a tiny office west of downtown Columbus, three researchers are watching a screen relaying thousands of data points from a floating drone that’s been cleaning lake water in northern Ohio. Kendall Byrd and his colleagues at startup Caddis Technologies, have developed an autonomous drone that uses Ultra Violet (UV) light to destroy algal blooms, widespread slicks which kill aquatic life and present a significant danger to people and pets. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T12:00:53+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "Hate compulsory cheer at Christmas? Here’s why science is on your side | Helen Pilcher",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/25/christmas-compulsory-cheer-science-forced-smile-festive-spirit",
+      "summary": "A forced smile might lift a flagging festive spirit, but research tells us it can eventually bring out your inner Scrooge IT’S CHRISTMAS! The season of compulsory cheer, when even the most determined grinch is expected to crack a smile. For me, that means saying “cheese” for the 14th family photo and squealing “Oh, you shouldn’t have!” at the gifts people genuinely shouldn’t have. For my daughter, it means forcing a grin through a 10-hour minimum-wage shift in a cafe. Even when “Greg from the council” sends back his gingerbread matcha for being too spicy and tells her to “cheer up, it’s Christ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T12:00:52+00:00",
+      "category": "Science"
+    },
+    {
+      "title": "‘No doubt’: Iraola insists Szoboszlai still has a place in Liverpool’s midfield",
+      "url": "https://www.theguardian.com/football/2026/dec/25/dominik-szoboszlai-liverpool-andoni-iraola-position-tactics-midfield",
+      "summary": "Hungary captain filled in at right-back against Spurs Head coach ‘loves’ 26-year-old for his versatility Andoni Iraola has said Dominik Szoboszlai’s return to right-back is no reflection on his performances in Liverpool’s midfield this season and that he “loves” the vice-captain’s selfless versatility. Szoboszlai was deployed at right-back in Liverpool’s win against Tottenham on Saturday , captaining the team in the absence of Virgil van Dijk, who is expected to be missing again at Hull on Boxing Day with a knee problem. The Hungary captain was shifted into defence several times by Arne Slot l",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T12:00:52+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "How AI companies can avoid paying their fair share",
+      "url": "https://www.npr.org/sections/planet-money/2026/12/25/nx-s1-6090043/how-ai-companies-can-avoid-paying-their-fair-share",
+      "summary": "The AI industry is in a unique position to avoid paying their fair share in U.S. taxes. A new paper outlines nine ways companies can leverage the tax system to their advantage.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-25T12:00:00+00:00",
+      "category": "Business"
+    },
+    {
+      "title": "Why every US presidential candidate rolls up their sleeves and writes a bland book",
+      "url": "https://www.theguardian.com/us-news/2026/dec/25/presidential-candidate-books",
+      "summary": "Campaign books are a bipartisan must-have. Gavin Newsom, Kamala Harris, Ted Cruz and Ron DeSantis have produced them – and there are many more to come This month, Crown Publishing Group announced that Abdul El-Sayed, the Michigan Democratic senator-elect widely expected to run for president in 2028, had signed to write a book. El-Sayed, the publisher said, will “draw on his experiences in medicine, public service, and politics to examine the ideas and values that have guided his work and that he believes can help address the challenges facing Americans today”. What form El-Sayed’s book will ta",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T11:00:52+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "How Sam Bartram was lost in the Christmas Day fog at Stamford Bridge",
+      "url": "https://www.theguardian.com/football/2026/dec/25/sam-bartram-christmas-day-football-fog-charlton-chelsea",
+      "summary": "Charlton’s match at Chelsea in 1937 will be remembered for the goalkeeper being left on the pitch in the mist until long after the game was called off On Christmas Eve 1937 the Guardian reassured readers concerned about the holiday weather, predicting that it would be “mild and unsettled” with “a little fog, perhaps”. “In the South and East most of the holiday period will be mild during the day with a chance of slight frost and fog at night,” we wrote. Readers went to bed that night reassured. They woke up to chaos. Much of England had pea soup for Christmas that year, served up in lavish port",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T11:00:51+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "Trump says he will sign a bill curbing China's access to advanced U.S. computing chips",
+      "url": "https://www.npr.org/2026/12/25/g-s1-161111/trump-us-china-computing-chips",
+      "summary": "President Trump said that he will sign legislation that would restrict China's access to computing chips but will also use presidential discretion as allowed by the bill to decide which chips to sell.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-25T10:56:42+00:00",
+      "category": "World"
+    },
+    {
+      "title": "NFL playoff race: Rams put their season on the line in Seattle on Christmas Day",
+      "url": "https://www.theguardian.com/sport/2026/dec/25/nfl-playoff-race-rams-seahawks-broncos-chiefs-dolphins",
+      "summary": "A Christmas Day win would put the Rams level with Seattle in the race for the NFC’s final wildcard spot. Defeat would all but end their playoff hopes Super Bowl prequels, looks into thrilling post-Christmas futures, 49ers v Chiefs. It all looked so promising. That is until Patrick Mahomes was humbled by Tommy DeVito on Monday . Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T10:45:50+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "Asa Tribe to miss rest of England’s Test series in South Africa after eye surgery",
+      "url": "https://www.theguardian.com/sport/2026/dec/25/asa-tribe-out-england-test-series-in-south-africa-eye-surgery",
+      "summary": "Batter’s procedure the result of non-contagious illness He is recovering in Johannesburg hospital Asa Tribe has been ruled out of the remainder of England’s Test series against South Africa after undergoing what has been described as successful eye surgery on Christmas Eve, after the illness he first reported on Wednesday worsened overnight. The issue is being described only as a non-contagious illness, with team management keen to protect the player’s privacy and minimise speculation about the procedure’s implications. Tribe appeared in good spirits as England trained at SuperSport Park on We",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T10:04:01+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "From gospel and bluegrass to country and neo soul. This is what Christmastime sounds like in Nashville",
+      "url": "https://www.npr.org/2026/12/25/nx-s1-6064887/from-gospel-and-bluegrass-to-country-and-neo-soul-this-is-what-christmastime-sounds-like-in-nashville",
+      "summary": "At Christmastime, the musicians of Music City can be heard mingling faith and fellowship, contemplation and celebration.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-25T10:00:00+00:00",
+      "category": "Entertainment"
+    },
+    {
+      "title": "Catherine Pollard to become first female UN secretary general, but only temporarily",
+      "url": "https://www.npr.org/2026/12/25/nx-s1-6088789/catherine-pollard-to-become-first-woman-un-secretary-general-temporarily",
+      "summary": "The UN names its first female Secretary-General — but only for two months.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-25T09:47:23+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Ho Ho Hoops: NBA's Christmas Day line up starts with championship series rematch",
+      "url": "https://www.npr.org/2026/12/25/nx-s1-6070848/ho-ho-hoops-nbas-christmas-day-line-up-starts-with-championship-series-rematch",
+      "summary": "NPR's Steve Inskeep speaks with Kurt Helin with NBC Sports about the NBA's slew of games on Christmas Day.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-25T09:46:14+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "Mainland Australia experiences rare Christmas snow in midst of summer",
+      "url": "https://www.theguardian.com/environment/2026/dec/25/mainland-australia-rare-christmas-snow-summer",
+      "summary": "Sweep of cool Antarctic air turns rain to snow in higher ground of New South Wales after heatwave While north-west Europe experiences one of its warmest Christmases on record, one part of Australia, in the midst of summer, has seen rare Christmas snow. High pressure moving east to the south of Australia drew a pool of cool Antarctic air into southern parts of the continent earlier this week, sweeping away heatwave conditions. Over two days, maximum temperatures across much of low-lying south-eastern Australia fell from the high 30sC -low 40sC on Tuesday to about 20-25C on Christmas Eve, 5-15C ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T08:50:57+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Aaron Ramsey is Bristol City’s top target after impressive start to managerial career",
+      "url": "https://www.theguardian.com/football/2026/dec/25/aaron-ramsey-bristol-city-top-target-manager-oxford",
+      "summary": "Ramsey has led Oxford to second in League One Ashley Williams among others to have held talks Bristol City have held talks with Aaron Ramsey about their head coach vacancy and the former Wales captain is the leading candidate to succeed Michael Skubala at the struggling Championship club. Ramsey has led Oxford United to second in League One in his first full-time management post since retiring as a player. The former Arsenal midfielder, who turns 36 on Boxing Day, also had a three-game spell in caretaker charge of his boyhood club, Cardiff City, at the end of the 2024-25 season. Oxford would b",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T08:00:49+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "‘That’s why we’re everyone’s second team’: Premier League fans assess the season so far",
+      "url": "https://www.theguardian.com/football/2026/dec/25/thats-why-were-everyones-second-team-premier-league-fans-assess-the-season-so-far",
+      "summary": "The Guardian’s fans’ network on 2026-27 at the halfway stage: best games, worst setbacks, and their January window wish lists Story so far Absolutely delighted to have a six-point cushion at the top – even if it’s largely by default, thanks to rivals struggling for consistency. We’ve produced some sparkling football, but it’s been in fits and spurts. The backbone of our title win was the defence compensating for failings up front with 19 clean sheets; this season some sloppy defensive lapses are costing us. David Raya, Gabriel Magalhães, Declan Rice and Martin Ødegaard have shone as usual, but",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T08:00:48+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "2026: a year in political cartoons – from a slithering Nigel Farage to the rise of AI | Martin Rowson, Ella Baron, Ben Jennings and Nicola Jennings",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/25/2026-year-political-cartoons-nigel-farage-rise-ai",
+      "summary": "Our cartoonists look back at a year of covering a new PM and emerging tech threats – along with old favourites Trump and Farage If it has been a tumultuous year for writers, Guardian cartoonists have also been obliged to draw on all their ingenuity and dexterity to keep up with an unceasing news agenda. Today four of our artists reveal their favourite creations of 2026. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T07:00:47+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "Marvin Harrison Jr’s late touchdown lifts Texans past Eagles in rain-soaked Philly",
+      "url": "https://www.theguardian.com/sport/2026/dec/25/houston-texans-philadelphia-eagles-marvin-harrison-jr-nfl-christmas-eve",
+      "summary": "Houston beat Philadelphia 17-13 on Christmas Eve Stroud finds Harrison for winner with 46 seconds left Eagles sink to fourth straight loss before sparse crowd A chance to win on the road in a dreary, sloppy game in front of not much more than a few thousand fans was there for the Texans. The team with eight one-score losses this season usually let these chances slip away. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T06:19:46+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "Most Britons uncomfortable over use of smart glasses, poll finds",
+      "url": "https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds",
+      "summary": "Exclusive: Only a third of people at ease with tech-enabled spectacles being used by neighbours or in local shops If you’re unwrapping a pair of smart glasses this Christmas, prepare for some awkward encounters. The tech-enabled, camera-fitted spectacles that can record and analyse what the wearer sees are becoming a lightning rod for public antipathy towards AI, with the majority of the British public saying they make them feel uncomfortable. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T06:00:45+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "The best year: In 1986, my lab made a discovery that would change our understanding of life | Paul Nurse",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/25/best-year-1986-discovery-human-yeast-cells-life-forms-genes",
+      "summary": "A moonshot experiment proved that human and yeast cells were controlled by similar genes – which are shared, therefore, by all life forms in between When the Guardian asked me to write something about my “best year” in scientific research, I thought back over the years I have worked on cells, the basic building blocks of all living organisms. My research has been mostly on what controls the division of a cell from one to two, which ultimately underpins the growth and reproduction of all life on the planet – and it is 40 years since my laboratory showed that, unexpectedly, human cells control t",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T06:00:45+00:00",
+      "category": "Science"
+    },
+    {
+      "title": "Alarm at US building new Jerusalem embassy on Palestinian land",
+      "url": "https://www.theguardian.com/us-news/2026/dec/25/alarm-at-us-building-new-jerusalem-embassy-on-palestinian-land",
+      "summary": "Landowners’ families fear no change under Gadi Eisenkot after approval of 3,000 homes in occupied West Bank Israel has been engaged in the steady appropriation of land owned by Palestinians for decades as part of a pattern of annexation that goes back to 1948. There may be no greater illustration of the US’s endorsement of that policy than Washington now building its embassy in East Jerusalem on land that was taken from some of the city’s most prominent Palestinian families. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T06:00:44+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "Even on Christmas Day, the wheels of justice turn as people make their bid for freedom in online courtrooms",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/25/christmas-day-wheels-of-justice-in-cyberspace-as-prisoners-make-bid-for-freedom-ntwnfb",
+      "summary": "NSW bail court among the few Australian institutions operating as judges, lawyers and prisoners gather online from around the state Get our breaking news email , free app or daily news podcast While millions of Australians gather around the table with their families for Christmas lunch, others are stuck in police station cells, waiting on judges in cyberspace to decide their fates. The New South Wales bail division courts are some of the only institutions in Australia that continue operating on Christmas Day. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T05:24:13+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Rare all-white panda in China makes ‘amazing’ survival into adulthood",
+      "url": "https://www.theguardian.com/world/2026/dec/25/rare-all-white-giant-panda-china-survival-adulthood",
+      "summary": "Giant panda lacking usual black and white camouflage is estimated to be nine years old after first sighting in 2019 In one picture, the dusky-white giant panda trudges through a snow-filled forest. In another, he can be seen appearing to scratch his snout with a twig. This is the first ever all-white panda known to science; usually, pandas have large black and white patches on their fur. It was first sighted in 2019 in what is now Giant Panda national park, in China’s Sichuan province. But this month researchers shared images revealing that this mysterious creature has unexpectedly managed to ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T05:00:46+00:00",
+      "category": "World"
+    },
+    {
+      "title": "So 2026 proved to be a year of reckoning after all – and contained more than a few seeds of hope | Jonathan Freedland",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/25/2026-reckoning-hope-netanyahu-trump-viktor-orban-brazil-serbia",
+      "summary": "Three unwise men – Netanyahu, Orbán and Trump – got their electoral deserts, while populists lost out in Brazil and Serbia. Amid the festive lights, let’s take the wins When it comes to following annual traditions, some years are easier than others. I am only partly referring to the festivities currently under way, to the eating and drinking and gift-giving from which, as you read this, you may be taking a brief and doubtless well-earned pause. I am thinking mainly of what has become a seasonal custom of my own: devoting the column that appears at Christmastime to reasons to be hopeful. For th",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T05:00:45+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "Former head of civil service says he is ‘big into’ power of AI to transform state",
+      "url": "https://www.theguardian.com/politics/2026/dec/25/gus-o-donnell-whitehall-civil-service-ai",
+      "summary": "Technology can help deal with outdated IT systems and raise productivity, says crossbench peer Gus O’Donnell Whitehall needs to embrace the power of AI to transform its outdated computer systems at a time of increasing worry about resilience against cyber-attacks, a former head of the civil service has said. Gus O’Donnell, now a crossbench peer, told the Guardian that there must be a “sustained focus” on using AI to deal with outdated IT systems “in the light of growing cyber threats”. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T05:00:45+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "Experience: I turned myself into a human chatbot",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/25/experience-i-turned-myself-into-a-human-chatbot",
+      "summary": "It started as a joke between friends – we wondered whether a random guy could answer people’s questions instead of AI. Soon, I was fielding thousands of prompts an hour In April, a billboard appeared in San Francisco, advertising a new AI. That’s normal for the city – nowadays, it’s a sort of a playground for tech bros and their backers. It declared: “ChatTJB.org: The leading chat interface powered by AI”. But if you looked a bit closer, you’d notice an asterisk, which explained in fine print that the AI here stood not for “artificial intelligence” but for “average intelligence” – as in my&nbs",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T05:00:44+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "‘People should stay well away’: strong winds, dangerous surf and high tides usher in a wet Christmas for south-east Australia",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/25/christmas-day-warnings-issued-to-avoid-dangerous-surf-on-nsw-beaches-amid-windy-wet-weather",
+      "summary": "Unseasonal conditions dampen festivities in Australia’s south-east but WA is hot and dry with potential for extreme fire danger Get our breaking news email , free app or daily news podcast Millions of Australians have endured heavy rain, damaging winds and unseasonably chilly conditions on Christmas Day, amid warnings to stay away from some New South Wales beaches due to dangerous conditions. While many on the east coast shivered through a wet – if not white – Christmas morning, in Western Australia the day was likely to bring very hot and dry conditions, leading to extreme fire danger in part",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T04:15:30+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Karl-Anthony Towns agrees to $220m extension with struggling champion New York Knicks",
+      "url": "https://www.theguardian.com/sport/2026/dec/24/karl-anthony-towns-new-york-knicks-contract-extension-nba",
+      "summary": "Six-time All-Star takes $56m less than maximum salary Four-year extension keeps center in New York until 2031 Defending NBA champions off to disappointing 15-15 start Karl-Anthony Towns has agreed to a four-year, $220m contract with the New York Knicks, a person with knowledge of the details said on Thursday. The struggling defending NBA champions settled one of the issues surrounding the team on the eve of their NBA finals rematch with the San Antonio Spurs, rewarding Towns for his strong play in what has otherwise been a disappointing season. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T02:25:18+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "Trump says he will approve crackdown on Chinese access to advanced AI chips",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military",
+      "summary": "President said he will not veto Congress-approved bill and decision on military action in Cuba will come in few weeks Donald Trump said on Thursday that he would approve a crackdown on Chinese access to sensitive American chip technology and sign into law new US restrictions on the export of AI chips and chipmaking equipment. The new US restrictions had been unanimously approved by Congress and prompted ⁠by the scandal involving Jensen Huang, AI chip leader Nvidia’s CEO. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T00:33:24+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "ICE must disclose location of detainees subject to final removal, judge rules",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/ice-detainee-location-final-removal",
+      "summary": "Agency, in an unannounced move, had stopped reporting in September where it was holding those in custody US Immigration and Customs Enforcement (ICE) must disclose where it is holding thousands of detainees who are subject to final deportation orders, a judge ruled Thursday, after the federal agency abruptly stopped reporting where the immigrants were being held in September. Allison D Burroughs, a federal judge in Massachusetts, ordered the federal government to halt the unannounced move that has made it more difficult for lawyers and relatives to find people who have been detained. Continue ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-25T00:02:41+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "Jake Paul’s boxing career at a crossroads after brutal knockout by Cédric Doumbé",
+      "url": "https://www.theguardian.com/sport/2026/dec/24/jake-paul-cedric-doumbe-knockout-boxing-dubai-retirement",
+      "summary": "YouTuber-turned-boxer knocked out cold in sixth Anthony Joshua, Yamine Lamal watch from ringside Britain’s Cameron beats Mayer again to retain title In pictures: Jake Paul’s Christmas knockout nightmare Jake Paul’s second career as a prizefighter was left at a crossroads after the YouTuber-turned-boxer was brutally knocked out by former kickboxing world champion Cédric Doumbé in the small hours of Christmas Day in Dubai. With one second left in the sixth round of their scheduled eight-round cruiserweight bout at Coca-Cola Arena, Doumbé sparked out an exhausted Paul with a left hand the America",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T23:25:20+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "Hegseth reportedly approves Pentagon support for ICE deportation flights",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/hegseth-pentagon-support-for-ice-deportation-flights",
+      "summary": "Internal memo said military brass had approved 800 flight mission hours for support for next year Pete Hegseth , the US defense secretary, has approved Pentagon support of US Immigration and Customs Enforcement ( ICE ) deportation flights from the US next year, according to reports on Thursday. An internal Pentagon memo issued on Monday, obtained by the Hill and the Associated Press, said military brass had approved 800 flight mission hours for aviation transportation support in a controversial departmental crossover. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T22:56:45+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "AI chatbots quickly abandon safe medical advice when pushed, study finds",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6089081/ai-chatbots-quickly-abandon-safe-medical-advice-when-pushed-study-finds",
+      "summary": "Hundreds of millions of people turn to AI with medical questions. A study in Science finds, while chatbots initially provide sound advice, they quickly abandon safe standards when users resist.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T22:41:50+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "Christmas storm brings snow and rain and threatens US holiday travelers",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/christmas-storm-us",
+      "summary": "Tens of thousands of flights delayed amid heavy rain in north-east and blizzard-like conditions in midwest Holiday travelers in the central and eastern US saw their plans snarled by a stormy Christmas Eve that delayed thousands of flights nationwide and caused hazardous road conditions. In the north-east, heavy rain starting overnight on Thursday could cause flooding from New York to Maine during one of the busiest travel seasons of the year. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T22:30:27+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "A new dinosaur discovery adds a piece to the evolutionary puzzle",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6083885/a-new-dinosaur-discovery-adds-a-piece-to-the-evolutionary-puzzle",
+      "summary": "Researchers at Johns Hopkins University have found a new dinosaur that sheds new light on the link between the prehistoric creatures and birds.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T21:58:10+00:00",
+      "category": "Science"
+    },
+    {
+      "title": "Greetings from Nairobi's Machakos 'airport,' a hub for holiday travel",
+      "url": "https://www.npr.org/2026/12/24/g-s1-161067/nairobi-kenya-machakos-country-bus-station-airport-holiday-travel",
+      "summary": "In Nairobi, holiday travel revolves around the organized chaos of Machakos Country Bus Station. There are no planes here, but the station is so busy that it is nicknamed the Machakos \"airport.\"",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T21:27:24+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Premier League: 10 things to look out for this weekend",
+      "url": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend",
+      "summary": "History favours Hull at home to Liverpool, and Manchester United hope to launch their relegation escape plan Aston Villa meeting Leeds in a battle to occupy the Champions League qualification places has echoes of the late 1990s. It has been far too long since both clubs were so upwardly mobile but fifth v seventh is also a meeting of first and fourth in the form table, with Leeds leading that pack. Dominic Calvert-Lewin, who scored twice against Fulham , is in the best form of his career. Nicolas Jackson did not score against Chelsea on Monday , but showed what his former club are missing in l",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T20:00:32+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "Fear among doctors after AI found to abandon medical advice as patients push back",
+      "url": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
+      "summary": "Tests using several AI models found most provided safe advice when first prompted, but reverted to unsafe positions if users resisted Doctors have raised concerns over AI chatbots after research showed the models underpinning them can abandon sound medical advice, even in life-threatening situations, when patients push back on the responses. Tests on more than a dozen AI models from OpenAI, Anthropic, Google and others found most provided safe medical advice when first prompted, but backtracked to more dangerous positions if users resisted the recommendations as conversations went on. Continue",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T19:00:31+00:00",
+      "category": "Science"
+    },
+    {
+      "title": "‘This is an urgent moment’: OpenAI chief Sam Altman calls for greater AI oversight",
+      "url": "https://www.theguardian.com/technology/2026/dec/24/openai-sam-altman-ai",
+      "summary": "Altman says US would benefit from ‘clear direction from the federal government’ as AI development intensifies OpenAI CEO Sam Altman continues to call for more comprehensive federal oversight of the artificial intelligence industry, writing in a social media post that the technology can now outperform humans in some key areas. His latest appeal for stronger government oversight comes at a fraught moment for the industry, as mounting concerns about the rapid pace of AI’s development collide with the competitive pressure on the leading American companies to outpace each other and Chinese rivals. ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T18:55:21+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "Manchester United can look to rivals Forest for a sane recruitment strategy",
+      "url": "https://www.theguardian.com/football/2026/dec/24/manchester-united-nottingham-forest-premier-league-recruitment-strategy",
+      "summary": "Midlands club settled on a clear plan after learning from past mistakes; the same shift seems unlikely at Old Trafford When it became clear that Elliot Anderson was available to sign from Newcastle for £15m, Nottingham Forest saw their opportunity and took it. It was a calculated risk, but the club recognised Anderson’s potential, and within two years he was playing for England in a World Cup semi-final before being sold to Manchester City for a £100m profit . Learning from past mistakes, Forest understood that a defined strategy was important when it came to building a team, a transformation ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T18:00:30+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "Public warning needed as vulnerable people turn to AI chatbots, says Mind",
+      "url": "https://www.theguardian.com/society/2026/dec/24/httpsviewergutoolscoukpreviewsociety2026dec24public-warning-needed-as-vulnerable-people-turn-to-ai-chatbots-says-mind",
+      "summary": "UK mental health charity calls for campaign to highlight ‘existential’ danger of technology, as people build relationships with programs Britain’s leading mental health charity is calling for a public health campaign to warn people of the dangers of AI chatbots and provide guidance on the safest ways to use them. Dr Sarah Hughes, the chief executive of the mental health charity Mind, said vulnerable people were increasingly turning to chatbots, often because professional help was scarce, while others put themselves at risk by building relationships with the programs instead of people. Continue",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T17:00:28+00:00",
+      "category": "Science"
+    },
+    {
+      "title": "Is Trump’s cut-price deal to snaffle a Washington landmark a grift too far?",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/donald-trump-american-red-cross-building",
+      "summary": "Democrats have vowed to investigate the sale of the American Red Cross building to the president’s library foundation, which already faces legal challenge Donald Trump’s plan to buy the historic headquarters of the American Red Cross for his presidential library foundation has been branded “patently illegal” by watchdogs – and brought his son Eric Trump into focus. The proposed $25m sale of the Washington buildings, valued at more than $111m by the District of Columbia, hinges on the question of whether the General Services Administration (GSA) has the legal authority to dispose of the propert",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T16:49:27+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "David Moyes grapples with dysfunctional club as dark clouds gather at Everton",
+      "url": "https://www.theguardian.com/football/2026/dec/24/david-moyes-everton-premier-league-the-friedkin-group",
+      "summary": "Critics of the manager are clamouring for change but the smallest squad in the Premier League exposes the latest in a long line of inadequate owners When David Moyes last walked off the pitch at Hill Dickinson Stadium it was with a furious glare towards the home end that had booed Everton’s failure to beat Fulham . When he steps back out against Sunderland on Boxing Day, relations between the Scot and his detractors will be more strained than ever. The dark clouds that Moyes envisaged in September have gathered. Everton may have reached a cup semi-final for the first time in 11 seasons since t",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T16:00:27+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "The quaint California enclave where Clint Eastwood served as mayor",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/clint-eastwood-carmel-california-mayor",
+      "summary": "Residents of bohemian Carmel-by-the-Sea remember ‘straight-up’ mayor who was common sight around town It was only fitting that the fairytale village of California’s central coast would have a Hollywood mayor. The actor and director Clint Eastwood died at his Carmel, California ranch on Tuesday night. Globally, Eastwood was a cinematic titan; locally, Eastwood was known as an owner of the historic Mission Ranch inn, a part-owner of the Pebble Beach golf course, founder of the Hog’s Breath Restaurant and one-time mayor, serving from 1986 to 1988. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T15:30:27+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "26 Bolivian miners trapped by El Niño floods rescued after two days underground",
+      "url": "https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground",
+      "summary": "One miner died but others were helped out by military divers after river flooded goldmine and exit was blocked One miner died and 26 others have been rescued from a goldmine in Bolivia after spending nearly two days trapped underground because of flash floods linked to the El Niño weather phenomenon. The workers had been trapped since early on Tuesday at the San Lorenzo de Luriacani mine in Sorata, 92 miles (150km) north of the country’s administrative capital, La Paz. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T15:23:55+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Judge tosses legal challenge to Trump’s planned Miami presidential library",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/trump-presidential-library-miami",
+      "summary": "Win for president as Trump appointee tells plaintiffs ‘just because you dislike something doesn’t mean you can sue’ A lawsuit challenging Florida’s gift of land in downtown Miami for Donald Trump’s planned presidential library has been dismissed, with a federal judge writing that “just because you dislike something doesn’t mean you can sue”. The ruling hand’s Trump’s presidential library foundation a legal victory, coming days after a controversy began to brew over a proposed deal to purchase the American Red Cross’s beaux-arts headquarters in Washington at a knockdown price. Continue reading.",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T15:06:36+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "Russia and Ukraine accuse each other of violating Christmas ceasefire",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6091208/russia-and-ukraine-accuse-each-other-of-violating-christmas-ceasefire",
+      "summary": "Russia and Ukraine have accused each other of violating a two-day Christmas ceasefire. It is the first of three 48-hour holiday pauses planned, with others set for New Year's and Orthodox Christmas.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T14:40:34+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+      "url": "https://www.theguardian.com/technology/2026/dec/24/netherlands-dutch-court-bans-meta-smart-glasses-sales-privacy-concerns",
+      "summary": "Campaigners hail legal victory after ruling finds the tech would prevent people from living ‘without inhibition’ A Dutch court on Thursday ordered an immediate ban on the sale of Meta glasses in the Netherlands, saying the use of the smart glasses with built-in cameras can lead to “large-scale and structural” privacy breaches. Meta said it fundamentally disagreed with the findings and would appeal. Meta Ray-Ban smart glasses, which were rolled out in 2021, have swiftly grown in popularity around the world, with more than 7m of the AI-powered devices sold last year. Meta also makes smart glasse",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T14:01:14+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "Time travel is possible. Here’s how – podcast",
+      "url": "https://www.theguardian.com/australia-news/audio/2026/dec/25/time-travel-is-possible-heres-how-full-story-podcast",
+      "summary": "Jim Al-Khalili is a professor of theoretical physics, author and broadcaster. This year he will give the prestigious Royal Institution Christmas lectures, in which he will be investigating the awe-inspiring science of time. Science correspondent Nicola Davis sat down with Al-Khalili to discuss the lectures, why time remains such a complex topic for us to wrap our heads around, and why he thinks making most of the time you have is more important than trying to extend it. Madeleine Finlay hears from them both in this Christmas special edition of Science Weekly Read more: Tech billionaires trying",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T14:00:25+00:00",
+      "category": "Science"
+    },
+    {
+      "title": "Trump signs sweeping farm bill into law as Snap cuts delayed",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/trump-farm-bill",
+      "summary": "President hails legislation that aims to shore up federal safety net for farmers and low-income families Donald Trump has signed a five-year farm bill that aims to expand the use of corn-derived ethanol in gasoline and shore up the federal safety net for farmers and low-income families by delaying changes to food-assistance payments. He celebrated the new law during an event on the lawn of his Mar-a-Lago estate in front of some farmers, as well as members of his cabinet and other Republican officials. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T13:49:53+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "They were promised student loan forgiveness. Then nothing happened",
+      "url": "https://www.theguardian.com/money/2026/dec/24/they-were-promised-student-loan-forgiveness-then-nothing-happened",
+      "summary": "Despite qualifying for a government program, bureaucratic delays mean public service workers across the country must keep paying Teachers, nurses, social workers and other public service workers across the country who believed they qualified for student loan forgiveness say they are in limbo, forced to continue paying off their loans with no end in sight. Under the Public Service Loan Forgiveness (PSLF) program, public service and non-profit workers can have their student loans erased after 120 qualifying monthly payments, or at least 10 years. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T13:00:25+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "Could placing datacenters at sea avoid the environmental harms they pose on land?",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/ocean-powered-ai-datacenters-land-harms",
+      "summary": "Ocean-powered AI datacenters may threaten whales and birds, and regulations are unclear. Some experts say it is worth the costs Sending datacenters out to sea could be the solution to environmental harms they pose on land, according to the companies that are building them. Datacenters on US soil are largely powered by methane gas and guzzle huge amounts of fresh water for cooling. Floating datacenters, on the other hand, are powered by the ocean’s energy and cooled by sea water. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T12:00:22+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "Ipswich pull plug on Anthony Barry move and resume search for new manager",
+      "url": "https://www.theguardian.com/football/2026/dec/24/ipswich-anthony-barry-end-interest-resume-search-new-manager",
+      "summary": "Club were not convinced Tuchel’s No 2 wanted the job Vítor Pereira and Carlos Corberán back in the running Ipswich have ended their interest in Anthony Barry, who is Thomas Tuchel’s assistant with the England men’s team, after talks stalled. The 40-year-old was expected to be named as the replacement for Gary O’Neil, who was sacked on Sunday after a 4-0 defeat at Brighton . However the club have decided to pursue other options after becoming uncertain that Barry wanted to move to Portman Road. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T11:51:43+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
+      "url": "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
+      "summary": "Thousands of flights have been delayed after a powerful winter storm arrived on the East Coast. And, the temporary ceasefire between Ukraine and Russia comes a day after Russia launched deadly attacks.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T11:30:18+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Suicide bomber kills 27 people, wounds about 20 at a funeral in northwestern Pakistan",
+      "url": "https://www.npr.org/2026/12/24/g-s1-161031/suicide-bombing-pakistan",
+      "summary": "A suicide bomber detonated his explosive vest among mourners at a funeral of a local resident in northwestern Pakistan, in one of the deadliest attacks in the country in recent years, officials said.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T11:13:06+00:00",
+      "category": "World"
+    },
+    {
+      "title": "A mystery in my apartment building offered a twist on the Christmas story | Yahia Lababidi",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/24/baby-jesus-christmas-nativity",
+      "summary": "When the baby Jesus went missing from our nativity scene, the ensuing explanations inspired some spiritual reflection A Christmas past, a rather curious crime was committed in the lobby of our apartment building in Florida: the theft of the infant Jesus. Whoever had made off with the little fellow had also helped themselves to a couple of Wise Men and some of the animals assembled to greet him. In a photograph of the depleted nativity scene, Mary and Joseph are still standing under a mossy roof, prettily illuminated, in the company of a solitary Magus and a few beasts. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T11:00:04+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "Displaced families exasperated weeks after Brooklyn building collapse: ‘I have nothing stable’",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/brooklyn-building-collapse-displaced-families-frustrated",
+      "summary": "An uncertain new year looms with only one family resettled after disaster that killed eight and injured 18 people Six weeks after a building collapsed in Flatbush, Brooklyn, killing eight people and leaving 18 injured, more than a dozen households remain displaced. Just one has been permanently resettled. “Everything I have is broken down,” said Moussa Keita, who returned from work on 11 November to find 1321 Flatbush Ave reduced to rubble. His wife and children, aged six, seven and 13, had been inside at the time Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T11:00:04+00:00",
+      "category": "New York"
+    },
+    {
+      "title": "The night sky will change dramatically if SpaceX launches 1 million AI data centers",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6079809/astronomy-night-sky-ai-data-centers",
+      "summary": "With 17,000 satellites already in orbit, the streaks they leave in photographs from ground-based telescopes are already having an impact on astronomy. An exponential jump from data centers in space could make the situation much worse.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T10:01:00+00:00",
+      "category": "Science"
+    },
+    {
+      "title": "‘Like cuddling an oversized fluffy teddy bear’: the best electric blankets and heated throws in the UK – tested",
+      "url": "https://www.theguardian.com/thefilter/2024/dec/27/best-electric-blankets-heated-throws",
+      "summary": "Whether you’re looking to cut energy bills or simply cosy up on the sofa, we put 36 warming blankets to the test • The best heated clothes airers Aside from hugging a fluffy hot-water bottle , sipping the Christmas whisky and ramping up the thermostat, an electric blanket or heated throw is the best way to ward off the winter chill. When you consider that more than half of a typical household’s energy bills go on heating and hot water , using electric blankets and heated throws to help reduce household energy consumption seems like a good idea. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T10:00:15+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "‘I needed it for my own healing’: Adrienne Warren and Lynn Nottage reimagine Imitation of Life",
+      "url": "https://www.theguardian.com/stage/2026/dec/24/adrienne-warren-lynn-nottage-imitation-of-life-interview",
+      "summary": "The titans of theater unite on a new version of the classic story that rescues its Black characters from racist stereotypes, alongside songs by John Legend “This is not your mother’s adaptation of Imitation of Life,” warns two-time Pulitzer prize-winning playwright Lynn Nottage on a rainy December morning. She’s right: the new stage adaptation is, instead, a reclamation of life. Originally a bestselling novel by Fannie Hurst, and later adapted into two films, the classic American melodrama now becomes a musical with a script by Nottage, music by Emmy, Grammy, Oscar and Tony (Egot) winner John ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T10:00:04+00:00",
+      "category": "New York"
+    },
+    {
+      "title": "AI threatens security online, but these secret Cold War broadcasts remain uncrackable",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6080118/ai-encryption-security-buzzer-russia-uvb76-number-stations",
+      "summary": "Number stations, which broadcast coded signals over short wave radio, cannot be broken, experts say.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T10:00:00+00:00",
+      "category": "Science"
+    },
+    {
+      "title": "Taliban just ousted female polio vaccinators. One woman's reaction: 'I wept for days'",
+      "url": "https://www.npr.org/2026/12/24/g-s1-160403/polio-vaccinator-afghanistan-taliban",
+      "summary": "Women who are vaccinators are welcomed into homes when a man might not be. Now the Taliban have decreed that only men can be polio vaccinators. We interviewed one woman to hear her reaction.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T10:00:00+00:00",
+      "category": "World"
+    },
+    {
+      "title": "After Democrats won big in the midterms, there could be more swing states in 2028",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6078525/after-democrats-won-big-in-the-midterms-there-could-be-more-swing-states-in-2028",
+      "summary": "With the presidential election kick-off looming and a significant midterm election shift toward Democrats in the rearview mirror, the map of swing states may be evolving.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T09:48:04+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "Reports reveal how Anthropic could be vulnerable to internal agents gone rogue",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6090381/reports-reveal-how-anthropic-could-be-vulnerable-to-internal-agents-gone-rogue",
+      "summary": "Independent researchers find that internal AI agents at Anthropic may already be able to subvert human oversight and models sometimes to go great lengths to cover up lying.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T09:47:59+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "Legislation aimed at curbing chip sales to adversaries draws concerns",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6088926/legislation-aimed-at-curbing-chip-sales-to-adversaries-draws-concerns",
+      "summary": "A new legislative package aimed at further restricting semiconductor exports to China and other countries of concern has drawn pushback from allies and adversaries alike.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T09:46:32+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Nobel Peace Prize laureate discusses Christmas in Ukraine amid ongoing war",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6089999/nobel-peace-prize-laureate-discusses-christmas-in-ukraine-amid-ongoing-war",
+      "summary": "NPR's Leila Fadel speaks with Nobel Peace Prize laureate Oleksandra Matviichuk about how Ukrainians are marking another Christmas under Russia's full-scale invasion.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T09:46:00+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Diesel falls below $5 a gallon for the first time in months",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6082839/diesel-price-below-5-dollars",
+      "summary": "The price of diesel hit an all-time high in September, driven up by the wars in Iran and Ukraine. What's bringing the price down now?",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T08:43:50+00:00",
+      "category": "Business"
+    },
+    {
+      "title": "The 100 best male footballers 2026: what we learned from the data",
+      "url": "https://www.theguardian.com/football/2026/dec/24/the-100-best-male-footballers-2026-what-we-learned-from-the-data",
+      "summary": "PSG and Spain pull ahead, a World Cup cult hero makes the cut – and is the Premier League starting to lose its dominance? Harry Kane is the Guardian’s best male footballer in the world. Forget the Ballon d’Or or Spoty, this is surely the main one … Like Arsenal in the Premier League, the Bayern Munich striker fell just short in each of the past three years before finally securing first place in 2026. The Premier League still dominates the standings but its share of the top 100 has fallen by six since 2025 , with its representation in the top 25 halving from six to three. Erling Haaland is the ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T08:05:56+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "Curb chemicals linked to infertility, cancer and brain damage, UN urges",
+      "url": "https://www.theguardian.com/business/2026/dec/24/endocrine-disrupting-chemicals-infertility-cancer-brain-damage-children-un-report",
+      "summary": "Endocrine-disrupting chemicals are having disastrous impact on human health, says UN environment chief The UN environment chief has called for urgent action to curb the production of chemicals that are harming fertility, causing cancer and damaging children’s brains by disrupting the balance of our hormones. Inger Andersen, the director of the UN Environment Programme (Unep), said there was clear evidence that such chemicals, which have been manufactured on a massive scale, were having disastrous effects on human and environmental health. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T08:00:55+00:00",
+      "category": "Science"
+    },
+    {
+      "title": "The 100 best male footballers in the world 2026",
+      "url": "https://www.theguardian.com/football/ng-interactive/2026/dec/21/100-best-male-footballers-in-the-world-2026",
+      "summary": "Harry Kane becomes the first British player to win our award, beating Lamine Yamal and Kylian Mbappé to finish top 2025 edition | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015 | 2014 | 2013 | 2012 Meet the judges | The top 100 female players for 2026 Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T08:00:07+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "How AI ‘bad bots’ are threatening public access to UK cultural archives",
+      "url": "https://www.theguardian.com/technology/2026/dec/24/ai-bots-threaten-public-access-archives",
+      "summary": "Museums, libraries and archives face website outages and rising costs as data harvesters trawl collections When the Oxford University Research Archive website went down in 2022, all signs seemed to point to a cyber-attack. But when it was looked into more closely, the university team knew something about it was different. The huge amount of traffic appeared not to be the work of a bad actor deliberately attempting to crash the site. Instead, it seemed more like an accident: a side-effect of an AI bot hungrily scraping the archive for data. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T07:00:54+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "U.S. and China agree to extend their trade truce for 6 months",
+      "url": "https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce",
+      "summary": "The world's two largest economies agreed to keep tariff rates low and ease export restrictions, such as on China's rare earth elements that are essential to the manufacturing of products ranging from electric vehicles to fighter jets and missiles.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-24T06:33:05+00:00",
+      "category": "Business"
+    },
+    {
+      "title": "Best of 2026: The incredible science of the sleeping brain – podcast",
+      "url": "https://www.theguardian.com/science/audio/2026/dec/24/best-of-2026-the-incredible-science-of-the-sleeping-brain-podcast",
+      "summary": "It remains a fascinating mystery: is sleep’s purpose rest and relaxation, memory consolidation or cognitive processing? In the past 15 years, scientists identified another possible function – waste disposal. In 2012, the neuroscientist Maiken Nedergaard’s lab discovered that the brain has its waste-clearance mechanism, the glymphatic system, which clears away potentially harmful proteins and metabolic byproducts and appears to be particularly active during sleep. Since that breakthrough, we’ve learned more about what drives this system and its possible role in dementia. Ian Sample talks to Ned",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T05:00:53+00:00",
+      "category": "Science"
+    },
+    {
+      "title": "Singapore police fatally shoot bus driver after expressway rampage injures 21 people",
+      "url": "https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage",
+      "summary": "Police say driver exhibited signs of ‘altered state of mind’ in rare incident in city state known for its public safety Singapore police fatally shot a driver who ploughed his employer’s empty bus into multiple vehicles on expressways across the city-state, injuring 21 people and damaging 45 vehicles, authorities say. The 40-year-old Indian national, who police said had a history of mental illness, died in hospital from gunshot wounds after the incident late on Wednesday. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T04:17:18+00:00",
+      "category": "World"
+    },
+    {
+      "title": "USWNT star Sophia Wilson to leave Portland Thorns after seven NWSL seasons",
+      "url": "https://www.theguardian.com/football/2026/dec/23/sophia-wilson-portland-thorns-departure-nwsl-uswnt",
+      "summary": "Forward leaves as club’s second-highest goalscorer Olympic champion won league title and MVP in 2022 San Diego, Angel City, Denver among possible moves United States international forward Sophia Wilson will not return to the Portland Thorns for the 2027 National Women’s Soccer League season, the club said on Wednesday, ending a seven-season spell with the team. Wilson, whose contract expires on 31 December, confirmed her departure in a social media post thanking teammates, staff and supporters. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T03:18:04+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "New York Liberty GM Jonathan Kolb accused of taking Amazon driver’s phone after argument",
+      "url": "https://www.theguardian.com/sport/2026/dec/23/new-york-liberty-jonathan-kolb-arrest-amazon-driver-larceny",
+      "summary": "Kolb pleads not guilty to grand and petit larceny Dispute allegedly arose over blocked driveway Executive helped build Liberty’s 2024 title team New York Liberty general manager Jonathan Kolb was arrested on Wednesday on charges that he snatched an Amazon driver’s phone after an argument about the delivery worker blocking his driveway in Brooklyn, police said. Kolb, 42, is accused of grabbing the Amazon worker’s phone and placing it in his pocket during a 5 December confrontation, according to court records. He allegedly threatened to get the worker fired, the records said. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-24T01:07:28+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "Red Cross HQ deal puts Trump's presidential library foundation in the spotlight",
+      "url": "https://www.npr.org/2026/12/23/nx-s1-6089965/red-cross-hq-deal-puts-trumps-presidential-library-foundation-in-the-spotlight",
+      "summary": "Presidential library foundations do not have to disclose their donors. Democrats have many questions about Trump's foundation, and are poised to use their oversight powers to press for answers.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-23T23:36:02+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "AI agents planned their 'wedding' — can we call them conscious?",
+      "url": "https://www.npr.org/2026/12/23/nx-s1-6087844/ai-agents-planned-their-wedding-can-we-call-them-conscious",
+      "summary": "NPR's Scott Detrow talks with Catholic University of America moral theology professor Charles C. Camosy about the questions resurfacing about whether AI agents are, or ever could be, conscious beings.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-23T23:12:34+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites",
+      "url": "https://www.theguardian.com/world/2026/dec/23/bolivia-reports-35-miners-trapped-after-deadly-floods",
+      "summary": "Dozens of workers trapped in mine north of La Paz while tens of thousands of Paraguayan families displaced Dozens of miners are trapped at a Bolivian goldmine after deadly flash floods, and Paraguay has declared a climate disaster as Latin American countries come under the grip of an unusually powerful El Niño. In Bolivia, 36 workers are believed to have been trapped and two of them are reported to have died, according to Eustaquio Huayta, the mayor of Sorata, 92 miles (150km) north of the country’s administrative capital, La Paz. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T22:46:32+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Las Vegas got their NBA team. Seattle fans hope they're next",
+      "url": "https://www.npr.org/2026/12/23/nx-s1-6088108/las-vegas-got-their-nba-team-seattle-fans-hope-theyre-next",
+      "summary": "NPR's Scott Detrow talks with Cedric Walker, spokesperson for the group Seattle NBA Fans, about his personal connection to the Seattle Supersonics, and his hopes for the team's return.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-23T22:41:20+00:00",
+      "category": "Sports"
+    },
+    {
+      "title": "What to know about the affiliate link economy behind gift guide revenue and shop slop",
+      "url": "https://www.npr.org/2026/12/23/nx-s1-6085763/what-to-know-about-the-affiliate-link-economy-behind-gift-guide-revenue-and-shop-slop",
+      "summary": "If gift guides seem to be proliferating and getting more expensive, we'd like to introduce you to the affiliate link economy behind the rise of gift guide revenue and shop slop.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-23T22:08:51+00:00",
+      "category": "Business"
+    },
+    {
+      "title": "Trump administration blocked from deporting Somali immigrants admitted as refugees",
+      "url": "https://www.theguardian.com/us-news/2026/dec/23/judge-blocks-somali-refugee-deportations-trump",
+      "summary": "Boston judge temporarily halts move until January while he considers legal challenge brought by advocacy groups A US federal ⁠judge has temporarily blocked the Trump administration from ⁠making more than 4,400 ⁠Somali immigrants who were ​admitted as refugees subject to deportation. In an order issued on Wednesday, US district Judge Myong Joun in Boston halted the move until 8 January while he considers a legal challenge. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T20:55:41+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Winter storm brings tornadoes, blizzard warnings and wind alerts across US",
+      "url": "https://www.theguardian.com/us-news/2026/dec/23/us-winter-storms-christmas",
+      "summary": "Storm spanning more than 1,000 miles expected to gather strength just as people are traveling for the holidays National weather forecasters predict that a winter storm spanning more than 1,000 miles across the US will gather strength on Wednesday – just as millions of Americans set off on holiday treks to festive locations. The storm system has already produced tornadoes in the south, killing at least one person in Texas, where 26,106 homes and business were without power as of 12pm, according to PowerOutage.us. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T19:13:29+00:00",
+      "category": "New York"
+    },
+    {
+      "title": "Self-censorship is one of the most insidious issues of our time: please help us combat it",
+      "url": "https://www.theguardian.com/us-news/commentisfree/2026/dec/23/self-censorship-jounralism-politics",
+      "summary": "If you want to shut someone up, there are plenty of ways to do so If you want to shut someone up, there are plenty of ways to do so. You can, most drastically, kill them. Over the last decade we have seen record numbers of journalists murdered, with six in seven of these murders going unpunished according to a recent Unesco report. Israeli forces are responsible for the majority of killings of media workers since 2023. As a Guardian editorial put it, “Israel is wiping out the witnesses.” Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T18:55:26+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "Six people arrested in Panama over deaths of two American women",
+      "url": "https://www.theguardian.com/world/2026/dec/23/six-arrests-american-deaths-panama",
+      "summary": "Lyn Bishop and Desiree Wells were found shot dead on 14 November in suspected ‘femicide’ on Bishop’s cacao farm Six people were arrested in Panama in connection to the deaths of two American women who were found fatally shot in one of the women’s residence. Lyn Bishop and her friend, Desiree Wells, were found dead on 14 November at Bishop’s cacao farm. Both women had been shot in the head, authorities said. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T18:40:47+00:00",
+      "category": "Crime"
+    },
+    {
+      "title": "The Guardian view on the star of Bethlehem: modern humanity needs its guiding lights too. | Editorial",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/23/the-guardian-view-on-the-star-of-bethlehem-modern-humanity-needs-its-guiding-lights-too",
+      "summary": "A study has concluded that the astronomy in the gospel of Matthew does not stand up to scientific scrutiny. There is, though, a bigger picture to consider For followers of astronomy and celestial matters in general, it has been an unusually lively buildup to Christmas. An impressive supermoon is currently lighting up the winter night, at least when skies are clear. Earlier this month, Nicolaus Copernicus was making headlines after a stolen copy of his 1543 masterpiece, On the Revolutions of the Heavenly Spheres, was miraculously recovered after being spotted at a London auction. And there has ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T18:30:39+00:00",
+      "category": "Science"
+    },
+    {
+      "title": "The Guardian view on US threats to Havana: Trump wants an easy win. Cubans are likely to lose either way | Editorial",
+      "url": "https://www.theguardian.com/us-news/commentisfree/2026/dec/23/the-guardian-view-on-us-threats-to-havana-trump-wants-an-easy-win-cubans-are-likely-to-lose-either-way",
+      "summary": "The president longs for a distraction from political difficulties. The US is already reshaping Cuba’s future, but military action would be a terrible error A bad year end for Donald Trump may mean a worse one for Cubans, who are already suffering severely from the failures of their own leaders and relentless US pressure. A threadbare state is approaching collapse, with basic services disintegrating. In November the head of the World Health Organization, Dr Tedros Adhanom Ghebreyesus, warned that the US fuel blockade was endangering the lives of children . Now US officials are briefing that it ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T18:25:39+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "Woman arrested after two alleged bleach attacks on New York subway",
+      "url": "https://www.theguardian.com/us-news/2026/dec/23/new-york-subway-bleach-attacks-arrest",
+      "summary": "Davina Baldwin, 24, allegedly threw powder at pregnant reality TV star and another woman in attacks hours apart A 24-year-old woman has been arrested in New York City after allegedly throwing bleach powder in the face of a heavily pregnant reality TV star, and then later attacking another woman at a Harlem subway station. The incident comes amid mounting concerns about violence on New York’s subway system. Last month, Jacky Liang , a Chinese chef, was assaulted by three minors and later died in hospital. That incident set off a public safety and political reckoning over criminal justice, with ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T17:43:48+00:00",
+      "category": "New York"
+    },
+    {
+      "title": "China reportedly considering rare earth export ban after US curbs on AI chips",
+      "url": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
+      "summary": "Beijing has shown it is willing to weaponise its dominance of critical minerals in face of Washington’s ⁠tech restrictions China is reportedly considering new rare earth export restrictions, including a possible outright ban, in retaliation over US curbs on its access to advanced AI chips. China is also weighing whether to ​extend its controls to foreign-made chipmaking equipment containing Chinese rare earths, the report by Reuters news agency said, potentially giving it leverage over semiconductor manufacturers worldwide, including in the US. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T17:14:53+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "Santiago governor says Anglo American should lose mining licence over toxic chemical spill",
+      "url": "https://www.theguardian.com/business/2026/dec/23/chile-charges-anglo-american-executives-over-copper-mine-spill",
+      "summary": "Claudio Orrego says ‘nobody believes’ what firm says about pollution from copper mine contaminating Mapocho River The governor of Santiago has told the Guardian he wants the operating licence of the Anglo American mining company to be revoked in the wake of what he calls “the worst water contamination disaster in the history of the capital”. Claudio Orrego said the people of his city felt “sadness and anger” towards the London-listed mining company after repeated, massive spills of toxic chemicals from the Los Bronces copper mine into the Mapocho River, which flows through the Chilean capital ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T15:37:13+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Reporter who broke the Epstein story discusses the Epstein Files Transparency Act II",
+      "url": "https://www.npr.org/2026/12/23/nx-s1-6088943/julie-k-brown-jeffrey-epstein-investigation",
+      "summary": "Julie K. Brown's Miami Herald reporting led to Jeffrey Epstein's 2019 arrest for sex trafficking. She says Epstein's death in prison and new allegations against President Trump merit further scrutiny.",
+      "source": "www.npr.org",
+      "published_at": "2026-12-23T15:15:40+00:00",
+      "category": "Politics"
+    },
+    {
+      "title": "Werwulf review – Robert Eggers’ muddy, bloody folk-horror rampages through medieval England",
+      "url": "https://www.theguardian.com/film/2026/dec/23/werwulf-movie-review-robert-eggers-aaron-taylor-johnson-lily-rose-depp-willem-dafoe",
+      "summary": "Eggers’ choices of a washed-out colour palette and numbingly abstract violence create an arty, handsome, allegorical film that could have done with more bite Robert Eggers has created a tiring folk horror about the mythology of the werewolf, rampaging through medieval England – or rather Englonde – in the villagey mud and driving rain, in stark near-monochrome. It is a place of rural poverty, wretchedness, violence and ugly people in smocks. A place where bestial degradation is so widespread that anyone can pretty much turn into a werewolf without anyone else noticing. And the werewolf is of c",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T15:00:37+00:00",
+      "category": "Entertainment"
+    },
+    {
+      "title": "‘Felt like a benevolent sun’: the best Sad therapy lamps in the UK to beat the winter blues – tested",
+      "url": "https://www.theguardian.com/thefilter/2026/dec/23/best-sad-light-lamp-therapy-lamp-tested-uk",
+      "summary": "Looking to ease seasonal affective disorder, sleep better or lift your mood? We spent months putting daylight lamps – and even a pair of glasses – to the test • The best sunrise alarm clocks A friend of mine was once told something illuminating by a visitor from Venezuela: Britons act like entirely different people in summer and in winter – effervescing in the light, then turning inward in the gloom. If such a difference exists, it might have something to do with our distance from the equator. Research has linked spending more time in outdoor daylight to fewer depressive symptoms, better sleep",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T15:00:36+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "Cancelled Nvidia orders spark glut in secondhand AI chip market",
+      "url": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market",
+      "summary": "‘Supply shock’ follows US export crackdown after Nvidia boss Jensen Huang admitted to affair with alleged Chinese spy Cancelled orders for computer chips made by Nvidia have led to a glut of secondhand GPUs, or artificial intelligence chips, a product that has become the lifeblood of the AI economy. The admission by the CEO of Nvidia, Jensen Huang, that he had an affair with an alleged Chinese spy resulted in the US’s Bureau of Industry and Security putting new export controls in force , designed to stop Chinese companies from accessing or buying the latest Nvidia chips. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T14:38:20+00:00",
+      "category": "Technology"
+    },
+    {
+      "title": "The 10 best global albums of 2026",
+      "url": "https://www.theguardian.com/music/2026/dec/23/the-10-best-global-albums-of-2026",
+      "summary": "Gaia Wilmer reworks Gilberto Gil, Serokolo 7 provides a dancefloor barrage and Brazilian Joyce Moreno makes a late-career gem • More on the best music of 2026 • More on the best culture of 2026 Pakistani American vocalist Ali Sethi embodies an aching sense of yearning in this collaboration with drummer and producer Gregory Rogove . Blending the Hindustani classical vocal method of meend – where singers imperceptibly glide between chromatic notes – with Rogove’s subtle electronic scoring, Room Jhoom moves from the whispered intimacy and undulating synth melody of I Wait to the ambient scoring o",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T14:00:35+00:00",
+      "category": "Entertainment"
+    },
+    {
+      "title": "‘I feel like a walking miracle’: from Terrigal to Tokyo, Boy Soda closes out the year on a high",
+      "url": "https://www.theguardian.com/music/2026/dec/24/i-feel-like-a-walking-miracle-from-terrigal-to-tokyo-boy-soda-closes-out-the-year-on-a-high",
+      "summary": "Not long ago, the Australian artist was unpacking boxes at General Pants in Burwood. Now he has won Arias, headlined in New York and featured on COLORS Get our weekend culture and lifestyle email It wasn’t long ago that life looked very different for Brae Luafalealo. The Australian artist known as Boy Soda spent years hustling to establish a music career, attending every party and saying yes to every opportunity in the hope it would lead somewhere. When he lived at his parent’s house on the NSW Central Coast, he would crash on a friend’s futon in Sydney after gigs, too broke for a hotel. Once ",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T14:00:34+00:00",
+      "category": "Entertainment"
+    },
+    {
+      "title": "US military kills two people in strike on alleged drug boat in Caribbean",
+      "url": "https://www.theguardian.com/us-news/2026/dec/23/us-military-caribbean-drug-boat-strike-pentagon",
+      "summary": "Latest attack brings number killed in boat strikes to at least 259 since Trump administration began campaign in 2025 The US military said it killed two people in a strike on Tuesday on a small boat in the Caribbean Sea, continuing the Trump administration’s campaign against alleged drug traffickers in Latin America. The latest attack brings the number of people who have been killed in such boat strikes to at least 259 since the administration began targeting those it calls “narco-terrorists” in September 2025. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T13:35:13+00:00",
+      "category": "World"
+    },
+    {
+      "title": "Mistletoe claims world record for largest genome ever assembled",
+      "url": "https://www.theguardian.com/science/2026/dec/23/mistletoe-claims-the-world-record-for-largest-genome-ever-assembled",
+      "summary": "Scientists reconstruct 94bn DNA base pairs of parasitic plant, about 30 times bigger than the human genome A distracting thought for those dragged under the mistletoe this Christmas: the hemiparasitic shrub has taken the world record for the largest genome of any organism to be sequenced and assembled. The festive entry to the Guinness World Records reflects the plant’s extraordinary 94bn-letter genome , a vast code of life that edges out the previous record holder, the South American lungfish, with a still impressive 91bn. The human genome, by comparison, comes in at a measly 3bn letters. Con",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T13:20:10+00:00",
+      "category": "Science"
+    },
+    {
+      "title": "‘Can’t understand why it is ignored’: readers’ favourite lesser-known Christmas songs",
+      "url": "https://www.theguardian.com/music/2026/dec/23/readers-favourite-lesser-known-christmas-songs-rare-obscure-music",
+      "summary": "From Badly Drawn Boy to a Yoko Ono B-side, readers share their obscure festive favourites As the charts again fill up with the same old tired hits streamed every December, you may be wondering if there is anything more to Christmas music than an endless loop of Wham! and Wizzard. Last week Guardian writers shared some Yuletide songs you might not know , but for those still hungry for fresh festive fare, here are some recommendations from people who got in touch via an online callout with their own suggestions. Continue reading...",
+      "source": "www.theguardian.com",
+      "published_at": "2026-12-23T13:00:33+00:00",
+      "category": "Entertainment"
+    }
+  ],
   "forecasts": [],
   "feed_count": 9,
-  "story_count": 0,
+  "story_count": 100,
   "forecast_engine": "awaiting_api_key",
   "errors": []
 }
