@@ -375,24 +375,31 @@ def sports_forecast_articles(events):
         ar=rec.get(game.get("away_abbr","")); hr=rec.get(game.get("home_abbr",""))
         # Transparent low-complexity lean: only compare published win-loss records when both exist.
         def win_rate(record):
-            m=re.match(r"(\d+)-(\d+)",record or "")
-            return int(m.group(1))/(int(m.group(1))+int(m.group(2))) if m and int(m.group(1))+int(m.group(2)) else None
+            m=re.match(r"(\d+)-(\d+)(?:-(\d+))?",record or "")
+            if not m: return None
+            wins,losses,draws=int(m.group(1)),int(m.group(2)),int(m.group(3) or 0)
+            total=wins+losses+draws
+            return (wins+0.5*draws)/total if total else None
         av,hv=win_rate(ar),win_rate(hr)
-        if av is not None and hv is not None and abs(av-hv)>=0.08:
+        edge=abs(av-hv) if av is not None and hv is not None else None
+        if edge is not None and edge>=0.08:
             lean=away if av>hv else home
-            reason=f"{lean} has the stronger published win percentage ({ar if lean==away else hr}) compared with {hr if lean==away else ar}."
+            reason=f"{lean} has the stronger record-based rating ({(max(av,hv)*100):.1f}% points rate versus {(min(av,hv)*100):.1f}%). This comparison uses published team records only."
+        elif edge is not None:
+            lean="No clear lean"
+            reason=f"The published records are close ({ar} for {away}; {hr} for {home}), so the model does not force a winner."
         else:
-            lean=home
-            reason="The available records do not show a clear separation, so the model uses home venue as a slight tiebreaker rather than claiming a strong edge."
+            lean="No clear lean"
+            reason="The schedule feed does not provide comparable records for both teams, so the model withholds a directional pick."
         broadcasts=", ".join(sorted(set(n for group in game.get("broadcasts",[]) for n in group))) or "No confirmed broadcast listing in the schedule feed"
         articles.append({
           "category":"Sports","league":game["league"],"event_id":game["event_id"],
           "headline":f"{game['league']} forecast: {away} at {home}",
           "dek":f"{local} · {game['venue'] or 'Venue not listed'} · scheduled matchup",
           "article":f"**The matchup**\n{away} visits {home} in a scheduled {game['league']} game. The current listing gives the start time as {local}. Venue: {game['venue'] or 'not listed'}. Broadcast: {broadcasts}.\n\n**The pregame read**\n{reason} This is a preliminary lean, not a guarantee or a live-game assessment. It uses only the standings/records available in the schedule feed; it does not claim to account for late injuries, confirmed starting lineups, weather, or last-minute changes.\n\n**What could swing it**\nCheck the official team availability report and confirmed lineup before kickoff or tipoff. A key scratch, workload restriction, pitching change, quarterback change, or other late roster update can materially change the matchup.\n\n**Prediction**\nModel lean: {lean}. Treat this as a low-confidence pregame projection until lineup and matchup-specific performance data are checked closer to game time.",
-          "confidence":42 if av is not None and hv is not None else 25,
+          "confidence":min(45,round(20+edge*100)) if edge is not None and edge>=0.08 else 15,
           "target_time":when.isoformat(),"created_at":now().isoformat(),
-          "label":"PREGAME SPORTS FORECAST — NOT A RESULT",
+          "label":"LOW-CONFIDENCE RECORD-BASED PREGAME LEAN — NOT A RESULT",
           "image_url":game.get("home_logo") or game.get("away_logo",""),
           "image_alt":f"{away} and {home} team logos",
           "sports_event":game
