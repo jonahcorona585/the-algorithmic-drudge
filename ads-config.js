@@ -27,6 +27,6 @@ window.AD_CONFIG = {
     feed17: "REPLACE_FEED17_SLOT_ID"
   },
   /* Stripe direct-advertising checkout remains disabled until account activation. */
-  stripePaymentLinks: { hourlyAdvertising: "" },
+  stripePaymentLinks: {},
   sponsorContactEmail: ""
 };
