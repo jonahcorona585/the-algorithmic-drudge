@@ -7,6 +7,14 @@ function forecastImage(f){
  if(typeof f.image!=="string"||!/^assets\/generated\/[a-z0-9-]+\.png$/i.test(f.image))return "";
  return '<img class="forecast-image" src="'+esc(f.image)+'" alt="AI-generated editorial illustration for this forecast" loading="lazy">';
 }
+function emptyState(engine){
+ const messages={
+  awaiting_api_key:"Research feeds were checked, but AI article publishing is not configured yet. No forecasts are being presented as news.",
+  error:"The AI forecast engine did not complete this cycle. No forecast articles were published.",
+  no_research:"No research inputs were available this cycle. No forecast articles were generated."
+ };
+ return '<div class="empty">'+esc(messages[engine]||"No original forecast articles are available for this cycle. Private research is not republished as news.")+'</div>';
+}
 function render(){
  if(!cached)return;
  const forecasts=(cached.forecasts||[]).filter(f=>activeCategory==="All"||f.category===activeCategory);
@@ -14,7 +22,7 @@ function render(){
  document.querySelector("#ticker").textContent=cached.signal||"Researching signals to forecast what happens next.";
  document.querySelector("#forecast-window").textContent=cached.forecast_window||"NEXT 60 MINUTES";
  const desk=document.querySelector("#forecasts");
- desk.innerHTML=forecasts.length?forecasts.map(f=>'<article class="forecast-card"><div class="meta">ORIGINAL AI FORECAST · '+esc(f.category||"GENERAL")+' · FUTURE PREDICTION</div>'+forecastImage(f)+'<h3>'+esc(f.headline)+'</h3>'+(f.dek?'<p class="forecast-dek">'+esc(f.dek)+'</p>':"")+'<div class="forecast-body">'+esc(f.article||"")+'</div><div class="confidence"><span>'+Math.round(Number(f.confidence||0))+'% EDITORIAL CONFIDENCE</span>Expected window: '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No original forecast articles are available for this cycle. Research feeds are inputs only and are not republished here. AI article generation must be configured to publish forecasts.</div>';
+ desk.innerHTML=forecasts.length?forecasts.map(f=>'<article class="forecast-card"><div class="meta">ORIGINAL AI FORECAST · '+esc(f.category||"GENERAL")+' · FUTURE PREDICTION</div>'+forecastImage(f)+'<h3>'+esc(f.headline)+'</h3>'+(f.dek?'<p class="forecast-dek">'+esc(f.dek)+'</p>':"")+'<div class="forecast-body">'+esc(f.article||"")+'</div><div class="confidence"><span>'+Math.round(Number(f.confidence||0))+'% EDITORIAL CONFIDENCE</span>Expected window: '+esc(dateLabel(f.target_time))+'</div></article>').join(""):emptyState(cached.forecast_engine);
  renderRochester();
  const latest=document.querySelector("#news");
  if(latest)latest.innerHTML='<div class="empty">The Grudge Report publishes its own forward-looking forecast articles. External news feeds are research inputs, not articles for republication.</div>';
