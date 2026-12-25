@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Research public reporting privately and publish original AI forecast articles only."""
-import os, json, re, base64, csv, math, statistics, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import os, json, re, base64, csv, math, statistics, time, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 FEEDS = {
- "Politics": ["https://feeds.npr.org/1014/rss.xml","https://www.theguardian.com/us-news/rss"],
- "World": ["https://feeds.npr.org/1004/rss.xml","https://www.theguardian.com/world/rss"],
- "Business": ["https://feeds.npr.org/1006/rss.xml","https://feeds.a.dj.com/rss/RSSMarketsMain.xml"],
- "Technology": ["https://feeds.npr.org/1019/rss.xml","https://www.theguardian.com/technology/rss"],
- "Crime": ["https://www.theguardian.com/us-news/us-crime/rss","https://news.google.com/rss/search?q=US+crime+investigation+court+public+safety&hl=en-US&gl=US&ceid=US:en","https://news.google.com/rss/search?q=Rochester+New+York+crime+police+court&hl=en-US&gl=US&ceid=US:en"],
- "Entertainment": ["https://feeds.npr.org/1048/rss.xml","https://www.theguardian.com/culture/rss"],
- "Science": ["https://feeds.npr.org/1007/rss.xml","https://www.theguardian.com/science/rss"],
- "Sports": ["https://feeds.npr.org/1055/rss.xml","https://www.theguardian.com/sport/rss"],
+ "Politics": "(\"election\" OR \"Congress\" OR \"White House\" OR \"public policy\" OR \"Supreme Court\")",
+ "World": "(\"international relations\" OR \"diplomacy\" OR \"conflict\" OR \"trade agreement\" OR \"United Nations\")",
+ "Business": "(\"corporate earnings\" OR \"consumer spending\" OR \"inflation\" OR \"jobs report\" OR \"business investment\")",
+ "Technology": "(\"artificial intelligence\" OR \"cybersecurity\" OR \"semiconductor\" OR \"technology regulation\" OR \"software\")",
+ "Crime": "(\"criminal investigation\" OR \"public safety\" OR \"court ruling\" OR \"law enforcement\" OR \"crime prevention\")",
+ "Entertainment": "(\"film industry\" OR \"television\" OR \"music industry\" OR \"streaming\" OR \"celebrity\")",
+ "Science": "(\"scientific research\" OR \"climate science\" OR \"space exploration\" OR \"medical research\" OR \"discovery\")",
+ "Sports": "(\"professional sports\" OR \"college sports\" OR \"team performance\" OR \"player injury\" OR \"league\")",
  "New York": ["https://www.theguardian.com/us-news/new-york/rss"],
  "Rochester NY": ["https://www.rochesterfirst.com/feed/"]}
 UA="TheGrudgeReportResearch/2.0 (research inputs; original forecast publication)"
@@ -51,14 +51,14 @@ def extract_themes(stories, category):
                 counts[word]=counts.get(word,0)+1
     return [w for w,n in sorted(counts.items(),key=lambda x:(-x[1],x[0])) if n>=1][:5]
 GDELT_QUERIES = {
- "Politics": '"election" OR "Congress" OR "White House" OR "public policy" OR "Supreme Court"',
- "World": '"international relations" OR "diplomacy" OR "conflict" OR "trade agreement" OR "United Nations"',
- "Business": '"corporate earnings" OR "consumer spending" OR "inflation" OR "jobs report" OR "business investment"',
- "Technology": '"artificial intelligence" OR "cybersecurity" OR "semiconductor" OR "technology regulation" OR "software"',
- "Crime": '"criminal investigation" OR "public safety" OR "court ruling" OR "law enforcement" OR "crime prevention"',
- "Entertainment": '"film industry" OR "television" OR "music industry" OR "streaming" OR "celebrity"',
- "Science": '"scientific research" OR "climate science" OR "space exploration" OR "medical research" OR "discovery"',
- "Sports": '"professional sports" OR "college sports" OR "team performance" OR "player injury" OR "league"',
+ "Politics": "(\"election\" OR \"Congress\" OR \"White House\" OR \"public policy\" OR \"Supreme Court\")",
+ "World": "(\"international relations\" OR \"diplomacy\" OR \"conflict\" OR \"trade agreement\" OR \"United Nations\")",
+ "Business": "(\"corporate earnings\" OR \"consumer spending\" OR \"inflation\" OR \"jobs report\" OR \"business investment\")",
+ "Technology": "(\"artificial intelligence\" OR \"cybersecurity\" OR \"semiconductor\" OR \"technology regulation\" OR \"software\")",
+ "Crime": "(\"criminal investigation\" OR \"public safety\" OR \"court ruling\" OR \"law enforcement\" OR \"crime prevention\")",
+ "Entertainment": "(\"film industry\" OR \"television\" OR \"music industry\" OR \"streaming\" OR \"celebrity\")",
+ "Science": "(\"scientific research\" OR \"climate science\" OR \"space exploration\" OR \"medical research\" OR \"discovery\")",
+ "Sports": "(\"professional sports\" OR \"college sports\" OR \"team performance\" OR \"player injury\" OR \"league\")",
  "New York": '"New York" AND (government OR transit OR housing OR education OR economy OR infrastructure)',
  "Rochester NY": '"Rochester New York" AND (city OR county OR schools OR business OR public safety OR development)'
 }
@@ -66,10 +66,15 @@ def fetch_gdelt(category):
     """Retrieve a rolling 90-day sample of past reporting for category-level pattern research."""
     query=GDELT_QUERIES[category]
     params={"query":query,"mode":"ArtList","format":"json","maxrecords":"250","timespan":"3m","sort":"datedesc"}
+    # GDELT asks clients to leave at least five seconds between requests.
+    time.sleep(5.2)
     url="https://api.gdeltproject.org/api/v2/doc/doc?"+urllib.parse.urlencode(params)
     req=urllib.request.Request(url,headers={"User-Agent":UA})
-    with urllib.request.urlopen(req,timeout=18) as response:
-        data=json.loads(response.read().decode("utf-8","replace"))
+    with urllib.request.urlopen(req,timeout=25) as response:
+        raw=response.read().decode("utf-8","replace")
+    try: data=json.loads(raw)
+    except json.JSONDecodeError:
+        raise RuntimeError("GDELT returned a non-JSON response: "+raw[:220])
     out=[]
     for item in data.get("articles",[]):
         title=(item.get("title") or "").strip()
@@ -115,14 +120,14 @@ def local_forecast(stories):
     """Create ten distinct narrative-led forecast features per category from historical research."""
     import hashlib
     category_lenses={
-      "Politics":("the machinery of government","a small procedural detail","the public argument may get louder while the actual decision moves slowly","the people who have to turn a promise into policy"),
-      "World":("the diplomatic chessboard","a carefully chosen phrase","the public posture may harden even as quieter channels stay open","the gap between what leaders say and what negotiators can deliver"),
-      "Business":("the mood inside boardrooms and trading floors","one number that refuses to stay in the background","confidence can turn before the underlying business does","the difference between a compelling story and a durable business shift"),
-      "Technology":("the race to make new technology useful","a feature or limitation hiding in plain sight","the launch excitement may give way to harder questions about adoption","the distance between a clever demonstration and something people rely on"),
-      "Crime":("the painstaking work of public safety and investigation","a detail that still needs to be established","the next meaningful development may be procedural rather than dramatic","the importance of verified information over online speculation"),
-      "Entertainment":("the unpredictable business of keeping an audience interested","a creative choice that starts a much bigger conversation","attention may move from the announcement to the audience response","the difference between a loud opening and lasting cultural impact"),
-      "Science":("the long road from a promising result to a useful discovery","a limitation that deserves as much attention as the headline finding","the next step may be replication, not a victory lap","the patient work required to turn an intriguing result into reliable knowledge"),
-      "Sports":("the chess match beneath the scoreboard","a matchup or availability question","one adjustment could matter more than the pregame noise","the difference between a promising setup and execution under pressure"),
+ "Politics": "(\"election\" OR \"Congress\" OR \"White House\" OR \"public policy\" OR \"Supreme Court\")",
+ "World": "(\"international relations\" OR \"diplomacy\" OR \"conflict\" OR \"trade agreement\" OR \"United Nations\")",
+ "Business": "(\"corporate earnings\" OR \"consumer spending\" OR \"inflation\" OR \"jobs report\" OR \"business investment\")",
+ "Technology": "(\"artificial intelligence\" OR \"cybersecurity\" OR \"semiconductor\" OR \"technology regulation\" OR \"software\")",
+ "Crime": "(\"criminal investigation\" OR \"public safety\" OR \"court ruling\" OR \"law enforcement\" OR \"crime prevention\")",
+ "Entertainment": "(\"film industry\" OR \"television\" OR \"music industry\" OR \"streaming\" OR \"celebrity\")",
+ "Science": "(\"scientific research\" OR \"climate science\" OR \"space exploration\" OR \"medical research\" OR \"discovery\")",
+ "Sports": "(\"professional sports\" OR \"college sports\" OR \"team performance\" OR \"player injury\" OR \"league\")",
       "New York":("the everyday machinery of a city and state","a practical detail residents will notice first","the next development may arrive through a service, schedule, or local decision","how a broad policy becomes something people actually experience"),
       "Rochester NY":("the small decisions that shape a community","a practical detail close to home","the next clue may come from a local service or neighborhood response","what a citywide discussion means on an ordinary street")
     }
@@ -261,7 +266,7 @@ def main():
         for url in urls:
             try: research.extend(fetch_feed(url,category))
             except Exception as e: failures.append(url+" — "+str(e)[:120])
-    archive_counts={}
+    archive_counts={}; archive_errors={}
     for category in FEEDS:
         try:
             archive=fetch_gdelt(category)
@@ -269,7 +274,8 @@ def main():
             archive_counts[category]=len(archive)
         except Exception as e:
             archive_counts[category]=0
-            failures.append("GDELT "+category+" — "+str(e)[:120])
+            archive_errors[category]=str(e)[:240]
+            failures.append("GDELT "+category+" — "+str(e)[:240])
     unique={s["url"]:s for s in research}; research=sorted(unique.values(),key=lambda x:x["published_at"],reverse=True)
     engine_state="local_pattern_engine"
     if not research:
@@ -289,5 +295,5 @@ def main():
     payload={"generated_at":now().isoformat(),"forecast_window":"NEXT 60 MINUTES","forecast_engine_note":"Free local rules-based pattern engine; not a generative AI model.","signal":signal,"forecasts":forecasts,"forecast_engine":engine_state,"research_counts":research_counts,"archive_research_counts":archive_counts,"articles_per_category":10,"total_forecasts":len(forecasts),"stock_forecasts":stock_forecasts,"stock_data_as_of":stock_data_as_of,"stock_model":"Blended 20/60/120-session log-return drift with volatility-adjusted illustrative ranges; not investment advice."}
     os.makedirs("data",exist_ok=True)
     with open("data/latest.json","w",encoding="utf-8") as f: json.dump(payload,f,ensure_ascii=False,indent=2)
-    print("Research inputs:",len(research),"; archived research by category:",archive_counts,"; forecast articles:",len(forecasts),"; forecast articles by category:",{c:sum(1 for f in forecasts if f["category"]==c) for c in FEEDS},"; feed errors:",len(failures))
+    print("Research inputs:",len(research),"; archived research by category:",archive_counts,"; archive errors:",archive_errors,"; forecast articles:",len(forecasts),"; forecast articles by category:",{c:sum(1 for f in forecasts if f["category"]==c) for c in FEEDS},"; feed errors:",len(failures))
 if __name__=="__main__": main()
