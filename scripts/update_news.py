@@ -82,14 +82,22 @@ def main():
             try: research.extend(fetch_feed(url,category))
             except Exception as e: failures.append(url+" — "+str(e)[:120])
     unique={s["url"]:s for s in research}; research=sorted(unique.values(),key=lambda x:x["published_at"],reverse=True)[:100]
-    try: forecasts,signal=call_ai(research)
-    except Exception as e:
-        forecasts=[]; signal="AI forecast generation failed; no articles were published."; failures.append("AI forecast: "+str(e)[:300])
+    engine_state="enabled" if os.getenv("OPENAI_API_KEY") else "awaiting_api_key"
+    if not research:
+        forecasts=[]; signal="No research inputs were available; no forecast articles were generated."
+        engine_state="no_research"
+    else:
+        try: forecasts,signal=call_ai(research)
+        except Exception as e:
+            forecasts=[]; signal="AI forecast generation failed; no articles were published."
+            engine_state="error"; failures.append("AI forecast: "+str(e)[:300])
+    if engine_state=="awaiting_api_key":
+        signal="Research feeds checked; AI forecast publication is not configured."
     if forecasts and os.getenv("ENABLE_AI_IMAGES","").lower()=="true":
         for forecast in forecasts:
             try: forecast["image"]=generate_article_image(forecast)
             except Exception as e: print("Article image generation skipped:",str(e)[:180])
-    payload={"generated_at":now().isoformat(),"forecast_window":"NEXT 60 MINUTES","signal":"Private research analyzed; original AI predictions only.","forecasts":forecasts,"forecast_engine":"enabled" if os.getenv("OPENAI_API_KEY") else "awaiting_api_key"}
+    payload={"generated_at":now().isoformat(),"forecast_window":"NEXT 60 MINUTES","signal":signal,"forecasts":forecasts,"forecast_engine":engine_state}
     os.makedirs("data",exist_ok=True)
     with open("data/latest.json","w",encoding="utf-8") as f: json.dump(payload,f,ensure_ascii=False,indent=2)
     print("Research inputs:",len(research),"; original forecast articles:",len(forecasts),"; feed errors:",len(failures))
