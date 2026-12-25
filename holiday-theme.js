@@ -12,7 +12,7 @@
   "valentines":{file:"Beating_Heart.gif",page:"https://commons.wikimedia.org/wiki/File:Beating_Heart.gif",credit:"Mraid123 · CC BY-SA 4.0"},
   "st-patricks":{file:"Clover.gif",page:"https://commons.wikimedia.org/wiki/File:Clover.gif",credit:"Bautsch · CC0"},
   "easter":{file:"EasterCat.gif",page:"https://commons.wikimedia.org/wiki/File:EasterCat.gif",credit:"MarkBaluk · CC BY-SA 3.0"},
-  "memorial":{file:"Animated-Flag-USA.gif",page:"https://commons.wikimedia.org/wiki/File:Animated-Flag-USA.gif",credit:"Dave Johnston · reuse permitted"},
+  "memorial":{file:"Flag-america-usa-12.gif",page:"https://commons.wikimedia.org/wiki/File:Flag-america-usa-12.gif",credit:"Michael N Gichuri · CC0"},
   "independence":{file:"Fogos_de_artif%C3%ADcio_-_Ano_novo_de_2024_em_Belford_Roxo_01-01-2024.gif",page:"https://commons.wikimedia.org/wiki/File:Fogos_de_artif%C3%ADcio_-_Ano_novo_de_2024_em_Belford_Roxo_01-01-2024.gif",credit:"Vitorperrut555 · CC BY 4.0"},
   "labor":{file:"Animated-Flag-USA.gif",page:"https://commons.wikimedia.org/wiki/File:Animated-Flag-USA.gif",credit:"Dave Johnston · reuse permitted"},
   "halloween":{file:"Absurdopedia-pumpkin.gif",page:"https://commons.wikimedia.org/wiki/File:Absurdopedia-pumpkin.gif",credit:"Тэйтанка-птекила · CC BY-SA 3.0"},
