@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Independent AI-powered news intelligence. Verified headlines and research-backed one-hour forecasts.">
+  <title>The Algorithmic Drudge — Yesterday's news. One hour early.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="topline"><span>INDEPENDENT NEWS INTELLIGENCE</span><span id="updated">UPDATING…</span></div>
+    <a class="brand" href="./">THE ALGORITHMIC <span>DRUDGE</span></a>
+    <div class="tagline">YESTERDAY'S NEWS. ONE HOUR EARLY.</div>
+    <div class="ticker"><b>THE SIGNAL:</b> <span id="ticker">Scanning the headlines for what happens next.</span></div>
+  </header>
+  <nav class="nav" aria-label="News categories">
+    <button class="active" data-category="All">ALL</button><button data-category="Politics">POLITICS</button><button data-category="World">WORLD</button><button data-category="Business">BUSINESS</button><button data-category="Technology">TECH</button><button data-category="Crime">CRIME</button><button data-category="Entertainment">ENTERTAINMENT</button><button data-category="Science">SCIENCE</button><button data-category="Sports">SPORTS</button><button data-category="New York">NEW YORK</button>
+  </nav>
+  <main>
+    <section class="forecast-head">
+      <div><div class="eyebrow red">THE NEXT HOUR</div><h1>WHAT HAPPENS NEXT?</h1><p>Evidence-based AI forecasts for the hour ahead. Predictions are not reported facts.</p></div>
+      <div class="forecast-clock"><span class="pulse"></span><span id="forecast-status">FORECAST DESK</span><small id="forecast-window">NEXT 60 MINUTES</small></div>
+    </section>
+    <section id="forecasts" class="forecast-grid"><div class="loading">Gathering signals and evaluating the next hour…</div></section>
+    <div class="section-bar"><h2>THE NEWS RIGHT NOW</h2><span>VERIFIED REPORTING · SOURCE LINKS INCLUDED</span></div>
+    <section id="news" class="news-grid"><div class="loading">Loading current reporting…</div></section>
+    <section class="method">
+      <h2>HOW THE FORECAST DESK WORKS</h2>
+      <p>We compare developing reports across sources, look for corroborating evidence and ask an AI model to estimate what may happen next. Forecast confidence is an estimate, not a guarantee. We publish the evidence and later score each forecast against what actually happened.</p>
+      <p class="disclaimer">Independent publication. Not affiliated with, endorsed by, or associated with Drudge Report. Headlines marked FORECAST are AI-generated projections, not claims that an event has occurred.</p>
+    </section>
+  </main>
+  <footer><strong>THE ALGORITHMIC DRUDGE</strong><span>INDEPENDENT BY DESIGN. SKEPTICAL BY DEFAULT.</span></footer>
+  <script src="app.js"></script>
+</body></html>
