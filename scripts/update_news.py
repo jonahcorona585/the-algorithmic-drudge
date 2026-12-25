@@ -373,7 +373,8 @@ def main():
     sports_events,sports_errors=fetch_sports_schedule()
     sports_articles=sports_forecast_articles(sports_events)
     if sports_articles:
-        forecasts=[f for f in forecasts if f.get("category")!="Sports"]+sports_articles
+        # Preserve the ten research-based Sports articles and add each real matchup forecast.
+        forecasts.extend(sports_articles)
     image_counts=fetch_commons_images(forecasts)
     stock_forecasts,stock_data_as_of,stock_failures=fetch_stock_projections()
     print("Stock projections:",len(stock_forecasts),"; market-data errors:",len(stock_failures))
