@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-25T14:28:58.565550+00:00",
+  "generated_at": "2026-12-25T14:31:19.564592+00:00",
   "forecast_window": "NEXT 60 MINUTES",
-  "signal": "Private research analyzed; original AI predictions only.",
+  "signal": "Research feeds checked; AI forecast publication is not configured.",
   "forecasts": [],
   "forecast_engine": "awaiting_api_key"
 }
