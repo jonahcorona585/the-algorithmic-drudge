@@ -40,36 +40,7 @@ def fetch_feed(url,category,limit=18):
         if title and link.startswith("http"):
             out.append({"title":title[:300],"url":link,"summary":desc[:600],"source":urllib.parse.urlparse(link).netloc,"published_at":parse_date(published),"category":category})
     return out
-STOPWORDS=set("""about after again against all also among another any are around back been before being between both business could during each few from further have having here into just more most much must near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might could would likely expected forecast officials official people group groups company companies market markets city county state local national world""".split())
-def extract_themes(stories, category):
-    counts={}
-    for story in stories:
-        if story.get("category") != category: continue
-        text=story.get("title","").lower()
-        words=re.findall(r"[a-z][a-z'-]{3,}",text)
-        for word in words:
-            if word not in STOPWORDS and not word.isdigit():
-                counts[word]=counts.get(word,0)+1
-    return [w for w,n in sorted(counts.items(),key=lambda x:(-x[1],x[0])) if n>=1][:5]
-ARCHIVE_QUERIES = {
- "Politics": '"politics" OR "election" OR "Congress" OR "White House" OR "Supreme Court"',
- "World": '"world affairs" OR "diplomacy" OR "international relations" OR "global conflict"',
- "Business": '"business" OR "corporate earnings" OR "inflation" OR "jobs report" OR "economy"',
- "Technology": '"technology" OR "artificial intelligence" OR "cybersecurity" OR "semiconductors"',
- "Crime": '"crime" OR "criminal investigation" OR "public safety" OR "court ruling"',
- "Entertainment": '"entertainment" OR "film" OR "television" OR "music" OR "streaming"',
- "Science": '"science" OR "scientific research" OR "climate science" OR "space exploration"',
- "Sports": '"sports" OR "professional sports" OR "college sports" OR "team performance"',
- "New York": '"New York" AND (government OR transit OR housing OR education OR economy OR infrastructure)',
- "Rochester NY": '"Rochester NY" AND (city OR county OR schools OR business OR public safety OR development)'
-}
-def fetch_archive_rss(category):
-    """Search three months of category-specific past reporting through free Google News RSS."""
-    query=ARCHIVE_QUERIES[category] + " when:3m"
-    url="https://news.google.com/rss/search?q="+urllib.parse.quote_plus(query)+"&hl=en-US&gl=US&ceid=US:en"
-    return fetch_feed(url,category,limit=100)
-
-STOPWORDS=set("""about after again against all also among another any are around back been before being between both business could during each few from further have having here into just more most much must near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might could would likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue says told says including amid via first second third fourth fifth sixth seventh eighth ninth tenth """.split())
+STOPWORDS=set("""about after again against all also among another any are around back been before being between both business could during each few from further have having here into just more most much must near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might could would likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including amid via first second third fourth fifth sixth seventh eighth ninth tenth agent agents announcement announced coverage developing development headlines headline story stories source sources read-more click here share subscribe newsletter exclusive breaking watch video photos image images newsweek reuters ap cnn bbc guardian npr bloomberg wsj times post daily gazette democrat chronicle""".split())
 def clean_theme(title,category):
     words=re.findall(r"[A-Za-z][A-Za-z'-]{3,}",title)
     chosen=[]
