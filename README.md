@@ -28,3 +28,25 @@ GitHub scheduled workflows may be delayed; hourly automation is not guaranteed r
 Verified reporting and AI forecasts are displayed separately. A forecast is never presented as an event that has already happened. The project links to publishers rather than republishing full articles.
 
 Independent publication; not affiliated with, endorsed by, or associated with Drudge Report.
+
+## Advertising and revenue setup
+
+The site includes reserved ad placements (top banner, mid-page, footer, and in-feed) plus an advertiser page. By default, unconfigured placements show a clearly labeled house ad pointing to the advertising page.
+
+### Google AdSense
+1. Apply for and obtain approval for an AdSense account and site.
+2. In `ads-config.js`, replace `adsenseClient` with your approved `ca-pub-...` publisher ID.
+3. Replace each ad slot placeholder with the numeric slot ID for the matching responsive display ad unit in AdSense.
+4. Do not enable ads until the site is approved and the required publisher disclosures/privacy information are in place.
+
+### Direct sponsorships and payment collection
+1. Connect your Stripe account (or use your Stripe Dashboard directly).
+2. Create three Stripe Payment Links for Weekly Banner, Monthly Banner, and Sponsored Story. Set the actual prices, terms, and availability in Stripe.
+3. Paste the resulting public `https://buy.stripe.com/...` links into `stripePaymentLinks` in `ads-config.js`.
+4. Add a monitored advertising contact address to `sponsorContactEmail`.
+5. Test each payment link in Stripe test mode before switching to live mode.
+
+Stripe Payment Links host checkout and collect payment directly; no Stripe secret key is needed on this static site. Never put a Stripe secret key in GitHub or browser JavaScript. This implementation does not create refunds, subscriptions, tax settings, invoices, or automatic ad activation. Those are configured in Stripe and fulfilled/managed by the publisher.
+
+### Ad policy and transparency
+Every placement is labeled as advertising. Sponsored stories must be disclosed. Ads must not resemble editorial headlines or AI forecasts. Add a privacy policy and cookie/consent controls appropriate to the ad network and your audience before enabling personalized advertising. Ad network approval and traffic are not guaranteed, and revenue is not guaranteed.
