@@ -17,7 +17,7 @@ Initial research list only. No business has been contacted and no audience/reach
 
 ## Sales offer
 
-**$5 USD per advertising hour**, one-time purchase, hours selected at checkout. This offer is not bookable until Stripe checkout is activated.
+**Flexible launch offer:** there is no fixed rate or minimum while the publication grows. Invite each prospect to propose a budget; small introductory offers will be considered. Placement and duration are agreed before an ad goes live.
 
 ## Outreach guardrails
 
