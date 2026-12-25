@@ -1,12 +1,20 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Advertise — The Grudge Report</title><link rel="stylesheet" href="styles.css"></head><body>
-<header class="masthead"><div class="topline"><span>INDEPENDENT NEWS · NO SPIN, JUST THE SIGNAL</span><a href="./">BACK TO THE HEADLINES</a></div><a class="brand" href="./"><span class="brand-red">THE GRUDGE</span> <span class="brand-black">REPORT</span></a><div class="tagline">PUT YOUR MESSAGE IN THE NEXT NEWS CYCLE.</div></header>
-<main class="advertise-main"><div class="eyebrow red">ADVERTISING</div><h1>Buy advertising by the hour.</h1><p>Promote your website, product, or service with a clearly labeled advertising placement on The Grudge Report.</p>
-<section class="ad-product"><h2>Hourly website advertising</h2><div class="price">$5 <span>USD / hour</span></div><p>Choose the number of advertising hours at checkout. One-time payment; no subscription or automatic renewal.</p><div id="hourly-price" class="unavailable">Secure checkout is being activated. No payments are being accepted yet.</div><a id="hourly-buy" hidden>Choose advertising hours</a></section>
-<p id="contact-line">For advertising inquiries, contact the publisher.</p>
-<p class="disclaimer">All placements are subject to approval, availability, applicable law, platform policies, and advertising standards. Payment does not guarantee editorial coverage, forecast placement, or a particular audience size. Advertisements will be labeled and kept separate from independent reporting.</p></main>
-<footer><strong>THE GRUDGE REPORT</strong><span>INDEPENDENT BY DESIGN. SKEPTICAL BY DEFAULT.</span></footer>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Advertising opportunities on The Grudge Report."><title>Advertise — The Grudge Report</title><link rel="stylesheet" href="styles.css"></head>
+<body><header class="masthead"><div class="topline"><span>INDEPENDENT PREDICTIVE NEWS · NO SPIN, JUST THE SIGNAL</span><a href="./">BACK TO THE REPORT</a></div><a class="brand" href="./"><span class="brand-red">THE GRUDGE</span> <span class="brand-black">REPORT</span></a><div class="tagline">PUT YOUR MESSAGE IN THE NEXT NEWS CYCLE.</div></header>
+<main class="advertise-main"><div class="eyebrow red">ADVERTISING & SPONSORSHIPS</div><h1>Get your business in the forecast.</h1>
+<p>The Grudge Report is opening a limited advertising inventory for businesses that want a clearly labeled placement beside original AI-generated forecast articles and special sections.</p>
+<section class="ad-product"><h2>Founding advertiser rate</h2><div class="price">$5 <span>USD per hour</span></div><p>One-time placement pricing. No subscription or automatic renewal. Creative and scheduling are confirmed with the publisher before an ad goes live.</p><div id="hourly-price" class="unavailable">Online checkout is not active yet. No payment will be collected through this page.</div><a id="hourly-buy" hidden>Choose advertising hours</a></section>
+<h2>Where ads can appear</h2><div class="ad-products">
+ <article class="ad-product"><h2>Top banner</h2><p>High-visibility placement below the masthead, with the existing Perch network integration as a separate fill option.</p></article>
+ <article class="ad-product"><h2>Forecast breaks</h2><p>Prominent placements between original forecast content and the publication’s editorial explainer.</p></article>
+ <article class="ad-product"><h2>Section placements</h2><p>Reserved in-content positions across AI forecasts, lottery picks, horoscopes, and Rochester predictions.</p></article>
+</div>
+<p><strong>Inventory:</strong> up to 20 positions across the site—three fixed placements and 17 in-content positions. In-content inventory is shown only where the selected section has enough content. No advertiser is displayed as a sponsor until a placement is agreed and its creative is approved.</p>
+<p id="contact-line">Advertiser inquiries: publisher contact details and secure checkout are being configured. Please do not send payment until an active checkout link is shown here.</p>
+<p class="disclaimer">Advertising is labeled and kept separate from editorial forecasts. No audience size, impressions, clicks, leads, or sales are guaranteed. Advertisements are subject to approval and applicable platform policies. The Grudge Report does not endorse an advertiser’s claims merely by hosting an ad.</p></main>
+<footer><strong>THE GRUDGE REPORT</strong><span><a href="./">HOME</a> · <a href="privacy.html">PRIVACY</a> · INDEPENDENT BY DESIGN.</span></footer>
 <script src="ads-config.js"></script><script>
 const c=window.AD_CONFIG||{},url=(c.stripePaymentLinks||{}).hourlyAdvertising||"";
 if(/^https:\/\/buy\.stripe\.com\//.test(url)){const a=document.getElementById("hourly-buy");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.hidden=false;document.getElementById("hourly-price").textContent="Secure one-time checkout powered by Stripe."}
-if(c.sponsorContactEmail&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.sponsorContactEmail)){const p=document.getElementById("contact-line");p.textContent="Advertising inquiries: "+c.sponsorContactEmail;const a=document.createElement("a");a.href="mailto:"+c.sponsorContactEmail;a.textContent=" Email us.";p.appendChild(a)}
+if(c.sponsorContactEmail&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.sponsorContactEmail)){const p=document.getElementById("contact-line");p.textContent="Advertiser inquiries: "+c.sponsorContactEmail;const a=document.createElement("a");a.href="mailto:"+c.sponsorContactEmail;a.textContent=" Email the publisher.";p.appendChild(a)}
 </script></body></html>
