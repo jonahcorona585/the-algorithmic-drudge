@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Ugly Duck Coffee",
+    "category": "Independent coffee shop",
+    "website": "https://www.uglyduckcoffee.com/",
+    "contact_email": "hello@uglyduckcoffee.com",
+    "address": "89 Charlotte St, Rochester, NY 14607",
+    "fit": "Local consumer brand; coffee and hospitality audience fit.",
+    "source": "https://www.uglyduckcoffee.com/"
+  },
+  {
+    "name": "Rohrbach Brewing Company",
+    "category": "Brewery and brewpub",
+    "website": "https://www.rohrbachs.com/",
+    "contact_email": "info@rohrbachs.com",
+    "address": "97 Railroad St, Rochester, NY 14609; 3859 Buffalo Rd, Rochester, NY 14624",
+    "fit": "Regional hospitality brand with events, taprooms, and local recognition.",
+    "source": "https://www.rohrbachs.com/contact-us"
+  },
+  {
+    "name": "Pearson's Market & Cafe",
+    "category": "Cafe and market",
+    "website": "https://www.ilovepearsons.com/",
+    "contact_email": "general@ilovepearsons.com",
+    "address": "23 Somerton St, Rochester, NY 14607",
+    "fit": "Independent cafe with retail, catering, and community offerings.",
+    "source": "https://www.ilovepearsons.com/"
+  },
+  {
+    "name": "Lot54 Casual Kitchen",
+    "category": "Restaurant and catering",
+    "website": "https://lot54kitchen.com/",
+    "contact_email": "info@lot54kitchen.com",
+    "address": "1325 Elmwood Ave, Rochester, NY 14620",
+    "fit": "Independent restaurant with events and catering.",
+    "source": "https://lot54kitchen.com/"
+  },
+  {
+    "name": "Lovin' Cup Bistro & Brews",
+    "category": "Restaurant, bar, and live music",
+    "website": "https://lovincup.com/",
+    "contact_email": "info@lovincup.com",
+    "address": "300 Park Point Dr, Rochester, NY 14623",
+    "fit": "Events and live music provide timely reasons to advertise.",
+    "source": "https://lovincup.com/"
+  },
+  {
+    "name": "Strangebird",
+    "category": "Brewery and restaurant",
+    "website": "https://www.strangebirdbeer.com/",
+    "contact_email": "",
+    "address": "62 Marshall St, Rochester, NY 14607",
+    "fit": "Independent hospitality venue with private events and catering.",
+    "source": "https://www.strangebirdbeer.com/"
+  },
+  {
+    "name": "AVVINO",
+    "category": "Restaurant",
+    "website": "https://www.avvinorochester.com/",
+    "contact_email": "janine@avvinorochester.com",
+    "address": "2541 Monroe Ave, Rochester, NY 14618",
+    "fit": "Local restaurant with private events and seasonal menu.",
+    "source": "https://www.avvinorochester.com/"
+  },
+  {
+    "name": "The Old Farm Cafe",
+    "category": "Cafe and live entertainment",
+    "website": "https://www.theoldfarmcafe.com/",
+    "contact_email": "info@ofccreations.com",
+    "address": "3450 Winton Pl, Rochester, NY 14623",
+    "fit": "Theatrical dining and entertainment creates event-driven ad opportunities.",
+    "source": "https://www.theoldfarmcafe.com/"
+  }
+]
