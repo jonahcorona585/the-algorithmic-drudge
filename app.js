@@ -18,8 +18,9 @@ const articleImageCache=new Map();
 let imageResolveRun=0;
 async function resolveUniqueArticleImages(){
  if(!cached||!Array.isArray(cached.forecasts))return;
- const run=++imageResolveRun, category=activeCategory;
- const items=cached.forecasts.filter(f=>normalizeCategory(f.category)===category);
+ const run=++imageResolveRun;
+ // One shared URL registry for the entire site, not just the visible category.
+ const items=cached.forecasts;
  const used=new Set();
  for(const f of items){
   const key=String(f.headline||"").trim().toLowerCase();
@@ -41,11 +42,11 @@ async function resolveUniqueArticleImages(){
   if(chosen){
    used.add(chosen.url);f.image_url=chosen.url;f.image_credit=chosen.credit;f.image_license=chosen.license;f.image_source_url=chosen.source;f.image_alt=String(f.headline||"Article photograph");
   }else{
-   // Do not repeat a category image when a distinct relevant result is unavailable.
+   // Do not repeat any site image when a distinct relevant result is unavailable.
    f.image_url="";f.image="";
   }
  }
- if(run===imageResolveRun&&category===activeCategory)render();
+ if(run===imageResolveRun)render();
 }
 
 function formatArticle(value){
