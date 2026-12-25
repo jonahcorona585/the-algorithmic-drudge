@@ -26,7 +26,7 @@ def text_of(node,names):
     return ""
 def fetch_feed(url,category):
     req=urllib.request.Request(url,headers={"User-Agent":UA})
-    with urllib.request.urlopen(req,timeout=18) as response: raw=response.read()
+    with urllib.request.urlopen(req,timeout=8) as response: raw=response.read()
     root=ET.fromstring(raw); items=root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry"); out=[]
     for item in items[:18]:
         title=text_of(item,["title","{http://www.w3.org/2005/Atom}title"]); link=text_of(item,["link"])
@@ -106,7 +106,7 @@ def fetch_stock_projections():
             stooq_symbol=symbol.lower()+".us"
             url="https://stooq.com/q/d/l/?"+urllib.parse.urlencode({"s":stooq_symbol,"i":"d"})
             req=urllib.request.Request(url,headers={"User-Agent":UA})
-            with urllib.request.urlopen(req,timeout=14) as response:
+            with urllib.request.urlopen(req,timeout=7) as response:
                 rows=list(csv.DictReader(response.read().decode("utf-8","replace").splitlines()))
             prices=[]
             for row in rows:
