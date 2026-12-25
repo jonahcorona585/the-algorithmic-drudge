@@ -59,7 +59,7 @@ def fetch_archive_rss(category):
     return fetch_feed(url,category,limit=100)
 
 STOPWORDS=set("""about after again against all also among another any are around back been before being between both business could during each few from further have having here into just more most much must near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might could would likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including amid via first second third fourth fifth sixth seventh eighth ninth tenth agent agents announcement announced coverage developing development headlines headline story stories source sources read-more click here share subscribe newsletter exclusive breaking watch video photos image images newsweek reuters ap cnn bbc guardian npr bloomberg wsj times post daily gazette democrat chronicle""".split())
-def clean_theme(title,category):
+def clean_theme(title,category,summary=''):
     # Keep concrete subject words; discard headline glue, verbs, generic descriptors and feed debris.
     noise=set("""about after again against also amid another around back been before being between both could during each from further have into just more most much near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including via first second third fourth fifth sixth seventh eighth ninth tenth potent storm knocks power facing develops developed development announces announced announcement rolls rolled slithering proved contained disclose disclosed subject reportedly approves approved year years political cartoon cartoons alarm building jerusalem embassy fights delayed cancelled forecasters warn warning falling temperatures intense rain homes businesses without coverage reading gift avoid""".split())
     words=re.findall(r"[A-Za-z][A-Za-z'-]{2,}",title)
@@ -78,7 +78,7 @@ def select_research_angles(stories,category):
     items=sorted(items,key=lambda x:x.get("published_at",""),reverse=True)
     selected=[]; seen=set()
     for story in items:
-        theme=clean_theme(story.get("title",""),category)
+        theme=clean_theme(story.get("title",""),category,story.get("summary",""))
         key=tuple(theme.split()[:2])
         if key in seen: continue
         seen.add(key); selected.append((story,theme))
