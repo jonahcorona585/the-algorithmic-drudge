@@ -54,14 +54,20 @@ ARCHIVE_QUERIES = {
  "Rochester NY": '"Rochester NY" AND (city OR county OR schools OR business OR public safety OR development)'
 }
 def fetch_archive_rss(category):
-    """Search a rolling 90-day archive of category-specific past reporting."""
+    """Search a rolling 90-day archive of category-specific past reporting, retrying rate limits."""
     query=ARCHIVE_QUERIES[category] + " when:90d"
     url="https://news.google.com/rss/search?q="+urllib.parse.quote_plus(query)+"&hl=en-US&gl=US&ceid=US:en"
-    return fetch_feed(url,category,limit=100)
+    for attempt in range(3):
+        try:
+            return fetch_feed(url,category,limit=100)
+        except Exception as e:
+            if "429" not in str(e) or attempt==2: raise
+            time.sleep(12*(attempt+1))
+
 
 STOPWORDS=set("""about after again against all also among another any are around back been before being between both business could during each few from further have having here into just more most much must near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might could would likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including amid via first second third fourth fifth sixth seventh eighth ninth tenth agent agents announcement announced coverage developing development headlines headline story stories source sources read-more click here share subscribe newsletter exclusive breaking watch video photos image images newsweek reuters ap cnn bbc guardian npr bloomberg wsj times post daily gazette democrat chronicle""".split())
-def clean_theme(title,category):
-    noise=set("""about after again against also amid another around back been before being between both could during each from further have into just more most much near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including via first second third fourth fifth sixth seventh eighth ninth tenth potent storm knocks power facing develops developed development announces announced announcement rolls rolled slithering proved contained disclose disclosed subject reportedly approves approved year years political cartoon cartoons alarm building jerusalem embassy fights delayed cancelled forecasters warn warning falling temperatures intense rain homes businesses without coverage reading gift avoid""".split())
+def clean_theme(title,category,summary=''):
+    noise=set("""about after again against also amid another around back been before being between both could during each from further have into just more most much near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including via first second third fourth fifth sixth seventh eighth ninth tenth hundreds thousands every potent storm knocks power facing develops developed development announces announced announcement rolls rolled slithering proved contained disclose disclosed subject reportedly approves approved year years political cartoon cartoons alarm building jerusalem embassy fights delayed cancelled forecasters warn warning falling temperatures intense rain homes businesses without coverage reading gift avoid""".split())
     words=re.findall(r"[A-Za-z][A-Za-z'-]{2,}",title+" "+summary)
     chosen=[]
     for word in words:
@@ -78,7 +84,7 @@ def select_research_angles(stories,category):
     items=sorted(items,key=lambda x:x.get("published_at",""),reverse=True)
     selected=[]; seen=set()
     for story in items:
-        theme=clean_theme(story.get("title",""),category)
+        theme=clean_theme(story.get("title",""),category,story.get("summary",""))
         key=tuple(theme.split()[:2])
         if key in seen: continue
         seen.add(key); selected.append((story,theme))
@@ -110,7 +116,9 @@ def local_forecast(stories):
     headline_patterns=["The next test for {topic}","What {topic} could mean for {audience}","The decision that could change {topic}","Three signals to watch in {topic}","Where {topic} goes from here"]
     def title_topic(value):
         value=re.sub(r"\s+"," ",value).strip(" -:|,.;")
-        return value[:1].upper()+value[1:] if value else "the issue"
+        if not value: return "The Issue"
+        acronyms={"us":"US","uk":"UK","eu":"EU","un":"UN","nato":"NATO","ai":"AI","fbi":"FBI","nfl":"NFL","nba":"NBA","nhl":"NHL","mlb":"MLB","ny":"NY","gdp":"GDP"}
+        return " ".join(acronyms.get(word.lower(),word.capitalize()) for word in value.split())
     output=[]; research_counts={}
     hour=now().strftime("%Y-%m-%d-%H")
     for category,info in lenses.items():
