@@ -37,7 +37,8 @@
   const frame=document.createElement("div");frame.className="holiday-art-frame";
   const img=document.createElement("img");img.className="holiday-art";
   const art=holidayArtwork[holiday.key];
-  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;\n  img.src=reducedMotion?"assets/holidays/"+holiday.key+".svg":"https://commons.wikimedia.org/wiki/Special:FilePath/"+art.file;
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  img.src=reducedMotion?"assets/holidays/"+holiday.key+".svg":"https://commons.wikimedia.org/wiki/Special:FilePath/"+art.file;
   img.alt=holiday.label+" animated holiday image";
   img.width=1200;img.height=260;img.decoding="async";img.fetchPriority="high";
   img.onerror=()=>{img.onerror=null;img.src="assets/holidays/"+holiday.key+".svg";img.alt=holiday.label+" original holiday artwork";frame.classList.add("holiday-art-fallback");};
