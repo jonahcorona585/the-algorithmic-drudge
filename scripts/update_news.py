@@ -209,14 +209,14 @@ def fetch_json_url(url,timeout=18):
 
 def fetch_sports_schedule():
     """Fetch real upcoming game times and matchup details from ESPN's public scoreboard."""
-    leagues=[("NBA","basketball","nba"),("NFL","football","nfl"),("NHL","hockey","nhl"),("MLB","baseball","mlb")]
+    leagues=[("NBA","basketball","nba"),("NFL","football","nfl"),("NHL","hockey","nhl"),("MLB","baseball","mlb"),("NCAA Basketball","basketball","mens-college-basketball"),("College Football","football","college-football"),("Premier League","soccer","eng.1")]
     events_out=[]; errors={}
     start=now().date()
     for label,sport,league in leagues:
         league_events=[]
         for offset in range(0,4):
             day=(start+timedelta(days=offset)).strftime("%Y%m%d")
-            url=f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard?dates={day}&limit=100"
+            extra="&groups=50&limit=400" if league=="mens-college-basketball" else "&limit=100"\n            url=f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard?dates={day}{extra}"
             try:
                 payload=fetch_json_url(url)
                 for event in payload.get("events",[]):
