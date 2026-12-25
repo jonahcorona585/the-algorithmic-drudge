@@ -255,16 +255,14 @@ def local_forecast(stories):
             research_title=re.sub(r"\s+"," ",story.get("title","")).strip()[:220]
             research_context=f"Reporting being monitored: {research_title}. Reported context: {research_detail}. The forecast below tests what verifiable next step could follow from this specific reporting—not a claim that it has happened."
             article=(
-              f"**The decision to watch**\\n"
-              f"{research_context}. This is background for a forward-looking scenario, not a claim that a new decision is confirmed. For {info['audience']}, the practical question is whether the next step changes a rule, a cost, a service, a safety measure, or a measurable result. The strongest evidence will be {info['evidence']}. A discussion, social post, or unapproved proposal is not proof that implementation has begun.\\n\\n"
-              f"**Most plausible next step**\\n"
-              f"{analysis} The clearest near-term scenario is a limited, observable step rather than an immediate sweeping change: a published timetable, a formal vote, a signed agreement, a verified test, or a confirmed lineup, depending on the issue. If that milestone does not appear, readers should treat larger claims about immediate impact cautiously.\\n\\n"
-              f"**Who could feel the effect**\\n"
-              f"The first people affected would be {info['audience']}. The practical impact will depend on the details: eligibility, location, price, timing, enforcement, or performance. Those details matter because they determine who qualifies, what changes, and when it happens.\\n\\n"
-              f"**What to check now**\\n"
-              f"{action} Then compare the next official update with the current rule, schedule, price, or published result. This gives readers a concrete way to tell whether the forecast is developing or losing support.\\n\\n"
-              f"**What would change this outlook**\\n"
-              f"A dated primary document, confirmed decision, or independently verified result would strengthen the scenario. A missed deadline, rejected proposal, contrary result, or continued absence of an accountable next step would weaken it. The next update should identify that specific milestone and explain its practical consequence."
+              f"**What the reporting establishes**\\n"
+              f"{research_context} The reported material is the starting evidence, not proof that a further event will occur. This forecast separates that reported context from the possible next step.\\n\\n"
+              f"**The next decision or measurable test**\\n"
+              f"{analysis} For this issue, the useful near-term signal is {info['evidence']}. A broad announcement or online reaction is not enough; readers should look for a dated document, named decision-maker, measurable result, or confirmed schedule.\\n\\n"
+              f"**Practical checks for readers**\\n"
+              f"{action_text} These checks help {info['audience']} distinguish an announced possibility from an implemented change. Where the reporting does not identify a deadline or responsible organization, that missing information is itself an important uncertainty.\\n\\n"
+              f"**What strengthens or weakens the forecast**\\n"
+              f"A primary-source update that confirms the relevant approval, timetable, result, or official status would strengthen this scenario. A rejected proposal, missed deadline, contrary measurement, or absence of an accountable next step would weaken it. Until that evidence appears, the forecast should be treated as a conditional scenario—not a confirmed development."
             )
             output.append({"headline":headline[:180],"dek":f"What the next verifiable decision on {theme} could mean for {info['audience']}.","article":article,"category":category,"confidence":28 if count<25 else 34,"target_time":(now()+timedelta(minutes=60)).isoformat(),"created_at":now().isoformat(),"label":"ALGORITHMIC FORECAST — NOT CONFIRMED NEWS","research_articles":count,"research_window":"rolling 90-day sample","research_theme":theme,"research_anchor":f"Private {category.lower()} research theme: {theme}","editorial_quality":"specific, actionable, category-focused scenario; not a factual report"})
     return output,"Free local rules-based pattern engine; category-filtered conditional scenarios anchored to relevant reporting, not confirmed events.",research_counts
