@@ -465,9 +465,6 @@ def fetch_commons_images(forecasts):
         if not images.get(category): images[category]=items
     for idx,item in enumerate(forecasts):
         category=item.get("category","news")
-        if category=="Sports" and item.get("sports_event"):
-            # Team marks from the official scoreboard are already relevant and served by ESPN.
-            continue
         choices=images.get(category,[])
         if choices:
             chosen=choices[idx%len(choices)]
