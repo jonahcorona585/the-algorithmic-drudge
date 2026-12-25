@@ -198,3 +198,11 @@ body.holiday-theme .ticker{border-radius:0 0 4px 4px}
 .stock-signal b{color:#222}
 @media(max-width:650px){.stock-grid{grid-template-columns:1fr}}
 @media(max-width:380px){.stock-projection{padding:7px 4px}.stock-projection strong{font-size:13px}.stock-projection em{font-size:7px}}
+
+/* Wikimedia holiday GIF banner and required creator/license credits. */
+.holiday-art-frame{background:#10151d}
+.holiday-art{height:clamp(112px,18vw,190px);object-fit:cover;object-position:center 42%;image-rendering:auto}
+.holiday-art-credit{position:absolute;right:8px;top:8px;z-index:2;padding:4px 7px;border-radius:2px;background:#080b10c9;color:#fff!important;font:700 8px/1.3 Arial,sans-serif;letter-spacing:.35px;text-decoration:none}
+.holiday-art-credit:hover{text-decoration:underline}
+.holiday-art-frame.holiday-art-fallback .holiday-art{object-fit:cover}
+@media(max-width:700px){.holiday-art{height:116px}.holiday-art-credit{font-size:7px;max-width:70%;text-align:right}}
