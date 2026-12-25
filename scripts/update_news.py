@@ -252,7 +252,7 @@ def local_forecast(stories):
             research_detail=re.sub(r"\s+"," ",research_detail).strip()[:420]
             if not research_detail:
                 research_detail=f"Recent reporting has raised questions about {theme}; this forecast tracks the next independently verifiable decision."
-            research_title=re.sub(r"\\s+"," ",story.get("title","")).strip()[:220]
+            research_title=re.sub(r"\s+"," ",story.get("title","")).strip()[:220]
             research_context=f"Reporting being monitored: {research_title}. Reported context: {research_detail}. The forecast below tests what verifiable next step could follow from this specific reporting—not a claim that it has happened."
             article=(
               f"**The decision to watch**\\n"
