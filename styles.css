@@ -134,3 +134,45 @@ body.holiday-theme:not(.holiday-christmas) .masthead{border-bottom:3px solid col
 .zodiac-card p{font:13px/1.45 Georgia,serif;margin:7px 0 0}
 @media(max-width:700px){.feature-grid,.zodiac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:470px){.feature-grid,.zodiac-grid{grid-template-columns:1fr}.feature-card{padding:12px}}
+
+/* Holiday artwork: each calendar theme loads its own locally hosted illustration. */
+.holiday-decor.active{display:block;min-height:0;padding:8px 0 11px}
+.holiday-art-frame{position:relative;max-width:100%;overflow:hidden;border-radius:9px;isolation:isolate}
+.holiday-art{display:block;width:100%;height:clamp(88px,14vw,150px);object-fit:cover}
+.holiday-greeting{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 13px;border-radius:2px;background:#101010d9;color:#fff!important;font:900 clamp(9px,1.4vw,13px) Arial,sans-serif;letter-spacing:2px;white-space:nowrap;text-shadow:none;box-shadow:0 2px 12px #0005}
+body.holiday-christmas .holiday-art-frame{box-shadow:0 4px 18px #174b3026}
+body.holiday-theme .brand{margin-bottom:4px}
+body.holiday-theme .ticker{border-radius:0 0 4px 4px}
+/* Easier long-form reading: one lead forecast, then balanced article columns. */
+.forecast-grid{column-gap:30px;row-gap:0}
+.forecast-card{padding:17px 0;border-bottom:1px solid #c8c8c8}
+.forecast-card:first-child{grid-column:1/-1;border-bottom:3px double #222;padding-top:20px;padding-bottom:20px}
+.forecast-card h3{font-size:clamp(21px,2vw,25px);line-height:1.2;letter-spacing:-.25px}
+.forecast-card:first-child h3{font-size:clamp(29px,4vw,42px);max-width:28ch;line-height:1.08}
+.forecast-card .forecast-dek{font-size:15px;line-height:1.5;max-width:75ch;color:#333}
+.forecast-body{font-size:15px;line-height:1.72;max-width:82ch;color:#252525;white-space:pre-wrap}
+.forecast-card:first-child .forecast-body{font-size:16px;line-height:1.75}
+.forecast-card .meta{font-size:10px;letter-spacing:1px}
+.confidence{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;color:#555}
+.confidence span{border:1px solid #ddd;background:#f7f7f7;padding:4px 7px}
+.feature-heading p{font-size:14px;line-height:1.65;max-width:78ch}
+.method{padding:18px 20px;margin:26px 0}
+.method p{font-size:13px;line-height:1.7;max-width:90ch}
+.nav,.feature-nav{scrollbar-width:thin}
+.nav button,.feature-nav button{font-size:10px;padding:10px 12px}
+.ad-bottom{max-width:1120px;margin:14px auto;padding:0 14px}
+.ad-feed{grid-column:1/-1;width:100%;margin:12px 0}
+.ad-feed:empty{display:none}
+@media(max-width:700px){
+ .forecast-card:first-child{grid-column:1}
+ .forecast-card h3{font-size:23px}
+ .forecast-card:first-child h3{font-size:30px}
+ .forecast-body{font-size:15px;line-height:1.7}
+ .holiday-art{height:100px}
+ .holiday-greeting{bottom:7px}
+}
+@media(max-width:470px){
+ .holiday-art{height:86px}
+ .holiday-greeting{letter-spacing:1px;padding:5px 8px}
+ .method{padding:14px}
+}
