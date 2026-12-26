@@ -132,8 +132,8 @@
    cameraHeading.textContent="LIVE AROUND ROCHESTER";
    cameraWall.appendChild(cameraHeading);
    const cameras=[
-    {name:"PARK AVENUE · EAST",url:"https://rochesterwebcam.com/live-webcams/rochester-new-york-park-avenue-cam"},
-    {name:"JINES · PARK AVENUE",url:"https://rochesterwebcam.com/live-webcams/rochester-new-york-jines-restaurant-cam"},
+    {name:"PARK AVENUE · EAST",url:"https://c.streamhoster.com/embed/media/Wbs3hx/nZRWpX7scAS/iHDB2ys0BtS_5"},
+    {name:"JINES · PARK AVENUE",url:"https://c.streamhoster.com/embed/media/Wbs3hx/nZRWpX7scAS/iHDbdks0BtE_5"},
     {name:"MAIN ST · GOODMAN ST",url:"https://nyc-cams.com/c/main-st-goodman-st-rochester-ny-r4-234.html"},
     {name:"MAIN ST · CLINTON AVE",url:"https://nyc-cams.com/c/main-st-clinton-ave-rochester-ny-r4-273.html"}
    ];
@@ -141,7 +141,7 @@
     const tile=document.createElement("article");tile.className="nye-camera-tile";
     const title=document.createElement("div");title.className="nye-camera-label";title.textContent=camera.name;
     const frameBox=document.createElement("div");frameBox.className="nye-camera-frame";
-    const iframe=document.createElement("iframe");iframe.src=camera.url;iframe.title=camera.name+" live camera";iframe.loading="lazy";iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allow="autoplay; fullscreen; picture-in-picture";iframe.setAttribute("allowfullscreen","");
+    const iframe=document.createElement("iframe");iframe.src=camera.url;iframe.title=camera.name+" live camera";iframe.loading="eager";iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";iframe.setAttribute("allowfullscreen","");
     frameBox.appendChild(iframe);
     const link=document.createElement("a");link.href=camera.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN LIVE CAMERA ↗";
     tile.append(title,frameBox,link);cameraWall.appendChild(tile);
