@@ -4,17 +4,14 @@ body.talent-page .subway-ad-grid > .subway-ad-panel:not(.subway-ad-wide){display
 body.talent-page .subway-ad-panel.subway-ad-wide{grid-column:1/-1;min-height:0;padding:10px;background:#08090b;border:1px solid #777;box-shadow:0 12px 32px #0009}
 body.talent-page .subway-ad-panel.subway-ad-wide>span{display:block;color:#b8b8b8;font-size:9px;letter-spacing:.18em;margin:0 0 8px}
 .talent-top-ad{max-width:1100px;margin:12px auto 24px;padding:0 12px}.talent-top-ad .ad-concourse-heading{margin-bottom:10px}
-.galleria-filth-ad{width:100%;background:linear-gradient(110deg,#090909 0%,#171717 48%,#850d16 48%,#bd101c 100%);border:1px solid #e5d4d4;min-height:178px}
-.galleria-filth-ad-link{min-height:178px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:clamp(16px,4vw,30px);color:#fff!important;text-decoration:none!important;position:relative;overflow:hidden}
-.galleria-filth-ad-link:after{content:"GF";position:absolute;right:3%;top:50%;transform:translateY(-50%) rotate(-8deg);font:900 clamp(90px,19vw,190px)/.8 Impact,'Arial Black',sans-serif;color:#ffffff13;pointer-events:none}
-.galleria-filth-ad-kicker{font:900 9px/1.3 Arial,sans-serif;letter-spacing:.2em;color:#f4c6c9}
-.galleria-filth-ad-title{font:900 clamp(36px,7vw,72px)/.86 Impact,'Arial Black',sans-serif;letter-spacing:-.035em;color:#fff;text-transform:uppercase;text-shadow:3px 3px 0 #000}
-.galleria-filth-ad-title em{font-style:normal;color:#ff303d}
-.galleria-filth-ad-tagline{font:900 clamp(12px,2vw,19px)/1.2 Arial,sans-serif;letter-spacing:.16em;color:#fff}
-.galleria-filth-ad-bottom{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:7px;padding-top:10px;border-top:1px solid #ffffff65;font:800 9px/1.4 Arial,sans-serif;letter-spacing:.12em;color:#f4eeee}
-.galleria-filth-ad-bottom b{background:#fff;color:#111;padding:9px 12px;white-space:nowrap}
-.galleria-filth-ad-link:hover .galleria-filth-ad-bottom b{background:#ff303d;color:#fff}
-@media(max-width:520px){.galleria-filth-ad,.galleria-filth-ad-link{min-height:165px}.galleria-filth-ad-link{padding:15px}.galleria-filth-ad-bottom{align-items:flex-start;flex-direction:column}.galleria-filth-ad-bottom b{padding:8px 10px}}
+.galleria-filth-ad{width:100%;background:#090909;border:1px solid #777;min-height:190px;position:relative;overflow:hidden}
+.galleria-filth-ad-link{display:block;position:relative;min-height:190px;color:#fff!important;text-decoration:none!important;overflow:hidden}
+.galleria-filth-ad-link img{display:block;width:100%;max-height:440px;min-height:190px;object-fit:cover;object-position:center 45%;transition:transform .25s ease}
+.galleria-filth-ad-link:hover img{transform:scale(1.025)}
+.galleria-filth-ad-overlay{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(transparent,#000e 35%,#000e);font:900 clamp(11px,2vw,16px)/1.2 Arial,sans-serif;letter-spacing:.12em;color:#fff}
+.galleria-filth-ad-overlay b{background:#fff;color:#111;padding:10px 14px;white-space:nowrap}
+.galleria-filth-ad-link:hover .galleria-filth-ad-overlay b{background:#e31d2a;color:#fff}
+@media(max-width:520px){.galleria-filth-ad,.galleria-filth-ad-link{min-height:150px}.galleria-filth-ad-link img{min-height:150px;max-height:260px}.galleria-filth-ad-overlay{align-items:flex-start;flex-direction:column;padding:12px}.galleria-filth-ad-overlay b{padding:8px 10px}}
 </style></head><body class="talent-page"><video class="talent-page-background-video" autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1683590572581-65aab76854b0?fm=jpg&ixlib=rb-4.1.0&q=85&w=2200" aria-hidden="true" tabindex="-1"><source src="https://assets.mixkit.co/videos/preview/mixkit-view-inside-a-wagon-in-motion-4333-large.mp4" type="video/mp4"></video><header class="masthead"><div class="topline"><span>INDEPENDENT LOCAL NEWS · ROCHESTER, NEW YORK</span><span>UNDERGROUND HIP-HOP · LOCAL CREATORS</span></div><a class="brand" href="./"><span class="brand-red">585</span> <span class="brand-black">NEWS</span></a><div class="tagline">ROCHESTER FIRST. COMMUNITY ALWAYS.</div></header><nav class="nav community-nav" aria-label="585 News sections">
   <a href="./">ROCHESTER NEWS</a>
   <a href="report-news.html">REPORT NEWS</a>
@@ -37,11 +34,9 @@ body.talent-page .subway-ad-panel.subway-ad-wide>span{display:block;color:#b8b8b
 <section class="subway-ad-concourse talent-top-ad" aria-label="Galleria Filth community advertisement">
 <div class="ad-concourse-heading"><span>COMMUNITY SPOTLIGHT</span><b>LOCAL CULTURE. INDEPENDENT CREATORS.</b><small>FEATURED TALENT PARTNER</small></div>
 <article class="subway-ad-panel subway-ad-wide"><span>FEATURED WEBSITE</span><div id="ad-top" class="galleria-filth-ad">
-<a class="galleria-filth-ad-link" href="https://galleriafilth.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Galleria Filth website">
-<span class="galleria-filth-ad-kicker">585 TALENT PRESENTS · ROCHESTER CULTURE SPOTLIGHT</span>
-<span class="galleria-filth-ad-title">GALLERIA <em>FILTH</em></span>
-<span class="galleria-filth-ad-tagline">WELCOME TO THE NEW KULTURE</span>
-<span class="galleria-filth-ad-bottom"><span>INDEPENDENT SOUND. UNFILTERED CULTURE.</span><b>EXPLORE THE SITE ↗</b></span>
+<a class="galleria-filth-ad-link" href="https://galleriafilth.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit the official Galleria Filth website">
+<img src="https://galleriafilth.com/cdn/shop/files/AFD035EA-BD9B-4129-B91B-B04E2573AA57.jpg?v=1768602183&width=1800" alt="Official Galleria Filth Rochester collaboration artwork" loading="eager" decoding="async">
+<span class="galleria-filth-ad-overlay"><span>GALLERIA FILTH · WELCOME TO THE NEW KULTURE</span><b>VISIT GALLERIAFILTH.COM ↗</b></span>
 </a>
 </div></article>
 </section>
