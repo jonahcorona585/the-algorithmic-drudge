@@ -51,6 +51,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check out latest hourly data commit
+        run: |
+          git fetch origin main
+          git checkout --detach origin/main
       - name: Assemble refreshed Rochester news site
         run: |
           mkdir -p _site/data
