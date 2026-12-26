@@ -236,8 +236,24 @@ def local_forecast(stories):
             story,theme=angles[idx % len(angles)]
             seed=int(hashlib.sha256((category+theme+hour+str(idx)).encode()).hexdigest()[:8],16)
             topic=theme[:1].upper()+theme[1:]
-            headline=headline_patterns[(seed+idx)%len(headline_patterns)].format(topic=topic,audience=info["audience"])
-            if headline in used: headline=f"The next practical question about {topic}"
+            research_title=re.sub(r"\\s+"," ",story.get("title","")).strip()[:220]
+            # Lead with the actual reported development, not a vague category label.
+            source_headline=research_title.rstrip(" .:;—-")
+            suffixes=[
+              "What happens next",
+              "The decision that could change the outcome",
+              "Three signals to watch next",
+              "Who is affected—and what changes",
+              "The deadline or decision that matters",
+              "What the latest reporting leaves unanswered",
+              "The next test for officials",
+              "What could happen over the next 30 days",
+              "The practical consequences to watch",
+              "What would confirm or overturn this forecast"
+            ]
+            suffix=suffixes[(seed+idx)%len(suffixes)]
+            headline=(source_headline+": "+suffix) if source_headline else headline_patterns[(seed+idx)%len(headline_patterns)].format(topic=topic,audience=info["audience"])
+            if headline in used: headline=f"{source_headline}: {suffix} ({idx+1})"
             used.add(headline)
             actions=info["actions"]
             action_text=" ".join(actions[(idx+j)%len(actions)] for j in range(len(actions)))
@@ -270,7 +286,7 @@ def local_forecast(stories):
               f"**What strengthens or weakens the forecast**\n"
               f"A primary-source update that confirms the relevant approval, timetable, result, or official status would strengthen this scenario. A rejected proposal, missed deadline, contrary measurement, or absence of an accountable next step would weaken it. Until that evidence appears, the forecast should be treated as a conditional scenario—not a confirmed development."
             )
-            output.append({"headline":headline[:180],"dek":f"What the next verifiable decision on {theme} could mean for {info['audience']}.","article":article,"category":category,"confidence":28 if count<25 else 34,"target_time":(now()+timedelta(minutes=60)).isoformat(),"created_at":now().isoformat(),"label":"ALGORITHMIC FORECAST — NOT CONFIRMED NEWS","research_articles":count,"research_window":"rolling 90-day sample","research_theme":theme,"research_anchor":f"Private {category.lower()} research theme: {theme}","research_source":{"title":research_title,"url":story.get("url",""),"publisher":story.get("source",""),"published_at":story.get("published_at","")},"editorial_quality":"specific, actionable, category-focused scenario; not a factual report"})
+            output.append({"headline":headline[:180],"dek":f"Based on: {research_title}. The specific decision, evidence or deadline that could shape what happens next.","article":article,"category":category,"confidence":28 if count<25 else 34,"target_time":(now()+timedelta(minutes=60)).isoformat(),"created_at":now().isoformat(),"label":"ALGORITHMIC FORECAST — NOT CONFIRMED NEWS","research_articles":count,"research_window":"rolling 90-day sample","research_theme":theme,"research_anchor":f"Private {category.lower()} research theme: {theme}","research_source":{"title":research_title,"url":story.get("url",""),"publisher":story.get("source",""),"published_at":story.get("published_at","")},"editorial_quality":"specific, actionable, category-focused scenario; not a factual report"})
     return output,"Free local rules-based pattern engine; category-filtered conditional scenarios anchored to relevant reporting, not confirmed events.",research_counts
 
 STOCK_UNIVERSE = {
