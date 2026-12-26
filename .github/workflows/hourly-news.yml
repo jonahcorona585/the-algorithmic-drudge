@@ -66,7 +66,6 @@ jobs:
           cp index.html report-news.html talent.html flyers.html talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html _site/
           cp -R assets _site/assets
           cp data/latest.json _site/data/latest.json
-          cp data/rochester-anchor.mp3 _site/data/rochester-anchor.mp3
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
