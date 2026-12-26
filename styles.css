@@ -2371,3 +2371,11 @@ body.talent-page .boombox-buttons span{background:linear-gradient(180deg,#f0f0e9
  .classified-card{padding:16px}
 }
 @media(max-width:380px){.classifieds-main .classifieds-hero h1{font-size:32px}.classified-browse-heading h2{font-size:20px}}
+
+
+/* Site-wide orange editorial headlines; Talent page is deliberately excluded. */
+body:not(.talent-page) :is(h1,h2,h3),
+body:not(.talent-page) :is(.news-card h3 a,.forecast-card h3 a,.classified-card h2 a,.generated-story h3,.section-bar h2,.feature-heading h1,.feature-card h2,.stock-card h2,.sports-game h3){
+  color:#e87516;
+}
+body:not(.talent-page) :is(h1,h2,h3) a{color:inherit}
