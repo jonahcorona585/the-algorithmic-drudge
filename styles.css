@@ -1427,3 +1427,12 @@ body.talent-page footer{margin-top:0;padding:22px clamp(14px,3vw,42px)}
  body.talent-page .ad-concourse-heading small{width:100%;margin-left:0}
 }
 @media(max-width:390px){body.talent-page .community-nav{gap:3px;padding:6px 4px}body.talent-page .community-nav a{padding:8px 6px;font-size:8px}body.talent-page .subway-ad-grid{gap:7px}body.talent-page .subway-ad-panel{padding:5px}.subway-ad-panel>span{font-size:7px!important}}
+
+
+/* Homepage masthead: make the Rochester-first slogan readable in white. */
+body.home-page .masthead .tagline{display:table;margin:5px auto 11px;padding:5px 12px;background:#182633;color:#fff!important;text-shadow:0 1px 2px #0008;border-radius:2px}
+
+/* New Year's Eve countdown sits directly below the animated artwork. */
+.holiday-art-frame:has(.times-square-countdown){display:flex;flex-direction:column;align-items:center;overflow:visible}
+.holiday-art-frame:has(.times-square-countdown) .holiday-art{width:100%;flex:0 0 auto}
+.holiday-art-frame:has(.times-square-countdown) .times-square-countdown{position:relative;inset:auto;left:auto;top:auto;transform:none;width:min(94%,560px);margin:10px auto 8px}
