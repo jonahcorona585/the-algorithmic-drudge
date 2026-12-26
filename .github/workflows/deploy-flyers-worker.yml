@@ -1,0 +1,35 @@
+name: Deploy 585 News upload and Talent API Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "workers/flyers/**"
+      - ".github/workflows/deploy-flyers-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 585-news-flyers-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate Worker source
+        working-directory: workers/flyers
+        run: node --check src/index.js
+
+      - name: Deploy Worker to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/flyers
+          command: deploy
