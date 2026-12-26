@@ -32,17 +32,17 @@ jobs:
           python - <<'PY'
           import re
           html = open('rochester-now.html', encoding='utf-8').read()
-          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          scripts = re.findall(r'<script\\b[^>]*>(.*?)</script>', html, re.S)
           if not scripts:
               raise SystemExit('Rochester video briefing script missing')
           open('/tmp/rochester-briefing-inline.js', 'w', encoding='utf-8').write(scripts[0])
           PY
-          node --check /tmp/rochester-briefing-inline.js
+          node --input-type=module --check < /tmp/rochester-briefing-inline.js
           node --check talent-config.js
           node --check report-config.js
           node --check flyer-config.js
           node --check workers/flyers/src/index.js
-          python -m py_compile scripts/update_news.py scripts/generate_articles.py
+          python -m py_compile scripts/update_news.py scripts/generate_articles.py scripts/build_broadcast.py
           python - <<'PY'
           import json
           with open("data/latest.json", encoding="utf-8") as f:
@@ -66,6 +66,7 @@ jobs:
           cp -R assets _site/assets
           mkdir -p _site/assets/generated
           cp data/latest.json _site/data/latest.json
+          if [ -f data/rochester-anchor.wav ]; then cp data/rochester-anchor.wav _site/data/rochester-anchor.wav; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
