@@ -134,8 +134,8 @@
     cameraWall.appendChild(cameraHeading);
    }
    const cameras=[
-    {name:"GREATER ROC SKY EYE · ROCHESTER",embed:"https://www.youtube.com/embed/live_stream?channel=UCzocYTD8J3ezkaoND4iQPGA&autoplay=1&mute=1&playsinline=1",source:"https://www.youtube.com/@News8WROC/live"},
-    {name:"CHARLOTTE–GENESEE LIGHTHOUSE · LAKE ONTARIO",embed:"https://www.youtube.com/embed/IqTaQuaFN1g?autoplay=1&mute=1&playsinline=1",source:"https://www.youtube.com/watch?v=IqTaQuaFN1g"}
+    {name:"GREATER ROC SKY EYE · ROCHESTER",embed:"https://www.youtube.com/embed/live_stream?channel=UCzocYTD8J3ezkaoND4iQPGA&autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin=https%3A%2F%2F585rocknews.com",source:"https://www.youtube.com/@News8WROC/live"},
+    {name:"CHARLOTTE–GENESEE LIGHTHOUSE · LAKE ONTARIO",embed:"https://www.youtube.com/embed/IqTaQuaFN1g?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin=https%3A%2F%2F585rocknews.com",source:"https://www.youtube.com/watch?v=IqTaQuaFN1g"}
    ];
    if(cameraWall)cameras.forEach(camera=>{
     const tile=document.createElement("article");tile.className="nye-camera-tile";
