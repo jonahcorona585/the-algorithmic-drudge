@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-26T11:44:32.348061+00:00",
-  "publisher_feed_only": true,
+  "generated_at": "2026-12-26T11:50:17.614645+00:00",
+  "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
-  "articles": [
+  "sources": [
     {
       "category": "Rochester NY",
       "title": "Neighbors in WNY embrace wintry conditions for Christmas",
@@ -438,147 +438,165 @@
     },
     {
       "category": "New York",
-      "title": "See the 14 Western New York nursing homes hit by state fines in 2026 - Buffalo News",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNM1dJVHdfYVBOcjc1bUJOOVVqcEpPbjBjeWRqUF8waWJyYldSV3hzUnl6NWJ0SXVsdFBLYjlCTmdNNnpDUUIwc1lfXzFsYWhRcU1nVDRCeUZxQVg2QWV3Z0dfVGZ3TVM1TWJhSkdudk50LXRfVEgtTG5QdmprMklUOGI1MzNJaEJPZkxtMjVJYVFSaXlsSXFIUU5XVkxTRFRUT3JYSHlrMzc?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-26T11:00:00+00:00",
-      "summary": "See the 14 Western New York nursing homes hit by state fines in 2026 Buffalo News"
+      "title": "Displaced families exasperated weeks after Brooklyn building collapse: ‘I have nothing stable’",
+      "url": "https://www.theguardian.com/us-news/2026/dec/24/brooklyn-building-collapse-displaced-families-frustrated",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-24T11:00:04+00:00",
+      "summary": "An uncertain new year looms with only one family resettled after disaster that killed eight and injured 18 people Six weeks after a building collapsed in Flatbush, Brooklyn, killing eight people and leaving 18 injured, more than a dozen households remain displaced. Just one has",
+      "image_url": "https://i.guim.co.uk/img/media/aa8c9afb0316fd23e04a1b06e86134896912b05f/970_0_5001_4000/master/5001.jpg?width=140&quality=85&auto=format&fit=max&s=018d82ee10660cbfdbbc18558fc2e3b2"
     },
     {
       "category": "New York",
-      "title": "New York State Enacts Civil Air Patrol Leave Law - Legal 500",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZS00VnEzWllhYWFYU216R2xYVDdqOUE3RTFEbnlXYmg4Z1FyTmtTNUljR0hRRkVDaTNkbVBJZ1Z2VFQzLVMtOVpvZkN1LVZrLVRkWFUzWWtNMVJfemM5dmEza0dfbUFDTVJhVzZMeThHUGQ2QXdydEI4T1ZWeEJ3R216ejVhY011bmFzSWI5bFkxSzFKUmc5cnBtSVFLQnRuYmR4bXVSRjRpbXcyb1VYRnh4VHNGaXpCdVE?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-26T08:28:37+00:00",
-      "summary": "New York State Enacts Civil Air Patrol Leave Law Legal 500"
+      "title": "‘I needed it for my own healing’: Adrienne Warren and Lynn Nottage reimagine Imitation of Life",
+      "url": "https://www.theguardian.com/stage/2026/dec/24/adrienne-warren-lynn-nottage-imitation-of-life-interview",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-24T10:00:04+00:00",
+      "summary": "The titans of theater unite on a new version of the classic story that rescues its Black characters from racist stereotypes, alongside songs by John Legend “This is not your mother’s adaptation of Imitation of Life,” warns two-time Pulitzer prize-winning playwright Lynn Nottage",
+      "image_url": "https://i.guim.co.uk/img/media/447fbbb4a3c94a614b20eff245c90717f64cb5fa/603_0_6030_4826/master/6030.jpg?width=140&quality=85&auto=format&fit=max&s=946a1423e6022ddd62de6664a05eba74"
     },
     {
       "category": "New York",
-      "title": "ICE Expanded a Detention Center. Is It New York’s ‘Alligator Alcatraz’? - The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVEpEWF9BWkMzeFFMTmRkRHhCRm1OQ244V1Z0Sk9Sc3lkdVdZdVBodkpTYmZfMTdSLTRGZ2VXMGFaVU80OWhraFhvUzlSQXl2VVBpV2lrQVpyX3lMTW9Kd3pPUzlRVTU0eXpXdW51WFZIbFRFTTRxRng5R2VOZ1dvRTdNVnM?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-26T08:00:11+00:00",
-      "summary": "ICE Expanded a Detention Center. Is It New York’s ‘Alligator Alcatraz’? The New York Times"
+      "title": "Winter storm brings tornadoes, blizzard warnings and wind alerts across US",
+      "url": "https://www.theguardian.com/us-news/2026/dec/23/us-winter-storms-christmas",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-23T19:13:29+00:00",
+      "summary": "Storm spanning more than 1,000 miles expected to gather strength just as people are traveling for the holidays National weather forecasters predict that a winter storm spanning more than 1,000 miles across the US will gather strength on Wednesday – just as millions of Americans",
+      "image_url": "https://i.guim.co.uk/img/media/706a64d9aa715e55ca04db563224312b2b134474/927_0_4641_3712/master/4641.jpg?width=140&quality=85&auto=format&fit=max&s=501e7beb2cb3b5f3fd6c920f2e1d9282"
     },
     {
       "category": "New York",
-      "title": "Thousands of flights disrupted, power cut due to US storms: The latest - Al Jazeera",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaEJfY2dzQzkyX3hkS3lqQy12TE9mcVI2TDJRSmtIMUY2M0pIdmJHZnFOYjNLbTBtNTVxNW1LVERCRjlxN1FEalQyTlVwWjh2bzJWbHI5NmkyMFdtTURzTWh2bUF0MDItUEhpaDItTFBfQUxueUZvUm00dnZDclFpcUZiUEZTMk95YjNlZGtrR19HZmtCS1FhVjBfLXZ6dlU3bTZ5b1lBZkN0SWxZYkHSAbMBQVVfeXFMTUZCa05UTGJ6QURCZnpERmxaMmhxTHAxbjRfcjFBU3ppM3ZRRGk2d3ZqTG1XZVZELW5SVDBhNWw1SDQ0d1lEVVd2ZUtTWURHdWxLVVJid2tyY0plLUd1R3ZYZ3FQVHg3U1FDOVVlMlA4S3VkMkV4N3BQVkhDemp2a1dUVkNfdUF4RlJOcWpveVFMcDF3aV9ha3RBM0tWMU1sQ0toX3JCeV9rZXNpQW1hdEtUeVU?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-26T07:12:01+00:00",
-      "summary": "Thousands of flights disrupted, power cut due to US storms: The latest Al Jazeera"
+      "title": "Woman arrested after two alleged bleach attacks on New York subway",
+      "url": "https://www.theguardian.com/us-news/2026/dec/23/new-york-subway-bleach-attacks-arrest",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-23T17:43:48+00:00",
+      "summary": "Davina Baldwin, 24, allegedly threw powder at pregnant reality TV star and another woman in attacks hours apart A 24-year-old woman has been arrested in New York City after allegedly throwing bleach powder in the face of a heavily pregnant reality TV star, and then later",
+      "image_url": "https://i.guim.co.uk/img/media/e2dfc914d3983ba8045f338b12b39a66e7277cbe/14_0_3412_2731/master/3412.jpg?width=140&quality=85&auto=format&fit=max&s=9cc907910deab9a1b5bda5564077bc70"
     },
     {
       "category": "New York",
-      "title": "Safety first: Wi-Fi HaLow warns road workers of stray vehicles on New York State toll roads - Wi-Fi NOW Global",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNaUo4anhzdVA2SkRfUURvbnFBR0VlOU12YTFzaGRrUlpPaWxxOFlLQWNjTEl2WjR1LXRldWRzOE55czJpYWt5cEVEXzEwaHZVaW1mRHhMeWN1MHBpUnZvZWFxM3Q4bHNNOUJJNlZ2bnp5TU5iVnNMSDZZN2pvNFl0SVpkd0dta3BJNS1kMDhOQkhpeDY0MkZqcnYydlZrMmxWclRNM293a3R0QWQzWU9iZHZVeTJ3YjV5bWVLR0FDOE1ld2QzMy1EaTRCaDY?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-26T05:19:50+00:00",
-      "summary": "Safety first: Wi-Fi HaLow warns road workers of stray vehicles on New York State toll roads Wi-Fi NOW Global"
+      "title": "Judge sides with Amazon, Uber and Instacart over New York City law about deactivating drivers",
+      "url": "https://www.theguardian.com/us-news/2026/dec/22/new-york-city-amazon-uber-instacart-drivers",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-22T23:42:52+00:00",
+      "summary": "Ruling says law requiring companies to have just cause for firings would interfere with constitutionality of contracts A federal judge has blocked a New York City law requiring app-based ⁠delivery services to have ⁠just cause to deactivate ​drivers, siding with Amazon, Uber",
+      "image_url": "https://i.guim.co.uk/img/media/7c9b6ca6b278c221073efc4a9913038f304bbe4c/875_0_5160_4128/master/5160.jpg?width=140&quality=85&auto=format&fit=max&s=ce2f2fe2ddddff5944fba672f5bb20c9"
     },
     {
       "category": "New York",
-      "title": "New York state extends data center curbs - China Daily Global Edition",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNU2E1dTEtWk1Qa1JHcEwyUTB0QTdkbUdmVlZrcUg5U2dLQWphLXJFV0xYeFpsQ2JjMzNvbk85ZjVwRzQ5RjU2WWF5NHA1VXRHNnd3dWJ5eHprVzFLS1pmRm5GZEVvWlM1U0JidWRxRXRnbFBBMG9Jek5sVHNzSWdObGdn?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-26T01:11:55+00:00",
-      "summary": "New York state extends data center curbs China Daily Global Edition"
+      "title": "William Kennedy, Pulitzer-winning author of Albany tales, dies aged 98",
+      "url": "https://www.theguardian.com/us-news/2026/dec/22/william-kennedy-author-death",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-22T23:31:47+00:00",
+      "summary": "Kennedy’s son says the novelist, who won Pulitzer for Ironweed, stayed ‘sharp as a tack’ until week before death William Kennedy , the Pulitzer prize-winning author who spun tales about fixers, swells and drifters from New York state capital Albany’s wide-open past in such",
+      "image_url": "https://i.guim.co.uk/img/media/eae662753caaf804afa6e66fa2d66ee870d7d1da/1185_0_3018_2414/master/3018.jpg?width=140&quality=85&auto=format&fit=max&s=7e1ba095f61d75d7e2298bf4d99d7dcd"
     },
     {
       "category": "New York",
-      "title": "NY appeals court voids state’s 2024 CDPAP cut and lets hundreds of home care agencies seek lost pay - Bushwick Daily",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOV3FMajZYQllvNEFMVmtReU4xQS1mNFhvYzJfaFVSUkxUZnlmU1BpV2ZLRExfaFZNNHVRUEt4dzBDRjRUMWxvdFVPNlFRQWNVZHF0c3FTcU43a3UtTDBBYWZQM0Zla1I4NWQ4OC16cjZqUUVKSVdITlkwVEtFREg0R2J0SjRIaDJTUjhfaGJ2QVFEb255V3dKaHhqSXYtOVRGWF9kQXJMZGFRalVhN2JEN21fbU02bjZBcUo3ZzVCdV9YZ19uY3ItQnh3?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-26T00:40:00+00:00",
-      "summary": "NY appeals court voids state’s 2024 CDPAP cut and lets hundreds of home care agencies seek lost pay Bushwick Daily"
+      "title": "New York governor pardons 50 Cent for decades-old drug convictions",
+      "url": "https://www.theguardian.com/music/2026/dec/22/50-cent-pardon-kathy-hochul",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-22T21:22:22+00:00",
+      "summary": "Rapper and actor – real name Curtis Jackson – ‘deeply grateful’ to Kathy Hochul over offenses when he was 19 New York’s governor, Kathy Hochul, has pardoned the rapper and actor Curtis “50 Cent” Jackson for drug convictions from more than three decades ago. Jackson said the",
+      "image_url": "https://i.guim.co.uk/img/media/541c452597d18f5d84407558c8e2f08399173f9b/513_0_3334_2668/master/3334.jpg?width=140&quality=85&auto=format&fit=max&s=8f1b71d70a667b34bfa157d9141d4711"
     },
     {
       "category": "New York",
-      "title": "New York: Albany County investigating 3 cases of Legionnaires' disease tied to Latham PepsiCo plant - Outbreak News Today",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQNmUxbTh5anRlbldQR3F6NVJ4QVNja1NFTjVvSDRqbXhuUXM0aVVsYXp6amcwZUpLOU9KeDJpTllHbTRiUEt3MkZncDdST0xxVlJwNUFBR0xLWEIyM00xZjhjQi1acXZLRXJZYTFiZ1JOVlZJNm14MEw0Y3cwXzRjMHhXMA?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T23:33:25+00:00",
-      "summary": "New York: Albany County investigating 3 cases of Legionnaires' disease tied to Latham PepsiCo plant Outbreak News Today"
+      "title": "Bad Santa: ex-chief of SantaCon charity bar crawl pleads guilty to tax charge",
+      "url": "https://www.theguardian.com/us-news/2026/dec/22/santacon-stefan-pildes-tax-guilty-plea",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-22T19:28:31+00:00",
+      "summary": "Stefan Pildes, 51, who helmed New York City festive event had been accused of $.14m fraud but admits lesser charge A man accused of defrauding SantaCon , the annual festive bacchanalia that descends on US cities ahead of the holidays, pleaded guilty on Tuesday to filing a false",
+      "image_url": "https://i.guim.co.uk/img/media/ee9d16e62ce2b52e98633b38e248d3bace77cf55/0_0_2704_2164/master/2704.jpg?width=140&quality=85&auto=format&fit=max&s=233a2b0eae7be7d8bea52f0548e997b0"
     },
     {
       "category": "New York",
-      "title": "New York family killed in car crash while driving wrongly accused son home from jail - NBC News",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOaC1CSkM2VUFUbGY1VzRGQW81OURCU3JmV08zWUFlMWVsOERwYXEwX1VpSzl4VkFUNnlwVDJ0RWQxeTBPeHl1SEYzZ1QxUFJvVU9wb1kzdXZ1LTNEN3dDMk40NEZ5Q3dJTVk2ZmtJUVFjeXRtalJjdlR5bUxtME5Id2k0OVFQTnZMN3ZLbXliN1c5cm8weWhmYldYRVFUcXMyNkVJZHNDN2hMaEtBZlFwTWhpeXJHQWh4NVE?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T21:47:18+00:00",
-      "summary": "New York family killed in car crash while driving wrongly accused son home from jail NBC News"
+      "title": "Man who killed 10 at Buffalo grocery store convicted of racial hate crimes",
+      "url": "https://www.theguardian.com/us-news/2026/dec/21/payton-gendron-hate-crime-buffalo-shooting",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-21T20:50:56+00:00",
+      "summary": "Charge carries possible death sentence as Payton Gendron, 23, already serving life prison sentence for murder The white supremacist who killed 10 people at a grocery store in Buffalo, New York , in 2022 has been convicted of more than 20 racial hate crimes, a charge that carries",
+      "image_url": "https://i.guim.co.uk/img/media/852ffb5789933db4cc3fdd3f64f3f1968022757c/289_0_3843_3075/master/3843.jpg?width=140&quality=85&auto=format&fit=max&s=38aca96197a45890ef07cedeb32fc686"
     },
     {
       "category": "New York",
-      "title": "New York governor extends moratorium on datacenters until end of 2027 - The Guardian",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQkNzOG84dVFKSzM3bkZlUXdMMzI1VlNwTDdpV0hrS3V2OFVMNWFtUzBnLU5wM092SkNoSktham9oNVFfSWhHWnJMU1hxUDFjX0hwMVNsQ0E4TXhxTy1laUtrVnJ4VmZYSHZGVWhxNURaQ2VEVmdQRXNwSlJHU1MzYS1Ib0FQMnNq?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T20:14:00+00:00",
-      "summary": "New York governor extends moratorium on datacenters until end of 2027 The Guardian"
+      "title": "I endured prayer in school. The supreme court’s Ten Commandments ruling will hurt kids | Judith Levine",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/21/ten-commandments-supreme-court-ruling",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-21T17:42:05+00:00",
+      "summary": "A New York state practice left me alone and confused. But the high court of 1962 thought differently from today’s The supreme court last week declined to hear a challenge to the ruling in the fifth district court of appeals upholding laws in Texas and Louisiana that require",
+      "image_url": "https://i.guim.co.uk/img/media/56dda4b665df2385f09fc85e34885f3bf40f6d92/766_0_4613_3690/master/4613.jpg?width=140&quality=85&auto=format&fit=max&s=31b73a349ec4712397ea2a5edcacb429"
     },
     {
       "category": "New York",
-      "title": "DiNapoli warns flawed state formula overpays towns for unpaid cannabis dispensary taxes - Bushwick Daily",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOWEJvTmJTVDEybTdicC1hZzFIOEgwMEdlX3l2SVU4Nkl4MlFqRzFYNnRyUWhhRWpVRnNmUXcxbVhlT2JqM0dFQVlkMThTSUJrOGFIVWJHYmZWRFFWcFJyTUtPWnBzRkN4Y1JaWnZPbVlWMHZnOEtTeUE3cjVVeHhfRkw2bUpZTU5ZaWdBRjZicExZS0dwVVVwT0l4SFQxaGhJR0lhNzUzLUJNRVVHUy1PZkUzdXBGdWdQaGc?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T19:40:00+00:00",
-      "summary": "DiNapoli warns flawed state formula overpays towns for unpaid cannabis dispensary taxes Bushwick Daily"
+      "title": "New York governor Kathy Hochul endorses AOC in US Senate race",
+      "url": "https://www.theguardian.com/us-news/2026/dec/21/aoc-senate-race-hochul",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-21T13:57:40+00:00",
+      "summary": "Hochul backs the progressive Democratic congresswoman’s 2028 bid for the upper chamber of Congress New York’s governor, Kathy Hochul, has endorsed Alexandria Ocasio-Cortez in her run for the US Senate , throwing her weight behind the progressive Democratic congresswoman’s 2028",
+      "image_url": "https://i.guim.co.uk/img/media/63a5262e75126181f1fd7181be7d9c5e49a26a20/616_0_6155_4926/master/6155.jpg?width=140&quality=85&auto=format&fit=max&s=ff2a8c162c57bdfd35c46d356e09b277"
     },
     {
       "category": "New York",
-      "title": "Audit finds NY paid $2.7M in undocumented homeless aid and NYC missed 6 shelter fixes - Bushwick Daily",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOdlFIOVJEXzgwT3ZSWWFWV2RCZXJDNkY1VEg1UWIza3JEcWVTVHpJYmFtcHBaWVo4OExXZ3BXYWdHbjRVT1hsSmZub2NLUDYwY2FEb3VtaUtYeGUwZ25wSmRHQTRMQzU0eDB4MU5aZ0dBdEwwbkpCRnF3SkpNbU9JLUdLSGIwLWlpU092RGJjR3NScmRHaThnS1UyenFqQW1Wdlh4bDlRdkVkN0RDX1NkbmRDLTN1ZldtdGI4NlVRWHUtejFHVkxz?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T19:20:00+00:00",
-      "summary": "Audit finds NY paid $2.7M in undocumented homeless aid and NYC missed 6 shelter fixes Bushwick Daily"
+      "title": "New York doctor fired after pregnant patients were allegedly prescribed risky drugs",
+      "url": "https://www.theguardian.com/us-news/2026/dec/21/fired-doctor-pregnant-patients",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-21T13:37:32+00:00",
+      "summary": "New York City hospital fires doctor after dozens of pregnant patients prescribed medications without being told of risks A New York City hospital serving a low-income community has fired a doctor after inspectors found that dozens of pregnant patients were prescribed medications",
+      "image_url": "https://i.guim.co.uk/img/media/cf3470027614c59686c245c4cd3127d9f67035eb/297_0_1406_1125/master/1406.jpg?width=140&quality=85&auto=format&fit=max&s=efee4ef07385c3d27575a1aa3a8988c9"
     },
     {
       "category": "New York",
-      "title": "NY Gov. Hochul cuts deal to sign data center moratorium bill - Gothamist",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMkU0V0xGQkRWZmVCcDY1a2F2X0hrTkF2TWlPR24zbTJRb0VmU2UtdE1KeHRxM2ZLLVRkMmI0Tk1Hbzh3d2V2QVFXUnJGclFFTzJBMVliaHNINTFSdVlTQTZzVzFCRzlwSG9BdnZFT2FDVFUzRnI1WENwUXZQR3dTSlRNUl8wNWNLTjY2YTdFSQ?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T18:28:00+00:00",
-      "summary": "NY Gov. Hochul cuts deal to sign data center moratorium bill Gothamist"
+      "title": "Night workers on taking the subway after Jacky Jie Cai Liang killing: ‘That could be anybody’",
+      "url": "https://www.theguardian.com/us-news/2026/dec/22/night-workers-subway-jacky-jie-cai-liang",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-21T13:00:36+00:00",
+      "summary": "Theater, bar and healthcare workers reflect on commuting home late at night in New York City The killing of Jacky Jie Cai Liang, who was attacked by three minors on his commute home after working an 11hr shift at a Cantonese restaurant, revived longstanding debates about crime",
+      "image_url": "https://i.guim.co.uk/img/media/854b8293cc8bf283ccf0307e9225f9b1f8c68c15/0_0_5167_4133/master/5167.jpg?width=140&quality=85&auto=format&fit=max&s=70d3d8226decfefd23f7decc1de5b7cd"
     },
     {
       "category": "New York",
-      "title": "New York begins mailing chip EBT cards to 1.6 million NYC SNAP recipients in February - Bushwick Daily",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQbi1Yc2xMTktZblZucWNkUW92VWpfcmh3WGtSRnpBNnp5SFhGYUpzYVA2VEpaQlA4eFhVNU5scTBrYVNXdDhnUEl6VW44cTU1b0RJTUpkS09EN0lGTExyUnJ5QnZ6UEtsdEJsaktZQlU1eUZoUUdKMnFuR2YxbUk2X1pPNVo4UmJpS2VuaWVRQUpWbEE3MnR6a1I2bnlRaUsycTVkbmhvSi11TDhJTnJzZHo2UG1xaTQ?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T12:40:00+00:00",
-      "summary": "New York begins mailing chip EBT cards to 1.6 million NYC SNAP recipients in February Bushwick Daily"
+      "title": "Trump sued over renaming Lake Ontario ‘Lake America’ in a fit of pique",
+      "url": "https://www.theguardian.com/us-news/2026/dec/20/new-york-trump-lawsuit-lake-ontario-america-rename-order",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-20T23:07:02+00:00",
+      "summary": "Upstate New York governments dispute what they call ‘petty, unlawful’ discarding of Indigenous-derived name Two local governments in upstate New York are challenging what they call the Trump administration ’s “petty and unlawful” renaming of Lake Ontario to Lake America. Amid an",
+      "image_url": "https://i.guim.co.uk/img/media/e44905997f5cadb38f09f93a87fc8f2f8d371861/74_0_4006_3207/master/4006.jpg?width=140&quality=85&auto=format&fit=max&s=b6a2b12afea94fdfae2d6bbc2e3d77ac"
     },
     {
       "category": "New York",
-      "title": "New York City Public Schools banning AI use through middle school starting this year - ABC News - Breaking News, Latest News and Videos",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQVFUVERKNGMyTDlwWUQ2Z29SYldYc1pyRHZvZHNFXzhsRFVROWE2T05vZ3lfLUE3Nm5tYWtxbU9fZVhIMUNXWFZ0aktrTHBUNHlFQll2QW94ZGdBbWFUT0tUcElMT1NMb2VkNDM3NkN4ZGYtb3E0eThhVHhsbkZkZEJLM2RSM2d1M3piNThHQWp4QzRDZjJfdl9qM0nSAaIBQVVfeXFMTl9KZ3YzOW9vdV9PcWhjTmV6bDZxTjZZYmRtZmNKdXRaenlXbEhETXZrRXVPdFJFZFNlcUM3WTZwRl9KS3VMWndXZS04NW53Vy1rUlFiWlkyRThhamNiVEg5bEdrOFBGYXFpelNnRUtLN2hLUWxxZjZoekhueHRjLUJ4aVJrNEFqSWtDUnNTVDlJSkxXM043R1lDbFdBME13ZHJ3?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T10:58:28+00:00",
-      "summary": "New York City Public Schools banning AI use through middle school starting this year ABC News - Breaking News, Latest News and Videos"
+      "title": "Mamdani helped Jacky Jia Cai Liang’s family get emergency visas. For others, it’s not so simple",
+      "url": "https://www.theguardian.com/us-news/2026/dec/20/us-emergency-visas-families",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-20T13:00:08+00:00",
+      "summary": "Immigration attorneys say the US visa system leaves families navigating lengthy waits and limited options during medical emergencies or funerals Following the brutal killing of the Chinese chef Jacky Jia Cai Liang on a Brooklyn subway last month, New York City’s mayor, Zohran",
+      "image_url": "https://i.guim.co.uk/img/media/1d3deba3a05ce8f204fde5da664405aa0bbd1ce1/46_0_3334_2668/master/3334.jpg?width=140&quality=85&auto=format&fit=max&s=2e8743a535360c7d67b407f8ed166cce"
     },
     {
       "category": "New York",
-      "title": "New York declares state disaster emergency over rising measles cases. Here's what that means - ABC News - Breaking News, Latest News and Videos",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcm9OZXoxbTF4eVZzc1Z3cWdJaDJoTHhjVG9CWVJ3VkFFV1ZtNWtNTnlzUFRMeGdxc0xWZFAtV3NfWm5USmo0QnFTYy1TaG5vNTF0ckVOSkZrMWl4V1BQd25RLXZaNnFiZ2IyMjczZUNTVFlhdVotaWJvY1VhX1R4WnhfZG4xem0tN1Z6Y25GendFOE5uYWpDSGxwVHpvQXdmbkhYX2J3?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T10:11:58+00:00",
-      "summary": "New York declares state disaster emergency over rising measles cases. Here's what that means ABC News - Breaking News, Latest News and Videos"
+      "title": "I was once a celebrity makeup artist. Then I spent 224 days in New York City homeless shelters",
+      "url": "https://www.theguardian.com/us-news/2026/dec/19/makeup-artist-homelessness",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-19T12:00:37+00:00",
+      "summary": "My time in the shelter system taught me that the institutions designed to catch people in crisis could also entangle them in new ones A particular kind of disorientation comes with losing stability. You adjust, compensate and tell yourself this is temporary, until one day, you",
+      "image_url": "https://i.guim.co.uk/img/media/544f3ad1de36244e31457b7fccb84bc3cff233c0/0_0_7419_5935/master/7419.jpg?width=140&quality=85&auto=format&fit=max&s=2ab5a81e1ae6c8f00a15a415b810e844"
     },
     {
       "category": "New York",
-      "title": "Four dead after car, box truck collision on NYS Thruway - WRGB",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZGx4V3ZRTzdsMkM2UTRGN2t2bW52YVlMRFFmU2w5MF9QTERrZXY3MDZEQUk3OE5rZTY0ZXBfSmc4SXlWTFBDLVIySmQzc3R5RzJWVThDdjN4Nnk4U1E4OGpCbXJWUFhmSnE4YnJ1cHQ2ekZxbmlpMVg3NkdEODY5SzVEYTBGN2xqZnc1ZTR0bUliQQ?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T01:25:36+00:00",
-      "summary": "Four dead after car, box truck collision on NYS Thruway WRGB"
+      "title": "Huge sinkhole opens up under Fourth Avenue in Brooklyn, New York – video",
+      "url": "https://www.theguardian.com/world/video/2026/dec/19/sinkhole-fourth-avenue-brooklyn-new-york-video",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-19T11:26:47+00:00",
+      "summary": "A broken water main caused a large sinkhole at an intersection in Brooklyn, New York, forcing the evacuation of four buildings and leaving about 30 people displaced. The hole opened after a water main broke at about 3am, damaging the road and affecting a nearby building Continue",
+      "image_url": "https://i.guim.co.uk/img/media/f7452b15f548ed89a676d5153d0e66e1e80ec24f/128_0_1280_1024/master/1280.jpg?width=140&quality=85&auto=format&fit=max&s=d295dfc6b6316adeb074d4bcb91bf374"
     },
     {
       "category": "New York",
-      "title": "4 Brooklyn residents killed in New York Thruway crash - ABC7 New York",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdHFKUTdWWDhiYlpzLXV5Y2pNQnVRNjlDZlhQTllWTmdmZjN5WHNqVldQZVhRZ0VwM041ZHFnU3J4Vlg4clZRTUZOa2RXTDJHM0JpUHJXc0NMbGJLXzF4S1N3MTlYazllaTQ5VGJ2cnhhV29RNHJzeEIzRW9LaE5BXzUwTm84QUY0Z1pxZk5Gb2VxQ181Uk5B?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-24T23:12:40+00:00",
-      "summary": "4 Brooklyn residents killed in New York Thruway crash ABC7 New York"
+      "title": "Luigi Mangione’s sentencing marks end of two-year saga that shocked America",
+      "url": "https://www.theguardian.com/us-news/2026/dec/18/luigi-mangione-sentencing-brian-thompson",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-19T00:05:56+00:00",
+      "summary": "Mangione was sentenced to 35 years in prison for killing the UnitedHealthcare CEO, apologizing in court as Brian Thompson’s family spoke about the impact of his death When Luigi Mangione walked into a Manhattan federal courtroom Friday morning, the proceeding marked an end to a",
+      "image_url": "https://i.guim.co.uk/img/media/3efaac17e2b12c76fc34538411b07966cdeb924b/250_0_2500_2000/master/2500.jpg?width=140&quality=85&auto=format&fit=max&s=988e50e6ec5422b3b92cc519fa132c9e"
     },
     {
       "category": "World",
@@ -1059,84 +1077,12 @@
     },
     {
       "category": "Crime",
-      "title": "Man stabbed to death inside Bronx supportive housing complex on Christmas - New York Daily News",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOemNqeXVkNlRKUUVYbTlrdGl3dF9Ja0p5R2dlUmVHR0xRSWZoUVIxQzdsenJOalUxZ3lMMzV1emJZTmtTZ1lOampHT2FFTXprMGNaMU5ZMWVUNnBXRUd0TFZXZEJFcUtkRU90cUY3SzZRR0lKaTVMbnJQMXptN3NOWTJndHVoR3ZwUHNzZVBRcFFHR3hIeHhCeUJuM1NUc0R1bmhhajBSN2NvQmhOcnl0U3RGMA?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T21:58:14+00:00",
-      "summary": "Man stabbed to death inside Bronx supportive housing complex on Christmas New York Daily News"
-    },
-    {
-      "category": "Crime",
-      "title": "Milwaukee shooting: 2 dead, 3 charged with murder - FOX6 News Milwaukee",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9LNXFaUkFYT2pkRDJhZFctcjk3YmNEREFCamhpa3A4TWc1eGc3dFB0R1AwN0kzWGNEZnhRYTd6M0o3d3Z2TUZVRXFpdjZ2TFE2NXZwRnBHWlN5dDMyU0VqcnRpekJqV1ZEdXFaTGdra3dLU0Z1T3Rv0gF8QVVfeXFMT2dkSGtyRjhTWUljYlM2RTJjeVItZ1hnaEdaMF9oTHZiVW5PLWNMSm5Db242MWtFWVNlbndhY2NacUJ2MjhKNnBkU3lsYk9VeWVEN1dURWE1Q2lnTXJydk1RUlJITUl2ZHpWWEYxbk9PVHhMTklrREFOLXpQVQ?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T19:27:44+00:00",
-      "summary": "Milwaukee shooting: 2 dead, 3 charged with murder FOX6 News Milwaukee"
-    },
-    {
-      "category": "Crime",
-      "title": "At this prison, some inmates get puppies - Star-Herald",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNLTc1TTM0aVQ0azlNal82cE52TGVKNDhhUmIta3V2TmIzWGdaZmZNZS10cjk0V0k5TUxfaWdTN3dNZlNFdVpXSE5wcHBNWll2d1BHYmt1Qm9WNVhUbFVwaEh5NXhnYnRXZ3NEMW5vX1hXNFhFTlFOZ0lES0NQNENZbDBHcG0yMFdNRlp1Qkpqb3M5bmRoNWt4UXZWSElUUk03aDcyR2F3?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T05:30:00+00:00",
-      "summary": "At this prison, some inmates get puppies Star-Herald"
-    },
-    {
-      "category": "Crime",
-      "title": "Man charged with sexually assaulting woman on Oakland BART platform - The Mercury News",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQmt1bTVOejNpYnlfd1hzVUxjMDB0ZFB2VjhOclREQ08zTlJzcl9yYUh4SHY2OU9maWlZa1dqdkQ1MmZoakR3dkZvYm5JdFNCQUV5M0pRYlR5MWpUMXdZU29WZXJaWElkeEdDbFU4UnlZRVpJTF8zV19HVGsxOVJuSmlwWXAzcFg1Z1YzcUdrUmZPbzhTVmNXVnpUMzUzZC15a0d2N3ZSeGY?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-25T00:07:55+00:00",
-      "summary": "Man charged with sexually assaulting woman on Oakland BART platform The Mercury News"
-    },
-    {
-      "category": "Crime",
-      "title": "Man arrested for murder in fatal shooting of Bronx man in building stairwell - New York Daily News",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVUpoVTdhN3pUejFfaUY2RjY5elRCTFpHVUt4WjBHWmN1TFhtdFo2OS1Eem1xSXFMWDR2ZDM1T3ZQdFR0VDlWVi04UHFXNFd2dHM1YVF2QmhLVzFhZjNQdW1lUlJIRndSUEhJS0gwUHo2WFVsb1JmcXBYRjRKaEFQZHA3azF0UW4yTXF1UVlpaXNWdzFIclRzeWVhb1Q1Z1ZhTUNwQw?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-24T19:42:36+00:00",
-      "summary": "Man arrested for murder in fatal shooting of Bronx man in building stairwell New York Daily News"
-    },
-    {
-      "category": "Crime",
-      "title": "Boy, 15, who died subway surfing in Brooklyn picked up habit after witnessing dad's murder: family - New York Daily News",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOYThqakZvU01xX0hyVVZENWFxUVgyRTBTcFZrOFdxc3ZxRXBya19IeW5ueENaZTFqNlUxTVRVX1Fway1RamhpYWx4eFljLUhHa2xrU2FrZGVlS2hibHVQNnBabW9aY3F3XzdCdURYT0VQSXptTkh3aFJmQlVXOWN3SEx3bG5wZw?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-24T16:54:45+00:00",
-      "summary": "Boy, 15, who died subway surfing in Brooklyn picked up habit after witnessing dad's murder: family New York Daily News"
-    },
-    {
-      "category": "Crime",
-      "title": "Five things to know about Cobb County’s courts and public safety agencies - Cobb Courier",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNRXBGSGk5Tkg5d3p1OWJZMzlEOVVEOG85WmtVcFVGb3VzVEZKWGdPX1RSTDIwdU1EQnQ1b1BzSWRHTVVnOFNjMTJNcVg5eklFcktwNlRNNXZtcHMxZEQwMWJjanNYTG5tM1FsSzk2YWhCTGlCMUdBNHVUcUtVVWRta1dWUnhqUFg2Q2c?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-24T11:40:33+00:00",
-      "summary": "Five things to know about Cobb County’s courts and public safety agencies Cobb Courier"
-    },
-    {
-      "category": "Crime",
-      "title": "Year in review: Aaron Besecker’s top Buffalo-area public safety stories of 2026 - Buffalo News",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYUxadVQ1Q2FGZUVNTUtzR0xaUzd3RTBvSkpWX0QzdVpER0g2VU9WekRwdjlwVmt2Q204aDZJeHFrWjNqUGt5aU9kaTk2S096WG1ZZzRoUFktSUtIZlBGUzdJVTRUT1cwb2NLZVc2NnRsM3BMOTVDV0tOanAweUJScS03d1JsU3gybnRfSW9vTmkxNmt6Mkc2TlAzVjBzenRpNUE?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-24T01:00:00+00:00",
-      "summary": "Year in review: Aaron Besecker’s top Buffalo-area public safety stories of 2026 Buffalo News"
-    },
-    {
-      "category": "Crime",
       "title": "Six people arrested in Panama over deaths of two American women",
       "url": "https://www.theguardian.com/world/2026/dec/23/six-arrests-american-deaths-panama",
       "publisher": "The Guardian",
       "published_at": "2026-12-23T18:40:47+00:00",
       "summary": "Lyn Bishop and Desiree Wells were found shot dead on 14 November in suspected ‘femicide’ on Bishop’s cacao farm Six people were arrested in Panama in connection to the deaths of two American women who were found fatally shot in one of the women’s residence. Lyn Bishop and her",
       "image_url": "https://i.guim.co.uk/img/media/38e76ea3f3602842143e366675fb7a32a80a54b2/0_0_1000_800/master/1000.jpg?width=140&quality=85&auto=format&fit=max&s=65405b9ce0969aba0000979226da2ae7"
-    },
-    {
-      "category": "Crime",
-      "title": "Suspended LPD captain retires pending results of internal investigation - Omaha World-Herald",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxORDZVNm1GakI5dkxPVjRiRzBtWG1xRDAwUVVuYkNfRms0emQzUGZVcWF5Z3libjBvbnh4RnJGZC1Ldl9pYVh0VlYzNnlSd3BJcFAycVNuWDlHQWVONVVpTjJ4eHN3NUJVblNGMVV5UnJ3UXhwdHRFOFBLTnR2WU1zX2RxVk9JVzdWM0VGeGJBUV9oa1hxWXdQNnRKeWpzWlFKbGc?oc=5",
-      "publisher": "news.google.com",
-      "published_at": "2026-12-23T14:10:00+00:00",
-      "summary": "Suspended LPD captain retires pending results of internal investigation Omaha World-Herald"
     },
     {
       "category": "Crime",
@@ -1209,6 +1155,60 @@
       "published_at": "2026-12-21T09:52:36+00:00",
       "summary": "‘I have prayed for this case,’ Judge Javier Bailey II said, as he vacated conviction of Andrew Hayes for 2007 killing A Memphis judge has gone viral for delivering an emotional speech while vacating the conviction of a man who spent nearly 20 years in prison for a crime he did",
       "image_url": "https://i.guim.co.uk/img/media/b9ce568f4e05239d6436c28dee28fc2d5e519632/0_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=497296a2edf0e58d2df675981b14a611"
+    },
+    {
+      "category": "Crime",
+      "title": "Memphis judge gives emotional speech to wrongfully convicted man – video",
+      "url": "https://www.theguardian.com/us-news/video/2026/dec/21/memphis-judge-gives-emotional-speech-to-wrongfully-convicted-man-video",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-21T09:34:23+00:00",
+      "summary": "A Memphis judge delivered an emotional speech while quashing the conviction of a man who spent nearly 20 years in prison for a crime he did not commit. Andrew Hayes, who was jailed for the 2007 killing of 55-year-old Danny Harris, had his conviction overturned and was freed on",
+      "image_url": "https://i.guim.co.uk/img/media/27984050671598f366c06dbdac8f0f623041d6c0/285_0_1350_1080/master/1350.jpg?width=140&quality=85&auto=format&fit=max&s=8d8beae9ebbb3f19d7b4dcc21c690256"
+    },
+    {
+      "category": "Crime",
+      "title": "Four arrested in connection with fatal shooting of teen camping in Florida",
+      "url": "https://www.theguardian.com/us-news/2026/dec/20/florida-shooting-teen-camping",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-20T17:23:26+00:00",
+      "summary": "Charges include providing false information but none have been charged directly with causing death of Carey Vinson Florida authorities have arrested four young men after the fatal shooting of a college student who was struck by gunfire while camping – a move they made when faced",
+      "image_url": "https://i.guim.co.uk/img/media/2489cdc60a8c762b8a22bb6aba57825948394383/0_0_841_672/master/841.jpg?width=140&quality=85&auto=format&fit=max&s=a1f35edf96d2cdf8217f78e8b9ae51e9"
+    },
+    {
+      "category": "Crime",
+      "title": "California church leader who called himself ‘New Age Moses’ faces 20-year sentence in $3.3m wire fraud case",
+      "url": "https://www.theguardian.com/us-news/2026/dec/19/california-church-leader-wire-fraud-case",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-19T16:50:19+00:00",
+      "summary": "Matthew Louis Wirgler allegedly rented opulent home and bought multiple cars while parishioners lived in poverty Federal prosecutors charged a church leader who called himself “New Age Moses” in a $3.3m wire fraud case on Friday, alleging that he spent congregant and donor money",
+      "image_url": "https://i.guim.co.uk/img/media/6e4f71c0bda1446120133789489cf7e6d13cc920/146_0_2007_1606/master/2007.jpg?width=140&quality=85&auto=format&fit=max&s=7c1ea11919eec3984548a690d63f5938"
+    },
+    {
+      "category": "Crime",
+      "title": "One of two girls allegedly fatally shot by Ohio mother was running away, prosecutors say",
+      "url": "https://www.theguardian.com/us-news/2026/dec/19/ohio-mother-school-shooting",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-19T15:30:15+00:00",
+      "summary": "Allesha De’One Young charged with murder after allegedly shooting dead two girls involved in fight with her children An Ohio woman accused of fatally shooting two girls involved in a fight with her daughter struck one in the back as she fled the scene, prosecutors said on",
+      "image_url": "https://i.guim.co.uk/img/media/cc73642d24fd487f203b8de453c4595ac607a7db/126_0_3780_3024/master/3780.jpg?width=140&quality=85&auto=format&fit=max&s=7ace12f693d9337d9483319a436b29b2"
+    },
+    {
+      "category": "Crime",
+      "title": "Elizabeth Holmes is attempting to take back control. Is You Can See Everything the reason?",
+      "url": "https://www.theguardian.com/film/2026/dec/19/elizabeth-holmes-conviction-you-can-see-everything",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-19T10:00:33+00:00",
+      "summary": "Documentaries can powerfully drive real world change. The Theranos founder is hoping that a return to the spotlight and new evidence will help vacate her fraud conviction One of the greatest testaments to the power of film is the potential for documentaries to send",
+      "image_url": "https://i.guim.co.uk/img/media/07b8b2e84495078857af18c23c2ca1640fd2e06f/179_32_2245_1797/master/2245.jpg?width=140&quality=85&auto=format&fit=max&s=54b64958cbcac354cbe3f1f51f75fc87"
+    },
+    {
+      "category": "Crime",
+      "title": "Luigi Mangione sentenced to 35 years in prison in killing of UnitedHealthcare CEO",
+      "url": "https://www.theguardian.com/us-news/2026/dec/18/luigi-mangione-sentencing",
+      "publisher": "The Guardian",
+      "published_at": "2026-12-18T21:45:18+00:00",
+      "summary": "Prosecutors asked for life sentence after Mangione pleaded guilty to fatally shooting Brian Thompson Luigi Mangione has been sentenced to 35 years and five months in the New York City killing of Brian Thompson, CEO of the US health insurance giant UnitedHealthcare. Mangione,",
+      "image_url": "https://i.guim.co.uk/img/media/ffd8aaa1d431764c133e3541c42301cadf2da13a/167_0_2500_2000/master/2500.jpg?width=140&quality=85&auto=format&fit=max&s=e0819b4e9a88c97c184711235ffaf750"
     },
     {
       "category": "Entertainment",
@@ -1537,7 +1537,7 @@
       "title": "South Africa v England: second men’s cricket Test, day one – live",
       "url": "https://www.theguardian.com/sport/live/2026/dec/26/south-africa-v-england-second-mens-cricket-test-day-one-live",
       "publisher": "The Guardian",
-      "published_at": "2026-12-26T11:28:33+00:00",
+      "published_at": "2026-12-26T11:43:12+00:00",
       "summary": "Over-by-over updates from Centurion, 8am (GMT) start Marco Jansen: ‘People ask if I play basketball’ | Email James here 4th over: South Africa 18-1 (Ackerman 12, Bedingham 6) Ackerman counterpunches two fours for the Proteas! Atkinson is pinged through the covers with apparent",
       "image_url": "https://i.guim.co.uk/img/media/87c7bac49db0799d9c0756f79009d03c3a6a9f92/163_0_3582_2867/master/3582.jpg?width=140&quality=85&auto=format&fit=max&s=e0e722636d4b0a35882f6289007bf81a"
     },
@@ -1546,8 +1546,8 @@
       "title": "Boxing Day buildup, Roberto Fernández hints at Premier League move – matchday live",
       "url": "https://www.theguardian.com/football/live/2026/dec/26/boxing-day-buildup-to-premier-league-championship-and-more-matchday-live",
       "publisher": "The Guardian",
-      "published_at": "2026-12-26T11:20:03+00:00",
-      "summary": "⚽️ Aston Villa v Leeds kicks off top-flight programme ⚽️ Live scores | Premier League table | Top scorers | Mail us The January transfer window is just days away now and United are one of the teams expected to do significant business. It could be make or break for Mauricio",
+      "published_at": "2026-12-26T11:29:52+00:00",
+      "summary": "Buildup to the big Boxing Day matches in the Premier League, EFL and Scottish Premiership The January transfer window is just days away now and United are one of the teams expected to do significant business. It could be make or break for Mauricio Pochettino’s men if they do",
       "image_url": "https://i.guim.co.uk/img/media/cf56e18a295bba6ae81fa25f87d8845c6aef4c32/0_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=aa50d446c7edea4b88468096c588a460"
     },
     {
@@ -1555,9 +1555,9 @@
       "title": "Aston Villa v Leeds United: Premier League – live",
       "url": "https://www.theguardian.com/football/live/2026/dec/26/aston-villa-v-leeds-united-premier-league-live",
       "publisher": "The Guardian",
-      "published_at": "2026-12-26T11:15:19+00:00",
-      "summary": "⚽️ Updates from the 12.30pm (GMT) kick-off at Villa Park ⚽️ Live scores | Table | Top scorers | Mail Dominic Hello, Merry Christmas and welcome to today’s minute-by-minute coverage of the Boxing Day clash between Aston Villa and Leeds from Villa Park. This one pits two of the",
-      "image_url": "https://i.guim.co.uk/img/media/12fb863abd55ee4e3b9bb266e1e589bb98e912c2/396_0_4779_3825/master/4779.jpg?width=140&quality=85&auto=format&fit=max&s=bf2969bb3f9ac38e3c2839eb0504a88d"
+      "published_at": "2026-12-26T11:29:25+00:00",
+      "summary": "⚽️ Updates from the 12.30pm (GMT) kick-off at Villa Park ⚽️ Live scores | Table | Top scorers | Mail Dominic Aston Villa: Suzuki, Cash, Harwood-Bellis, Mings, Maatsen, Kamara, Barkley, McGinn, Buendia, Manzambi, Jackson. Subs: Bizot, Ruggeri, Torres, Mbaye, Bogarde, Wan-Bissaka,",
+      "image_url": "https://i.guim.co.uk/img/media/ad7abf0638207c3dd2af76eb316dab09d148002e/583_0_4686_3748/master/4686.jpg?width=140&quality=85&auto=format&fit=max&s=62c09ca63569c1e439ff020c19691b2c"
     },
     {
       "category": "Sports",
@@ -1695,12 +1695,30 @@
       "image_url": "https://i.guim.co.uk/img/media/260e62c3dde7702529d5ef66f74adf27d4dbee6c/0_97_1717_1373/master/1717.jpg?width=140&quality=85&auto=format&fit=max&s=f4a130e7af09ba0f447cc12a972d5731"
     }
   ],
-  "article_count": 192,
+  "articles": [],
+  "article_count": 0,
   "feed_errors": [
     {
       "category": "Rochester NY",
       "feed": "https://www.democratandchronicle.com/rss/",
       "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "category": "New York",
+      "feed": "https://news.google.com/rss/search?q=New+York+state+news&hl=en-US&gl=US&ceid=US:en",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "category": "Crime",
+      "feed": "https://news.google.com/rss/search?q=crime+court+public+safety+news&hl=en-US&gl=US&ceid=US:en",
+      "error": "HTTP Error 503: Service Unavailable"
     }
-  ]
+  ],
+  "article_generation": {
+    "provider": "Google Gemini API",
+    "model": "gemini-3.5-flash-lite",
+    "last_attempt_at": "2026-12-26T11:50:17.677515+00:00",
+    "new_articles_this_run": 0,
+    "free_tier_only": true
+  }
 }
