@@ -2467,3 +2467,33 @@ body:not(.talent-page) .generated-story p {
 body.talent-page .subway-ad-panel #ad-top.galleria-filth-ad{display:block!important;width:100%;height:auto!important;min-height:178px!important;padding:0!important;box-sizing:border-box;background:linear-gradient(110deg,#090909 0%,#171717 48%,#850d16 48%,#bd101c 100%)!important;border:1px solid #e5d4d4!important;align-items:stretch;justify-content:stretch}
 body.talent-page .subway-ad-panel #ad-top .galleria-filth-ad-link{display:flex!important;width:100%;box-sizing:border-box}
 @media(max-width:520px){body.talent-page .subway-ad-panel #ad-top.galleria-filth-ad{min-height:165px!important}}
+
+
+/* 585 ROC News presenter motion pass: stronger, restrained on-air movement using the existing portrait. */
+body.briefing-page #anchor-avatar.anchor-agent-idle #anchor-photo{
+  transform-origin:50% 24%;
+  animation:585-anchor-idle-natural 6.4s ease-in-out infinite;
+  will-change:transform,filter;
+}
+body.briefing-page #anchor-avatar.agent-audio-speaking #anchor-photo{
+  transform-origin:50% 24%;
+  animation:585-anchor-speaking-natural 1.35s ease-in-out infinite;
+  filter:brightness(1.055) contrast(1.055) saturate(1.035);
+}
+@keyframes 585-anchor-idle-natural{
+  0%,100%{transform:translate3d(0,2px,0) scale(1.025) rotate(0deg)}
+  24%{transform:translate3d(-3px,-3px,0) scale(1.045) rotate(-.65deg)}
+  52%{transform:translate3d(2px,1px,0) scale(1.032) rotate(.45deg)}
+  78%{transform:translate3d(1px,-2px,0) scale(1.04) rotate(.15deg)}
+}
+@keyframes 585-anchor-speaking-natural{
+  0%,100%{transform:translate3d(0,1px,0) scale(1.035) rotate(0deg)}
+  18%{transform:translate3d(-2px,-4px,0) scale(1.052) rotate(-.55deg)}
+  38%{transform:translate3d(2px,1px,0) scale(1.038) rotate(.45deg)}
+  61%{transform:translate3d(1px,-3px,0) scale(1.05) rotate(.2deg)}
+  82%{transform:translate3d(-1px,0,0) scale(1.04) rotate(-.25deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ body.briefing-page #anchor-avatar.anchor-agent-idle #anchor-photo,
+ body.briefing-page #anchor-avatar.agent-audio-speaking #anchor-photo{animation:none}
+}
