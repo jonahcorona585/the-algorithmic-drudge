@@ -1,0 +1,1 @@
+window.FLYER_CONFIG = { apiBase: "" };
