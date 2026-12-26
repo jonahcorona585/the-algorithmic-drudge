@@ -7,6 +7,120 @@
 body.flyers-page{background:#edf1f4!important;color:#1b2936!important}body.flyers-page .community-page{max-width:1320px;margin:22px auto 42px;padding:0 clamp(14px,2.5vw,30px)}body.flyers-page .flyers-hero{align-items:center;background:#fff;border:1px solid #d5dde4;border-left:6px solid #c91e35;padding:22px 24px;margin:18px 0 20px;box-shadow:0 4px 14px #172b3b0b}body.flyers-page .flyers-hero h1{font:900 clamp(30px,4vw,46px)/1.05 Arial,sans-serif;color:#152d43}body.flyers-page .flyers-hero p{font:15px/1.55 Arial,sans-serif;color:#536477;max-width:68ch}body.flyers-page .flyers-price{background:#c91e35;color:white;padding:12px 15px;font:900 12px Arial,sans-serif;letter-spacing:.6px;border-radius:4px}body.flyers-page .flyers-layout{grid-template-columns:minmax(0,1.5fr) minmax(300px,.82fr);gap:18px}body.flyers-page .flyers-calendar,body.flyers-page .flyers-form-panel{background:#fff!important;border:1px solid #d5dde4!important;border-radius:8px;padding:18px;box-shadow:0 4px 16px #172b3b0a}body.flyers-page .flyers-calendar-head h2,body.flyers-page .flyers-form-panel h2{font:900 21px Arial,sans-serif;color:#172f46}body.flyers-page .flyers-calendar-head button{width:38px;height:38px;border:1px solid #cbd4dd;border-radius:5px;background:#f5f7f9;color:#18334c;font-size:20px}body.flyers-page .flyers-weekday{font-size:10px;color:#607386;padding:10px 0}body.flyers-page .flyers-day{min-height:78px;border:1px solid #e0e5e9;border-radius:4px;background:#fbfcfd}body.flyers-page .flyers-day-number{font:800 12px Arial,sans-serif;color:#263c50}body.flyers-page .flyers-day.today{border:2px solid #c91e35}body.flyers-page .flyers-day.selected{background:#fff0f1;border-color:#c91e35}body.flyers-page .flyers-day-event{background:#e8eef4;color:#25445e;font-size:9px;border-radius:3px;padding:4px}body.flyers-page .browse-events-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px;padding-bottom:10px;border-bottom:2px solid #cbd5de}body.flyers-page .browse-events-heading h2{font:900 18px Arial,sans-serif;color:#1a3349;margin:0}body.flyers-page .browse-events-heading span{font:800 10px Arial,sans-serif;color:#66788a}body.flyers-page .flyer-gallery{background:#f7f9fb;border:1px solid #d8e0e7;border-radius:7px;max-height:680px}body.flyers-page .flyer-gallery .flyer-card{grid-template-columns:112px minmax(0,1fr);padding:14px;border-bottom:1px solid #dce3e9}body.flyers-page .flyer-gallery .flyer-card .flyer-poster{width:112px;height:142px;max-height:142px;border-radius:4px}body.flyers-page .flyer-gallery .flyer-card h3{font:800 18px/1.25 Georgia,serif;color:#182f44}body.flyers-page .flyer-gallery .flyer-card p{font:13px/1.5 Arial,sans-serif;color:#536477}body.flyers-page .flyer-card-meta{color:#a51e30!important;font:800 10px Arial,sans-serif}body.flyers-page .flyer-gallery .flyer-card a{color:#a51e30;font-size:11px}body.flyers-page .flyers-form-panel{position:sticky;top:16px}body.flyers-page .flyers-form-panel>p{font:13px/1.5 Arial,sans-serif;color:#607184}body.flyers-page .flyer-form{gap:12px}body.flyers-page .flyer-form label{font:700 12px Arial,sans-serif;letter-spacing:0;color:#34495d}body.flyers-page .flyer-form input,body.flyers-page .flyer-form textarea,body.flyers-page .flyer-form select{border:1px solid #cbd5de;border-radius:5px;background:#fbfcfd;color:#172b3e;padding:11px;font:14px Arial,sans-serif}body.flyers-page .flyer-form textarea{min-height:78px}body.flyers-page .flyer-art-choice{border:1px solid #d4dde5;border-radius:6px;background:#f7f9fb;padding:14px}body.flyers-page .flyer-art-choice legend{font:800 13px Arial,sans-serif;color:#20384e}body.flyers-page .flyer-choice{font-size:12px!important}body.flyers-page .flyer-form button{border-radius:5px;background:#c91e35;color:#fff;font:900 12px Arial,sans-serif;min-height:46px}body.flyers-page .flyer-disclosure{color:#68798a;font:11px/1.5 Arial,sans-serif}body.flyers-page .flyer-status{background:#edf3f7;color:#34495d;border-radius:4px;padding:12px}body.flyers-page .flyer-empty{background:#fff;border:1px dashed #bdc9d3;border-radius:6px;color:#627488}body.flyers-page .flyer-gallery .flyer-card .flyer-poster{object-fit:cover}
 @media(max-width:760px){body.flyers-page .flyers-layout{grid-template-columns:1fr}body.flyers-page .flyers-form-panel{position:static;grid-row:1}body.flyers-page .flyers-day{min-height:58px}body.flyers-page .flyers-calendar{padding:12px}}
 @media(max-width:430px){body.flyers-page .flyers-hero{padding:16px;align-items:flex-start}body.flyers-page .flyers-price{white-space:normal}body.flyers-page .flyers-day-event{display:none}body.flyers-page .flyer-gallery .flyer-card{grid-template-columns:82px minmax(0,1fr)}body.flyers-page .flyer-gallery .flyer-card .flyer-poster{width:82px;height:110px;max-height:110px}}
+
+/* NIGHTLIFE EVENT BOARD — high-contrast club/bar palette */
+body.flyers-page{
+  --flyer-bg:#090b12;--flyer-panel:#141923;--flyer-panel2:#1b2230;
+  --flyer-line:#30394a;--flyer-text:#f5f2ec;--flyer-muted:#b8bfcc;
+  --flyer-gold:#ffc857;--flyer-hot:#ff4f79;
+  background:
+    radial-gradient(ellipse at 12% 5%,rgba(255,79,121,.16),transparent 34rem),
+    radial-gradient(ellipse at 88% 14%,rgba(255,200,87,.12),transparent 30rem),
+    linear-gradient(180deg,#090b12 0%,#101522 48%,#080a10 100%)!important;
+  color:var(--flyer-text)!important;
+}
+body.flyers-page .masthead{background:transparent;color:var(--flyer-text);padding-top:12px}
+body.flyers-page .topline{border-color:#394253;color:#b8bfcc}
+body.flyers-page .brand-black{color:#fff}
+body.flyers-page .brand-red{color:var(--flyer-gold)}
+body.flyers-page .tagline{color:#c2c8d2}
+body.flyers-page .community-nav{border-color:#394253;background:#0c1019}
+body.flyers-page .community-nav a{color:#e6e9ef}
+body.flyers-page .community-nav a.active,body.flyers-page .community-nav a:hover{background:#ffc857;color:#111}
+body.flyers-page .community-page{max-width:1400px;margin:20px auto 48px}
+body.flyers-page .flyers-hero{
+ background:linear-gradient(115deg,rgba(28,35,50,.98),rgba(16,21,32,.96));
+ border:1px solid #465064;border-left:5px solid var(--flyer-gold);
+ border-radius:12px;padding:clamp(18px,3vw,30px);margin:18px 0 22px;
+ box-shadow:0 16px 44px #0007;position:relative;overflow:hidden
+}
+body.flyers-page .flyers-hero:after{content:"";position:absolute;width:250px;height:250px;right:-70px;top:-125px;border-radius:50%;background:radial-gradient(circle,#ffc85735,transparent 68%);pointer-events:none}
+body.flyers-page .flyers-hero .video-kicker{color:var(--flyer-gold);font-weight:900;letter-spacing:2px}
+body.flyers-page .flyers-hero h1{color:#fff;font:900 clamp(30px,5vw,52px)/1.03 Arial,sans-serif;letter-spacing:-1.5px;margin:9px 0}
+body.flyers-page .flyers-hero p{color:#c4cad5;font:15px/1.6 Arial,sans-serif;max-width:70ch}
+body.flyers-page .flyers-price{background:var(--flyer-gold);color:#111;border-radius:6px;font-size:12px;box-shadow:0 5px 18px #ffc85730}
+body.flyers-page .flyers-layout{grid-template-columns:minmax(0,1.65fr) minmax(290px,.8fr);gap:20px;align-items:start}
+body.flyers-page .flyers-calendar,body.flyers-page .flyers-form-panel{
+ background:linear-gradient(160deg,#171e2b,#111722)!important;border:1px solid #394456!important;
+ border-radius:10px;padding:clamp(13px,2vw,20px);box-shadow:0 12px 34px #0005;color:#f5f2ec
+}
+body.flyers-page .flyers-calendar-head h2,body.flyers-page .flyers-form-panel h2{color:#fff;font:900 21px Arial,sans-serif}
+body.flyers-page .flyers-calendar-head button{background:#242d3d;border:1px solid #4b586e;color:#fff;border-radius:7px}
+body.flyers-page .flyers-calendar-head button:hover{background:var(--flyer-gold);color:#111}
+body.flyers-page .flyers-weekday{color:#aeb8c8;font-weight:900;letter-spacing:1px}
+body.flyers-page .flyers-day{background:#101621;border:1px solid #303b4e;border-radius:6px;min-height:84px}
+body.flyers-page .flyers-day-number{color:#f4f2ed}
+body.flyers-page .flyers-day.today{border:2px solid var(--flyer-gold)}
+body.flyers-page .flyers-day.selected{background:#3b2d22;border-color:var(--flyer-gold)}
+body.flyers-page .flyers-day-event{background:#293448;color:#f5d88f;font-size:10px;line-height:1.25}
+body.flyers-page .browse-events-heading{border-color:#596477;margin:22px 0 12px}
+body.flyers-page .browse-events-heading h2{color:#fff;font-size:20px;letter-spacing:.5px}
+body.flyers-page .browse-events-heading span{color:#c0c7d2;line-height:1.5}
+body.flyers-page .browse-events-heading a{color:var(--flyer-gold)}
+body.flyers-page .flyer-gallery{background:transparent;border:0;border-radius:0;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body.flyers-page .flyer-gallery .flyer-card{
+ display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px;
+ background:linear-gradient(155deg,#1b2433,#111722);border:1px solid #354258;border-radius:10px;
+ box-shadow:0 8px 22px #0005;transition:transform .18s ease,border-color .18s ease
+}
+body.flyers-page .flyer-gallery .flyer-card:hover{transform:translateY(-3px);border-color:#ffc857}
+body.flyers-page .flyer-gallery .flyer-card .flyer-poster{width:100%;height:auto;max-height:340px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:#0a0d14}
+body.flyers-page .flyer-gallery .flyer-card h3{color:#fff;font:800 19px/1.2 Georgia,serif;margin:0}
+body.flyers-page .flyer-gallery .flyer-card p{color:#c0c8d4;font:13px/1.5 Arial,sans-serif;margin:0}
+body.flyers-page .flyer-card-meta{color:var(--flyer-gold)!important;font:900 10px/1.4 Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase}
+body.flyers-page .flyer-gallery .flyer-card a{color:#ffd77c;font-weight:900}
+body.flyers-page .flyer-gallery .flyer-card a:hover{color:#fff}
+body.flyers-page .flyer-no-image{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#202a3b,#202a3b 12px,#182130 12px,#182130 24px);color:#ffc857;font-weight:900;letter-spacing:2px}
+body.flyers-page .flyers-form-panel{position:sticky;top:12px}
+body.flyers-page .flyers-form-panel>p,body.flyers-page .community-note{color:#b9c2d0;font:13px/1.55 Arial,sans-serif}
+body.flyers-page .flyer-form{gap:13px}
+body.flyers-page .flyer-form label{color:#e8ebf1;font:700 12px/1.4 Arial,sans-serif}
+body.flyers-page .flyer-form input,body.flyers-page .flyer-form textarea,body.flyers-page .flyer-form select{
+ background:#0c121d;border:1px solid #46536a;border-radius:6px;color:#fff;padding:12px;font:14px Arial,sans-serif;width:100%
+}
+body.flyers-page .flyer-form input:focus,body.flyers-page .flyer-form textarea:focus,body.flyers-page .flyer-form select:focus{outline:2px solid #ffc857;outline-offset:1px;border-color:#ffc857}
+body.flyers-page .flyer-form input::placeholder,body.flyers-page .flyer-form textarea::placeholder{color:#8d99aa}
+body.flyers-page .flyer-art-choice{background:#101722;border:1px solid #46536a;border-radius:8px;padding:14px}
+body.flyers-page .flyer-art-choice legend{color:#ffd77c;font-weight:900}
+body.flyers-page .flyer-choice{display:flex;align-items:center;gap:8px;color:#e6eaf0!important}
+body.flyers-page .flyer-choice input{width:auto;accent-color:#ffc857}
+body.flyers-page .flyer-form button{background:linear-gradient(90deg,#ffc857,#ff9f43);color:#111;border:0;border-radius:6px;min-height:48px;font-weight:900;letter-spacing:.4px}
+body.flyers-page .flyer-form button:hover{filter:brightness(1.08)}
+body.flyers-page .flyer-disclosure{color:#aeb8c7;font:11px/1.55 Arial,sans-serif}
+body.flyers-page .flyer-status{background:#202a3b;color:#f4f2ec;border:1px solid #43516a;border-radius:7px;padding:12px}
+body.flyers-page .flyer-empty{background:#151d2a;border:1px dashed #526078;border-radius:9px;color:#d0d6df;padding:24px;text-align:center}
+body.flyers-page #flyer-preview{max-width:100%;border:1px solid #56637a;border-radius:6px}
+body.flyers-page #flyer-download{display:inline-block;margin:8px 0;color:#ffd77c}
+body.flyers-page footer{background:#070a10;color:#fff;border-top:1px solid #394456}
+body.flyers-page footer span{color:#b7c0ce}
+body.flyers-page footer a{color:#fff}
+@media(max-width:900px){
+ body.flyers-page .flyers-layout{grid-template-columns:minmax(0,1fr) minmax(270px,.82fr);gap:13px}
+ body.flyers-page .flyer-gallery{gap:10px}
+ body.flyers-page .flyer-gallery .flyer-card{padding:9px}
+}
+@media(max-width:760px){
+ body.flyers-page .flyers-layout{grid-template-columns:1fr}
+ body.flyers-page .flyers-layout>section{order:1}
+ body.flyers-page .flyers-form-panel{position:static;order:2}
+ body.flyers-page .flyer-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.flyers-page .flyers-day{min-height:64px}
+}
+@media(max-width:460px){
+ body.flyers-page .flyers-hero{display:block;padding:17px}
+ body.flyers-page .flyers-price{display:inline-block;margin-top:10px}
+ body.flyers-page .flyers-calendar{padding:10px}
+ body.flyers-page .flyers-day{min-height:55px}
+ body.flyers-page .flyers-day-event{display:none}
+ body.flyers-page .flyer-gallery{grid-template-columns:1fr;gap:12px}
+ body.flyers-page .flyer-gallery .flyer-card{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:start;gap:7px}
+ body.flyers-page .flyer-gallery .flyer-card .flyer-poster{grid-row:1/6;width:112px;height:142px;aspect-ratio:auto}
+ body.flyers-page .flyer-gallery .flyer-card h3{font-size:17px}
+ body.flyers-page .flyer-gallery .flyer-card p{font-size:12px}
+ body.flyers-page .browse-events-heading{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){body.flyers-page .flyer-card{transition:none!important}}
+
 </style><header class="masthead"><div class="topline"><span>INDEPENDENT LOCAL NEWS · ROCHESTER, NEW YORK</span><span>LOCAL EVENTS CALENDAR</span></div><a class="brand" href="./"><span class="brand-red">585</span> <span class="brand-black">NEWS</span></a><div class="tagline">ROCHESTER FIRST. COMMUNITY ALWAYS.</div></header>
 <nav class="nav community-nav" aria-label="585 News sections">
   <a href="./">ROCHESTER NEWS</a>
