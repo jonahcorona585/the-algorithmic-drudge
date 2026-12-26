@@ -1,9 +1,18 @@
 {
-  "generated_at": "2026-12-26T12:04:52.978070+00:00",
+  "generated_at": "2026-12-26T12:50:06.461122+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "First Alert Weather: Tracking a mostly dry weekend followed by a developing nor’easter",
+      "url": "https://www.whec.com/top-news/first-alert-weather-tracking-a-mostly-dry-weekend-followed-by-a-developing-noreaster/",
+      "publisher": "News10NBC",
+      "published_at": "2026-12-26T12:18:40+00:00",
+      "summary": "ROCHESTER, N.Y. – A calm weekend is set for Rochester after the heavy lake effect snow event we saw yesterday on Christmas. Virtually dry but we could see a brief shower off of Erie for Saturday evening. Sunday stays dry for the morning and afternoon until some showers",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-3-Part-20.png"
+    },
     {
       "category": "Rochester NY",
       "title": "Neighbors in WNY embrace wintry conditions for Christmas",
@@ -264,18 +273,129 @@
       "published_at": "2026-12-25T13:43:18+00:00",
       "summary": "The Buffalo Bills are in Denver on Christmas Day. Teamwork between the Bills' top two receivers could be one key to the game. The post ‘Like little minion brothers’; Bills players describe brotherhood between team’s top two receivers appeared first on WHEC.com .",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Shakir-and-Moore.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Where to go for help with a meal on Christmas Day in the Rochester region",
-      "url": "https://www.whec.com/local/where-to-go-for-help-with-a-meal-on-christmas-day-in-the-rochester-region/",
-      "publisher": "News10NBC",
-      "published_at": "2026-12-25T12:44:17+00:00",
-      "summary": "Christmas Day has arrived, and groups in the Rochester area are working to make sure no one goes hungry. The post Where to go for help with a meal on Christmas Day in the Rochester region appeared first on WHEC.com .",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Volunteers-at-Cameron-Community-Ministries-prepare-Christmas-meals-WHEC-file-photo.png"
     }
   ],
   "articles": [
+    {
+      "id": "8a322a3da81bd0cf",
+      "category": "Rochester NY",
+      "title": "In the American quilt, the stories of the nation endure — including some lesser-told ones",
+      "dek": "When you hear “American quilt,” you probably see something in your mind’s eye. Maybe it's a patchwork bedcover from your childhood, made by a female relative a generation or two back, passed down and treasured. It’s the sort of quilt you see in local museums, in old movies or",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: In the American quilt, the stories of the nation endure — including some lesser-told ones. The publisher's available report summary says: When you hear “American quilt,” you probably see something in your mind’s eye. Maybe it's a patchwork bedcover from your childhood, made by a female relative a generation or two back, passed down and treasured. It’s the sort of quilt you see in local museums, in old movies or\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "In the American quilt, the stories of the nation endure — including some lesser-told ones",
+          "url": "https://www.whec.com/ap-top-news/in-the-american-quilt-the-stories-of-the-nation-endure-including-some-lesser-told-ones/",
+          "published_at": "2026-12-25T19:54:24+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-25T19:54:24+00:00",
+      "published_at": "2026-12-26T12:50:06.524633+00:00",
+      "created_at": "2026-12-26T12:50:06.524633+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/apimg/2026/12/America_25__Objects_Quilt_3_8_1.jpg",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "1de25b1b8510b9ef",
+      "category": "Rochester NY",
+      "title": "Officer who shocked 70-year-old woman had Taser training but was not fully certified, records show",
+      "dek": "An officer who used a Taser a 70-year-old woman during a traffic stop in Oklahoma was not certified by the state's police training agency. The officer, Logan Ester, was working under an extension requested by the town's police chief due to staffing issues. That's according to",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Officer who shocked 70-year-old woman had Taser training but was not fully certified, records show. The publisher's available report summary says: An officer who used a Taser a 70-year-old woman during a traffic stop in Oklahoma was not certified by the state's police training agency. The officer, Logan Ester, was working under an extension requested by the town's police chief due to staffing issues. That's according to\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Officer who shocked 70-year-old woman had Taser training but was not fully certified, records show",
+          "url": "https://www.whec.com/ap-top-news/officer-who-shocked-70-year-old-woman-had-taser-training-but-was-not-fully-certified-records-show/",
+          "published_at": "2026-12-25T19:54:27+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-25T19:54:27+00:00",
+      "published_at": "2026-12-26T12:50:06.524633+00:00",
+      "created_at": "2026-12-26T12:50:06.524633+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/apimg/2026/12/US_Oklahoma_Police_Taser_Arrest_37496.jpg",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "b1ec7c1c89561d41",
+      "category": "Rochester NY",
+      "title": "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten",
+      "dek": "Trinidad and Tobago is to withdraw diplomatic personnel from Havana amid concerns over a potential U.S. military intervention in Cuba. The government announced the decision late Thursday, saying it was effective immediately. Trinidad and Tobago's Prime Minister Kamla",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten. The publisher's available report summary says: Trinidad and Tobago is to withdraw diplomatic personnel from Havana amid concerns over a potential U.S. military intervention in Cuba. The government announced the decision late Thursday, saying it was effective immediately. Trinidad and Tobago's Prime Minister Kamla\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten",
+          "url": "https://www.whec.com/ap-top-news/trinidad-and-tobago-pulls-diplomats-from-cuba-as-fears-of-a-us-military-intervention-heighten/",
+          "published_at": "2026-12-25T20:11:36+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-25T20:11:36+00:00",
+      "published_at": "2026-12-26T12:50:06.524633+00:00",
+      "created_at": "2026-12-26T12:50:06.524633+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/apimg/2026/12/Trinidad_Cuba_Diplomatic_Relations_56_91.jpg",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "d85018289e45581f",
+      "category": "Rochester NY",
+      "title": "Japan defense minister admits communication failures as army death scandal widens",
+      "dek": "Japan's defense minister has acknowledged failures in communication over a widening army scandal. The case involves the death of an officer during a training session, prompting allegations of a cover-up. Police arrested a business owner and four soldiers for allegedly beating",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Japan defense minister admits communication failures as army death scandal widens. The publisher's available report summary says: Japan's defense minister has acknowledged failures in communication over a widening army scandal. The case involves the death of an officer during a training session, prompting allegations of a cover-up. Police arrested a business owner and four soldiers for allegedly beating\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Japan defense minister admits communication failures as army death scandal widens",
+          "url": "https://www.whec.com/ap-top-news/japan-defense-minister-admits-communication-failures-as-army-death-scandal-widens/",
+          "published_at": "2026-12-25T20:11:38+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-25T20:11:38+00:00",
+      "published_at": "2026-12-26T12:50:06.524633+00:00",
+      "created_at": "2026-12-26T12:50:06.524633+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/apimg/2026/12/Japan_Military_Death_31552.jpg",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "95670445cebad329",
+      "category": "Rochester NY",
+      "title": "Holy Apostles Church celebrates Christmas morning Mass",
+      "dek": "ROCHESTER, N.Y. (WROC) — Christmas morning brought worshippers together at Holy Apostles Church in Rochester for a holiday tradition centered on song, prayer and celebration. The 10 a.m. Mass celebrated the birth of Jesus, with churchgoers gathering to mark the religious",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Holy Apostles Church celebrates Christmas morning Mass. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — Christmas morning brought worshippers together at Holy Apostles Church in Rochester for a holiday tradition centered on song, prayer and celebration. The 10 a.m. Mass celebrated the birth of Jesus, with churchgoers gathering to mark the religious\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Holy Apostles Church celebrates Christmas morning Mass",
+          "url": "https://www.rochesterfirst.com/community/holy-apostles-church-celebrates-christmas-morning-mass/",
+          "published_at": "2026-12-25T22:10:54+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-25T22:10:54+00:00",
+      "published_at": "2026-12-26T12:50:06.524633+00:00",
+      "created_at": "2026-12-26T12:50:06.524633+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-25-170026.png?w=561",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "62092d35d2467151",
+      "category": "Rochester NY",
+      "title": "First Alert Weather: Tracking a mostly dry weekend followed by a developing nor’easter",
+      "dek": "ROCHESTER, N.Y. – A calm weekend is set for Rochester after the heavy lake effect snow event we saw yesterday on Christmas. Virtually dry but we could see a brief shower off of Erie for Saturday evening. Sunday stays dry for the morning and afternoon until some showers",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: First Alert Weather: Tracking a mostly dry weekend followed by a developing nor’easter. The publisher's available report summary says: ROCHESTER, N.Y. – A calm weekend is set for Rochester after the heavy lake effect snow event we saw yesterday on Christmas. Virtually dry but we could see a brief shower off of Erie for Saturday evening. Sunday stays dry for the morning and afternoon until some showers\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "First Alert Weather: Tracking a mostly dry weekend followed by a developing nor’easter",
+          "url": "https://www.whec.com/top-news/first-alert-weather-tracking-a-mostly-dry-weekend-followed-by-a-developing-noreaster/",
+          "published_at": "2026-12-26T12:18:40+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-26T12:18:40+00:00",
+      "published_at": "2026-12-26T12:50:06.524633+00:00",
+      "created_at": "2026-12-26T12:50:06.524633+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-3-Part-20.png",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "dcc276f448d12f3c",
       "category": "Rochester NY",
@@ -517,7 +637,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 12,
+  "article_count": 18,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -528,7 +648,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-26T12:04:53.065863+00:00",
+    "last_attempt_at": "2026-12-26T12:50:06.525573+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
