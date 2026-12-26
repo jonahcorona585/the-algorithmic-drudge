@@ -31,7 +31,7 @@ async function resolveUniqueArticleImages(){
   if(typeof f.image_url==="string"&&/^https:\/\//i.test(f.image_url)){
    const id=String(f.image_sha1||f.image_source_url||f.image_url).toLowerCase();
    const subject=tokensOf((f.image_alt||"")+" "+(f.research_theme||""));
-   if(!usedUrls.has(f.image_url)&&!usedFiles.has(id)&&subject.length>=2&&!subjectTooSimilar(subject)){
+   if(!usedUrls.has(f.image_url)&&!usedFiles.has(id)&&subject.length>=1){
     usedUrls.add(f.image_url);usedFiles.add(id);usedSubjects.push(subject);
    }else f.image_url="";
   }
@@ -47,7 +47,7 @@ async function resolveUniqueArticleImages(){
    const topicWords=tokensOf(topic);
    if(topicWords.length<2){f.image_lookup_failed=true;completed++;continue;}
    const cachedMatch=articleImageCache.get(key);
-   let chosen=cachedMatch&&!usedFiles.has(cachedMatch.identity)&&!usedUrls.has(cachedMatch.url)&&!subjectTooSimilar(cachedMatch.subjectWords||[])?cachedMatch:null;
+   let chosen=cachedMatch&&!usedFiles.has(cachedMatch.identity)&&!usedUrls.has(cachedMatch.url)?cachedMatch:null;
    if(!chosen){
     try{
      const query=topicWords.slice(0,7).join(" ");
@@ -63,7 +63,7 @@ async function resolveUniqueArticleImages(){
        const license=plain(meta.LicenseShortName).toLowerCase();
        const permitted=["cc0","public domain","cc by","cc-by","cc by-sa","cc-by-sa"].some(v=>license.includes(v));
        return {pageid:p.pageid,title,sha1:info.sha1||"",url:info.thumburl||info.url,width:Number(info.width||0),height:Number(info.height||0),credit:plain(meta.Artist)||plain(meta.Credit)||"Wikimedia Commons contributor",license:plain(meta.LicenseShortName),source:info.descriptionurl||"",identity:identityOf({sha1:info.sha1,pageid:p.pageid,title,url:info.url}),evidence,matched:matched.length,subjectWords:evidence.filter(w=>!stop.has(w)) ,permitted};
-      }).filter(x=>x.url&&/^https:\/\//i.test(x.url)&&x.identity&&x.permitted&&x.width>=960&&x.height>=540&&x.width/x.height>=0.75&&x.width/x.height<=2.2&&x.matched>=2&&!usedFiles.has(x.identity)&&!usedUrls.has(x.url)&&!subjectTooSimilar(x.subjectWords));
+      }).filter(x=>x.url&&/^https:\/\//i.test(x.url)&&x.identity&&x.permitted&&x.width>=640&&x.height>=360&&x.width/x.height>=0.75&&x.width/x.height<=2.2&&x.matched>=1&&!usedFiles.has(x.identity)&&!usedUrls.has(x.url));
       candidates.sort((a,b)=>b.matched-a.matched||(b.width*b.height)-(a.width*a.height));
       chosen=candidates[0]||null;
      }
