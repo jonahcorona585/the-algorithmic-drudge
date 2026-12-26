@@ -1,0 +1,28 @@
+name: Stripe Connect Worker checks
+
+on:
+  push:
+    branches: [stripe-connect-publisher]
+    paths:
+      - "worker/**"
+      - ".github/workflows/stripe-connect-worker-check.yml"
+  pull_request:
+    paths:
+      - "worker/**"
+      - ".github/workflows/stripe-connect-worker-check.yml"
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: worker/package.json
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
