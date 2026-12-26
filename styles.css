@@ -627,3 +627,26 @@ body.holiday-thanksgiving #article-holiday-scene{background:linear-gradient(110d
 
 .news-preview{font:12px/1.55 Georgia,'Times New Roman',serif;color:#3d342c;margin:7px 0 9px;max-width:72ch}
 .news-summary{font-size:12px!important;line-height:1.45!important;color:#4b4037!important}
+
+
+/* Event flyer uploads and generated poster preview. */
+.flyer-art-choice{border:1px solid #c9bba9;padding:12px;margin:12px 0;background:rgba(247,238,226,.75)}
+.flyer-art-choice legend{font-weight:900;font-size:12px;padding:0 6px}
+.flyer-choice{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;margin:8px 0}
+.flyer-choice input{width:auto!important}
+#flyer-generate-fields{display:grid;gap:10px;margin-top:12px}
+#flyer-generate-fields[hidden],#flyer-upload-fields[hidden],#flyer-preview-wrap[hidden]{display:none!important}
+#flyer-preview-wrap{margin:12px 0;padding:10px;border:1px solid #c9bba9;background:#f6ecdf}
+#flyer-preview{display:block;width:min(100%,360px);max-height:480px;object-fit:contain;margin:8px auto}
+#flyer-download{display:inline-block;margin:7px 0;color:#8b1c24;font-weight:800}
+#generate-flyer{padding:11px;background:#294f63;color:white;border:0;font-weight:900;cursor:pointer}
+.flyer-gallery{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding:10px 2px 18px;-webkit-overflow-scrolling:touch}
+.flyer-gallery .flyer-card{flex:0 0 min(78vw,310px);min-width:0;scroll-snap-align:start;background:rgba(247,238,226,.94);border:1px solid #d2c3b2;border-radius:9px;overflow:hidden;padding:0 0 14px;box-shadow:0 5px 15px rgba(50,35,22,.12)}
+.flyer-gallery .flyer-card>*:not(.flyer-poster){margin-left:13px;margin-right:13px}
+.flyer-poster{display:block;width:100%;height:350px;object-fit:cover;background:#17253b}
+.flyer-no-image{display:grid;place-items:center;color:#fff;font:900 26px Georgia,serif;letter-spacing:3px}
+.flyer-gallery .flyer-card h3{font:900 20px/1.2 Georgia,serif;margin-top:8px;margin-bottom:6px}
+.flyer-gallery .flyer-card p{font-size:12px;line-height:1.5}
+.flyer-gallery .flyer-card-meta{font-size:10px;line-height:1.4;color:#7c2528;font-weight:900;letter-spacing:.3px;margin-top:11px}
+.flyer-gallery::-webkit-scrollbar{height:8px}
+.flyer-gallery::-webkit-scrollbar-thumb{background:#9a8877;border-radius:9px}
