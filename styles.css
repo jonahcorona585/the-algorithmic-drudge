@@ -2655,3 +2655,56 @@ body.deals-page .community-nav a.active{background:#e7a13a;color:#111}
 .deals-submit-link{white-space:nowrap;background:#b00000;color:#fff;padding:12px 15px;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:1px}
 .deals-disclaimer{font-size:10px;line-height:1.5;color:#666;margin:14px 0}
 @media(max-width:620px){.desk-kicker{font-size:8px}.desk-controls{grid-template-columns:1fr}.desk-highlights{grid-template-columns:1fr}.desk-highlight{border-right:0;border-bottom:1px solid #ddd}.desk-highlight:last-child{border-bottom:0}.desk-entry-main{grid-template-columns:1fr;gap:7px}.desk-price{text-align:left}.desk-price strong{font-size:19px}.desk-report-head{align-items:start}.deals-submit{align-items:flex-start;flex-direction:column}}
+
+
+/* 585 Deals — Events-tab night palette with a Rochester garbage-plate wallpaper. */
+body.deals-page{position:relative;isolation:isolate;min-height:100vh;background:#080b12!important;color:#f5f2ec!important}
+body.deals-page::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:url("https://www.rit.edu/studentlife/sites/rit.edu.studentlife/files/top-100/13_garbage_Plate.jpg");background-size:cover;background-position:center 42%;background-repeat:no-repeat;transform:scale(1.015)}
+body.deals-page::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,13,.82),rgba(5,7,13,.88) 38%,rgba(5,7,13,.94)),radial-gradient(ellipse at 12% 5%,rgba(255,79,121,.17),transparent 34rem),radial-gradient(ellipse at 88% 14%,rgba(255,200,87,.15),transparent 30rem)}
+body.deals-page .masthead{position:relative;z-index:1;background:rgba(8,11,18,.88)!important;color:#f5f2ec;border-bottom:1px solid #394253}
+body.deals-page .topline{border-color:#394253;color:#b8bfcc}
+body.deals-page .brand-black{color:#fff}body.deals-page .brand-red{color:#ffc857}body.deals-page .tagline{color:#c2c8d2}
+body.deals-page .community-nav{position:relative;z-index:1;background:#0c1019;border-color:#394253}
+body.deals-page .community-nav a{color:#e6e9ef}
+body.deals-page .community-nav a.active,body.deals-page .community-nav a:hover{background:#ffc857;color:#111}
+body.deals-page .deals-main{position:relative;z-index:1;max-width:1400px;margin:20px auto 48px}
+body.deals-page .desk-masthead{position:relative;overflow:hidden;margin:18px 0 20px;padding:clamp(22px,3.5vw,34px);background:linear-gradient(115deg,rgba(28,35,50,.96),rgba(16,21,32,.93));border:1px solid #465064;border-left:5px solid #ffc857;border-radius:12px;box-shadow:0 16px 44px #0008;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.deals-page .desk-masthead:after{content:"";position:absolute;width:260px;height:260px;right:-70px;top:-130px;border-radius:50%;background:radial-gradient(circle,#ffc85735,transparent 68%);pointer-events:none}
+body.deals-page .desk-kicker{color:#ffc857}body.deals-page .desk-kicker span{color:#c2c8d2}
+body.deals-page .desk-masthead h1{font:900 clamp(32px,5vw,54px)/1.03 Arial,sans-serif;letter-spacing:-1.5px;color:#fff;margin:12px 0}
+body.deals-page .desk-masthead h1 em{color:#ffc857}
+body.deals-page .desk-intro{color:#c4cad5;font:15px/1.6 Arial,sans-serif;max-width:70ch}
+body.deals-page .desk-statusline{border-color:#596477;color:#c0c7d2}body.deals-page .desk-statusline i{background:#ff4f79;box-shadow:0 0 10px #ff4f79}
+body.deals-page .deals-wallpaper-credit{display:inline-block;margin-top:10px;color:#ffd77c;font:800 9px Arial,sans-serif;letter-spacing:.8px;text-decoration:none}
+body.deals-page .deals-wallpaper-credit:hover{color:#fff}
+body.deals-page .desk-controls{border-color:#596477}body.deals-page .desk-controls label{color:#ffc857}
+body.deals-page .desk-controls input,body.deals-page .desk-controls select{background:#0c121d;border:1px solid #46536a;border-radius:6px;color:#fff}
+body.deals-page .desk-controls input::placeholder{color:#8d99aa}
+body.deals-page .desk-highlights{background:rgba(17,23,34,.92);border:1px solid #394456;border-top:0}
+body.deals-page .desk-highlight{border-color:#394456}body.deals-page .desk-highlight span{color:#ffc857}
+body.deals-page .desk-highlight b{color:#fff}body.deals-page .desk-highlight strong{color:#f1f2f4}body.deals-page .desk-highlight small{color:#b8bfcc}
+body.deals-page .desk-report-head{border-color:#ffc857}body.deals-page .desk-report-head>div>span{color:#ffc857}
+body.deals-page .desk-report-head h2{color:#fff;font:900 clamp(21px,3vw,29px) Arial,sans-serif}
+body.deals-page .desk-report-head>span{color:#c0c7d2}
+body.deals-page .desk-section{background:rgba(17,23,34,.94);border:1px solid #394456;border-radius:10px;overflow:hidden;box-shadow:0 12px 34px #0005;backdrop-filter:blur(7px)}
+body.deals-page .desk-section-heading{background:linear-gradient(90deg,#202a3b,#151d2a);border-color:#46536a}
+body.deals-page .desk-section-heading h2{color:#fff;font:900 18px Arial,sans-serif}body.deals-page .desk-section-heading span{color:#ffc857}
+body.deals-page .desk-entry{border-color:#30394a}body.deals-page .desk-entry-meta{color:#ffc857}body.deals-page .desk-entry-meta b{color:#b8bfcc}
+body.deals-page .desk-entry h3{color:#fff;font:800 19px/1.2 Arial,sans-serif}
+body.deals-page .desk-business{color:#d0d6df}body.deals-page .desk-description{color:#e0e4eb;font:13px/1.55 Arial,sans-serif}
+body.deals-page .desk-fineprint{color:#c4cad5;border-color:#ff4f79}
+body.deals-page .desk-price strong{color:#ffc857;font-family:Arial,sans-serif}body.deals-page .desk-price small{color:#b8bfcc}
+body.deals-page .desk-source{border-color:#465064}body.deals-page .desk-source>span,body.deals-page .desk-source small{color:#aeb8c8}
+body.deals-page .desk-source a{color:#ffd77c}body.deals-page .desk-source a:hover{color:#fff}
+body.deals-page .desk-source-policy{background:rgba(20,25,35,.94);border-color:#ffc857;color:#f5f2ec}
+body.deals-page .desk-source-policy h2{color:#ffc857}body.deals-page .desk-source-policy p{color:#c4cad5}
+body.deals-page .deals-submit{background:linear-gradient(115deg,rgba(28,35,50,.97),rgba(16,21,32,.96));border:1px solid #465064;border-left:5px solid #ff4f79;border-radius:10px}
+body.deals-page .deals-submit h2{color:#fff!important}body.deals-page .deals-submit p{color:#c4cad5}
+body.deals-page .deals-submit .deals-eyebrow{color:#ffc857}
+body.deals-page .deals-submit-link{background:#ffc857;color:#111;border:0;border-radius:6px}
+body.deals-page .deals-submit-link:hover{background:#ff4f79;color:#fff}
+body.deals-page .deals-disclaimer{color:#b8bfcc}
+body.deals-page .deals-empty,body.deals-page .deals-loading{background:rgba(17,23,34,.94);border-color:#596477;color:#d0d6df}
+body.deals-page footer{position:relative;z-index:1;background:#070a10;color:#fff;border-top:1px solid #394456}
+body.deals-page footer span{color:#b7c0ce}body.deals-page footer a{color:#fff}
+@media(max-width:620px){body.deals-page .desk-kicker{font-size:8px}body.deals-page .desk-masthead{padding:19px 15px}body.deals-page .desk-controls{grid-template-columns:1fr}body.deals-page .desk-highlights{grid-template-columns:1fr}body.deals-page .desk-highlight{border-right:0;border-bottom:1px solid #394456}body.deals-page .desk-highlight:last-child{border-bottom:0}body.deals-page .desk-entry-main{grid-template-columns:1fr;gap:7px}body.deals-page .desk-price{text-align:left}body.deals-page .desk-price strong{font-size:19px}body.deals-page .desk-report-head{align-items:flex-start}body.deals-page .deals-submit{align-items:flex-start;flex-direction:column}}
