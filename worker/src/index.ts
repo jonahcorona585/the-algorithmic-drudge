@@ -171,7 +171,6 @@ async function createPublisherOnboarding(env: Env) {
     use_case: {
       type: "account_onboarding",
       account_onboarding: {
-        configurations: ["merchant", "customer"],
         refresh_url: base + "?connect=refresh",
         return_url: base + "?connect=return",
       },
@@ -333,9 +332,10 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
     const fee = Math.round(amount * bps / 10000);
     if (!Number.isSafeInteger(amount) || !Number.isSafeInteger(fee) || fee >= amount) throw new HttpError(400, "The configured platform fee is invalid for this order.");
     const publisher = await getPublisher(env);
-    if (!publisher?.stripe_account_id) throw new HttpError(503, "Publisher Stripe onboarding has not been completed.");
+    const connectedAccountId = publisher?.stripe_account_id;
+    if (!connectedAccountId) throw new HttpError(503, "Publisher Stripe onboarding has not been completed.");
     const stripe = getStripe(env);
-    const status = await updatePublisherCapability(env, stripe, publisher.stripe_account_id);
+    const status = await updatePublisherCapability(env, stripe, connectedAccountId);
     if (status !== "active") return json({ error: "Publisher account has outstanding Stripe requirements. Complete onboarding before accepting payments.", onboardingRequired: true }, 409);
     const orderId = crypto.randomUUID();
     await env.DB.prepare("INSERT INTO orders (id, buyer_email, hours, amount, application_fee_amount, currency, status) VALUES (?, ?, ?, ?, ?, ?, 'creating_payment')")
@@ -349,12 +349,12 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
         automatic_payment_methods: { enabled: true },
         metadata: { grudge_order_id: orderId, advertising_hours: String(hours) },
       }, {
-        stripeAccount: publisher.stripe_account_id,
+        stripeAccount: connectedAccountId,
         idempotencyKey: "grudge-order-" + orderId,
       }));
       await env.DB.prepare("UPDATE orders SET payment_intent_id = ?, status = 'requires_payment_method', updated_at = CURRENT_TIMESTAMP WHERE id = ?")
         .bind(intent.id, orderId).run();
-      return json({ orderId, clientSecret: intent.client_secret, publishableKey: env.STRIPE_PUBLISHABLE_KEY, connectedAccountId: publisher.stripe_account_id, amount, currency: env.CURRENCY || "usd" });
+      return json({ orderId, clientSecret: intent.client_secret, publishableKey: env.STRIPE_PUBLISHABLE_KEY, connectedAccountId, amount, currency: env.CURRENCY || "usd" });
     } catch (error) {
       await env.DB.prepare("UPDATE orders SET status = 'payment_creation_failed', updated_at = CURRENT_TIMESTAMP WHERE id = ?").bind(orderId).run();
       const e = error as Stripe.errors.StripeError;
