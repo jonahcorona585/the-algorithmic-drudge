@@ -2854,3 +2854,16 @@ body.deals-page .desk-section-heading span{min-width:0;max-width:100%;overflow-w
 .rochester-live-single .rochester-live-heading>b i{width:9px;height:9px;border-radius:50%;background:#ff405e;box-shadow:0 0 10px #ff405e;display:inline-block;animation:upper-falls-live-pulse 1.5s infinite}
 @keyframes upper-falls-live-pulse{50%{opacity:.35}}
 @media(max-width:700px){.rochester-live-single .rochester-live-player{min-height:250px;max-height:none;aspect-ratio:4/3}}
+
+/* Rochester homepage live camera selector and rotation controls */
+.rochester-live-current{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.rochester-live-current h3{margin:0}
+.rochester-live-current>span{color:#43f5ff;font:900 10px Arial,sans-serif;letter-spacing:1px}
+.rochester-camera-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.rochester-camera-controls button{border:1px solid #40536b;border-radius:5px;background:#111c2b;color:#fff;padding:11px 14px;font:900 11px Arial,sans-serif;letter-spacing:.5px;cursor:pointer}
+.rochester-camera-controls button:hover{background:#243b54;border-color:#43f5ff}
+.rochester-camera-picker{flex:1;min-width:180px}
+.rochester-camera-picker select{width:100%;min-height:40px;padding:9px 32px 9px 11px;border:1px solid #40536b;border-radius:5px;background:#0c1420;color:#fff;font:700 12px Arial,sans-serif}
+#rochester-camera-countdown{color:#43f5ff;font:900 10px Arial,sans-serif;letter-spacing:.7px;white-space:nowrap}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:700px){.rochester-live-single .rochester-live-player{min-height:250px;max-height:none;aspect-ratio:4/3}.rochester-camera-controls{display:grid;grid-template-columns:1fr 1fr}.rochester-camera-picker{grid-column:1/-1;grid-row:1}.rochester-camera-controls button{width:100%}#rochester-camera-countdown{grid-column:1/-1;text-align:center;padding:4px}}
