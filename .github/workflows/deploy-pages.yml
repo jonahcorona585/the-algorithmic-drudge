@@ -33,6 +33,8 @@ jobs:
           open('/tmp/flyers-inline.js', 'w', encoding='utf-8').write(scripts[-1])
           PY
           node --check /tmp/flyers-inline.js
+          python - <<'PY'
+          import re
           admin_html = open('flyer-admin.html', encoding='utf-8').read()
           admin_scripts = re.findall(r'<script[^>]*>(.*?)</script>', admin_html, re.S)
           if not admin_scripts:
