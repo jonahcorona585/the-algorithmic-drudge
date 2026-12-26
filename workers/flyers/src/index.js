@@ -4,6 +4,33 @@ const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:
 const clean=(v,n)=>String(v??"").trim().slice(0,n);
 const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const fileUrl=(key,request)=>new URL("/files/"+key,request.url).toString();
+const UPLOAD_MAX_BYTES=8*1024*1024*1024;
+const UPLOAD_MAX_WRITES=700000;
+const UPLOAD_COOLDOWN_MS=30*24*60*60*1000;
+async function reserveUpload(env,size){
+ const now=Date.now(),iso=new Date(now).toISOString();
+ await env.DB.prepare("INSERT OR IGNORE INTO upload_quota (id,stored_bytes,write_count,blocked_until,limit_reached_at) VALUES (1,0,0,NULL,NULL)").run();
+ let row=await env.DB.prepare("SELECT stored_bytes,write_count,blocked_until FROM upload_quota WHERE id=1").first();
+ if(row?.blocked_until&&Date.parse(row.blocked_until)>now)throw Object.assign(new Error("Uploads are paused because the free storage allowance has been reached. They will be reconsidered after the 30-day cooldown."),{status:429});
+ if(row?.blocked_until&&Date.parse(row.blocked_until)<=now){
+  await env.DB.prepare("UPDATE upload_quota SET write_count=0,blocked_until=NULL,limit_reached_at=NULL WHERE id=1 AND blocked_until<=?").bind(iso).run();
+  row=await env.DB.prepare("SELECT stored_bytes,write_count,blocked_until FROM upload_quota WHERE id=1").first();
+ }
+ if(!row||Number(row.stored_bytes)+size>UPLOAD_MAX_BYTES||Number(row.write_count)>=UPLOAD_MAX_WRITES){
+  const until=new Date(now+UPLOAD_COOLDOWN_MS).toISOString();
+  await env.DB.prepare("UPDATE upload_quota SET blocked_until=COALESCE(blocked_until,?),limit_reached_at=COALESCE(limit_reached_at,?) WHERE id=1").bind(until,iso).run();
+  throw Object.assign(new Error("The conservative free-tier upload limit has been reached. New uploads are paused for 30 days."),{status:429});
+ }
+ const reservation=await env.DB.prepare("UPDATE upload_quota SET stored_bytes=stored_bytes+?,write_count=write_count+1 WHERE id=1 AND stored_bytes+?<=? AND write_count<? AND (blocked_until IS NULL OR blocked_until<=?) RETURNING id").bind(size,size,UPLOAD_MAX_BYTES,UPLOAD_MAX_WRITES,iso).first();
+ if(!reservation){
+  const until=new Date(now+UPLOAD_COOLDOWN_MS).toISOString();
+  await env.DB.prepare("UPDATE upload_quota SET blocked_until=COALESCE(blocked_until,?),limit_reached_at=COALESCE(limit_reached_at,?) WHERE id=1").bind(until,iso).run();
+  throw Object.assign(new Error("The conservative free-tier upload limit has been reached. New uploads are paused for 30 days."),{status:429});
+ }
+}
+async function releaseUploadReservation(env,size){
+ await env.DB.prepare("UPDATE upload_quota SET stored_bytes=MAX(0,stored_bytes-?),write_count=MAX(0,write_count-1) WHERE id=1").bind(size).run();
+}
 async function saveDataUrl(env,data,category,name,request){
  const m=/^data:([^;,]+);base64,([A-Za-z0-9+/=]+)$/.exec(data||"");
  if(!m)throw new Error("Invalid upload data.");
@@ -11,14 +38,15 @@ async function saveDataUrl(env,data,category,name,request){
  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
  const ext=({"image/png":"png","image/jpeg":"jpg","image/webp":"webp","application/pdf":"pdf","text/plain":"txt","application/vnd.openxmlformats-officedocument.wordprocessingml.document":"docx"}[m[1]]||"bin");
  const key=category+"/"+crypto.randomUUID()+"."+ext;
- await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:m[1]},customMetadata:{category,originalName:clean(name,120)}});
+ await reserveUpload(env,bytes.byteLength);
+ try{await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:m[1]},customMetadata:{category,originalName:clean(name,120)}});}catch(err){await releaseUploadReservation(env,bytes.byteLength);throw err;}
  return fileUrl(key,request);
 }
 async function stripe(env,path,body,idem){const r=await fetch("https://api.stripe.com/v1/"+path,{method:"POST",headers:{"Authorization":"Bearer "+env.STRIPE_SECRET_KEY,"Content-Type":"application/x-www-form-urlencoded","Idempotency-Key":idem},body});const d=await r.json();if(!r.ok)throw new Error(d.error?.message||"Stripe request failed");return d;}
 async function verify(raw,header,secret){if(!header||!secret)return false;const parts=Object.fromEntries(header.split(",").map(x=>x.split("=",2)));const t=parts.t,v=header.split(",").filter(x=>x.startsWith("v1=")).map(x=>x.slice(3));if(!t||!v.length||Math.abs(Date.now()/1000-Number(t))>300)return false;const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);const sig=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(t+"."+raw));const hex=[...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,"0")).join("");return v.some(s=>{if(s.length!==hex.length)return false;let d=0;for(let i=0;i<s.length;i++)d|=s.charCodeAt(i)^hex.charCodeAt(i);return d===0;});}
 export default {async fetch(request,env){const url=new URL(request.url);if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});try{
  if(url.pathname.startsWith("/files/")&&request.method==="GET"){const key=decodeURIComponent(url.pathname.slice(7));if(!/^(flyers|classifieds|talent)\/[a-zA-Z0-9._-]+$/.test(key))return json({error:"Not found"},404);const object=await env.UPLOADS.get(key);if(!object)return json({error:"Not found"},404);const headers=new Headers(cors);object.writeHttpMetadata(headers);headers.set("Cache-Control","public, max-age=86400");headers.set("ETag",object.httpEtag);return new Response(object.body,{headers});}
- if(url.pathname==="/api/upload"&&request.method==="POST"){const form=await request.formData(),file=form.get("file"),category=clean(form.get("category"),20);const limits={talent:50*1024*1024};const allowed={"audio/mpeg":1,"audio/mp3":1,"audio/mp4":1,"audio/aac":1,"audio/wav":1,"audio/x-wav":1,"audio/ogg":1,"audio/webm":1,"audio/flac":1,"audio/x-flac":1,"audio/aiff":1,"audio/x-aiff":1,"application/octet-stream":1};if(category!=="talent"||!file||typeof file.arrayBuffer!=="function"||file.size<1||file.size>limits.talent||!allowed[file.type]&&!/\.(mp3|m4a|aac|wav|ogg|oga|opus|webm|flac|aiff|aif)$/i.test(file.name))return json({error:"Choose a supported audio file no larger than 50 MB."},400);const ext=(clean(file.name,120).match(/\.([a-z0-9]{2,5})$/i)||[])[1]?.toLowerCase()||"bin",key="talent/"+crypto.randomUUID()+"."+ext;await env.UPLOADS.put(key,await file.arrayBuffer(),{httpMetadata:{contentType:file.type||"application/octet-stream"},customMetadata:{category:"talent",originalName:clean(file.name,120)}});return json({url:fileUrl(key,request),key,name:clean(file.name,120),size:file.size},201);}
+ if(url.pathname==="/api/upload"&&request.method==="POST"){const form=await request.formData(),file=form.get("file"),category=clean(form.get("category"),20);const limits={talent:50*1024*1024};const allowed={"audio/mpeg":1,"audio/mp3":1,"audio/mp4":1,"audio/aac":1,"audio/wav":1,"audio/x-wav":1,"audio/ogg":1,"audio/webm":1,"audio/flac":1,"audio/x-flac":1,"audio/aiff":1,"audio/x-aiff":1,"application/octet-stream":1};if(category!=="talent"||!file||typeof file.arrayBuffer!=="function"||file.size<1||file.size>limits.talent||!allowed[file.type]&&!/\.(mp3|m4a|aac|wav|ogg|oga|opus|webm|flac|aiff|aif)$/i.test(file.name))return json({error:"Choose a supported audio file no larger than 50 MB."},400);const ext=(clean(file.name,120).match(/\.([a-z0-9]{2,5})$/i)||[])[1]?.toLowerCase()||"bin",key="talent/"+crypto.randomUUID()+"."+ext;const bytes=await file.arrayBuffer();await reserveUpload(env,bytes.byteLength);try{await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:file.type||"application/octet-stream"},customMetadata:{category:"talent",originalName:clean(file.name,120)}});}catch(err){await releaseUploadReservation(env,bytes.byteLength);throw err;}return json({url:fileUrl(key,request),key,name:clean(file.name,120),size:file.size},201);}
  if(url.pathname==="/api/talent/tracks"&&request.method==="GET"){const {results}=await env.DB.prepare("SELECT id,artist,title,genre,public_url,play_count,created_at FROM talent_tracks ORDER BY created_at DESC LIMIT 500").all();return json({tracks:results||[]});}
  if(url.pathname==="/api/talent/tracks"&&request.method==="POST"){const d=await request.json(),artist=clean(d.artist,100),title=clean(d.title,140),genre=clean(d.genre,60),publicUrl=clean(d.public_url,1000);if(!artist||!title||!/^https:\/\//.test(publicUrl)||!publicUrl.includes("/files/talent/"))return json({error:"Track details or uploaded audio URL are invalid."},400);const id=crypto.randomUUID(),created=new Date().toISOString();await env.DB.prepare("INSERT INTO talent_tracks (id,artist,title,genre,public_url,play_count,created_at) VALUES (?,?,?,?,?,0,?)").bind(id,artist,title,genre||"Independent",publicUrl,created).run();return json({ok:true,id},201);}
  const playMatch=url.pathname.match(/^\/api\/talent\/tracks\/([a-f0-9-]+)\/play$/i);if(playMatch&&request.method==="POST"){await env.DB.prepare("UPDATE talent_tracks SET play_count=play_count+1 WHERE id=?").bind(playMatch[1]).run();return json({ok:true});}
@@ -49,4 +77,4 @@ export default {async fetch(request,env){const url=new URL(request.url);if(reque
  }
  if(url.pathname==="/api/status"&&request.method==="GET"){const sid=clean(url.searchParams.get("session_id"),200);if(!sid)return json({error:"Missing session ID"},400);const row=await env.DB.prepare("SELECT status,title,end_at FROM flyers WHERE checkout_session_id=?").bind(sid).first();return row?json({status:row.status,title:row.title,end_at:row.end_at}):json({error:"Not found"},404);}
  return json({error:"Not found"},404);
- }catch(e){return json({error:e.message||"Unexpected server error"},500);}}};
+ }catch(e){return json({error:e.message||"Unexpected server error"},e.status||500);}}};
