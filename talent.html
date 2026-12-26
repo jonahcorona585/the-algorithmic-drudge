@@ -110,8 +110,31 @@ function playNext(){if(!tracks.length){status.textContent="No approved tracks ye
 function renderTopTracks(){const target=document.getElementById("top-voted-list");if(!target)return;const ranked=[...tracks].sort((a,b)=>Number(b.up_votes||0)-Number(a.up_votes||0)||Number(b.play_count||0)-Number(a.play_count||0)||String(a.title||"").localeCompare(String(b.title||""))).slice(0,5);target.innerHTML=ranked.length?ranked.map((t,i)=>`<article class="top-voted-track"><span class="rank">#${i+1} · MOST LOVED</span><strong>${esc(t.title)}</strong><span class="artist">${esc(t.artist)}</span><span class="votes">▲ ${Number(t.up_votes||0)} UPVOTES</span><button type="button" data-top-track="${esc(t.id)}">▶ PLAY TRACK</button></article>`).join(""):`<p class="community-note">No listener votes yet. Be the first to upvote a Rochester track.</p>`;target.querySelectorAll("[data-top-track]").forEach(b=>b.addEventListener("click",()=>{const track=tracks.find(t=>String(t.id)===String(b.dataset.topTrack));if(track)startTrack(track);}));}
 function render(){renderTopTracks();list.innerHTML=tracks.length?tracks.map((t,i)=>'<article class="talent-track"><div class="talent-track-head"><div><strong>'+esc(t.title)+'</strong><div class="community-note">'+esc(t.artist)+' · '+esc(t.genre||"Independent")+'</div><small class="talent-play-count">'+Number(t.play_count||0)+' plays · '+Number(t.up_votes||0)+' up · '+Number(t.down_votes||0)+' down</small><div class="talent-vote"><button type="button" data-vote="up" data-id="'+esc(t.id)+'" aria-label="Like this song">▲ UP</button><span class="vote-count">'+Number(t.up_votes||0)+'</span><button type="button" data-vote="down" data-id="'+esc(t.id)+'" aria-label="Dislike this song">▼ DOWN</button><span class="vote-count">'+Number(t.down_votes||0)+'</span><span class="vote-message" aria-live="polite">One vote per 24 hours per song</span></div></div><button type="button" data-track="'+i+'">▶ PLAY THIS TRACK</button></div></article>').join(""):'<p class="community-note">No active tracks yet. Upload a song to start the station.</p>';list.querySelectorAll("[data-track]").forEach(b=>b.addEventListener("click",()=>startTrack(tracks[Number(b.dataset.track)])));list.querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",async()=>{const group=b.closest(".talent-vote"),buttons=group.querySelectorAll("button"),message=group.querySelector(".vote-message");buttons.forEach(x=>x.disabled=true);message.textContent="Submitting vote…";try{const result=await request("/api/talent/tracks/"+encodeURIComponent(b.dataset.id)+"/vote",{method:"POST",body:JSON.stringify({vote:b.dataset.vote,voter_id:voterId})});if(result.deleted){tracks=tracks.filter(x=>String(x.id)!==String(b.dataset.id));shuffle();render();message.textContent="This song was removed after crossing the community down-vote threshold.";if(activeId===String(b.dataset.id)){audio.pause();audio.removeAttribute("src");activeId=null;}return;}const current=tracks.find(x=>String(x.id)===String(b.dataset.id));if(current){current.up_votes=result.up_votes;current.down_votes=result.down_votes;}message.textContent=result.message||"Vote recorded. You can vote on this song again in 24 hours.";render();}catch(err){message.textContent=err.message;buttons.forEach(x=>x.disabled=false);}}));}
 async function load(autoplay=false){if(!ready()){status.textContent="Audio storage is not configured.";return;}try{const data=await request("/api/talent/tracks",{headers:{}});tracks=data.tracks||[];shuffle();render();if(tracks.length){status.textContent=tracks.length+" active tracks · songs remain until listener votes remove them.";if(autoplay)playNext();}else status.textContent="Be the first Rochester artist to upload a track.";}catch(e){status.textContent="Playlist unavailable: "+e.message;}}
-document.getElementById("play-random").addEventListener("click",()=>{if(!tracks.length){const streamForm=document.getElementById("talent-stream-form");if(streamForm){streamForm.addEventListener("submit",async e=>{e.preventDefault();const submit=streamForm.querySelector('button[type="submit"]'),streamStatus=document.getElementById("talent-stream-status"),d=Object.fromEntries(new FormData(streamForm).entries());submit.disabled=true;submit.textContent="PUBLISHING…";streamStatus.textContent="Publishing your stream…";try{await request("/api/talent/streams",{method:"POST",body:JSON.stringify(d)});streamForm.reset();streamStatus.textContent="Your stream is now listed on 585 Talent.";await loadTalentStreams();}catch(err){streamStatus.textContent="Could not publish stream: "+err.message;}finally{submit.disabled=false;submit.textContent="PUBLISH LIVE STREAM";}});}loadTalentStreams();
-load(true);return;}playNext();});
+const streamForm=document.getElementById("talent-stream-form");
+if(streamForm){
+ streamForm.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const submit=streamForm.querySelector('button[type="submit"]');
+  const streamStatus=document.getElementById("talent-stream-status");
+  const d=Object.fromEntries(new FormData(streamForm).entries());
+  const parsed=streamEmbed(d.stream_url);
+  if(!parsed){
+   streamStatus.textContent="That link cannot be embedded here. Use a public YouTube, Twitch, Vimeo or Kick channel/video URL.";
+   return;
+  }
+  submit.disabled=true;submit.textContent="PUBLISHING…";streamStatus.textContent="Publishing your stream…";
+  try{
+   await request("/api/talent/streams",{method:"POST",body:JSON.stringify(d)});
+   streamForm.reset();streamStatus.textContent="Your stream is now listed on 585 Talent.";
+   await loadTalentStreams();
+  }catch(err){streamStatus.textContent="Could not publish stream: "+err.message;}
+  finally{submit.disabled=false;submit.textContent="PUBLISH LIVE STREAM";}
+ });
+}
+document.getElementById("play-random").addEventListener("click",()=>{
+ if(!tracks.length){loadTalentStreams();load(true);return;}
+ playNext();
+});
 document.getElementById("pause-music").addEventListener("click",()=>audio.pause());
 audio.addEventListener("ended",playNext);
 audio.addEventListener("error",()=>{status.textContent="This audio file could not be played. Skipping to the next track.";if(tracks.length>1)playNext();});
