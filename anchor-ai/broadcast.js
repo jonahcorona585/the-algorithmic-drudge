@@ -1,4 +1,4 @@
-import { Engine, checkBrowser } from "./engine.js";
+let Engine = null, checkBrowser = null;
 
 (() => {
  const $ = id => document.getElementById(id);
@@ -52,7 +52,7 @@ import { Engine, checkBrowser } from "./engine.js";
   $("anchor-edition").textContent = "EDITION · " + formatDate(nextEdition).toUpperCase();
   $("anchor-headline").textContent = segments[0].title;
   $("anchor-summary").textContent = segments[0].summary || "See the original source report.";
-  $("anchor-kicker").textContent = "THE LATEST FROM ROCHESTER ROCK NEWS · " + segments.length + " STORIES";
+  $("anchor-kicker").textContent = "THE LATEST FROM 585 ROCK NEWS · " + segments.length + " STORIES";
   renderStories(segments);
   return changed;
  }
@@ -97,6 +97,12 @@ import { Engine, checkBrowser } from "./engine.js";
 
  async function initEngine() {
   if (engineReady) return;
+  status.textContent = "Loading the AI presenter engine and checking browser support…";
+  try {
+   if (!Engine || !checkBrowser) ({Engine, checkBrowser} = await import("./engine.js"));
+  } catch (error) {
+   throw new Error("The AI animation engine could not load its browser libraries. Check the connection and reload the page. Details: " + (error?.message || error));
+  }
   const missing = checkBrowser();
   if (missing.length) throw new Error("This browser is missing " + missing.join(", ") + ". Use recent desktop Chrome or Edge with WebGPU.");
   button.disabled = true;
