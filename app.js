@@ -17,64 +17,74 @@ function forecastImage(f){
 // overly strict filename matching can never silently leave the whole site image-free.
 const articleImageCache=new Map();
 let imageResolveRun=0;
+// Resolve distinct, high-resolution Commons photographs across the full article feed.
+const articleImageCache=new Map();
+let imageResolveRun=0;
 async function resolveUniqueArticleImages(){
  if(!cached||!Array.isArray(cached.forecasts))return;
- const run=++imageResolveRun,items=cached.forecasts;
- const usedFiles=new Set(),usedUrls=new Set();
- const tokensOf=s=>[...new Set(String(s||"").toLowerCase().replace(/[^\\p{L}\\p{N} ]/gu," ").split(/\\s+/).filter(w=>w.length>3))];
+ const run=++imageResolveRun,items=cached.forecasts,usedFiles=new Set(),usedUrls=new Set();
+ const tokensOf=s=>[...new Set(String(s||"").toLowerCase().replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(w=>w.length>3))];
  const identityOf=x=>String(x.sha1||x.pageid||x.title||x.url||"").trim().toLowerCase();
  const categoryQuery=f=>({
-  "politics":"government parliament election civic institutions",
-  "world":"international city landmark landscape",
-  "business":"industry commerce economy workplace",
-  "technology":"technology computers innovation",
-  "crime":"police courthouse public safety",
-  "entertainment":"film television music stage",
-  "science":"science laboratory research",
-  "sports":"sports stadium athletes",
+  politics:"government parliament election civic institutions",
+  world:"international city landmark diplomacy",
+  business:"industry commerce economy workplace",
+  technology:"technology computers innovation",
+  crime:"courthouse public safety police community",
+  entertainment:"film television music stage",
+  science:"science laboratory research",
+  sports:"professional sports stadium athletes",
   "new york":"New York City skyline streets",
-  "rochester ny":"Rochester New York city skyline"
+  "rochester ny":"Rochester New York skyline downtown"
  }[String(f.category||"").toLowerCase()]||"editorial news photography");
- // Clear stale images before rebuilding the full-site unique image set.
- for(const f of items){f.image_url="";f.image="";}
- render();
- for(let index=0;index<items.length;index++){
-  if(run!==imageResolveRun)return;
-  const f=items[index],key=String(f.headline||"article-"+index).trim().toLowerCase();
-  const cachedMatch=articleImageCache.get(key);
-  let chosen=cachedMatch&&!usedFiles.has(cachedMatch.identity)&&!usedUrls.has(cachedMatch.url)?cachedMatch:null;
-  const topic=String(f.research_theme||f.headline||f.dek||"");
-  const topicWords=tokensOf(topic);
-  const queries=[topic,topicWords.slice(0,4).join(" "),categoryQuery(f)].filter((q,i,a)=>q.trim().length>2&&a.indexOf(q)===i);
-  for(let qi=0;!chosen&&qi<queries.length;qi++){
-   try{
-    const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=35&gsrsearch="+encodeURIComponent(queries[qi])+"&prop=imageinfo&iiprop=url|extmetadata|sha1|size&iiurlwidth=1400&format=json&origin=*";
-    const response=await fetch(endpoint,{cache:"no-store"});
-    if(!response.ok)continue;
-    const data=await response.json();
-    const candidates=Object.values(data?.query?.pages||{}).map(p=>{
-     const info=p.imageinfo?.[0]||{},title=String(p.title||"");
-     const item={pageid:p.pageid,title,sha1:info.sha1||"",url:info.thumburl||info.url,width:Number(info.width||0),height:Number(info.height||0),credit:info.extmetadata?.Artist?.value||info.extmetadata?.Credit?.value||"Wikimedia Commons",license:info.extmetadata?.LicenseShortName?.value||"See source license",source:info.descriptionurl||""};
-     item.identity=identityOf(item);
-     const titleWords=tokensOf(title);
-     item.relevance=topicWords.filter(w=>titleWords.some(t=>t.includes(w)||w.includes(t))).length;
-     return item;
-    }).filter(x=>x.url&&/^https:\/\//i.test(x.url)&&x.identity&&x.width>=960&&x.height>=540&&x.width/x.height>=0.75&&x.width/x.height<=2.2&&!usedFiles.has(x.identity)&&!usedUrls.has(x.url));
-    candidates.sort((a,b)=>b.relevance-a.relevance||b.width*b.height-a.width*a.height);
-    // Topic relevance for the first two searches; last query is the deliberate
-    // category-photo fallback, still unique and high-resolution.
-    chosen=candidates.find(x=>x.relevance>=1)||(qi===queries.length-1?candidates[0]:null)||null;
-   }catch(error){console.warn("Article image lookup failed:",f.headline,error);}
-  }
-  if(chosen){
-   usedFiles.add(chosen.identity);usedUrls.add(chosen.url);articleImageCache.set(key,chosen);
-   f.image_url=chosen.url;f.image_credit=chosen.credit;f.image_license=chosen.license;f.image_source_url=chosen.source;f.image_alt=String(f.research_theme||f.headline||"Editorial photograph");
-   // Render progressively so users don't wait for every article's lookup to finish.
-   render();
-  }else{
-   console.warn("No eligible Commons photo found for article:",f.headline);
+ // Retain valid source-supplied images and reserve them first.
+ for(const f of items){
+  if(typeof f.image_url==="string"&&/^https:\/\//i.test(f.image_url)){
+   const id=String(f.image_sha1||f.image_source_url||f.image_url).toLowerCase();
+   if(!usedUrls.has(f.image_url)&&!usedFiles.has(id)){usedUrls.add(f.image_url);usedFiles.add(id);}
+   else f.image_url="";
   }
  }
+ render();
+ let cursor=0,completed=0;
+ async function worker(){
+  while(run===imageResolveRun){
+   const index=cursor++;if(index>=items.length)return;
+   const f=items[index],key=String(f.headline||"article-"+index).trim().toLowerCase();
+   if(f.image_url){completed++;continue;}
+   const cachedMatch=articleImageCache.get(key);
+   let chosen=cachedMatch&&!usedFiles.has(cachedMatch.identity)&&!usedUrls.has(cachedMatch.url)?cachedMatch:null;
+   const topic=String(f.research_theme||f.headline||f.dek||"");
+   const query=topic+" "+categoryQuery(f);
+   if(!chosen){
+    try{
+     const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch="+encodeURIComponent(query)+"&prop=imageinfo&iiprop=url|extmetadata|sha1|size&iiurlwidth=1400&format=json&origin=*";
+     const response=await fetch(endpoint,{cache:"force-cache"});
+     if(response.ok){
+      const data=await response.json(),topicWords=tokensOf(topic);
+      const candidates=Object.values(data?.query?.pages||{}).map(p=>{
+       const info=p.imageinfo?.[0]||{},title=String(p.title||"");
+       const item={pageid:p.pageid,title,sha1:info.sha1||"",url:info.thumburl||info.url,width:Number(info.width||0),height:Number(info.height||0),credit:info.extmetadata?.Artist?.value||info.extmetadata?.Credit?.value||"Wikimedia Commons",license:info.extmetadata?.LicenseShortName?.value||"See source license",source:info.descriptionurl||""};
+       item.identity=identityOf(item);
+       const words=tokensOf(title);
+       item.relevance=topicWords.filter(w=>words.some(t=>t.includes(w)||w.includes(t))).length;
+       return item;
+      }).filter(x=>x.url&&/^https:\/\//i.test(x.url)&&x.identity&&x.width>=960&&x.height>=540&&x.width/x.height>=0.75&&x.width/x.height<=2.2&&!usedFiles.has(x.identity)&&!usedUrls.has(x.url));
+      candidates.sort((x,y)=>y.relevance-x.relevance||y.width*y.height-x.width*x.height);
+      chosen=candidates.find(x=>x.relevance>=1)||candidates[0]||null;
+     }
+    }catch(error){console.warn("Article photo lookup failed:",f.headline,error);}
+   }
+   if(run!==imageResolveRun)return;
+   if(chosen){
+    usedFiles.add(chosen.identity);usedUrls.add(chosen.url);articleImageCache.set(key,chosen);
+    f.image_url=chosen.url;f.image_sha1=chosen.sha1;f.image_credit=chosen.credit;f.image_license=chosen.license;f.image_source_url=chosen.source;f.image_alt=String(f.research_theme||f.headline||"Editorial photograph");
+   }else{f.image_lookup_failed=true;console.warn("No unique Commons photo found:",f.headline);}
+   completed++;
+   if(completed%4===0||completed===items.length)render();
+  }
+ }
+ await Promise.all(Array.from({length:6},()=>worker()));
  if(run===imageResolveRun)render();
 }
 
@@ -129,7 +139,7 @@ function render(){
  const sectionTitle=activeCategory==="Sports"?"SPORTS MATCHUP PROJECTIONS":activeCategory.toUpperCase()+" FORECASTS";
  const heading='<div class="section-bar"><h2>'+esc(sectionTitle)+'</h2><span>'+forecasts.length+' FORECAST ARTICLE'+(forecasts.length===1?"":"S")+' · NEXT 60 MINUTES</span></div>';
  const sportsBlock=activeCategory==="Sports"?sportsScheduleHTML(cached):"";
- desk.innerHTML=sportsBlock+heading+(forecasts.length?forecasts.map(f=>'<article class="forecast-card" '+categoryTheme(f)+'><div class="meta">'+esc(f.label||"ALGORITHMIC FORECAST")+' · '+esc(f.category||"GENERAL")+' · FUTURE SCENARIO</div>'+'<details class="article-expand"><summary><h3>'+esc(f.headline)+'</h3>'+(f.dek?'<p class="forecast-dek">'+esc(f.dek)+'</p>':"")+'</summary><div class="article-expanded-content">'+forecastImage(f)+'<div class="forecast-body">'+formatArticle(f.article||"")+'</div>'+researchSourceHTML(f)+'</div></details>'+'<div class="confidence"><span>'+(f.sports_event?'MODEL SIGNAL '+Math.round(Number(f.confidence||0))+'/100 · NOT WIN PROBABILITY':Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL')+'</span>Expected window: '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No forecast article is available for '+esc(activeCategory)+' in the latest research cycle. This section will populate when relevant research signals are available; other sections remain accessible.</div>');
+ desk.innerHTML=sportsBlock+heading+(forecasts.length?forecasts.map(f=>'<article class="forecast-card" '+categoryTheme(f)+'><div class="meta">'+esc(f.label||"ALGORITHMIC FORECAST")+' · '+esc(f.category||"GENERAL")+' · FUTURE SCENARIO</div>'+forecastImage(f)+'<details class="article-expand"><summary><h3>'+esc(f.headline)+'</h3>'+(f.dek?'<p class="forecast-dek">'+esc(f.dek)+'</p>':"")+'</summary><div class="article-expanded-content"><div class="forecast-body">'+formatArticle(f.article||"")+'</div>'+researchSourceHTML(f)+'</div></details>'+'<div class="confidence"><span>'+(f.sports_event?'MODEL SIGNAL '+Math.round(Number(f.confidence||0))+'/100 · NOT WIN PROBABILITY':Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL')+'</span>Expected window: '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No forecast article is available for '+esc(activeCategory)+' in the latest research cycle. This section will populate when relevant research signals are available; other sections remain accessible.</div>');
  renderRochester();
  renderStocks();
  const latest=document.querySelector("#news");
@@ -173,6 +183,6 @@ function renderStocks(){
  if(!items.length){el.innerHTML='<div class="empty">No verified daily price history was available for this update. The desk will retry on the next hourly run; no stock prices are being invented.</div>';return;}
  el.innerHTML=items.map(s=>'<article class="stock-card"><div class="stock-card-top"><div><span class="stock-symbol">'+esc(s.symbol)+'</span><h2>'+esc(s.name||s.symbol)+'</h2></div><div class="stock-latest"><small>LATEST CLOSE · '+esc(s.price_source||"FREE MARKET DATA")+'</small><strong>'+money(s.latest_close)+'</strong></div></div><div class="stock-projections">'+projectedCell("NEXT SESSION",s.projected_1d,s.change_1d_pct,s.low_1d,s.high_1d)+projectedCell("5 SESSIONS",s.projected_1w,s.change_1w_pct,s.low_1w,s.high_1w)+projectedCell("21 SESSIONS",s.projected_1m,s.change_1m_pct,s.low_1m,s.high_1m)+'</div><div class="stock-signal">TREND ALIGNMENT: <b>'+esc(s.trend_signal||"UNAVAILABLE")+'</b> · '+esc(s.price_date||"")+'</div></article>').join("");
 }
-function renderRochester(){const el=document.querySelector("#rochester-forecasts");if(!el||!cached)return;const items=(cached.forecasts||[]).filter(f=>normalizeCategory(f.category)==="Rochester NY");el.innerHTML=items.length?items.map(f=>'<article class="forecast-card" '+categoryTheme(f)+'><div class="meta">ROCHESTER · ALGORITHMIC FORECAST</div>'+'<details class="article-expand"><summary><h3>'+esc(f.headline)+'</h3><p class="forecast-dek">'+esc(f.dek||"")+'</p></summary><div class="article-expanded-content">'+forecastImage(f)+'<div class="forecast-body">'+formatArticle(f.article||"")+'</div>'+researchSourceHTML(f)+'</div></details>'+'<div class="confidence">'+Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL · '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No Rochester-specific future headline forecasts were produced in this cycle. The local research feeds are being monitored; no current news stories are substituted for predictions.</div>';}
+function renderRochester(){const el=document.querySelector("#rochester-forecasts");if(!el||!cached)return;const items=(cached.forecasts||[]).filter(f=>normalizeCategory(f.category)==="Rochester NY");el.innerHTML=items.length?items.map(f=>'<article class="forecast-card" '+categoryTheme(f)+'><div class="meta">ROCHESTER · ALGORITHMIC FORECAST</div>'+forecastImage(f)+'<details class="article-expand"><summary><h3>'+esc(f.headline)+'</h3><p class="forecast-dek">'+esc(f.dek||"")+'</p></summary><div class="article-expanded-content"><div class="forecast-body">'+formatArticle(f.article||"")+'</div>'+researchSourceHTML(f)+'</div></details>'+'<div class="confidence">'+Math.round(Number(f.confidence||0))+'% HEURISTIC EDITORIAL SIGNAL · '+esc(dateLabel(f.target_time))+'</div></article>').join(""):'<div class="empty">No Rochester-specific future headline forecasts were produced in this cycle. The local research feeds are being monitored; no current news stories are substituted for predictions.</div>';}
 document.querySelectorAll(".feature-nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".feature-nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".page-panel").forEach(p=>p.classList.remove("active"));document.querySelector("#page-"+b.dataset.page)?.classList.add("active");if(window.renderNewsAds)window.renderNewsAds();}));
 renderLottery();renderHoroscopes();
