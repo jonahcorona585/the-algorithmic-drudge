@@ -284,6 +284,10 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
       return json({ error: "Incorrect password." }, 401);
     }
     await env.DB.prepare("DELETE FROM login_attempts WHERE ip_hash = ?").bind(ipHash).run();
+    if (env.PUBLISHER_EMAIL && env.PUBLISHER_EMAIL.includes("@") && env.PUBLISHER_EMAIL !== "SET_PUBLISHER_EMAIL") {
+      await env.DB.prepare("INSERT INTO users (id, email, role) VALUES (1, ?, 'publisher') ON CONFLICT(id) DO UPDATE SET email = CASE WHEN users.email = '' THEN excluded.email ELSE users.email END")
+        .bind(env.PUBLISHER_EMAIL).run();
+    }
     const token = randomToken();
     const hash = await sha256(token);
     const expires = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
