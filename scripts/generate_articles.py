@@ -100,8 +100,8 @@ SOURCES:
 def main():
  path="data/latest.json"
  with open(path,encoding="utf-8") as f:payload=json.load(f)
- sources=payload.get("sources",[])
- archive=[a for a in payload.get("articles",[]) if a.get("id") and a.get("body")]
+ sources=[s for s in payload.get("sources",[]) if s.get("category")=="Rochester NY"]
+ archive=[a for a in payload.get("articles",[]) if a.get("id") and a.get("body") and a.get("category")=="Rochester NY"]
  existing_ids={a["id"] for a in archive}
  # Newest first; one Gemini request produces a small batch to conserve free quota.
  candidates=[s for s in sources if s.get("url") and s.get("title") and s.get("published_at")]
