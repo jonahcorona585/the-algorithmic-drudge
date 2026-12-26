@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#0875df"/><stop offset="1" stop-color="#061b4b"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff302d"/><stop offset="1" stop-color="#bd0712"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="82" fill="url(#bg)"/>
+<path d="M0 245h512v95H0z" fill="#071b43" opacity=".5"/>
+<g fill="#173d72" stroke="#dcecff" stroke-width="4">
+ <path d="M30 248V142h65v106M103 248V185h62v63M173 248V119h74v129M255 248V163h59v85M322 248V89h66v159M397 248V150h82v98"/>
+ <path d="M173 119l37-38 37 38" fill="#28558a"/>
+</g>
+<g fill="#ffda83">
+ <path d="M42 161h10v12H42zm24 0h10v12H66zm24 0h5v12h-5zM119 202h10v12h-10zm22 0h10v12h-10zM190 139h12v12h-12zm28 0h12v12h-12zm-28 28h12v12h-12zm28 0h12v12h-12zM338 112h10v12h-10zm25 0h10v12h-10zm-25 27h10v12h-10zm25 0h10v12h-10zM414 174h10v12h-10zm25 0h10v12h-10z"/>
+</g>
+<text x="256" y="323" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="148" font-weight="900" letter-spacing="-9" fill="#fff" stroke="#07152f" stroke-width="9" paint-order="stroke">585</text>
+<path d="M25 341h462v105H25z" fill="url(#red)" stroke="#fff" stroke-width="5"/>
+<text x="256" y="420" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="83" font-weight="900" letter-spacing="2" fill="#fff">NEWS</text>
+<text x="256" y="480" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" letter-spacing="5" fill="#fff">ROCHESTER NY</text>
+</svg>
