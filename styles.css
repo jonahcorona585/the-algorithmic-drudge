@@ -650,3 +650,46 @@ body.holiday-thanksgiving #article-holiday-scene{background:linear-gradient(110d
 .flyer-gallery .flyer-card-meta{font-size:10px;line-height:1.4;color:#7c2528;font-weight:900;letter-spacing:.3px;margin-top:11px}
 .flyer-gallery::-webkit-scrollbar{height:8px}
 .flyer-gallery::-webkit-scrollbar-thumb{background:#9a8877;border-radius:9px}
+
+
+/* 585 News Flower City blue identity: a blue site-wide canvas with evenly tiled floral marks. */
+:root{--paper:#dcecff;--ink:#102744;--red:#b21d35}
+html,body{
+ min-height:100%;
+ background-color:#0756a4!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg transform='translate(90 90)' fill='%23d8ecff' fill-opacity='.20' stroke='%23e8f4ff' stroke-opacity='.16' stroke-width='1.5'%3E%3Cellipse cy='-22' rx='10' ry='19'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(45)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(90)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(135)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(180)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(225)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(270)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(315)'/%3E%3Ccircle r='9' fill='%23f4d889' fill-opacity='.7' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#0b63b5 0%,#064783 52%,#073b70 100%)!important;
+ background-attachment:fixed!important;
+ background-size:180px 180px,cover!important;
+ color:#102744
+}
+body{background-color:#0756a4!important}
+.masthead,.nav,.feature-nav,.video-feature-wrap,main,.ad-bottom{background:transparent!important}
+main#page-home,.news-grid,.news-card,.full-article{background:transparent!important}
+footer{background:rgba(3,29,61,.94)!important;color:#fff!important}
+footer span,footer a{color:#eaf4ff!important}
+.topline{color:#eaf4ff;border-color:rgba(255,255,255,.45)}
+.brand-black{color:#fff!important}
+.tagline,.forecast-clock,.forecast-head p,.section-bar span{color:#eaf4ff!important}
+.forecast-head,.section-bar{border-color:rgba(255,255,255,.75)!important}
+.forecast-head h1,.section-bar h2{color:#fff!important}
+.nav{border-color:rgba(255,255,255,.55)!important}
+.nav a{background:rgba(2,34,71,.82)!important;color:#fff!important}
+.nav a.active,.nav a:hover{background:#b21d35!important;color:#fff!important}
+.feature-nav button{background:rgba(2,34,71,.88)!important;color:#fff!important}
+.feature-nav button.active,.feature-nav button:hover{background:#b21d35!important}
+.forecast-card,.feature-heading,.feature-card,.zodiac-card,.stock-card,.sports-game,.method,.advertise-main,.visitor-counter,.talent-track,.flyer-card,.flyers-day,.flyers-day.has-events,.community-invite a,.talent-player,.community-panel,.flyers-calendar,.flyers-form-panel,.flyer-art-choice{
+ background:rgba(226,240,255,.94)!important;color:#102744!important;border-color:rgba(7,47,88,.28)!important
+}
+.news-card{background:transparent!important}
+.news-card h3 a,.news-card p,.news-preview,.news-summary,.forecast-body,.forecast-card h3,.forecast-card p,.feature-heading h1,.feature-heading p,.feature-card h2,.feature-card p,.method h2,.method p,.advertise-main h1,.advertise-main p,.flyer-card h3,.flyer-card p,.talent-player h2,.community-panel h2,.talent-track-head strong,.talent-comment p,.flyers-form-panel h2{color:#102744!important}
+.news-card .meta,.forecast-card .meta,.forecast-card .eyebrow{color:#8c1930!important}
+.method .disclaimer,.feature-heading .disclaimer{background:rgba(255,255,255,.7)!important;color:#334b66!important}
+.ad-unit,.ad-available{background:rgba(226,240,255,.94)!important;color:#102744!important}
+.ad-unit strong,.ad-unit p,.ad-unit a{color:#102744!important}
+#article-holiday-scene{border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 8px 24px rgba(0,20,50,.3)!important}
+.flyers-day.selected{background:#f3d9d4!important}
+.flyers-day.muted{background:rgba(190,216,242,.8)!important}
+.flyer-gallery .flyer-card{background:rgba(226,240,255,.97)!important}
+.talent-track{background:rgba(226,240,255,.97)!important}
+.talent-social button{color:#8d1420!important}
+@media(prefers-reduced-motion:reduce){html,body{background-attachment:scroll!important}}
