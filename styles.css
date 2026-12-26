@@ -2497,3 +2497,15 @@ body.briefing-page #anchor-avatar.agent-audio-speaking #anchor-photo{
  body.briefing-page #anchor-avatar.anchor-agent-idle #anchor-photo,
  body.briefing-page #anchor-avatar.agent-audio-speaking #anchor-photo{animation:none}
 }
+
+
+/* New Year's Rochester live-camera wall */
+.nye-camera-wall{width:min(100%,1120px);margin:clamp(12px,2vw,24px) auto;padding:0 clamp(8px,2vw,18px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative;z-index:2}
+.nye-camera-heading{grid-column:1/-1;color:#b9f8ff;font:900 clamp(12px,1.5vw,16px)/1.2 Arial,sans-serif;letter-spacing:2px;text-shadow:0 0 12px #00eaff;text-align:center}
+.nye-camera-tile{min-width:0;overflow:hidden;border:1px solid #21d8ff88;border-radius:9px;background:#050912;box-shadow:0 0 14px #00d9ff24}
+.nye-camera-label{padding:8px 10px;color:#fff;font:900 10px/1.2 Arial,sans-serif;letter-spacing:1px;background:linear-gradient(90deg,#101a2b,#17112a);text-align:left}
+.nye-camera-frame{position:relative;width:100%;aspect-ratio:16/9;background:#05070d}
+.nye-camera-frame iframe{display:block;width:100%;height:100%;border:0;background:#05070d}
+.nye-camera-tile>a{display:block;padding:7px 10px;color:#9afaff;text-decoration:none;text-align:right;font:900 9px Arial,sans-serif;letter-spacing:.8px}
+.nye-camera-tile>a:hover{color:#fff;text-shadow:0 0 9px #00eaff}
+@media(max-width:560px){.nye-camera-wall{gap:7px;padding:0 7px}.nye-camera-label{font-size:8px;padding:7px 6px;letter-spacing:.45px}.nye-camera-tile>a{font-size:8px;padding:6px}.nye-camera-frame{aspect-ratio:4/3}}
