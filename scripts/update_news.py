@@ -62,7 +62,7 @@ def publisher(url):
  return next((name for domain,name in known.items() if host.endswith(domain)),host or "Publisher")
 # Strict home-desk filter: national/world wire stories carried by local stations are not local news.
 ROCHESTER_LOCAL_RE=re.compile(
- r"\\b(rochester|monroe county|iron(de)?quoit|brighton|pittsford|penfield|henrietta|greece|webster|fairport|gates|chili|spencerport|brockport|east rochester|rush|rush[- ]henrietta|honeoye falls|victor|canandaigua|ontario county|wayne county|livingston county|genesee county|orleans county|finger lakes|meigs street|st\\.? paul street|lake avenue|lake ave|east avenue|east ave|monroe avenue|monroe ave|goodman street|park avenue|university avenue|genesee street|broadway)\\b",
+ r"\b(rochester|monroe county|iron(de)?quoit|brighton|pittsford|penfield|henrietta|greece|webster|fairport|gates|chili|spencerport|brockport|east rochester|rush|rush[- ]henrietta|honeoye falls|victor|canandaigua|ontario county|wayne county|livingston county|genesee county|orleans county|finger lakes|meigs street|st\.? paul street|lake avenue|lake ave|east avenue|east ave|monroe avenue|monroe ave|goodman street|park avenue|university avenue|genesee street|broadway)\b",
  re.I
 )
 def is_rochester_local(item):
