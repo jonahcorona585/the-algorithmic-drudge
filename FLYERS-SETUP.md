@@ -1,0 +1,37 @@
+# 585 Flyers backend setup
+
+The public page is hosted on GitHub Pages. Stripe secret keys must stay in a server-side service, so the checkout endpoint runs as a Cloudflare Worker and stores event listings in Cloudflare D1.
+
+## 1. Create the D1 database
+Create a free Cloudflare D1 database named `585-news-flyers`. Copy its database ID into `workers/flyers/wrangler.toml` and apply the migration:
+```sh
+cd workers/flyers
+npx wrangler d1 migrations apply 585-news-flyers --remote
+``
+
+## 2. Configure Worker secrets
+Set secrets in Cloudflare (never in GitHub or browser JavaScript):
+```sh
+npx wrangler secret put STRIPE_SECRET_KEY
+npx wrangler secret put STRIPE_WEBHOOK_SECRET
+``
+Use the live secret key for the connected Stripe account **News website**. The webhook secret is created in Stripe after deploying the Worker.
+
+## 3. Deploy the Worker
+```sh
+npx wrangler deploy
+``
+The Worker exposes `/api/events`, `/api/checkout`, and `/api/webhook`. Set the Worker URL in the site's `flyer-config.js` as `apiBase`, then push the updated file to GitHub.
+
+## 4. Register Stripe webhook
+In Stripe Dashboard → Developers / Workbench → Webhooks, add:
+`https://YOUR-WORKER.workers.dev/api/webhook`
+Subscribe to `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Copy the endpoint signing secret into the Worker as `STRIPE_WEBHOOK_SECRET`.
+
+## Payment and listing behavior
+- The server fixes the checkout amount at **$5.00 USD**; the browser cannot change it.
+- A flyer is not public until Stripe's signed webhook confirms the Checkout Session is paid.
+- The calendar API only returns paid events whose end time is still in the future. Expired events therefore disappear on the next refresh, with a 30-second client refresh as a backup.
+- Event data is stored in D1; customer email is not included in public API responses.
+- The existing Perch Ads placement remains separate and unchanged.
+- Virtual ticket behavior is intentionally not included until its pricing/claim model is confirmed.
