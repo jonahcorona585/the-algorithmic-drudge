@@ -33,15 +33,19 @@ jobs:
           open('/tmp/flyers-inline.js', 'w', encoding='utf-8').write(scripts[-1])
           PY
           node --check /tmp/flyers-inline.js
+          node --check anchor-ai/broadcast.js
+          node --check anchor-ai/engine.js
           python - <<'PY'
           import re
           html = open('rochester-now.html', encoding='utf-8').read()
-          scripts = re.findall(r'<script type="module">(.*?)</script>', html, re.S)
-          if not scripts:
-              raise SystemExit('Rochester video briefing script missing')
-          open('/tmp/rochester-briefing-inline.js', 'w', encoding='utf-8').write(scripts[0])
+          if not re.search(r'<script type="module" src="./anchor-ai/broadcast.js', html):
+              raise SystemExit('Rochester AI presenter module reference missing')
+          for path in ('anchor-ai/broadcast.js', 'anchor-ai/engine.js', 'anchor-ai/py/web_avatar.py', 'anchor-ai/py/pkg/manifest.json', 'anchor-ai/anchor-portrait.jpg'):
+              try:
+                  open(path, 'rb').close()
+              except OSError:
+                  raise SystemExit('Missing AI presenter asset: ' + path)
           PY
-          node --input-type=module --check < /tmp/rochester-briefing-inline.js
           node --check talent-config.js
           node --check report-config.js
           node --check flyer-config.js
@@ -68,6 +72,7 @@ jobs:
           mkdir -p _site/data
           cp index.html rochester-now.html report-news.html talent.html flyers.html classifieds.html classifieds.js talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html _site/
           cp -R assets _site/assets
+          cp -R anchor-ai _site/anchor-ai
           mkdir -p _site/assets/generated
           cp data/latest.json _site/data/latest.json
           if [ -f data/rochester-anchor.mp3 ]; then cp data/rochester-anchor.mp3 _site/data/rochester-anchor.mp3; fi
