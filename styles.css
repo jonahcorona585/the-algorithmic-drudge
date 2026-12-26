@@ -810,3 +810,12 @@ footer{font-size:11px;font-weight:800}
  .forecast-card h3,.news-card h3{font-size:20px}
  .forecast-card p,.news-card p,.news-preview,.news-summary{font-size:14px!important}
 }
+
+/* Classified listings are displayed in distinct category sections. */
+.classified-list{display:block}
+.classified-category-group{margin:0 0 24px}
+.classified-category-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid #202020;padding:7px 2px;margin-bottom:10px}
+.classified-category-heading h2{font:900 22px/1.2 Georgia,serif;margin:0}
+.classified-category-heading span{font-size:11px;font-weight:900;letter-spacing:.8px;color:#666}
+.classified-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.classified-category-grid{grid-template-columns:1fr}}
