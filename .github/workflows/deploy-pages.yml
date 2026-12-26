@@ -2,12 +2,7 @@ name: Deploy news site to GitHub Pages
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'data/latest.json'
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Hourly news research"]
-    types: [completed]
 permissions:
   contents: read
   pages: write
@@ -17,7 +12,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +30,10 @@ jobs:
               required = ("id", "title", "body", "sources")
               if any(not article.get(key) for key in required):
                   raise SystemExit("Refusing to deploy an incomplete original article")
-          print("Validated original 585 News articles:", len(articles))
+          briefing = payload.get("video_briefing")
+          if briefing is not None and (not briefing.get("narration") or not briefing.get("segments")):
+              raise SystemExit("Refusing to deploy an incomplete Rochester video briefing")
+          print("Validated original articles:", len(articles), "; video briefing:", bool(briefing))
           PY
       - name: Assemble static site
         run: |
