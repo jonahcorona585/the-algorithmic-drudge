@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#28363d"/><stop offset=".55" stop-color="#1a272e"/><stop offset="1" stop-color="#10191f"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#50585a"/><stop offset="1" stop-color="#151b1d"/></linearGradient>
+ <pattern id="tiles" width="100" height="52" patternUnits="userSpaceOnUse"><rect width="100" height="52" fill="#39464b"/><path d="M0 0H100M0 52H100M50 0V52" stroke="#182329" stroke-width="5"/><path d="M3 4H97M3 4V48" stroke="#849096" stroke-opacity=".2" stroke-width="2"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="1600" height="1100" fill="url(#wall)"/><rect width="1600" height="760" fill="url(#tiles)" opacity=".95"/>
+<path d="M0 770H1600V1100H0Z" fill="url(#floor)"/><path d="M0 850H1600" stroke="#c9a45f" stroke-width="8" opacity=".65"/><path d="M0 876H1600" stroke="#11191d" stroke-width="18"/>
+<rect x="130" y="65" width="1340" height="90" rx="8" fill="#10191f" stroke="#b78d4c" stroke-width="8"/><rect x="146" y="81" width="1308" height="58" fill="#183c4c"/><text x="800" y="122" font-family="Arial,sans-serif" font-size="38" font-weight="900" letter-spacing="10" text-anchor="middle" fill="#f7e7c4">ROCHESTER · FLOWER CITY · 585</text>
+<g opacity=".18" fill="#f1d59a" filter="url(#glow)"><circle cx="210" cy="205" r="36"/><circle cx="1390" cy="205" r="36"/></g>
+<g font-family="Arial Black,Arial,sans-serif" font-weight="900" paint-order="stroke" stroke-linejoin="round">
+ <text x="90" y="370" font-size="140" fill="#e7b94e" stroke="#17242a" stroke-width="12" transform="rotate(-8 90 370)">585</text>
+ <text x="365" y="450" font-size="76" fill="#e4e5dc" stroke="#1a252a" stroke-width="9" transform="rotate(5 365 450)">FLOWER CITY</text>
+ <text x="1010" y="370" font-size="120" fill="#b52c35" stroke="#f0d5a0" stroke-width="7" transform="rotate(-7 1010 370)">ROC</text>
+ <text x="230" y="635" font-size="70" fill="#64b4ad" stroke="#152229" stroke-width="9" transform="rotate(3 230 635)">GENESEE RIVER</text>
+ <text x="1050" y="625" font-size="64" fill="#e8c36d" stroke="#152229" stroke-width="9" transform="rotate(-5 1050 625)">HIGH FALLS</text>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
+ <path d="M100 495q80 -110 160 0t160 0" stroke="#b52c35" stroke-width="16"/><path d="M1110 485q90 -130 180 0t180 0" stroke="#64b4ad" stroke-width="15"/>
+ <path d="M470 555l65 -50 65 50 -65 50zM540 505v100" stroke="#e6b94e" stroke-width="12"/>
+ <path d="M1280 700v-80m-35 80v-60m70 60v-60m-105 0h140" stroke="#d8e0d6" stroke-width="8"/>
+</g>
+<g transform="translate(640 830)" opacity=".7" fill="#d9d1bb"><path d="M0 0h320v100H0z"/><path d="M30 0v100m260-100v100" stroke="#454e51" stroke-width="10"/><text x="160" y="62" font-family="Arial" font-size="25" font-weight="900" text-anchor="middle" fill="#1b252b">ROC · 585</text></g>
+</svg>
