@@ -12,11 +12,6 @@ function forecastImage(f){
  return '<figure class="forecast-figure"><img class="forecast-image" src="'+esc(src)+'" alt="'+esc(f.image_alt||"Relevant editorial image")+'" loading="lazy" onerror="this.closest(\'figure\').remove()">'+credit+'</figure>';
 }
 
-// Resolve unique, high-resolution editorial photographs for every article.
-// Topic searches are preferred; a category-level Commons result is the fallback so
-// overly strict filename matching can never silently leave the whole site image-free.
-const articleImageCache=new Map();
-let imageResolveRun=0;
 // Resolve distinct, high-resolution Commons photographs across the full article feed.
 const articleImageCache=new Map();
 let imageResolveRun=0;
