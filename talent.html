@@ -3,6 +3,7 @@
 body.talent-page .subway-ad-grid > .subway-ad-panel:not(.subway-ad-wide){display:none}
 body.talent-page .subway-ad-panel.subway-ad-wide{grid-column:1/-1;min-height:0;padding:10px;background:#08090b;border:1px solid #777;box-shadow:0 12px 32px #0009}
 body.talent-page .subway-ad-panel.subway-ad-wide>span{display:block;color:#b8b8b8;font-size:9px;letter-spacing:.18em;margin:0 0 8px}
+.talent-top-ad{max-width:1100px;margin:12px auto 24px;padding:0 12px}.talent-top-ad .ad-concourse-heading{margin-bottom:10px}
 .galleria-filth-ad{width:100%;background:linear-gradient(110deg,#090909 0%,#171717 48%,#850d16 48%,#bd101c 100%);border:1px solid #e5d4d4;min-height:178px}
 .galleria-filth-ad-link{min-height:178px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:clamp(16px,4vw,30px);color:#fff!important;text-decoration:none!important;position:relative;overflow:hidden}
 .galleria-filth-ad-link:after{content:"GF";position:absolute;right:3%;top:50%;transform:translateY(-50%) rotate(-8deg);font:900 clamp(90px,19vw,190px)/.8 Impact,'Arial Black',sans-serif;color:#ffffff13;pointer-events:none}
@@ -23,24 +24,10 @@ body.talent-page .subway-ad-panel.subway-ad-wide>span{display:block;color:#b8b8b
 </nav>
 <main class="community-page talent-station">
 <section class="car-sign"><b class="car-route">585</b><div><strong>ROCHESTER LOCAL</strong><small>UNDERGROUND HIP-HOP · ROCHESTER</small></div><span>TUNED IN <b>THE 585</b></span></section>
-<div class="video-kicker">THE SOUND OF THE 585</div><h1>585 Talent</h1>
-<p class="community-lead">Tap into Rochester’s underground hip-hop scene. Discover independent artists, hear original tracks, and put your sound in rotation.</p>
-<section class="subway-car photo-subway-car" aria-label="Full-screen moving video background inside a New York City subway car">
-
-<div class="subway-scene-topline"><span>585 UNDERGROUND</span><b>LOCAL HIP-HOP · LOCAL ARTISTS</b><span>CAR 585-01</span></div>
-<div class="subway-route-display"><span class="route-bullet">5</span><span>ROCHESTER · NEW YORK</span><i>NOW PLAYING</i></div>
-<div class="photo-scene-caption">MOVING NEW YORK SUBWAY FOOTAGE · <a href="https://mixkit.co/free-stock-video/view-inside-a-wagon-in-motion-4333/" target="_blank" rel="noopener noreferrer">MIXKIT FREE STOCK VIDEO LICENSE</a></div>
-<div class="scene-bottom-sign"><strong>585 TALENT</strong><span>THE SOUND OF THE UNDERGROUND</span></div>
-</section>
-<section class="top-voted-panel" aria-labelledby="top-voted-title"><div class="top-voted-heading"><div><small>585 FM · LISTENER CHART</small><h2 id="top-voted-title">TOP 5 MOST UPVOTED TRACKS</h2></div><small>ROCHESTER COMMUNITY FAVORITES</small></div><div id="top-voted-list" class="top-voted-list" aria-live="polite"><p class="community-note">Loading the listener chart…</p></div></section>
-<section class="talent-player" aria-label="585 FM portable stereo"><div class="boombox-topline"><b>585 FM</b><span>UNDERGROUND HIP-HOP · ROCHESTER, NY</span><span>POWER <i></i></span></div><div class="boombox-handle"></div><h2>585 Talent Radio</h2>
-<div class="boombox-face"><div class="boombox-speaker"><span></span></div><div class="boombox-center"><div class="radio-display"><small>NOW PLAYING · 585 FM</small><p class="talent-now" id="now-playing">Loading community tracks…</p><div class="display-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="boombox-tuner"><span>88.0</span><span class="tuner-line"></span><span>108.0 MHz</span></div><div class="talent-controls"><button id="play-random" type="button">▶ PLAY</button><button id="pause-music" type="button">Ⅱ PAUSE</button></div><span id="player-status" class="video-status">Player only runs on this page.</span></div><div class="boombox-speaker"><span></span></div></div>
-<div class="boombox-dials"><span><i></i> VOLUME</span><span><i></i> BASS</span><span><i></i> TREBLE</span><span><i></i> BALANCE</span></div><div class="boombox-deck"><span>◉ AUTO-REVERSE CASSETTE DECK</span><span class="cassette-window">▰ ▰</span><span>METAL · CHROME · NORMAL</span></div><div class="boombox-buttons"><span>STOP</span><span>REW</span><span>PLAY</span><span>F.FWD</span><span>REC</span><span>PAUSE</span></div><audio id="talent-audio" preload="none"></audio></section>
-
-<section class="subway-ad-concourse" aria-label="Subway station advertising panels">
-<div class="ad-concourse-heading"><span>UNDERGROUND AD SPACE</span><b>LOCAL BRANDS. LOCAL CULTURE.</b><small>AVAILABLE AD PLACEMENTS</small></div>
-<div class="subway-ad-grid">
-<article class="subway-ad-panel subway-ad-wide"><span>OVERHEAD DIGITAL BILLBOARD</span><div id="ad-top" class="galleria-filth-ad">
+<div class="video-kicker">ROCHESTER'S INDEPENDENT ARTISTS</div><h1>585 Talent</h1>
+<section class="subway-ad-concourse talent-top-ad" aria-label="Galleria Filth community advertisement">
+<div class="ad-concourse-heading"><span>COMMUNITY SPOTLIGHT</span><b>LOCAL CULTURE. INDEPENDENT CREATORS.</b><small>FEATURED TALENT PARTNER</small></div>
+<article class="subway-ad-panel subway-ad-wide"><span>FEATURED WEBSITE</span><div id="ad-top" class="galleria-filth-ad">
 <a class="galleria-filth-ad-link" href="https://galleriafilth.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Galleria Filth website">
 <span class="galleria-filth-ad-kicker">585 TALENT PRESENTS · ROCHESTER CULTURE SPOTLIGHT</span>
 <span class="galleria-filth-ad-title">GALLERIA <em>FILTH</em></span>
@@ -48,12 +35,21 @@ body.talent-page .subway-ad-panel.subway-ad-wide>span{display:block;color:#b8b8b
 <span class="galleria-filth-ad-bottom"><span>INDEPENDENT SOUND. UNFILTERED CULTURE.</span><b>EXPLORE THE SITE ↗</b></span>
 </a>
 </div></article>
-<article class="subway-ad-panel"><span>WALL POSTER · A</span><div id="ad-wall-poster"></div></article>
-<article class="subway-ad-panel"><span>WALL POSTER · B</span><div id="ad-train-side"></div></article>
-<article class="subway-ad-panel"><span>CULTURE WALL PANEL</span><div id="ad-graffiti-walk"></div></article>
-<article class="subway-ad-panel"><span>ENTRY WALL PANEL</span><div id="ad-bottom"></div></article>
-</div>
 </section>
+<p class="community-lead">Tap into Rochester’s underground hip-hop scene. Discover independent artists, hear original tracks, and put your sound in rotation.</p>
+<section class="subway-car photo-subway-car" aria-label="Full-screen moving video background inside a New York City subway car">
+
+<div class="subway-scene-topline"><span>585 UNDERGROUND</span><b>LOCAL HIP-HOP · LOCAL ARTISTS</b><span>CAR 585-01</span></div>
+<div class="subway-route-display"><span class="route-bullet">5</span><span>ROCHESTER · NEW YORK</span><i>NOW PLAYING</i></div>
+<div class="photo-scene-caption">MOVING NEW YORK SUBWAY FOOTAGE · <a href="https://mixkit.co/free-stock-video/view-inside-a-wagon-in-motion-4333/" target="_blank" rel="noopener noreferrer">MIXKIT FREE STOCK VIDEO LICENSE</a></div>
+<div class="scene-bottom-sign"><strong>585 TALENT</strong><span>ROCHESTER UNDERGROUND ARTISTS</span></div>
+</section>
+<section class="top-voted-panel" aria-labelledby="top-voted-title"><div class="top-voted-heading"><div><small>585 FM · LISTENER CHART</small><h2 id="top-voted-title">TOP 5 MOST UPVOTED TRACKS</h2></div><small>ROCHESTER COMMUNITY FAVORITES</small></div><div id="top-voted-list" class="top-voted-list" aria-live="polite"><p class="community-note">Loading the listener chart…</p></div></section>
+<section class="talent-player" aria-label="585 FM portable stereo"><div class="boombox-topline"><b>585 FM</b><span>UNDERGROUND HIP-HOP · ROCHESTER, NY</span><span>POWER <i></i></span></div><div class="boombox-handle"></div><h2>585 Talent Radio</h2>
+<div class="boombox-face"><div class="boombox-speaker"><span></span></div><div class="boombox-center"><div class="radio-display"><small>NOW PLAYING · 585 FM</small><p class="talent-now" id="now-playing">Loading community tracks…</p><div class="display-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="boombox-tuner"><span>88.0</span><span class="tuner-line"></span><span>108.0 MHz</span></div><div class="talent-controls"><button id="play-random" type="button">▶ PLAY</button><button id="pause-music" type="button">Ⅱ PAUSE</button></div><span id="player-status" class="video-status">Player only runs on this page.</span></div><div class="boombox-speaker"><span></span></div></div>
+<div class="boombox-dials"><span><i></i> VOLUME</span><span><i></i> BASS</span><span><i></i> TREBLE</span><span><i></i> BALANCE</span></div><div class="boombox-deck"><span>◉ AUTO-REVERSE CASSETTE DECK</span><span class="cassette-window">▰ ▰</span><span>METAL · CHROME · NORMAL</span></div><div class="boombox-buttons"><span>STOP</span><span>REW</span><span>PLAY</span><span>F.FWD</span><span>REC</span><span>PAUSE</span></div><audio id="talent-audio" preload="none"></audio></section>
+
+
 
 <section class="community-panel"><h2>Share your original music</h2><form class="community-form" id="upload-form">
 <label>Artist / creator name<input name="artist" required maxlength="100"></label><label>Track title<input name="title" required maxlength="140"></label>
