@@ -9,7 +9,7 @@ The website code does not contain storage credentials. Uploads are sent to the C
 
 ## Free allowance
 
-Cloudflare R2 Standard currently includes 10 GB-month of storage, 1 million Class A operations, 10 million Class B operations, and free egress each month. Usage beyond those limits can be billed. Keep the bucket on **Standard** storage and monitor usage in Cloudflare.
+Cloudflare R2 Standard currently includes 10 GB-month of storage, 1 million Class A operations, 10 million Class B operations, and free egress each month. Usage beyond those limits can be billed. Keep the bucket on **Standard** storage and monitor usage in Cloudflare. The Worker enforces a conservative per-site ceiling of 8 GiB of stored uploads and 700,000 upload/write operations. When either ceiling is reached, new uploads are blocked for 30 days. After the cooldown, uploads are reconsidered; the stored-byte ceiling still applies, so files must be removed before more storage can be used if the bucket remains full. This protects this site's uploads, not usage from other R2 buckets in the same Cloudflare account.
 
 ## One-time Cloudflare setup
 
@@ -37,6 +37,6 @@ Files are assigned random object keys. The original filenames are metadata only.
 
 ## Important status
 
-The application code and R2 binding declaration are committed, but storage is **not live yet** until the bucket is created, the Worker is deployed with its R2 binding, and the Worker URL is entered in both public config files. Talent track metadata and play counts now use the same Worker + D1 backend, so Supabase is no longer required for audio upload or the public playlist. The older Supabase likes/comments feature remains optional and stays hidden unless Supabase is separately configured. Apply D1 migration `0005_create_talent_tracks.sql` before testing Talent uploads.
+The application code and R2 binding declaration are committed, but storage is **not live yet** until the bucket is created, the Worker is deployed with its R2 binding, and the Worker URL is entered in both public config files. Talent track metadata and play counts now use the same Worker + D1 backend, so Supabase is no longer required for audio upload or the public playlist. The older Supabase likes/comments feature remains optional and stays hidden unless Supabase is separately configured. Apply D1 migrations `0005_create_talent_tracks.sql` and `0006_create_upload_quota.sql` before testing Talent, flyer-image, or classifieds uploads. The quota is stored in D1 so Worker restarts and redeployments do not reset it. If the quota table is unavailable, uploads fail closed rather than bypassing the limit.
 
 No paid plan or paid API key is required for the R2 free allowance. If usage exceeds the free allowance, Cloudflare may charge for the excess; check the account's billing settings and usage dashboard regularly.
