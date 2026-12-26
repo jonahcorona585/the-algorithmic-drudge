@@ -8,6 +8,44 @@
 <body>
 <header class="masthead"><div class="topline"><span>INDEPENDENT PREDICTIVE NEWS · NO SPIN, JUST THE SIGNAL</span><a href="./">BACK TO THE REPORT</a></div><a class="brand" href="./"><span class="brand-red">THE GRUDGE</span> <span class="brand-black">REPORT</span></a><div class="tagline">PUT YOUR MESSAGE IN THE NEXT NEWS CYCLE.</div></header>
 <main class="advertise-main">
+<section class="ad-product" id="direct-ad-checkout">
+  <div class="eyebrow red">DIRECT PUBLISHER CHECKOUT · STRIPE</div>
+  <h2>Book advertising directly with The Grudge Report</h2>
+  <div class="price">$5 per advertising hour</div>
+  <p>Choose the number of hours and pay securely. The total is calculated by the publisher's secure payment server. Advertising placement is subject to publisher approval and scheduling; payment alone does not guarantee a specific position or impression count.</p>
+  <form id="ad-order-form">
+    <label for="advertiser-email">Receipt email</label>
+    <input id="advertiser-email" type="email" autocomplete="email" required placeholder="you@example.com">
+    <label for="advertising-hours">Advertising hours</label>
+    <input id="advertising-hours" type="number" min="1" max="1000" step="1" value="1" required>
+    <p id="checkout-message" aria-live="polite"></p>
+    <button id="ad-order-submit" type="submit">Continue to secure payment</button>
+  </form>
+  <div id="payment-box" hidden>
+    <div id="payment-element"></div>
+    <button id="payment-submit" type="button">Pay securely</button>
+    <p id="payment-message" aria-live="polite"></p>
+  </div>
+  <p class="disclaimer">Payments are processed as direct charges on the publisher's Stripe connected account. Stripe-hosted card fields protect payment details. Final payment status is confirmed by verified Stripe webhooks.</p>
+</section>
+<section class="ad-product" id="publisher-connect">
+  <div class="eyebrow red">PUBLISHER ACCOUNT · PRIVATE</div>
+  <h2>Publisher Stripe setup</h2>
+  <p>This private control is for the publisher only. Sign in to create or continue your Stripe-hosted account onboarding and check whether card payments are active.</p>
+  <form id="publisher-login">
+    <label for="publisher-password">Publisher admin password</label>
+    <input id="publisher-password" type="password" autocomplete="current-password" required>
+    <button type="submit">Publisher sign in</button>
+  </form>
+  <div id="publisher-status" hidden>
+    <button id="publisher-onboard" type="button">Continue Stripe onboarding</button>
+    <button id="publisher-logout" type="button">Sign out</button>
+  </div>
+  <p id="publisher-message" aria-live="polite"></p>
+  <p id="connect-config-message" aria-live="polite"></p>
+  <p class="disclaimer">Stripe determines identity and verification requirements during hosted onboarding. This website never asks for Social Security numbers, dates of birth, bank account numbers or identity documents.</p>
+</section>
+
 <div class="eyebrow red">ADVERTISING & SPONSORSHIPS</div>
 <h1>Get your business in the forecast.</h1>
 <p>Reach readers across politics, world news, business, technology, crime, entertainment, science, sports, New York and Rochester. Every paid placement is clearly labeled and kept separate from editorial forecasts.</p>
@@ -29,4 +67,4 @@
 <p class="disclaimer">Advertising is labeled and kept separate from editorial forecasts. No audience size, impressions, clicks, leads or sales are guaranteed. Advertisements are subject to approval and applicable platform policies. Hosting an ad does not mean The Grudge Report endorses an advertiser's claims.</p>
 </main>
 <footer><strong>THE GRUDGE REPORT</strong><span><a href="./">HOME</a> · <a href="privacy.html">PRIVACY</a> · INDEPENDENT BY DESIGN.</span></footer>
-</body></html>
+<script src="https://js.stripe.com/v3/"></script><script src="ads-config.js"></script><script src="stripe-publisher.js"></script>\n</body></html>
