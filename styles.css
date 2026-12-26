@@ -313,3 +313,16 @@ footer{margin-top:28px;background:#171717;padding-top:20px;padding-bottom:20px}
 .article-expand>summary:after{content:" +";font-size:13px}
 .article-expand[open]>summary:after{content:" −"}
 .article-expand .forecast-body{margin:5px 0 12px}
+
+/* Category feed: headline and short dek are the only collapsed content.
+   The headline itself is the disclosure control; story text is hidden until opened. */
+.article-expand{margin:0;border:0}
+.article-expand>summary{display:block;cursor:pointer;list-style:none;padding:0;color:inherit}
+.article-expand>summary::-webkit-details-marker{display:none}
+.article-expand>summary:after{content:"OPEN ARTICLE +";display:block;margin-top:8px;color:var(--red);font-size:9px;font-weight:900;letter-spacing:.8px}
+.article-expand[open]>summary:after{content:"CLOSE ARTICLE −"}
+.article-expand>summary h3{margin:4px 0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(19px,2vw,24px);line-height:1.18}
+.article-expand>summary .forecast-dek{margin:5px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;font-weight:600;line-height:1.4;color:#504943}
+.article-expanded-content{padding-top:10px}
+.article-expanded-content .forecast-body{margin:8px 0 12px}
+.article-expanded-content .evidence{margin:8px 0}
