@@ -71,7 +71,7 @@
   if(method){const p=method.querySelector("p");if(p){const id="ad-feed-"+String(n).padStart(2,"0");const wrap=document.createElement("div");wrap.id=id;wrap.className="ad-slot ad-feed";p.after(wrap);render(id,"feed"+String(n).padStart(2,"0"),true);}}
  };
  document.addEventListener("DOMContentLoaded",function(){
-  renderPerch();render("ad-mid","forecastBreak");render("ad-bottom","footer");
+  renderPerch();render("ad-mid","forecastBreak");render("ad-bottom","footer");render("ad-train-side","feed01",true);render("ad-graffiti-walk","feed02",true);
   if(window.renderNewsAds)window.renderNewsAds();
  });
 })();
