@@ -344,3 +344,15 @@ footer{margin-top:28px;background:#171717;padding-top:20px;padding-bottom:20px}
 .forecast-card:nth-child(4n+3){--category-tint:#f2f4eb}
 .forecast-card:nth-child(4n+4){--category-tint:#f7eef4}
 @media(max-width:700px){.article-expanded-content .forecast-image{height:230px}}
+
+/* New Year's season begins immediately after Christmas Day. */
+body.holiday-new-year .masthead{background:linear-gradient(135deg,#101a37 0%,#172b50 55%,#5b421b 100%);color:#fff}
+body.holiday-new-year .topline,body.holiday-new-year .tagline{color:#f8e5ae}
+body.holiday-new-year .brand-black{color:#fff}
+body.holiday-new-year .brand-red{color:#f6d47c}
+body.holiday-new-year .ticker{background:#101a37}
+body.holiday-new-year .holiday-decor{border-bottom:1px solid #b9944c}
+body.holiday-new-year .holiday-greeting{color:#f6d47c}
+.forecast-card>.forecast-figure{margin:10px 0 12px}
+.forecast-card>.forecast-figure .forecast-image{display:block;width:100%;height:auto;max-height:310px;object-fit:cover;border-radius:5px}
+.forecast-card>.forecast-figure .image-credit{display:block;margin-top:4px;font-size:10px;color:#777}
