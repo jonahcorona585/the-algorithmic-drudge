@@ -1,9 +1,18 @@
 {
-  "generated_at": "2026-12-26T18:44:23.063508+00:00",
+  "generated_at": "2026-12-26T19:20:47.625455+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "Driver hits two parked vehicles after intersection crash on Meigs Street",
+      "url": "https://www.rochesterfirst.com/news/local-news/driver-hits-two-parked-vehicles-after-intersection-crash-on-meigs-street/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-26T18:48:52+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) – Officers with the Rochester Police Department responded to a motor vehicle crash on Saturday morning on Meigs Street. According to the RPD, a vehicle was headed eastbound on Meigs Street when it struck a northbound car at the intersection with Broadway.",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/06/RPD-cops-police-lights-911-980-policia.jpg?w=900"
+    },
     {
       "category": "Rochester NY",
       "title": "One person displaced after fire destroys Wayne County home on Christmas Day",
@@ -24,11 +33,11 @@
     },
     {
       "category": "Rochester NY",
-      "title": "Crash involving multiple cars on Meigs Street near Broadway Saturday morning",
+      "title": "No one hurt after Meigs Street and Broadway intersection crash on Saturday, RPD says",
       "url": "https://www.whec.com/top-news/crash-involving-multiple-cars-on-meigs-street-near-broadway-saturday-morning/",
       "publisher": "News10NBC",
       "published_at": "2026-12-26T15:58:22+00:00",
-      "summary": "We're working to learn more about a crash on Meigs Street, near Broadway, that involved multiple cars on Saturday morning. The post Crash involving multiple cars on Meigs Street near Broadway Saturday morning appeared first on WHEC.com .",
+      "summary": "No one was ticketed or hurt after a chain-reaction multi-car crash at the intersection of Meigs Street and Broadway Saturday morning. The post No one hurt after Meigs Street and Broadway intersection crash on Saturday, RPD says appeared first on WHEC.com .",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-26T105237.548-1.png"
     },
     {
@@ -264,15 +273,6 @@
       "published_at": "2026-12-24T20:52:06+00:00",
       "summary": "A North Rose man faces charges after allegedly robbing a pharmacy in Wayne County on Wednesday.",
       "image_url": "https://13wham.com/resources/media2/16x9/1079/986/200x1/90/ecc5c5bb-86a4-46b2-acc7-dc2c886deea7-KSART441crash_0001_frame_21849.jpeg"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "14 years later, community honors West Webster firefighters killed in Christmas Eve ambush",
-      "url": "https://13wham.com/news/local/14-years-later-community-honors-west-webster-firefighters-killed-in-christmas-eve-ambush-michael-chiapperini-tomasz-kaczowka",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-24T18:14:23+00:00",
-      "summary": "Fourteen years after a deadly Christmas Eve ambush on Lake Road, community members in West Webster continue to return each year to honor two firefighters who were killed in the attack.",
-      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/d619b8f8-cd6a-4737-9194-663f7bc231fb-West_Webster_Firefighters_Composite.jpg"
     }
   ],
   "articles": [
@@ -291,8 +291,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T04:10:08+00:00",
-      "published_at": "2026-12-26T18:44:23.121928+00:00",
-      "created_at": "2026-12-26T18:44:23.121928+00:00",
+      "published_at": "2026-12-26T19:20:47.679167+00:00",
+      "created_at": "2026-12-26T19:20:47.679167+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/3de93f1c-c976-4305-b543-02c70c8a715b-WEATHER1.png",
       "writer_mode": "automated-source-digest"
     },
@@ -311,8 +311,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T12:18:40+00:00",
-      "published_at": "2026-12-26T18:44:23.121928+00:00",
-      "created_at": "2026-12-26T18:44:23.121928+00:00",
+      "published_at": "2026-12-26T19:20:47.679167+00:00",
+      "created_at": "2026-12-26T19:20:47.679167+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-3-Part-20.png",
       "writer_mode": "automated-source-digest"
     },
@@ -331,8 +331,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:20:37+00:00",
-      "published_at": "2026-12-26T18:44:23.121928+00:00",
-      "created_at": "2026-12-26T18:44:23.121928+00:00",
+      "published_at": "2026-12-26T19:20:47.679167+00:00",
+      "created_at": "2026-12-26T19:20:47.679167+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/12/Winter-break-rec-centers-recreational-sports-camps-1.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -351,8 +351,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:37:58+00:00",
-      "published_at": "2026-12-26T18:44:23.121928+00:00",
-      "created_at": "2026-12-26T18:44:23.121928+00:00",
+      "published_at": "2026-12-26T19:20:47.679167+00:00",
+      "created_at": "2026-12-26T19:20:47.679167+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/bills-dolphins.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -371,9 +371,29 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:46:53+00:00",
-      "published_at": "2026-12-26T18:44:23.121928+00:00",
-      "created_at": "2026-12-26T18:44:23.121928+00:00",
+      "published_at": "2026-12-26T19:20:47.679167+00:00",
+      "created_at": "2026-12-26T19:20:47.679167+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2020/12/kwanzaa-6.jpg?w=796",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "b27742592f37aa56",
+      "category": "Rochester NY",
+      "title": "Driver hits two parked vehicles after intersection crash on Meigs Street",
+      "dek": "ROCHESTER, N.Y. (WROC) – Officers with the Rochester Police Department responded to a motor vehicle crash on Saturday morning on Meigs Street. According to the RPD, a vehicle was headed eastbound on Meigs Street when it struck a northbound car at the intersection with Broadway.",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Driver hits two parked vehicles after intersection crash on Meigs Street. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) – Officers with the Rochester Police Department responded to a motor vehicle crash on Saturday morning on Meigs Street. According to the RPD, a vehicle was headed eastbound on Meigs Street when it struck a northbound car at the intersection with Broadway.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Driver hits two parked vehicles after intersection crash on Meigs Street",
+          "url": "https://www.rochesterfirst.com/news/local-news/driver-hits-two-parked-vehicles-after-intersection-crash-on-meigs-street/",
+          "published_at": "2026-12-26T18:48:52+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-26T18:48:52+00:00",
+      "published_at": "2026-12-26T19:20:47.679167+00:00",
+      "created_at": "2026-12-26T19:20:47.679167+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/06/RPD-cops-police-lights-911-980-policia.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -557,7 +577,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 14,
+  "article_count": 15,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -568,7 +588,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-26T18:44:23.122035+00:00",
+    "last_attempt_at": "2026-12-26T19:20:47.679642+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
@@ -639,7 +659,7 @@
         ]
       }
     ],
-    "generated_at": "2026-12-26T18:44:54.972559+00:00",
+    "generated_at": "2026-12-26T19:21:04.767051+00:00",
     "provider": "Automated source-grounded script",
     "voice": "Piper en_US-ljspeech-medium",
     "source_count": 5
