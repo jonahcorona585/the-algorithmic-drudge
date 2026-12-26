@@ -38,6 +38,12 @@ def main():
         if not title or len(summary) < 35:
             continue
         candidates.append((article, sources, title, summary))
+    # Archive insertion order can differ from publisher chronology; always voice the newest reports.
+    def newest_source_date(row):
+        dates = [parse_date(source.get("published_at")) for source in row[1]]
+        dates = [date for date in dates if date]
+        return max(dates) if dates else datetime.min.replace(tzinfo=timezone.utc)
+    candidates.sort(key=newest_source_date, reverse=True)
     candidates = candidates[:5]
     if not candidates:
         raise SystemExit("No sufficiently current Rochester articles with source links; refusing to voice stale or unsupported headlines.")
