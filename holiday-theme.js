@@ -124,7 +124,7 @@
    const bannerYear=document.createElement("span");
    bannerYear.className="new-year-banner-year";
    bannerYear.textContent="2027";
-   const cameraWall=document.body.classList.contains("home-page")?document.createElement("section"):null;
+   const cameraWall=null;
    if(cameraWall){
     cameraWall.className="nye-camera-wall";
     cameraWall.setAttribute("aria-label","Live Rochester camera feeds");
@@ -133,10 +133,7 @@
     cameraHeading.textContent="LIVE AROUND ROCHESTER";
     cameraWall.appendChild(cameraHeading);
    }
-   const cameras=[
-    {name:"GREATER ROC SKY EYE · ROCHESTER",embed:"https://www.youtube.com/embed/live_stream?channel=UCzocYTD8J3ezkaoND4iQPGA&autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin=https%3A%2F%2F585rocknews.com",source:"https://www.youtube.com/@News8WROC/live"},
-    {name:"CHARLOTTE–GENESEE LIGHTHOUSE · LAKE ONTARIO",embed:"https://www.youtube.com/embed/IqTaQuaFN1g?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin=https%3A%2F%2F585rocknews.com",source:"https://www.youtube.com/watch?v=IqTaQuaFN1g"}
-   ];
+   const cameras=[];
    if(cameraWall)cameras.forEach(camera=>{
     const tile=document.createElement("article");tile.className="nye-camera-tile";
     const title=document.createElement("div");title.className="nye-camera-label";title.textContent=camera.name;
