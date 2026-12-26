@@ -6,9 +6,9 @@
 <nav class="nav community-nav" aria-label="585 News sections">
   <a href="./">ROCHESTER NEWS</a>
   <a href="report-news.html">REPORT NEWS</a>
-  <a class="active" href="flyers.html" aria-current="page">EVENT FLYERS</a>
+  <a class="active" aria-current="page" href="flyers.html">EVENT FLYERS</a>
   <a href="classifieds.html">CLASSIFIEDS</a>
-  <a href="classifieds.html">CLASSIFIEDS</a> · <a href="talent.html">585 TALENT</a>
+  <a href="talent.html">585 TALENT</a>
 </nav>
 <main class="community-page"><section class="flyers-hero"><div><div class="video-kicker">WHAT'S HAPPENING IN THE 585</div><h1>585 Flyers</h1><p class="community-lead">Discover local events, live music, fundraisers, markets, community gatherings, and more around Rochester. Local businesses can list an event for a flat $5.</p></div><div class="flyers-price">$5 PER EVENT LISTING</div></section>
 <div id="flyer-payment-status" class="flyer-status" hidden></div>
@@ -32,7 +32,7 @@
 <div id="flyer-preview-wrap" hidden><p><strong>Flyer preview</strong></p><img id="flyer-preview" alt="Your event flyer preview"><a id="flyer-download" download="585-event-flyer.png">Download flyer</a></div>
 </fieldset>
 <button type="submit" id="flyer-submit">CONTINUE TO SECURE $5 CHECKOUT</button><p class="flyer-disclosure">Your event is not published when you submit this form. It appears after Stripe confirms the $5 payment. Listings automatically disappear after the event end time. No card details are entered on this website.</p><div id="flyer-form-status" class="flyer-status" aria-live="polite">Secure checkout will be enabled once the payment service is connected.</div></form></aside></div>
-</main><footer><strong>585 NEWS</strong><span><a href="./">ROCHESTER NEWS</a> · <a href="report-news.html">REPORT NEWS</a> · <a href="classifieds.html">CLASSIFIEDS</a> · <a href="talent.html">585 TALENT</a> · ROCHESTER, NEW YORK</span></footer>
+</main><footer><strong>585 NEWS</strong><span><a href="./">ROCHESTER NEWS</a> · <a href="report-news.html">REPORT NEWS</a> · <a href="flyers.html">EVENT FLYERS</a> · <a href="classifieds.html">CLASSIFIEDS</a> · <a href="talent.html">585 TALENT</a> · <a href="privacy.html">PRIVACY</a> · ROCHESTER, NEW YORK</span></footer>
 <script src="flyer-config.js"></script><script>
 (()=>{const cfg=window.FLYER_CONFIG||{},api=(cfg.apiBase||"").replace(/\/$/,"");const grid=document.getElementById("calendar-grid"),list=document.getElementById("flyer-list"),label=document.getElementById("month-label");let events=[],month=new Date(new Date().getFullYear(),new Date().getMonth(),1),selectedDay=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
