@@ -1995,3 +1995,90 @@ body.briefing-page .generated-story a{color:#8bcaff!important}
 @media(prefers-reduced-motion:reduce){
  body.briefing-page .studio-window,body.briefing-page .studio-window-glow{animation:none}
 }
+
+
+/* 585 Rock News studio pass 3: deeper set lighting, glass, monitor detail and presenter separation. */
+body.briefing-page .anchor-studio{
+  perspective:1100px;
+  background:
+    radial-gradient(ellipse at 48% 8%,#b8d8f02b 0,transparent 32%),
+    radial-gradient(ellipse at 88% 48%,#e62b4822 0,transparent 24%),
+    linear-gradient(125deg,#030913 0%,#10263a 42%,#07111d 100%);
+}
+body.briefing-page .anchor-studio:after{
+  content:"";position:absolute;z-index:1;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 0 8%,#8ab6d00b 8.1% 8.3%,transparent 8.4% 91.6%,#8ab6d00b 91.7% 91.9%,transparent 92%),
+    linear-gradient(180deg,#c9e7ff0c,transparent 24%,transparent 76%,#0008),
+    radial-gradient(ellipse at 49% 100%,#8ab9dc12,transparent 50%);
+  mix-blend-mode:screen;
+}
+body.briefing-page .studio-back-wall{
+  transform:translateZ(-18px);
+  filter:drop-shadow(0 15px 22px #0008);
+}
+body.briefing-page .studio-window{
+  background-position:center 54%;
+  box-shadow:0 0 0 1px #d5e9f044,0 18px 42px #000b,inset 0 0 55px #020812cc;
+}
+body.briefing-page .studio-window:before{
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,#d8eaff16 0 1px,transparent 1px 49%,#d8eaff13 50%,transparent 51%),
+    linear-gradient(180deg,transparent 0 48%,#d8eaff13 49%,transparent 50%),
+    linear-gradient(125deg,transparent 30%,#fff2 47%,transparent 53%);
+  box-shadow:inset 0 0 28px #020812aa;
+}
+body.briefing-page .studio-side-screen{
+  position:relative;overflow:hidden;
+  transform:perspective(900px) rotateY(-3deg);
+}
+body.briefing-page .studio-side-screen:after{
+  content:"ROCHESTER  /  LIVE DESK  /  585";
+  display:block;margin-top:12px;padding:7px 5px;
+  border-top:1px solid #8ca8bd66;border-bottom:1px solid #8ca8bd44;
+  color:#c9dce9;font:800 8px Arial;letter-spacing:1.5px;
+  background:linear-gradient(90deg,#e32a451c,transparent);
+}
+body.briefing-page .anchor-portrait-wrap{
+  isolation:isolate;
+  filter:drop-shadow(0 20px 30px #000d);
+}
+body.briefing-page .anchor-portrait-wrap:before{
+  content:"";position:absolute;z-index:-1;left:8%;right:8%;top:7%;bottom:5%;
+  background:radial-gradient(ellipse at 52% 35%,#c5e5ff35 0, #76a7d017 38%,transparent 72%);
+  filter:blur(18px);
+}
+body.briefing-page #anchor-avatar{
+  filter:drop-shadow(0 10px 18px #02060d);
+}
+body.briefing-page #anchor-avatar canvas{
+  filter:contrast(1.1) saturate(1.08) brightness(1.025);
+}
+body.briefing-page .studio-desk{
+  background:
+    linear-gradient(180deg,#9bb4c6 0,#354e63 3%,#152b40 17%,#050d18 100%);
+}
+body.briefing-page .studio-desk:before{
+  background:linear-gradient(90deg,transparent,#d5eaffcc 22%,#d5eaffcc 78%,transparent);
+  box-shadow:0 0 16px #9cc8e8aa;
+}
+body.briefing-page .broadcast-live-label{
+  border-color:#ff9aa7;
+  box-shadow:0 0 22px #ef274533,0 5px 18px #0008;
+}
+body.briefing-page .broadcast-lower-third{
+  backdrop-filter:blur(9px);
+  background:linear-gradient(90deg,#050e1bf5,#10283ceF 65%,#071522eF);
+}
+body.briefing-page .broadcast-ticker{
+  overflow:hidden;
+  background:linear-gradient(90deg,#7f0b20,#c71932 35%,#8c0c24);
+}
+body.briefing-page .studio-photo-credit{opacity:.9}
+@media(max-width:680px){
+  body.briefing-page .studio-side-screen:after{font-size:7px;letter-spacing:1px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.briefing-page .anchor-studio:after{display:none}
+}
