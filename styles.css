@@ -1686,3 +1686,52 @@ body.briefing-page .video-disclosure{color:#cbd5df;font-size:12px;line-height:1.
  .generated-video-controls{gap:7px}
  .watch-control{flex:1 1 auto;padding:0 10px;font-size:11px}
 }
+
+
+/* 585 Talent: red navigation controls and red 585 News masthead badge. */
+body.talent-page .community-nav{background:linear-gradient(180deg,#3b0b12,#17070b)!important;border-bottom:4px solid #ff344b!important}
+body.talent-page .community-nav a,
+body.talent-page .community-nav a:visited{
+  background:linear-gradient(180deg,#e3263d,#a90e25)!important;
+  color:#fff!important;border:1px solid #ff7b88!important;border-radius:5px;
+  box-shadow:0 3px 9px #0008,inset 0 1px #ffffff45;
+  text-shadow:0 1px 2px #62000d;
+}
+body.talent-page .community-nav a:hover,
+body.talent-page .community-nav a.active,
+body.talent-page .community-nav a[aria-current="page"]{
+  background:linear-gradient(180deg,#ff4055,#c20e2b)!important;
+  color:#fff!important;border-color:#ffc0c7!important;filter:brightness(1.08);
+}
+body.talent-page .masthead .brand{
+  display:table;width:max-content;max-width:calc(100% - 24px);
+  margin:7px auto 5px;padding:5px 20px 8px;
+  background:linear-gradient(135deg,#ed263d,#a50c22)!important;
+  border:1px solid #ff7180;border-radius:7px;
+  box-shadow:0 5px 18px #0008,inset 0 1px #ffffff4a;
+  text-decoration:none;
+}
+body.talent-page .masthead .brand-red,
+body.talent-page .masthead .brand-black{color:#fff!important}
+body.talent-page .masthead .brand::after{color:#ffe0e4!important}
+
+/* Replace the still subway photo with a full-bleed, continuously moving video. */
+body.talent-page .subway-car.photo-subway-car{position:relative;isolation:isolate;background-color:#101820!important;background-image:none!important;overflow:hidden}
+body.talent-page .subway-car .subway-background-video{
+  position:absolute;z-index:0;inset:0;width:100%;height:100%;
+  display:block;max-width:none!important;object-fit:cover;object-position:center center;
+  filter:brightness(.68) contrast(1.08) saturate(.82);
+  pointer-events:none;
+}
+body.talent-page .photo-subway-car:before{z-index:1!important}
+body.talent-page .subway-scene-topline,
+body.talent-page .subway-route-display,
+body.talent-page .photo-scene-caption,
+body.talent-page .scene-bottom-sign{z-index:2!important}
+@media(max-width:760px){
+ body.talent-page .subway-car .subway-background-video{object-position:50% center}
+}
+@media(prefers-reduced-motion:reduce){
+ body.talent-page .subway-car .subway-background-video{display:none}
+ body.talent-page .subway-car.photo-subway-car{background-image:linear-gradient(180deg,#07131c66,transparent 30%,#06101ac9),url("https://images.unsplash.com/photo-1683590572581-65aab76854b0?fm=jpg&ixlib=rb-4.1.0&q=85&w=2200")!important;background-size:cover!important}
+}
