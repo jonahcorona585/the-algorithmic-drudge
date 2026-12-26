@@ -43,7 +43,7 @@ def fallback_articles(sources):
  made=[]
  now=datetime.now(timezone.utc).isoformat()
  for source in sources:
-  summary=re.sub(r"\\s+"," ",str(source.get("summary","")).strip())
+  summary=re.sub(r"\s+"," ",str(source.get("summary","")).strip())
   title=str(source.get("title","")).strip()
   publisher=str(source.get("publisher","the original publisher")).strip()
   if not title or len(summary)<35:continue
