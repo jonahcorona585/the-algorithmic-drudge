@@ -52,7 +52,7 @@ let Engine = null, checkBrowser = null;
   $("anchor-edition").textContent = "EDITION · " + formatDate(nextEdition).toUpperCase();
   $("anchor-headline").textContent = segments[0].title;
   $("anchor-summary").textContent = segments[0].summary || "See the original source report.";
-  $("anchor-kicker").textContent = "THE LATEST FROM 585 ROCK NEWS · " + segments.length + " STORIES";
+  $("anchor-kicker").textContent = "THE LATEST FROM 585 ROC NEWS · " + segments.length + " STORIES";
   renderStories(segments);
   return changed;
  }
@@ -119,7 +119,7 @@ let Engine = null, checkBrowser = null;
   const response = await fetch(PORTRAIT, {cache:"force-cache"});
   if (!response.ok) throw new Error("Presenter portrait returned HTTP " + response.status);
   const portraitBlob = await response.blob();
-  await engine.register(new File([portraitBlob], "585-rock-news-presenter.jpg", {type:"image/jpeg"}));
+  await engine.register(new File([portraitBlob], "585-roc-news-presenter.jpg", {type:"image/jpeg"}));
   engineReady = true;
  }
 
@@ -157,7 +157,7 @@ let Engine = null, checkBrowser = null;
    try {
     await video.play();
     button.textContent = "Ⅱ PAUSE AI NEWS AGENT";
-    status.textContent = "585 Rock News AI broadcast is playing.";
+    status.textContent = "585 ROC News AI broadcast is playing.";
    } catch (_) {
     status.textContent = "Video is ready. Press play on the video to hear the narration.";
    }
