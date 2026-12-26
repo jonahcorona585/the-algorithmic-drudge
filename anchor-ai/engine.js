@@ -240,7 +240,7 @@ export class Engine {
     this.timings.register_s = (performance.now() - t0) / 1000;
   }
 
-  async speak(audioFile, {emotion = null, headMotion = 1.0, seed = 1, onFrame = () => {}} = {}) {
+  async speak(audioFile, {emotion = null, headMotion = 1.0, seed = 1, gestures = [], onFrame = () => {}} = {}) {
     if (!this.avatar) throw new Error("register a photo first");
     const t0 = performance.now();
     this.status("reading the audio");
@@ -251,6 +251,7 @@ export class Engine {
       const wav = this.wa.array(mono16k, "float32", [mono16k.length]);
       const kwargs = {wav, head_motion: headMotion, seed};
       if (emotion != null) kwargs.emotion = emotion;  // JS null would arrive as jsnull, not None
+      if (Array.isArray(gestures) && gestures.length) kwargs.gestures = gestures;
       plan = await this.avatar.plan.callPromisingKwargs(kwargs);  // JS object
       wav.destroy();
     } catch (e) {

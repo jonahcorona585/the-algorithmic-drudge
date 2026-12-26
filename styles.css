@@ -2253,3 +2253,25 @@ body.briefing-page #anchor-audio[hidden]{display:none}
 body.briefing-page .anchor-nameplate{background:linear-gradient(90deg,#101b2ae8,#26384de8);border:1px solid #ffffff30;box-shadow:0 5px 20px #0009}
 body.briefing-page .anchor-nameplate strong{color:#fff}
 body.briefing-page .anchor-nameplate span{color:#d5e4f1}
+
+/* Animated idle presence while the browser renders the photorealistic speaking agent. */
+body.briefing-page #anchor-avatar.anchor-agent-idle #anchor-photo,
+body.briefing-page #anchor-avatar.agent-rendering #anchor-photo{
+ transform-origin:50% 30%;
+ animation:585-agent-idle 5.8s ease-in-out infinite;
+ will-change:transform;
+}
+body.briefing-page #anchor-avatar.agent-rendering #anchor-photo{
+ animation-duration:3.8s;
+ filter:brightness(1.025) contrast(1.035);
+}
+@keyframes 585-agent-idle{
+ 0%,100%{transform:translate3d(0,1px,0) scale(1.012) rotate(0deg)}
+ 28%{transform:translate3d(-2px,-3px,0) scale(1.025) rotate(-.25deg)}
+ 58%{transform:translate3d(2px,0,0) scale(1.018) rotate(.2deg)}
+ 82%{transform:translate3d(0,-2px,0) scale(1.022) rotate(0deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ body.briefing-page #anchor-avatar.anchor-agent-idle #anchor-photo,
+ body.briefing-page #anchor-avatar.agent-rendering #anchor-photo{animation:none}
+}

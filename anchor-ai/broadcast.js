@@ -5,7 +5,7 @@ import { Engine, checkBrowser } from "./engine.js";
  const DATA = new URL("../data/latest.json", import.meta.url).href;
  const AUDIO = new URL("../data/rochester-anchor.mp3", import.meta.url).href;
  const PORTRAIT = new URL("./anchor-portrait.jpg", import.meta.url).href;
- const video = $("anchor-video"), photo = $("anchor-photo"), audio = $("anchor-audio");
+ const video = $("anchor-video"), photo = $("anchor-photo"), audio = $("anchor-audio"), avatar = $("anchor-avatar");
  const button = $("broadcast-toggle"), status = $("broadcast-status");
  let engine = null, engineReady = false, rendering = false, broadcastOptIn = false;
  let edition = "", audioEdition = "", audioBlob = null, audioUrl = null, videoUrl = null;
@@ -69,8 +69,18 @@ import { Engine, checkBrowser } from "./engine.js";
   audio.src = audioUrl;
   audio.hidden = false;
   button.disabled = false;
-  button.textContent = "▶ GENERATE THIS HOUR'S AI VIDEO";
-  status.textContent = "Rochester voice recording is ready. Listen now, or generate the photorealistic AI anchor video.";
+  button.textContent = "▶ START AI NEWS AGENT";
+  status.textContent = "Rochester narration is ready. Start the animated AI news agent to render her speaking video.";
+ }
+
+ function makeAnchorGestures(duration) {
+  const length = Number.isFinite(duration) && duration > 0 ? duration : Math.max(30, (audioBlob?.size || 0) / 16000);
+  const types = ["nod", "tilt", "nod", "look_right", "nod", "look_left"];
+  const gestures = [];
+  for (let t = 9, i = 0; t < length - 3; t += 18, i++) {
+   gestures.push({t, type:types[i % types.length], dur:0.8, amp:i % 3 === 0 ? 3.2 : 2.4});
+  }
+  return gestures;
  }
 
  function setEngineStatus(message) {
@@ -110,6 +120,7 @@ import { Engine, checkBrowser } from "./engine.js";
  async function renderCurrentEdition() {
   if (rendering) return;
   rendering = true;
+  avatar.classList.add("agent-rendering");
   button.disabled = true;
   const renderEdition = edition;
   try {
@@ -118,7 +129,8 @@ import { Engine, checkBrowser } from "./engine.js";
    status.textContent = "Preparing the Rochester narration for the AI presenter…";
    const audioFile = new File([audioBlob], "rochester-anchor.mp3", {type:audioBlob.type || "audio/mpeg"});
    const mp4 = await engine.speak(audioFile, {
-    emotion:"neutral", headMotion:0.85, seed:1,
+    emotion:"neutral", headMotion:1.0, seed:1,
+    gestures:makeAnchorGestures(Number.isFinite(audio.duration) ? audio.duration : NaN),
     onFrame:(frame,total) => {
      const pct = Math.floor((frame + 1) / total * 100);
      status.textContent = "Rendering AI anchor video · " + pct + "% (" + (frame + 1) + " of " + total + " frames)";
@@ -130,22 +142,24 @@ import { Engine, checkBrowser } from "./engine.js";
    video.src = videoUrl;
    video.hidden = false;
    photo.hidden = true;
+   avatar.classList.remove("agent-rendering", "anchor-agent-idle");
    video.load();
    renderedEdition = renderEdition;
    button.disabled = false;
-   button.textContent = "▶ PLAY THIS HOUR'S AI BROADCAST";
+   button.textContent = "▶ PLAY AI NEWS AGENT";
    status.textContent = "Photorealistic presenter video is ready. Press play to watch the Rochester edition.";
    try {
     await video.play();
-    button.textContent = "Ⅱ STOP / PAUSE BROADCAST";
+    button.textContent = "Ⅱ PAUSE AI NEWS AGENT";
     status.textContent = "585 Rock News AI broadcast is playing.";
    } catch (_) {
     status.textContent = "Video is ready. Press play on the video to hear the narration.";
    }
   } catch (error) {
-   status.textContent = "AI video could not be rendered: " + (error?.message || "unknown error") + ". You can still listen to the narration below.";
+   avatar.classList.remove("agent-rendering");
+   status.textContent = "AI agent video could not be rendered: " + (error?.message || "unknown error") + ". You can still listen to the narration below.";
    button.disabled = false;
-   button.textContent = "↻ RETRY AI VIDEO";
+   button.textContent = "↻ RETRY AI NEWS AGENT";
   } finally {
    rendering = false;
    if (broadcastOptIn && renderedEdition !== edition) renderCurrentEdition();
@@ -173,7 +187,7 @@ import { Engine, checkBrowser } from "./engine.js";
  });
 
  video.addEventListener("ended", () => {
-  button.textContent = "▶ REPLAY THIS HOUR'S AI BROADCAST";
+  button.textContent = "▶ REPLAY AI NEWS AGENT";
   status.textContent = "This Rochester edition has finished.";
  });
  video.addEventListener("error", () => {
@@ -200,6 +214,7 @@ import { Engine, checkBrowser } from "./engine.js";
   try {
    photo.hidden = false;
    video.hidden = true;
+   avatar.classList.add("anchor-agent-idle");
    await refreshEdition();
    refreshTimer = setInterval(() => {
     refreshEdition().catch(error => {
