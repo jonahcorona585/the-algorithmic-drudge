@@ -475,3 +475,32 @@ body.holiday-thanksgiving #article-holiday-scene{background:linear-gradient(110d
 .video-disclosure{border-top:1px solid #ccc;margin-top:22px;padding-top:12px;font-size:10px;line-height:1.6;color:#777}
 .video-empty{padding:22px;background:#f5f3f0;border-left:3px solid #a00000;font:14px/1.5 Georgia,serif}
 @media(max-width:600px){.video-story-list{grid-template-columns:1fr}.video-page-top{align-items:flex-start}.video-stage{min-height:340px}}
+
+/* 585 News community sections */
+.community-nav{justify-content:center;flex-wrap:wrap}
+.community-nav a{display:block;padding:9px 15px;background:#f1efec;color:#171717;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:1px}
+.community-nav a.active,.community-nav a:hover{background:#a00000;color:#fff}
+.community-invite{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.community-invite a{display:flex;flex-direction:column;gap:6px;padding:17px;border:1px solid #d8d1c8;border-top:3px solid #a00000;background:#faf8f5;color:#171717;text-decoration:none}
+.community-invite-kicker{font-size:9px;font-weight:900;letter-spacing:1.4px;color:#a00000}
+.community-invite strong{font:700 22px Georgia,serif}
+.community-invite a span:last-child{font-size:11px;color:#666}
+.community-page{max-width:900px;margin:0 auto;padding:24px 16px 48px}
+.community-page h1{font:900 clamp(30px,5vw,46px) Georgia,serif;margin:8px 0}
+.community-lead{font:16px/1.6 Georgia,serif;color:#555;max-width:720px}
+.community-panel{margin:20px 0;padding:20px;border:1px solid #d8d1c8;background:#faf8f5}
+.community-form{display:grid;gap:13px}
+.community-form label{display:grid;gap:6px;font-size:11px;font-weight:900;letter-spacing:.5px}
+.community-form input,.community-form textarea,.community-form select{width:100%;padding:12px;border:1px solid #c9c2b9;background:#fff;font:14px Arial,sans-serif}
+.community-form textarea{min-height:130px;resize:vertical}
+.community-form button{justify-self:start;border:0;background:#a00000;color:#fff;padding:13px 18px;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.community-note{font-size:11px;line-height:1.55;color:#777}
+.talent-player{padding:20px;background:#111;color:#fff;margin:18px 0}
+.talent-player h2{font:700 25px Georgia,serif;margin:0 0 5px}
+.talent-now{color:#d8d0c8;font-size:12px;margin:8px 0 14px}
+.talent-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.talent-controls button{background:#a00000;color:white;border:0;padding:11px 15px;font-weight:900;cursor:pointer}
+.talent-list{display:grid;gap:8px;margin:18px 0}
+.talent-track{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #d8d1c8;background:#fff}
+.talent-track button{border:0;background:transparent;color:#8f0000;font-weight:900;cursor:pointer}
+@media(max-width:560px){.community-invite{grid-template-columns:1fr}.community-nav{justify-content:stretch}.community-nav a{flex:1;text-align:center;padding:10px 7px;font-size:9px}.talent-track{align-items:flex-start;flex-direction:column}}
