@@ -1,0 +1,223 @@
+{
+  "updatedAt": "2026-12-26",
+  "updatedLabel": "Daily refresh",
+  "deals": [
+    {
+      "category": "gas",
+      "title": "Rochester average regular gas",
+      "business": "AAA Fuel Gauge",
+      "price": "$3.70 / gallon",
+      "detail": "Metro average · not the cheapest station",
+      "description": "Daily Rochester metro average. Compare station-level prices before filling up.",
+      "location": "Rochester metro",
+      "url": "https://gasprices.aaa.com/page/26/?state=NY",
+      "status": "verified",
+      "featured": true
+    },
+    {
+      "category": "gas",
+      "title": "Find the lowest nearby pump price",
+      "business": "GasBuddy Rochester",
+      "description": "Check crowd-reported station prices and sort by distance. Confirm the posted price at the pump.",
+      "location": "Rochester & Monroe County",
+      "url": "https://www.gasbuddy.com/gasprices/new-york/rochester",
+      "status": "check"
+    },
+    {
+      "category": "groceries",
+      "title": "Weekly grocery ad comparison",
+      "business": "Wegmans · Tops · ALDI",
+      "description": "Open current weekly ads and compare your own basket staples. A verified Rochester-wide average basket is not yet available.",
+      "location": "Rochester area",
+      "url": "https://www.wegmans.com/weekly-ad/",
+      "status": "check",
+      "featured": true
+    },
+    {
+      "category": "groceries",
+      "title": "Tops weekly specials",
+      "business": "Tops Friendly Markets",
+      "description": "Check current digital flyer, loyalty prices and coupons before shopping.",
+      "location": "Rochester area",
+      "url": "https://www.topsmarkets.com/weeklyad/",
+      "status": "check"
+    },
+    {
+      "category": "groceries",
+      "title": "ALDI weekly finds",
+      "business": "ALDI",
+      "description": "Browse rotating weekly finds and current store offers.",
+      "location": "Rochester area",
+      "url": "https://www.aldi.us/weekly-specials/",
+      "status": "check"
+    },
+    {
+      "category": "restaurants",
+      "title": "$12.99 large cheese pizza",
+      "business": "Caraglio's Pizza",
+      "price": "$12.99",
+      "detail": "Monday & Tuesday · pickup",
+      "description": "Large cheese pizza. Toppings extra. Check the restaurant's current weekly specials.",
+      "location": "Rochester",
+      "url": "https://www.caragliospizza.com/",
+      "status": "verified",
+      "featured": true
+    },
+    {
+      "category": "restaurants",
+      "title": "$9 slices & drink combo",
+      "business": "Caraglio's Pizza",
+      "price": "$9",
+      "detail": "Daily · typically until 4 PM",
+      "description": "Two slices and a 20 oz drink. Availability may vary by day and location.",
+      "location": "Rochester",
+      "url": "https://www.caragliospizza.com/",
+      "status": "verified"
+    },
+    {
+      "category": "restaurants",
+      "title": "$10 meal deals",
+      "business": "Lina's",
+      "price": "From $10",
+      "detail": "Selected daily specials",
+      "description": "Published meal deals and rotating daily specials; see the restaurant page for current days and availability.",
+      "location": "Rochester",
+      "url": "https://linasonlanding.com/",
+      "status": "verified"
+    },
+    {
+      "category": "plates",
+      "title": "Garbage Plate price check",
+      "business": "Mojoe's Kitchen",
+      "price": "$6.99 small · $10.99 large",
+      "detail": "Menu-listed prices · verify before ordering",
+      "description": "Online menu lists small and large Garbage Plates at these prices. Confirm current price, size and availability with the restaurant.",
+      "location": "797 W Main St, Rochester",
+      "url": "https://www.mojoeskitchenmenu.com/",
+      "status": "verified",
+      "featured": true
+    },
+    {
+      "category": "plates",
+      "title": "Garbage Plate menu comparison",
+      "business": "Excelsior Pub",
+      "price": "$18.75",
+      "detail": "Menu-listed price",
+      "description": "Published menu price for the Rochester Garbage Plate. Use this as a comparison point, not a citywide cheapest claim.",
+      "location": "Rochester",
+      "url": "https://excelsior.pub/menu",
+      "status": "verified"
+    },
+    {
+      "category": "beer",
+      "title": "Domestic pint happy hour",
+      "business": "Broadway Pizza",
+      "price": "$4.50",
+      "detail": "Weekdays 2–6 PM · late night 9 PM–close; weekends 1–5 PM",
+      "description": "Published domestic pint special. Must be 21+; confirm participating taps and current terms.",
+      "location": "Rochester",
+      "url": "https://www.broadwaypizza.com/rochester",
+      "status": "verified"
+    },
+    {
+      "category": "beer",
+      "title": "Draft beer specials",
+      "business": "Tully's Good Times",
+      "price": "$4.50 / 16 oz",
+      "detail": "Selected drafts · all day",
+      "description": "Published Tully's Light and Pilsner draft prices. 21+; confirm location availability.",
+      "location": "Rochester",
+      "url": "https://www.tullysgoodtimes.com/menus/rochester/",
+      "status": "verified"
+    },
+    {
+      "category": "beer",
+      "title": "Happy hour beer & food deals",
+      "business": "O'Callaghan's Pub",
+      "price": "$3 well drinks · $5 mini pitchers",
+      "detail": "Happy hour 11 AM–7 PM · check daily specials",
+      "description": "Published happy-hour offer and rotating food specials. Alcohol purchases 21+ only.",
+      "location": "470 Monroe Ave, Rochester",
+      "url": "https://ocallspub.com/",
+      "status": "verified"
+    },
+    {
+      "category": "tobacco",
+      "title": "Compare current cigarette prices",
+      "business": "Local licensed retailers",
+      "description": "No reliable public live price feed found. Call licensed retailers for current shelf price and applicable taxes; listings will only show prices with a dated, attributable source.",
+      "location": "Rochester & Monroe County",
+      "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/cig/cigarette_tax.htm",
+      "status": "check"
+    },
+    {
+      "category": "movies",
+      "title": "Discount Tuesday movie tickets",
+      "business": "Cinemark Tinseltown Rochester XD & IMAX",
+      "price": "Discounted Tuesday tickets",
+      "detail": "Price varies by showtime and format",
+      "description": "Cinemark advertises discounted tickets all day Tuesday and matinee savings. Check live showtimes and checkout price.",
+      "location": "Rochester",
+      "url": "https://www.cinemark.com/experience/family-activity/ny-rochester/cinemark-tinseltown-rochester-xd-and-imax",
+      "status": "verified"
+    },
+    {
+      "category": "entertainment",
+      "title": "Unlimited bowling specials",
+      "business": "AMF Dewey Garden Lanes",
+      "price": "Check current offer",
+      "detail": "Seasonal & limited-time deals",
+      "description": "Official specials page lists current bowling promotions and terms. Check dates before visiting.",
+      "location": "Rochester",
+      "url": "https://www.amf.com/location/amf-dewey-garden-lanes/specials",
+      "status": "verified"
+    },
+    {
+      "category": "entertainment",
+      "title": "Family arcade coupons",
+      "business": "Chuck E. Cheese Rochester",
+      "price": "Offers vary",
+      "detail": "Coupons and app promotions",
+      "description": "Official coupons page; check expiration dates and family bundles.",
+      "location": "Rochester",
+      "url": "https://www.chuckecheese.com/rochester-ny/coupons-and-deals/",
+      "status": "verified"
+    },
+    {
+      "category": "family",
+      "title": "Free & low-cost local events",
+      "business": "Visit Rochester",
+      "description": "Browse local events, community activities and seasonal happenings. Check each listing for admission price.",
+      "location": "Greater Rochester",
+      "url": "https://www.visitrochester.com/events/",
+      "status": "check"
+    },
+    {
+      "category": "shopping",
+      "title": "Local business promotions",
+      "business": "585 Deals community board",
+      "description": "New Rochester businesses and shops can submit coupons, clearance offers and limited-time promotions for review.",
+      "location": "Rochester & Monroe County",
+      "url": "mailto:585hiphop@gmail.com?subject=585%20Deals%20Submission",
+      "status": "check"
+    },
+    {
+      "category": "services",
+      "title": "Home, auto & service specials",
+      "business": "Rochester local providers",
+      "description": "Rotating local discounts for oil changes, tires, car washes, repairs, home services and more will be added as dated offers are verified.",
+      "location": "Rochester & Monroe County",
+      "url": "mailto:585hiphop@gmail.com?subject=585%20Deals%20Submission",
+      "status": "check"
+    },
+    {
+      "category": "free",
+      "title": "Free things to do around Rochester",
+      "business": "Visit Rochester",
+      "description": "Find parks, public art, free community events and seasonal activities. Verify admission and parking details with each venue.",
+      "location": "Greater Rochester",
+      "url": "https://www.visitrochester.com/",
+      "status": "check"
+    }
+  ]
+}
