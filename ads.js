@@ -86,5 +86,7 @@
  document.addEventListener("DOMContentLoaded",function(){
   renderPerch();render("ad-mid","forecastBreak");render("ad-bottom","footer");render("ad-train-side","feed01",true);render("ad-graffiti-walk","feed02",true);render("ad-wall-poster","feed03",true);
   if(window.renderNewsAds)window.renderNewsAds();
+  const untilExpiry=noonansExpiresAt-Date.now();
+  if(untilExpiry>0)window.setTimeout(()=>document.querySelectorAll(".noonans-house-ad").forEach(ad=>ad.replaceWith(houseAd())),untilExpiry);
  });
 })();
