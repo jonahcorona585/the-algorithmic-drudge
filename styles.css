@@ -819,3 +819,16 @@ footer{font-size:11px;font-weight:800}
 .classified-category-heading span{font-size:11px;font-weight:900;letter-spacing:.8px;color:#666}
 .classified-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:760px){.classified-category-grid{grid-template-columns:1fr}}
+
+/* Large lead thumbnails above every Rochester article preview. */
+.news-card .article-thumbnail{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;margin:0 0 12px;background:rgba(10,35,60,.12);border-radius:4px}
+.news-card .article-thumbnail img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.news-card{display:flex;flex-direction:column;align-items:stretch}
+.news-card .article-thumbnail{order:0}
+.news-card .meta{order:1}
+.news-card h2,.news-card h3{order:2}
+.news-card .news-summary{order:3}
+.news-card .news-preview{order:4}
+.news-card .read-article{order:5;align-self:flex-start;margin-top:8px}
+@media(min-width:701px){.news-card .article-thumbnail{aspect-ratio:16/9;min-height:210px;max-height:300px}}
+@media(max-width:700px){.news-card .article-thumbnail{aspect-ratio:16/9;max-height:260px}}
