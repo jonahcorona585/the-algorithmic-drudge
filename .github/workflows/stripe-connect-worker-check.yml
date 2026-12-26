@@ -1,0 +1,38 @@
+name: Stripe Connect Worker checks
+
+on:
+  push:
+    branches: [stripe-connect-publisher]
+    paths:
+      - "worker/**"
+      - "stripe-publisher.js"
+      - "ads-config.js"
+      - "advertise.html"
+      - "privacy.html"
+      - ".github/workflows/stripe-connect-worker-check.yml"
+  pull_request:
+    paths:
+      - "worker/**"
+      - "stripe-publisher.js"
+      - "ads-config.js"
+      - "advertise.html"
+      - "privacy.html"
+      - ".github/workflows/stripe-connect-worker-check.yml"
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: worker/package.json
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: node --check ../stripe-publisher.js
+      - run: node --check ../ads-config.js

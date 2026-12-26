@@ -1,0 +1,21 @@
+name = "grudge-report-connect-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-26"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+SITE_ORIGIN = "https://jonahcorona585.github.io"
+PUBLISHER_EMAIL = "SET_PUBLISHER_EMAIL"
+PUBLISHER_COUNTRY = "US"
+PUBLISHER_WEBSITE = "https://jonahcorona585.github.io/the-algorithmic-drudge/"
+AD_HOURLY_PRICE_CENTS = "500"
+CURRENCY = "usd"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "grudge-report-db"
+database_id = "REPLACE_AFTER_CREATING_D1_DATABASE"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/1 * * * *"]

@@ -356,3 +356,19 @@ body.holiday-new-year .holiday-greeting{color:#f6d47c}
 .forecast-card>.forecast-figure{margin:10px 0 12px}
 .forecast-card>.forecast-figure .forecast-image{display:block;width:100%;height:auto;max-height:310px;object-fit:cover;border-radius:5px}
 .forecast-card>.forecast-figure .image-credit{display:block;margin-top:4px;font-size:10px;color:#777}
+
+/* Stripe Connect advertiser checkout and publisher controls */
+.ad-product form{display:grid;gap:8px;max-width:520px;margin:14px 0}
+.ad-product label{font-size:12px;font-weight:800;color:#222}
+.ad-product input{width:100%;box-sizing:border-box;border:1px solid #aaa;border-radius:3px;padding:11px 12px;font:14px Arial,sans-serif;background:#fff;color:#111}
+.ad-product button{display:inline-block;width:max-content;max-width:100%;border:0;border-radius:3px;background:#a00000;color:#fff;padding:11px 15px;font-size:12px;font-weight:800;cursor:pointer}
+.ad-product button:disabled{opacity:.55;cursor:wait}
+.ad-product #publisher-status{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.ad-product #publisher-status a{display:inline-block;background:#222;color:#fff;text-decoration:none;padding:10px 13px;font-size:11px;font-weight:bold}
+.ad-product [aria-live]{min-height:1em;font-size:12px}
+.ad-product .error{color:#a00000}
+#payment-element{padding:14px 0;max-width:560px}
+#publisher-activity{overflow-x:auto}
+#publisher-activity table{width:100%;border-collapse:collapse;font-size:11px;margin:8px 0 18px}
+#publisher-activity th,#publisher-activity td{padding:8px;border-bottom:1px solid #ddd;text-align:left;white-space:nowrap}
+#publisher-activity th{background:#f5f5f5;font-weight:800}

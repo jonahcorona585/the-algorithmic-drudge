@@ -1,0 +1,20 @@
+{
+  "name": "grudge-report-stripe-connect",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply grudge-report-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply grudge-report-db --remote"
+  },
+  "dependencies": {
+    "stripe": "23.4.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261223.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.55.0"
+  }
+}

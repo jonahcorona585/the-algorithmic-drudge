@@ -26,7 +26,9 @@ window.AD_CONFIG = {
     feed16: "REPLACE_FEED16_SLOT_ID",
     feed17: "REPLACE_FEED17_SLOT_ID"
   },
-  /* Stripe direct-advertising checkout remains disabled until account activation. */
+  /* Set to the deployed Cloudflare Worker HTTPS origin after deployment. */
+  connectApiBase: "",
+  /* Legacy hosted payment links are not used by the Connect direct-charge flow. */
   stripePaymentLinks: {},
   sponsorContactEmail: ""
 };
