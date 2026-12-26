@@ -84,7 +84,7 @@ async function requirePublisher(request: Request, env: Env) {
   if (!row) throw new HttpError(401, "Publisher session expired. Sign in again.");
 }
 async function getPublisher(env: Env) {
-  return env.DB.prepare("SELECT stripe_account_id, card_payments_status, requirements_json FROM publishers WHERE id = 1").first<{
+  return env.DB.prepare("SELECT stripe_account_id, card_payments_status, requirements_json FROM users WHERE id = 1").first<{
     stripe_account_id: string | null; card_payments_status: string; requirements_json: string | null;
   }>();
 }
@@ -126,7 +126,7 @@ async function updatePublisherCapability(env: Env, stripe: Stripe, accountId: st
     requirements?: unknown;
   };
   const status = data.configuration?.merchant?.capabilities?.card_payments?.status || "inactive";
-  await env.DB.prepare("UPDATE publishers SET card_payments_status = ?, requirements_json = ?, updated_at = CURRENT_TIMESTAMP WHERE id = 1 AND stripe_account_id = ?")
+  await env.DB.prepare("UPDATE users SET card_payments_status = ?, requirements_json = ?, updated_at = CURRENT_TIMESTAMP WHERE id = 1 AND stripe_account_id = ?")
     .bind(status, JSON.stringify(data.requirements ?? null), accountId).run();
   return status;
 }
@@ -181,8 +181,8 @@ async function createPublisherOnboarding(env: Env, workerRequestUrl: string) {
       include: ["configuration.customer", "configuration.merchant", "identity", "requirements"],
     }, { idempotencyKey: "grudge-publisher-account-v1" }));
     accountId = account.id;
-    await env.DB.prepare("INSERT INTO publishers (id, stripe_account_id, card_payments_status) VALUES (1, ?, 'pending') ON CONFLICT(id) DO UPDATE SET stripe_account_id = excluded.stripe_account_id, card_payments_status = 'pending', updated_at = CURRENT_TIMESTAMP")
-      .bind(accountId).run();
+    await env.DB.prepare("INSERT INTO users (id, email, role, stripe_account_id, card_payments_status) VALUES (1, ?, 'publisher', ?, 'pending') ON CONFLICT(id) DO UPDATE SET email = excluded.email, role = excluded.role, stripe_account_id = excluded.stripe_account_id, card_payments_status = 'pending', updated_at = CURRENT_TIMESTAMP")
+      .bind(env.PUBLISHER_EMAIL, accountId).run();
   }
   return createOnboardingLink(env, stripe, accountId, workerRequestUrl);
 }
