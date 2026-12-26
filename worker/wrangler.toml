@@ -4,7 +4,6 @@ compatibility_date = "2026-12-26"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
-STRIPE_API_VERSION = "2026-12-16.endive"
 SITE_ORIGIN = "https://jonahcorona585.github.io"
 PUBLISHER_EMAIL = "SET_PUBLISHER_EMAIL"
 PUBLISHER_COUNTRY = "US"
