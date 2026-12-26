@@ -13,9 +13,9 @@ function render(){
  const root=document.querySelector("#forecasts");
  if(!stories.length){root.innerHTML='<div class="empty">No current stories were returned by the selected publishers. Check back soon or open another section.</div>';return;}
  root.innerHTML=stories.map(s=>{
-  const image=s.image_url&&/^https:\/\//i.test(s.image_url)?'<img class="news-image" src="'+esc(s.image_url)+'" alt="" loading="lazy" onerror="this.remove()">':"";
+  const image=s.image_url&&/^https:\/\//i.test(s.image_url)?'<a class="article-thumbnail" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open original report image"><img src="'+esc(s.image_url)+'" alt="'+esc(s.title)+'" loading="lazy" onerror="this.closest(\'.article-thumbnail\').remove()"></a>':"";
   const summary=s.summary?'<p class="news-summary"><span class="feed-label">PUBLISHER FEED DESCRIPTION</span>'+esc(s.summary)+'</p>':"";
-  return '<article class="news-card">'+image+'<div class="meta">'+esc(s.category.toUpperCase())+' · '+esc(s.publisher||"SOURCE")+' · '+esc(dateLabel(s.published_at))+'</div><h2><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a></h2>'+summary+'<div class="source-link"><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">READ ORIGINAL REPORT ↗</a></div></article>';
+  return '<article class="news-card"><div class="meta">'+esc(s.category.toUpperCase())+' · '+esc(s.publisher||"SOURCE")+' · '+esc(dateLabel(s.published_at))+'</div><h2><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a></h2>'+summary+image+'<div class="source-link"><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">READ ORIGINAL REPORT ↗</a></div></article>';
  }).join("");
  if(window.renderNewsAds)window.renderNewsAds();
 }
