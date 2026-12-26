@@ -1,5 +1,5 @@
 -- 585 Talent public audio library (Supabase)
--- Create a public Storage bucket named talent-audio (15 MB file limit).
+-- Create the public audio bucket (15 MB file limit).\ninsert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)\nvalues ('talent-audio', 'talent-audio', true, 15728640, array['audio/mpeg','audio/wav','audio/x-wav','audio/mp4','audio/aac'])\non conflict (id) do update set public = true, file_size_limit = 15728640, allowed_mime_types = excluded.allowed_mime_types;
 -- Apply these policies in Supabase SQL editor. Review uploads before featuring if you
 -- later add a moderation workflow; this starter publishes accepted uploads immediately.
 create table if not exists public.talent_tracks (
