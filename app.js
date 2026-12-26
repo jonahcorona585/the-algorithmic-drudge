@@ -50,4 +50,4 @@ async function load(){
   newsData={...payload,articles:payload.articles.filter(x=>x.category==="Rochester NY"),sources:payload.sources.filter(x=>x.category==="Rochester NY")};render();
  }catch(error){console.error("585 News feed error:",error);document.querySelector("#forecasts").innerHTML='<div class="empty">The latest 585 News articles could not be loaded. Please refresh shortly.</div>';document.querySelector("#updated").textContent="NEWS SERVICE TEMPORARILY UNAVAILABLE";}
 }
-load();setInterval(load,10*60*1000);
+load();setInterval(load,2*60*1000);
