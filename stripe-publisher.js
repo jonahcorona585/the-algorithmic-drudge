@@ -56,6 +56,8 @@
         : "Your Stripe account still needs information. Continue Stripe-hosted onboarding to complete the outstanding requirements.", !status.ready);
       byId("publisher-onboard").hidden = false;
       byId("publisher-onboard").textContent = status.ready ? "Review Stripe account details" : "Continue Stripe onboarding";
+      byId("publisher-activity").hidden = !status.ready;
+      if (status.ready) await refreshPublisherActivity();
     } catch (error) {
       if (error.status === 401) {
         byId("publisher-status").hidden = true;
@@ -76,6 +78,54 @@
       message("publisher-message", error.message, true);
     }
   });
+
+
+  async function refreshPublisherActivity() {
+    const area = byId("publisher-activity");
+    if (!area) return;
+    try {
+      const [ordersResult, payoutsResult] = await Promise.all([
+        request("/api/publisher/orders"),
+        request("/api/publisher/payouts"),
+      ]);
+      const orders = ordersResult.orders || [];
+      const payouts = payoutsResult.payouts || [];
+      const money = (amount, currency) => new Intl.NumberFormat("en-US", { style: "currency", currency: String(currency || "usd").toUpperCase() }).format(Number(amount || 0) / 100);
+      const renderRows = (targetId, rows, columns, empty) => {
+        const target = byId(targetId);
+        target.replaceChildren();
+        if (!rows.length) { target.textContent = empty; return; }
+        const table = document.createElement("table");
+        const head = document.createElement("tr");
+        columns.forEach(column => { const th = document.createElement("th"); th.textContent = column.label; head.appendChild(th); });
+        const thead = document.createElement("thead"); thead.appendChild(head); table.appendChild(thead);
+        const tbody = document.createElement("tbody");
+        rows.forEach(row => {
+          const tr = document.createElement("tr");
+          columns.forEach(column => { const td = document.createElement("td"); td.textContent = column.value(row); tr.appendChild(td); });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody); target.appendChild(table);
+      };
+      renderRows("publisher-orders", orders, [
+        { label: "Date", value: row => new Date(row.created_at + "Z").toLocaleString() },
+        { label: "Advertiser", value: row => row.buyer_email },
+        { label: "Hours", value: row => String(row.hours) },
+        { label: "Amount", value: row => money(row.amount, row.currency) },
+        { label: "Status", value: row => row.status },
+      ], "No advertising orders have been placed yet.");
+      renderRows("publisher-payouts", payouts, [
+        { label: "Payout", value: row => row.id },
+        { label: "Amount", value: row => money(row.amount, row.currency) },
+        { label: "Status", value: row => row.status },
+        { label: "Expected arrival", value: row => row.arrivalDate ? new Date(row.arrivalDate * 1000).toLocaleDateString() : "—" },
+        { label: "Failure", value: row => row.failureCode || "—" },
+      ], "No payouts are available yet.");
+    } catch (error) {
+      message("publisher-activity-message", error.message, true);
+    }
+  }
+  byId("publisher-refresh-activity")?.addEventListener("click", refreshPublisherActivity);
 
   byId("publisher-logout")?.addEventListener("click", async () => {
     try {
