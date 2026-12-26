@@ -326,3 +326,21 @@ footer{margin-top:28px;background:#171717;padding-top:20px;padding-bottom:20px}
 .article-expanded-content{padding-top:10px}
 .article-expanded-content .forecast-body{margin:8px 0 12px}
 .article-expanded-content .evidence{margin:8px 0}
+
+
+/* Richer newsroom palette with distinct category identities. */
+:root{--category-politics:#b31b32;--category-world:#176b87;--category-business:#16735b;--category-technology:#5946a8;--category-crime:#9a3e22;--category-entertainment:#a23b82;--category-science:#247b9b;--category-sports:#b56a12;--category-new-york:#315b9a;--category-rochester-ny:#26704a}
+.forecast-card{border-left:4px solid var(--category-color,#bd101c);background:linear-gradient(145deg,#fff 0%,#fff 76%,var(--category-tint,#f8f3ef) 100%)}
+.forecast-card:first-child{border-top-color:var(--category-color,#bd101c)}
+.forecast-card .meta{background:var(--category-tint,#fff0ed);color:var(--category-color,#a30b17)}
+.article-expand>summary:after{color:var(--category-color,#bd101c)}
+.article-expanded-content{border-top:1px solid #eee5dc;margin-top:12px;padding-top:13px}
+.article-expanded-content .forecast-figure{margin:0 0 18px;border:1px solid #ded7cf;box-shadow:0 5px 18px #21170e12}
+.article-expanded-content .forecast-image{width:100%;height:clamp(230px,34vw,430px);max-height:none;object-fit:cover}
+.article-expanded-content .image-credit{background:#f2eee8;color:#62574e}
+.article-expand[open]>summary{padding-bottom:8px}
+.article-expand>summary:focus-visible{outline:3px solid #e2ae43;outline-offset:4px;border-radius:3px}
+.forecast-card:nth-child(4n+2){--category-tint:#eef5fb}
+.forecast-card:nth-child(4n+3){--category-tint:#f2f4eb}
+.forecast-card:nth-child(4n+4){--category-tint:#f7eef4}
+@media(max-width:700px){.article-expanded-content .forecast-image{height:230px}}
