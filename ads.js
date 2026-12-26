@@ -4,7 +4,6 @@
  const validClient=/^ca-pub-\d{10,20}$/.test(cfg.adsenseClient||"");
  let adsenseLoaded=false;
  const noonansExpiresAt=Date.parse("2027-01-02T10:00:33-05:00");
- function isTalentPage(){return document.body.classList.contains("talent-page");}
  function noonansAd(){
   const a=document.createElement("div");a.className="noonans-house-ad";
   const eyebrow=document.createElement("span");eyebrow.className="noonans-eyebrow";eyebrow.textContent="LOCAL BUSINESS · FEATURED FOR 7 DAYS";
@@ -14,7 +13,7 @@
   a.append(eyebrow,name,address,link);return a;
  }
  function unsoldAd(){
-  return isTalentPage()&&Date.now()<noonansExpiresAt?noonansAd():houseAd();
+  return Date.now()<noonansExpiresAt?noonansAd():houseAd();
  }
  function houseAd(){
   const a=document.createElement("div");a.className="ad-available";
