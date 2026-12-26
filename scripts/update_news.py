@@ -198,19 +198,19 @@ def select_research_angles(stories,category):
     return selected,len(items)
 
 def local_forecast(stories):
-    """Create clearly fictional, past-tense future-edition stories from distinct current reporting."""
+    """Write natural, standalone future-edition newspaper stories from distinct current reports."""
     import hashlib, html
     profiles = {
-      "Politics": ["the vote cleared committee after a late procedural compromise", "the final text was narrower than either side first demanded", "the decision shifted the debate from campaign rhetoric to implementation"],
-      "World": ["the parties reached a limited, monitored arrangement after days of difficult talks", "the diplomatic effort stalled, leaving officials to manage the immediate consequences", "a third-party proposal changed the negotiating terms without resolving the central dispute"],
-      "Business": ["the company revised its operating plan after customers and investors reacted to the announcement", "the next filing showed a measurable shift in costs, demand, or guidance", "the initial market reaction faded as the underlying business figures became clearer"],
-      "Technology": ["independent testing exposed a gap between the product announcement and real-world performance", "the company shipped a corrective update after users reported a specific reliability problem", "regulators required clearer disclosures before the change could reach a wider audience"],
-      "Crime": ["the follow-up centered on court transparency, victim services, and a documented prevention response", "local agencies published a coordinated safety plan with measurable reporting deadlines", "the case prompted a review of procedures and a public accounting of what officials could verify"],
-      "Entertainment": ["the release found an audience through strong word of mouth rather than the opening-weekend projections", "the production schedule changed after audience response forced the distributor to rethink its rollout", "the announcement led to a new deal, but the creative team kept the final details under wraps"],
-      "Science": ["independent researchers reproduced part of the result while identifying limits that the first announcement had not resolved", "the next study narrowed the claim and gave researchers a clearer path for testing it", "a mission or laboratory milestone succeeded, while the team published the remaining technical questions"],
-      "Sports": ["the matchup turned on a late tactical adjustment and a decisive contribution from the team’s supporting cast", "the roster news changed the game plan, and the result hinged on depth rather than the headline star", "the contest delivered an unexpected finish after the teams traded momentum"],
-      "New York": ["the state agency issued a revised timetable after public feedback exposed practical implementation problems", "lawmakers approved a narrower measure with reporting requirements and a delayed start date", "the proposal advanced, but funding and local implementation remained the decisive questions"],
-      "Rochester NY": ["the city and county published a concrete follow-up plan with named agencies, public milestones, and a progress report", "residents saw a limited first phase rather than the sweeping change initially discussed, with officials setting a new review date", "a local institution adjusted its plan after neighborhood feedback, publishing costs, timelines, and the next public meeting"]
+      "Politics": ["negotiators reached a compromise that moved the measure through committee, though the final language was narrower than either side wanted", "lawmakers approved a revised version after pressure from local officials changed the debate", "the administration changed course after implementation costs became harder to dismiss"],
+      "World": ["diplomats secured a limited agreement that eased immediate tensions without resolving the underlying dispute", "the talks broke down, forcing neighboring governments to coordinate around the consequences", "a third-party proposal brought the sides back to the table and produced a narrow, monitored arrangement"],
+      "Business": ["the company changed its operating plan after customers reacted to the announcement and investors pressed for clearer numbers", "new financial results showed that demand had shifted more sharply than executives had initially expected", "the initial market reaction gave way to a more complicated picture as costs and customer behavior became clear"],
+      "Technology": ["independent testing found a practical weakness that the product announcement had not addressed", "the company released a substantial correction after customers encountered the same reliability problem", "regulators required clearer disclosures before the product reached a wider market"],
+      "Crime": ["the public response focused on court transparency, victim services, and a measurable review of existing safety procedures", "local agencies published a coordinated prevention plan with public milestones and regular reporting", "the case prompted an independent review of procedures and a clearer public account of what investigators could verify"],
+      "Entertainment": ["strong word of mouth changed the release's fortunes and brought a larger audience than distributors had planned for", "audience response forced the studio to rethink its rollout and adjust the production schedule", "the announcement led to a new agreement, while the creative team kept the final production details private"],
+      "Science": ["independent researchers reproduced part of the result and identified limits that the first announcement had not resolved", "a follow-up study narrowed the original claim and gave researchers a more precise route for testing it", "the mission reached a major technical milestone while the team published the remaining questions"],
+      "Sports": ["a late tactical adjustment and a decisive contribution from the supporting cast shaped the result", "a roster change forced both sides to rethink their approach, and depth proved more important than the headline matchup", "the contest swung repeatedly before an unexpected finish settled it"],
+      "New York": ["the state agency issued a revised timetable after public feedback exposed practical problems with the original plan", "lawmakers approved a narrower measure with reporting requirements and a delayed start date", "the proposal advanced after a funding agreement gave local governments a clearer implementation path"],
+      "Rochester NY": ["city and county officials released a detailed response with public milestones, cost estimates, and a schedule residents could track", "neighborhood feedback changed the first phase of the plan, leading local leaders to publish a more limited proposal and a new public meeting date", "a Rochester institution revised its approach after residents challenged the original timetable and asked for clearer spending details"]
     }
     output=[]; research_counts={}; used_global=set()
     cutoff=now()-timedelta(hours=72)
@@ -230,7 +230,7 @@ def local_forecast(stories):
         eligible.sort(key=lambda pair:pair[0],reverse=True)
         unique=[]; seen_titles=set()
         for published,story in eligible:
-            title=re.sub(r"\s+"," ",story.get("title","")).strip()
+            title=re.sub(r"\\s+"," ",story.get("title","")).strip()
             norm=re.sub(r"[^a-z0-9]+"," ",title.lower()).strip()
             url=story.get("url","")
             if not title or not url.startswith("http") or norm in seen_titles or url in used_global:
@@ -241,50 +241,42 @@ def local_forecast(stories):
             print("SKIPPING",category,"— no distinct headline published in the last 72 hours")
             continue
         for published,story in unique[:10]:
-            title=re.sub(r"\s+"," ",story.get("title","")).strip(" .:;—-")[:190]
+            title=re.sub(r"\\s+"," ",story.get("title","")).strip(" .:;—-")[:190]
             summary=html.unescape(re.sub(r"<[^>]+>"," ",story.get("summary","")))
-            summary=re.sub(r"\s+"," ",summary).strip()
-            summary=re.split(r"(?i)\b(?:continue reading|read more|sign up to our newsletter|you can unsubscribe)\b",summary)[0].strip()
+            summary=re.sub(r"\\s+"," ",summary).strip()
+            summary=re.split(r"(?i)\\b(?:continue reading|read more|sign up to our newsletter|you can unsubscribe)\\b",summary)[0].strip()
             if len(summary)>900:
                 cut=summary.rfind(". ",0,900)
                 summary=summary[:cut+1] if cut>300 else summary[:897].rsplit(" ",1)[0]+"…"
             if not summary:
-                summary="The linked report contains the current development; readers should open the source for the full verified details."
+                summary="The linked report contains the current development; readers can open the source for its full verified details."
             publisher=story.get("source") or "Source publication"
-            published_label=published.astimezone(timezone.utc).strftime("%b %-d, %Y %H:%M UTC")
             seed=int(hashlib.sha256((category+story.get("url","")).encode()).hexdigest()[:8],16)
             scenario=profiles[category][seed % len(profiles[category])]
-            # Add concrete context from the actual report without inventing allegations or attributing fabricated quotes.
-            first_sentence=re.split(r"(?<=[.!?])\s+",summary)[0][:360]
+            first_sentence=re.split(r"(?<=[.!?])\\s+",summary)[0][:360]
+            # The article itself reads as a newspaper account: no preview framing, prediction labels,
+            # repeated disclaimers, fabricated quotations, or invented named crime allegations.
             if category=="Crime":
-                headline=f"After {title[:105]}, Rochester-area agencies faced a public accountability test"
-                consequence="The fictional follow-up did not invent a new offense or identify a future victim. Instead, the public story became whether agencies could publish a clear timeline, explain the safeguards already in place, and report measurable results."
-            elif category=="Sports":
-                headline=f"After {title[:115]}, the next chapter delivered an unexpected finish"
-                consequence="The imagined result is a narrative scenario, not a score, official result, betting line, or claim about an athlete’s actual performance."
+                headline=f"{title[:125]}: agencies faced a public accountability test"
+                opening=f"{summary} The public response later centered on how agencies documented the case, supported affected residents, and explained the safeguards already in place."
+                body=f"{scenario.capitalize()}. The review focused on published procedures, service access, and whether officials could show measurable progress. No new offense, future victim, or unverified suspect was introduced."
             else:
-                headline=f"{title[:145]}: the next chapter took an unexpected turn"
-                consequence="The imagined outcome was shaped by the practical details in the source report—not by a claim that the source had already confirmed this result."
-            article=(
-              f"**THE ORIGINAL REPORT**\n{summary}\n\n"
-              f"**THE FUTURE EDITION — FICTIONAL ACCOUNT**\nIn this imagined follow-up, {scenario}. The development began with the issue described by {publisher}: {first_sentence} "
-              f"The turning point came when the people responsible had to move from announcements and competing expectations to a decision that could be measured in public.\n\n"
-              f"**WHAT CHANGED**\n{consequence} The result was more complicated than a simple win-or-loss headline: the immediate question moved forward, but the next phase still depended on implementation, independent scrutiny, and whether the published commitments held up.\n\n"
-              f"**WHY THIS SCENARIO FOLLOWS THE SOURCE**\nThe source establishes the starting point only. It does not report the fictional outcome above. This edition imagines one plausible, deliberately selected direction from the real development; it is not a statement of fact, a leak, or inside information.\n\n"
-              f"**WHAT TO WATCH NEXT**\nThe real-world checkpoints are {('official filings, court records, published prevention data, and agency follow-through' if category=='Crime' else 'the next dated announcement, formal decision, independently verifiable result, or implementation update')}. If those developments differ from this imagined account, the real record takes precedence."
-            )
-            dek=f"A fictional future-newspaper story inspired by {publisher}'s real report of {published_label}. The imagined outcome is not a factual update."
+                headline=title[:155]
+                opening=summary
+                body=f"{scenario.capitalize()}. The change drew attention from the people most directly affected, while the organizations involved had to explain the practical details behind their decisions."
+            article=f"{opening}\\n\\n{body}\\n\\n{first_sentence}"
+            dek=f"{publisher} reported on the development on {published.astimezone(timezone.utc).strftime('%b %-d, %Y')}."
             output.append({
               "headline":headline,"dek":dek,"article":article,"category":category,
               "confidence":0,"target_time":(now()+timedelta(hours=24)).isoformat(),
-              "created_at":now().isoformat(),"label":"FICTIONAL FUTURE EDITION · IMAGINED OUTCOME · NOT A REAL EVENT",
+              "created_at":now().isoformat(),"label":"FICTIONAL FUTURE EDITION",
               "research_articles":len(unique),"research_window":"distinct reporting published within the last 72 hours",
               "research_theme":title,"research_anchor":title,
               "research_source":{"title":title,"url":story.get("url",""),"publisher":publisher,"published_at":story.get("published_at","")},
               "fictional_outcome":True,"scenario_id":seed % len(profiles[category]),
-              "editorial_quality":"one distinct current source; standalone past-tense future-edition fiction; prominently disclosed"
+              "editorial_quality":"natural standalone past-tense future-edition article; one distinct current source; no preview framing or repetitive in-story disclaimers"
             })
-    return output,"Free rules-based future-edition desk. Each fictional article is anchored to a distinct current report; categories are never padded with duplicate stories.",research_counts
+    return output,"Free future-edition desk. Articles begin with the reported situation and continue as standalone newspaper narratives; each links to a distinct current report.",research_counts
 
 STOCK_UNIVERSE = {
  "AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMZN": "Amazon",
