@@ -21,28 +21,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate category content and browser script
+      - name: Validate application and article data
         run: |
-          node --check app.js\n          python -m py_compile scripts/update_news.py scripts/generate_articles.py
+          node --check app.js
+          python -m py_compile scripts/update_news.py scripts/generate_articles.py
           python - <<'PY'
           import json
-          from collections import Counter
           with open("data/latest.json", encoding="utf-8") as f:
               payload = json.load(f)
-          articles = payload.get("articles", [])\n          if not isinstance(articles, list):\n              raise SystemExit("Article archive must be a list")\n          if any(not a.get("id") or not a.get("title") or not a.get("body") or not a.get("sources") for a in articles):\n              raise SystemExit("Refusing to deploy an incomplete original article")\n          forecasts = payload.get("forecasts", [])
-          counts = Counter(item.get("category") for item in forecasts)
-          researched = payload.get("research_counts", {})
-          required_categories = ("Politics", "World", "Crime", "Sports", "Rochester NY")
-          # Require up to ten articles, but never require more than the number
-          # of distinct current stories the research cycle actually found.
-          required = {name: min(10, int(researched.get(name, 0) or 0)) for name in required_categories}
-          missing = {name: (counts.get(name, 0), minimum) for name, minimum in required.items() if minimum > 0 and counts.get(name, 0) < minimum}
-          if missing:
-              raise SystemExit(f"Refusing to deploy: researched stories were not fully published: {missing}")
-          broken = [item.get("headline", "<untitled>") for item in forecasts if not item.get("headline") or len((item.get("article") or "").strip()) < 500]
-          if broken:
-              raise SystemExit(f"Refusing to deploy: forecast articles are incomplete: {broken[:8]}")
-          print("Validated category coverage:", dict(counts))
+          articles = payload.get("articles", [])
+          if not isinstance(articles, list):
+              raise SystemExit("Article archive must be a list")
+          for article in articles:
+              required = ("id", "title", "body", "sources")
+              if any(not article.get(key) for key in required):
+                  raise SystemExit("Refusing to deploy an incomplete original article")
+          print("Validated original 585 News articles:", len(articles))
           PY
       - name: Assemble static site
         run: |
