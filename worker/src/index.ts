@@ -282,7 +282,21 @@ async function route(request: Request, env: Env): Promise<Response> {
       if (!row?.stripe_account_id) return json({ connected: false, ready: false });
       const stripe = getStripe(env);
       const status = await updatePublisherCapability(env, stripe, row.stripe_account_id);
-      return json({ connected: true, ready: status === "active", cardPaymentsStatus: status, accountId: row.stripe_account_id });
+      return json({ connected: true, ready: status === "active", cardPaymentsStatus: status });
+    }
+    if (url.pathname === "/api/publisher/orders" && request.method === "GET") {
+      const rows = await env.DB.prepare("SELECT id, buyer_email, hours, amount, currency, status, created_at FROM orders ORDER BY created_at DESC LIMIT 50").all();
+      return json({ orders: rows.results || [] });
+    }
+    if (url.pathname === "/api/publisher/payouts" && request.method === "GET") {
+      const row = await getPublisher(env);
+      if (!row?.stripe_account_id) return json({ payouts: [] });
+      const stripe = getStripe(env);
+      const payouts = await retryStripe(() => stripe.payouts.list({ limit: 20 }, { stripeAccount: row.stripe_account_id! }));
+      return json({ payouts: payouts.data.map(p => ({
+        id: p.id, amount: p.amount, currency: p.currency, status: p.status,
+        arrivalDate: p.arrival_date, failureCode: p.failure_code,
+      })) });
     }
     if (url.pathname === "/api/publisher/onboard" && request.method === "POST") {
       assertOrigin(request, env);
