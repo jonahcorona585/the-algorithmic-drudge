@@ -624,3 +624,6 @@ body.holiday-thanksgiving #article-holiday-scene{background:linear-gradient(110d
 .flyers-day.selected{background:#f3d9d4!important}
 .flyers-day button{background:transparent}
 .feature-nav button{color:#292522}
+
+.news-preview{font:12px/1.55 Georgia,'Times New Roman',serif;color:#3d342c;margin:7px 0 9px;max-width:72ch}
+.news-summary{font-size:12px!important;line-height:1.45!important;color:#4b4037!important}
