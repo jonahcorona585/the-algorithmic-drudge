@@ -88,19 +88,21 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveT
  if(url.pathname==="/api/reports"&&request.method==="POST"){const d=await request.json(),name=clean(d.name,100),contact=clean(d.contact,160),category=clean(d.category,50),location=clean(d.location,180),details=clean(d.details,6000),evidence=clean(d.evidence_url,1000);const categories=["Breaking news","Community","Public safety","Local business","Events","Correction","Other Rochester news"];if(!categories.includes(category)||!location||!details||contact.length>160||evidence&&!evidence.startsWith("https://"))return json({error:"Complete the report details and use a valid uploaded news-evidence file."},400);const id=crypto.randomUUID(),created=new Date().toISOString();await env.DB.prepare("INSERT INTO news_reports (id,name,contact,category,location,details,evidence_url,status,created_at) VALUES (?,?,?,?,?,?,?,'pending',?)").bind(id,name||null,contact||null,category,location,details,evidence||null,created).run();return json({ok:true,id,message:"Your report was received for newsroom review."},201);}
 // Private flyer approval API. The admin token is stored only as a Worker secret.
  const flyerAdminPath=url.pathname;
- if(flyerAdminPath==="/api/admin/flyers"||/^\\/api\\/admin\\/flyers\\/[a-f0-9-]+\\/(approve|reject)$/i.test(flyerAdminPath)){
+ if(flyerAdminPath==="/api/admin/flyers"||flyerAdminPath.startsWith("/api/admin/flyers/")){
   if(!env.FLYER_ADMIN_TOKEN)return json({error:"Flyer admin is not configured. Add the FLYER_ADMIN_TOKEN Worker secret."},503);
   if(request.headers.get("Authorization")!=="Bearer "+env.FLYER_ADMIN_TOKEN)return json({error:"Unauthorized. Enter the private admin token."},401);
   if(flyerAdminPath==="/api/admin/flyers"&&request.method==="GET"){
    const {results}=await env.DB.prepare("SELECT id,business_name,email,title,description,venue,start_at,end_at,event_url,stream_url,image_data,created_at FROM flyers WHERE status='pending' ORDER BY created_at ASC LIMIT 200").all();
    return json({flyers:results||[]});
   }
-  const adminAction=flyerAdminPath.match(/^\\/api\\/admin\\/flyers\\/([a-f0-9-]+)\\/(approve|reject)$/i);
-  if(adminAction&&request.method==="POST"){
-   const nextStatus=adminAction[2].toLowerCase()==="approve"?"paid":"rejected";
-   const result=await env.DB.prepare("UPDATE flyers SET status=? WHERE id=? AND status='pending'").bind(nextStatus,adminAction[1]).run();
+  const adminParts=flyerAdminPath.split("/");
+  const adminId=adminParts[4]||"";
+  const adminVerb=(adminParts[5]||"").toLowerCase();
+  if(adminParts.length===6&&/^[a-f0-9-]+$/i.test(adminId)&&["approve","reject"].includes(adminVerb)&&request.method==="POST"){
+   const nextStatus=adminVerb==="approve"?"paid":"rejected";
+   const result=await env.DB.prepare("UPDATE flyers SET status=? WHERE id=? AND status='pending'").bind(nextStatus,adminId).run();
    if(!result.meta||Number(result.meta.changes)!==1)return json({error:"This flyer is no longer pending. Refresh the queue."},409);
-   return json({ok:true,status:nextStatus,flyer_id:adminAction[1]});
+   return json({ok:true,status:nextStatus,flyer_id:adminId});
   }
   return json({error:"Method not allowed."},405);
  }
