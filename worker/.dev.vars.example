@@ -1,0 +1,6 @@
+# Copy to worker/.dev.vars locally; never commit actual values.
+STRIPE_SECRET_KEY=sk_test_REPLACE_ME
+STRIPE_PUBLISHABLE_KEY=pk_test_REPLACE_ME
+STRIPE_WEBHOOK_SECRET=whsec_REPLACE_ME
+PUBLISHER_ADMIN_PASSWORD=replace-with-a-long-random-password
+PLATFORM_FEE_BPS=REQUIRED_CHOOSE_YOUR_PLATFORM_FEE
