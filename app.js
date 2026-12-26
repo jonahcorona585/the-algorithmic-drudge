@@ -12,48 +12,67 @@ function forecastImage(f){
  return '<figure class="forecast-figure"><img class="forecast-image" src="'+esc(src)+'" alt="'+esc(f.image_alt||"Relevant editorial image")+'" loading="lazy" onerror="this.closest(\'figure\').remove()">'+credit+'</figure>';
 }
 
-// Resolve a distinct, topic-matched, large Wikimedia Commons photograph for every article.
+// Resolve unique, high-resolution editorial photographs for every article.
+// Topic searches are preferred; a category-level Commons result is the fallback so
+// overly strict filename matching can never silently leave the whole site image-free.
 const articleImageCache=new Map();
 let imageResolveRun=0;
 async function resolveUniqueArticleImages(){
  if(!cached||!Array.isArray(cached.forecasts))return;
  const run=++imageResolveRun,items=cached.forecasts;
+ const usedFiles=new Set(),usedUrls=new Set();
+ const tokensOf=s=>[...new Set(String(s||"").toLowerCase().replace(/[^\\p{L}\\p{N} ]/gu," ").split(/\\s+/).filter(w=>w.length>3))];
+ const identityOf=x=>String(x.sha1||x.pageid||x.title||x.url||"").trim().toLowerCase();
+ const categoryQuery=f=>({
+  "politics":"government parliament election civic institutions",
+  "world":"international city landmark landscape",
+  "business":"industry commerce economy workplace",
+  "technology":"technology computers innovation",
+  "crime":"police courthouse public safety",
+  "entertainment":"film television music stage",
+  "science":"science laboratory research",
+  "sports":"sports stadium athletes",
+  "new york":"New York City skyline streets",
+  "rochester ny":"Rochester New York city skyline"
+ }[String(f.category||"").toLowerCase()]||"editorial news photography");
+ // Clear stale images before rebuilding the full-site unique image set.
  for(const f of items){f.image_url="";f.image="";}
  render();
- const usedFiles=new Set(),usedUrls=new Set();
- const identityOf=x=>String(x.sha1||x.pageid||x.title||x.url||"").trim().toLowerCase();
- const tokensOf=s=>[...new Set(String(s||"").toLowerCase().replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(w=>w.length>3))];
  for(let index=0;index<items.length;index++){
+  if(run!==imageResolveRun)return;
   const f=items[index],key=String(f.headline||"article-"+index).trim().toLowerCase();
-  let chosen=null;const cachedMatch=articleImageCache.get(key);
-  if(cachedMatch&&!usedFiles.has(cachedMatch.identity)&&!usedUrls.has(cachedMatch.url))chosen=cachedMatch;
-  if(!chosen){
-   const topic=String(f.research_theme||f.headline||f.dek||f.category||"");
-   const words=tokensOf(topic+" "+String(f.category||""));
-   const queries=[String(f.research_theme||""),words.slice(0,5).join(" "),String(f.category||"")+" "+words.slice(0,3).join(" "),String(f.category||"")+" editorial photograph"].filter(q=>q.trim().length>3);
+  const cachedMatch=articleImageCache.get(key);
+  let chosen=cachedMatch&&!usedFiles.has(cachedMatch.identity)&&!usedUrls.has(cachedMatch.url)?cachedMatch:null;
+  const topic=String(f.research_theme||f.headline||f.dek||"");
+  const topicWords=tokensOf(topic);
+  const queries=[topic,topicWords.slice(0,4).join(" "),categoryQuery(f)].filter((q,i,a)=>q.trim().length>2&&a.indexOf(q)===i);
+  for(let qi=0;!chosen&&qi<queries.length;qi++){
    try{
-    for(const query of [...new Set(queries)]){
-     const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=60&gsrsearch="+encodeURIComponent(query+" filetype:bitmap")+"&prop=imageinfo&iiprop=url|extmetadata|sha1|size&iiurlwidth=1400&format=json&origin=*";
-     const response=await fetch(endpoint,{cache:"force-cache"});if(!response.ok)continue;
-     const data=await response.json();
-     const pages=Object.values(data?.query?.pages||{});
-     const candidates=pages.map(p=>{
-      const info=p.imageinfo?.[0]||{},title=String(p.title||"");
-      const item={pageid:p.pageid,title,sha1:info.sha1||"",url:info.thumburl||info.url,width:Number(info.width||0),height:Number(info.height||0),credit:info.extmetadata?.Artist?.value||info.extmetadata?.Credit?.value||"Wikimedia Commons",license:info.extmetadata?.LicenseShortName?.value||"See source license",source:info.descriptionurl||""};
-      item.identity=identityOf(item);
-      const titleTokens=tokensOf(title),topicTokens=words.filter(w=>!["forecast","report","could","next","what","mean","voters","taxpayers","article"].includes(w));
-      item.relevance=topicTokens.filter(w=>titleTokens.some(t=>t.includes(w)||w.includes(t))).length;
-      return item;
-     }).filter(x=>x.url&&x.identity&&x.width>=960&&x.height>=540&&x.width/x.height>=0.75&&x.width/x.height<=2.2&&!usedFiles.has(x.identity)&&!usedUrls.has(x.url));
-     candidates.sort((a,b)=>b.relevance-a.relevance||b.width*b.height-a.width*a.height);
-     const match=candidates.find(x=>x.relevance>=1);
-     if(match){chosen=match;articleImageCache.set(key,match);break;}
-    }
-   }catch(error){console.warn("High-resolution article image lookup failed:",f.headline,error);}
+    const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=35&gsrsearch="+encodeURIComponent(queries[qi])+"&prop=imageinfo&iiprop=url|extmetadata|sha1|size&iiurlwidth=1400&format=json&origin=*";
+    const response=await fetch(endpoint,{cache:"no-store"});
+    if(!response.ok)continue;
+    const data=await response.json();
+    const candidates=Object.values(data?.query?.pages||{}).map(p=>{
+     const info=p.imageinfo?.[0]||{},title=String(p.title||"");
+     const item={pageid:p.pageid,title,sha1:info.sha1||"",url:info.thumburl||info.url,width:Number(info.width||0),height:Number(info.height||0),credit:info.extmetadata?.Artist?.value||info.extmetadata?.Credit?.value||"Wikimedia Commons",license:info.extmetadata?.LicenseShortName?.value||"See source license",source:info.descriptionurl||""};
+     item.identity=identityOf(item);
+     const titleWords=tokensOf(title);
+     item.relevance=topicWords.filter(w=>titleWords.some(t=>t.includes(w)||w.includes(t))).length;
+     return item;
+    }).filter(x=>x.url&&/^https:\/\//i.test(x.url)&&x.identity&&x.width>=960&&x.height>=540&&x.width/x.height>=0.75&&x.width/x.height<=2.2&&!usedFiles.has(x.identity)&&!usedUrls.has(x.url));
+    candidates.sort((a,b)=>b.relevance-a.relevance||b.width*b.height-a.width*a.height);
+    // Topic relevance for the first two searches; last query is the deliberate
+    // category-photo fallback, still unique and high-resolution.
+    chosen=candidates.find(x=>x.relevance>=1)||(qi===queries.length-1?candidates[0]:null)||null;
+   }catch(error){console.warn("Article image lookup failed:",f.headline,error);}
   }
   if(chosen){
-   usedFiles.add(chosen.identity);usedUrls.add(chosen.url);
-   f.image_url=chosen.url;f.image_credit=chosen.credit;f.image_license=chosen.license;f.image_source_url=chosen.source;f.image_alt=String(f.research_theme||f.headline||"Article photograph");
+   usedFiles.add(chosen.identity);usedUrls.add(chosen.url);articleImageCache.set(key,chosen);
+   f.image_url=chosen.url;f.image_credit=chosen.credit;f.image_license=chosen.license;f.image_source_url=chosen.source;f.image_alt=String(f.research_theme||f.headline||"Editorial photograph");
+   // Render progressively so users don't wait for every article's lookup to finish.
+   render();
+  }else{
+   console.warn("No eligible Commons photo found for article:",f.headline);
   }
  }
  if(run===imageResolveRun)render();
