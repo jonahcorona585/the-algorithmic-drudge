@@ -1,11 +1,31 @@
 /* Automatic U.S. holiday themes with reusable, credited Wikimedia GIF artwork. */
 (function(){
- const now=new Date(),y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate();
- const nth=(month,weekday,n)=>{const first=new Date(y,month-1,1).getDay();return 1+(weekday-first+7)%7+(n-1)*7;};
- const last=(month,weekday)=>{const day=new Date(y,month,0).getDate();return day-((new Date(y,month-1,day).getDay()-weekday+7)%7);};
- const a=y%19,b=Math.floor(y/100),c=y%100,e=Math.floor(b/4),f=b%4,g=Math.floor((b+8)/25),h=(19*a+b-e-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*f+2*i-h-k)%7,n=Math.floor((a+11*h+22*l)/451);
- const em=Math.floor((h+l-7*n+114)/31),ed=(h+l-7*n+114)%31+1;
- const easterDiff=Math.round((new Date(y,m-1,d)-new Date(y,em-1,ed))/86400000);
+ const now=new Date(),y=now.getFullYear();
+ const day=(date)=>new Date(date.getFullYear(),date.getMonth(),date.getDate());
+ const nth=(year,month,weekday,n)=>{const first=new Date(year,month-1,1).getDay();return new Date(year,month-1,1+((weekday-first+7)%7)+(n-1)*7);};
+ const last=(year,month,weekday)=>{const d=new Date(year,month,0),dayNo=d.getDate();return new Date(year,month-1,dayNo-((d.getDay()-weekday+7)%7));};
+ const easter=(year)=>{const a=year%19,b=Math.floor(year/100),c=year%100,e=Math.floor(b/4),f=b%4,g=Math.floor((b+8)/25),h=(19*a+b-e-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*f+2*i-h-k)%7,n=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*n+114)/31),date=(h+l-7*n+114)%31+1;return new Date(year,month-1,date);};
+ const events=[];
+ const add=(year,month,date,key,label,lead=0,span=1)=>{const event=new Date(year,month-1,date);const startDate=new Date(event);startDate.setDate(startDate.getDate()-lead);const endDate=new Date(event);endDate.setDate(endDate.getDate()+span-1);events.push({key,label,start:startDate,end:endDate});};
+ for(const year of [y,y+1]){
+  add(year,12,31,"new-year","NEW YEAR’S EVE COUNTDOWN",0,3);
+  add(year,1,nth(year,1,1,3).getDate(),"memorial","MARTIN LUTHER KING JR. DAY",7);
+  add(year,2,nth(year,2,1,3).getDate(),"memorial","PRESIDENTS’ DAY",7);
+  add(year,2,14,"valentines","VALENTINE’S DAY",7);
+  add(year,3,17,"st-patricks","ST. PATRICK’S DAY",7);
+  const eas=easter(year);add(year,eas.getMonth()+1,eas.getDate(),"easter","EASTER",7,2);
+  add(year,5,last(year,5,1).getDate(),"memorial","MEMORIAL DAY",7);
+  add(year,6,19,"independence","JUNETEENTH",7);
+  add(year,7,4,"independence","INDEPENDENCE DAY",7);
+  add(year,9,nth(year,9,1,1).getDate(),"labor","LABOR DAY",7);
+  add(year,10,31,"halloween","HALLOWEEN",14);
+  add(year,11,11,"memorial","VETERANS DAY",7);
+  add(year,11,nth(year,11,4,4).getDate(),"thanksgiving","THANKSGIVING",10);
+  add(year,12,25,"christmas","CHRISTMAS",14,1);
+ }
+ events.sort((a,b)=>a.start-b.start);
+ const today=day(now);
+ const holiday=events.find(event=>event.end>=today);
  const holidayArtwork={
   "christmas":{file:"Christmas_snow_animation.gif",page:"https://commons.wikimedia.org/wiki/File:Christmas_snow_animation.gif",credit:"Oxana59 · CC0"},
   "new-year":{file:"Happy_New_Year%21.gif",page:"https://commons.wikimedia.org/wiki/File:Happy_New_Year%21.gif",credit:"BFlores (WMF) · CC0"},
@@ -18,17 +38,6 @@
   "halloween":{file:"Absurdopedia-pumpkin.gif",page:"https://commons.wikimedia.org/wiki/File:Absurdopedia-pumpkin.gif",credit:"Тэйтанка-птекила · CC BY-SA 3.0"},
   "thanksgiving":{file:"President_Bill_Clinton_pardons_the_Thanksgiving_Turkey.gif",page:"https://commons.wikimedia.org/wiki/File:President_Bill_Clinton_pardons_the_Thanksgiving_Turkey.gif",credit:"U.S. National Archives · public domain"}
  };
- let holiday=null;
- if((m===12&&d>=26)||(m===1&&d<=2))holiday={key:"new-year",label:"NEW YEAR’S EVE COUNTDOWN"};
- else if(m===2&&d>=12&&d<=15)holiday={key:"valentines",label:"HAPPY VALENTINE’S DAY"};
- else if(m===3&&d>=15&&d<=18)holiday={key:"st-patricks",label:"HAPPY ST. PATRICK’S DAY"};
- else if(Math.abs(easterDiff)<=1)holiday={key:"easter",label:"HAPPY EASTER"};
- else if(m===5&&d>=last(5,1)-1&&d<=last(5,1))holiday={key:"memorial",label:"MEMORIAL DAY"};
- else if(m===7&&d>=3&&d<=5)holiday={key:"independence",label:"HAPPY INDEPENDENCE DAY"};
- else if(m===9&&d>=nth(9,1,1)-1&&d<=nth(9,1,1)+1)holiday={key:"labor",label:"LABOR DAY"};
- else if(m===10&&d>=25)holiday={key:"halloween",label:"HAPPY HALLOWEEN"};
- else if(m===11&&d>=nth(11,4,4)-1&&d<=nth(11,4,4)+2)holiday={key:"thanksgiving",label:"HAPPY THANKSGIVING"};
- else if(m===12&&d<=26)holiday={key:"christmas",label:"MERRY CHRISTMAS"};
  if(!holiday)return;
  document.body.classList.add("holiday-theme","holiday-"+holiday.key);
  const decor=document.querySelector("#holiday-decor");
