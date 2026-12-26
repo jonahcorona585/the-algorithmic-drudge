@@ -1,4 +1,5 @@
 name: Daily Rochester deals refresh
+# Also republishes site-wide static-page fixes, including Talent live-stream form repair.
 on:
   schedule:
     - cron: "23 11 * * *"
