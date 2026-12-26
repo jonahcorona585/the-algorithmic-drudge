@@ -2518,3 +2518,33 @@ body.briefing-page #anchor-avatar.agent-audio-speaking #anchor-photo{
 .nye-main-feature .new-year-countdown-banner{width:100%;}
 .nye-main-feature .holiday-art-credit{margin-top:8px}
 @media(max-width:560px){.nye-main-feature{margin:10px 0 16px;border-radius:8px}.nye-main-feature .holiday-art-frame{padding:12px 7px}}
+
+
+/* Large in-page live event streams */
+body.flyers-page .live-event-section{margin:28px 0 34px}
+body.flyers-page .live-event-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0 0 11px;border-bottom:2px solid #ffc857}
+body.flyers-page .live-event-heading h2{margin:0;color:#fff;font:900 clamp(18px,2.4vw,25px)/1.15 Arial,sans-serif;letter-spacing:.7px}
+body.flyers-page .live-event-heading span{color:#ffc857;font:900 11px Arial,sans-serif;letter-spacing:1px}
+body.flyers-page .live-event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+body.flyers-page .live-event-card{min-width:0;overflow:hidden;padding:14px;background:linear-gradient(155deg,rgba(27,36,51,.96),rgba(10,14,23,.96));border:1px solid #4a5870;border-radius:12px;box-shadow:0 12px 32px #0007}
+body.flyers-page .live-event-card h3{margin:6px 0 12px;color:#fff;font:900 clamp(18px,2vw,24px)/1.2 Arial,sans-serif}
+body.flyers-page .live-event-card-meta{color:#ffc857;font:800 11px/1.5 Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase}
+body.flyers-page .live-event-player{position:relative;width:100%;aspect-ratio:16/9;min-height:240px;overflow:hidden;border:1px solid #68768b;border-radius:8px;background:#03060b}
+body.flyers-page .live-event-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#03060b}
+body.flyers-page .live-event-card>p{margin:10px 0 0;color:#c4ccd8;font:12px/1.5 Arial,sans-serif}
+body.flyers-page .live-event-unavailable{padding:22px;background:#111a28;border:1px dashed #68768b;border-radius:8px;color:#e4e9f1;font:13px/1.5 Arial,sans-serif}
+body.flyers-page .live-event-unavailable a{display:inline-block;margin-left:8px;color:#ffc857;font-weight:900}
+body.flyers-page .stream-field-note{display:block;margin-top:6px;color:#b7c2d2;font:11px/1.45 Arial,sans-serif}
+@media(max-width:760px){body.flyers-page .live-event-grid{grid-template-columns:1fr;gap:15px}body.flyers-page .live-event-player{min-height:0}}
+@media(max-width:460px){body.flyers-page .live-event-card{padding:9px}body.flyers-page .live-event-heading{align-items:flex-start;flex-direction:column}}
+
+
+
+/* Expanded New Year's Eve camera wall: two large player columns */
+.nye-main-feature{max-width:1480px}
+.nye-main-feature .nye-camera-wall{max-width:1440px;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0 clamp(10px,2vw,22px)}
+.nye-main-feature .nye-camera-heading{font-size:clamp(16px,2vw,22px);padding:8px 0 4px}
+.nye-main-feature .nye-camera-label{font-size:clamp(11px,1.15vw,14px);padding:11px 14px}
+.nye-main-feature .nye-camera-frame{aspect-ratio:16/9;min-height:260px}
+.nye-main-feature .nye-camera-tile>a{font-size:10px;padding:9px 12px}
+@media(max-width:700px){.nye-main-feature .nye-camera-wall{grid-template-columns:1fr;gap:14px}.nye-main-feature .nye-camera-frame{min-height:0;aspect-ratio:16/9}}
