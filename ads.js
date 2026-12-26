@@ -62,7 +62,7 @@
   }else{
    /* Keep unsold inventory visible as a clearly labeled house ad instead of
       silently hiding it. This is promotional space, not paid advertiser fill. */
-   host.appendChild(houseAd());
+   host.appendChild(unsoldAd());
   }
  }
  function addPositions(root,selector,positions,start){
