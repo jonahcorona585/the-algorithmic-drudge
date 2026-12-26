@@ -2806,3 +2806,8 @@ body.deals-page footer{font-size:13px}
  body.deals-page .desk-entry-meta{font-size:10px}
  body.deals-page .desk-source{font-size:11px}
 }
+
+/* Global free-stream entry point, available from every section navigation. */
+.nav-live-stream-link{margin-left:auto!important;background:#ffc857!important;color:#101114!important;border-radius:5px;padding:9px 11px!important;font-weight:900!important;white-space:nowrap;box-shadow:0 0 14px #ffc85730}
+.nav-live-stream-link:hover{background:#ff4f79!important;color:#fff!important}
+@media(max-width:760px){.nav-live-stream-link{margin-left:0!important}}
