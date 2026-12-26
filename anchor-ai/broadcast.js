@@ -169,7 +169,7 @@ let Engine = null, checkBrowser = null;
    }
   } catch (error) {
    avatar.classList.remove("agent-rendering");
-   status.textContent = "AI agent video could not be rendered: " + (error?.message || "unknown error") + ". You can still listen to the narration below.";
+   status.textContent = "Presenter video could not be rendered: " + (error?.message || "unknown error") + ". The animated on-page presenter and narration remain available; full lip-sync needs the supported browser graphics pipeline.";
    button.disabled = false;
    button.textContent = "↻ RETRY AI NEWS AGENT";
   } finally {
@@ -201,13 +201,18 @@ let Engine = null, checkBrowser = null;
    if (audio.paused || audio.ended) {
     if (audio.ended) audio.currentTime = 0;
     await audio.play();
-    status.textContent = "585 ROC News narration is playing while the AI presenter video prepares…";
+    avatar.classList.add("agent-audio-speaking");
+    status.textContent = "585 ROC News narration is playing. The presenter animation is preparing in the background…";
    }
   } catch (error) {
    status.textContent = "Audio playback was blocked: " + (error?.message || error) + ". Use the audio player's play control.";
   }
   renderCurrentEdition();
  });
+
+ audio.addEventListener("play", () => avatar.classList.add("agent-audio-speaking"));
+ audio.addEventListener("pause", () => avatar.classList.remove("agent-audio-speaking"));
+ audio.addEventListener("ended", () => avatar.classList.remove("agent-audio-speaking"));
 
  video.addEventListener("ended", () => {
   button.textContent = "▶ REPLAY AI NEWS AGENT";
