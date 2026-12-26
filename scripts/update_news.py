@@ -18,9 +18,29 @@ FEEDS = {
 }
 UA="TheGrudgeReportResearch/2.0 (research inputs; original forecast publication)"
 def now(): return datetime.now(timezone.utc)
+MAX_RESEARCH_AGE_HOURS = 24
+FUTURE_DATE_TOLERANCE_MINUTES = 10
+
 def parse_date(s):
-    try: return parsedate_to_datetime(s).astimezone(timezone.utc).isoformat()
-    except Exception: return ""
+    if not s: return ""
+    try:
+        value=parsedate_to_datetime(s)
+    except Exception:
+        try: value=datetime.fromisoformat(str(s).replace("Z","+00:00"))
+        except Exception: return ""
+    if value.tzinfo is None: value=value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc).isoformat()
+
+def is_fresh_research(story, reference_time=None):
+    """Only accept source reports published within the last 24 hours."""
+    reference_time=reference_time or now()
+    try:
+        published=datetime.fromisoformat(str(story.get("published_at","")).replace("Z","+00:00"))
+        if published.tzinfo is None: published=published.replace(tzinfo=timezone.utc)
+    except Exception:
+        return False
+    return reference_time-timedelta(hours=MAX_RESEARCH_AGE_HOURS) <= published <= reference_time+timedelta(minutes=FUTURE_DATE_TOLERANCE_MINUTES)
+
 def text_of(node,names):
     for name in names:
         found=node.find(name)
@@ -38,8 +58,10 @@ def fetch_feed(url,category,limit=18):
         desc=text_of(item,["description","summary","{http://www.w3.org/2005/Atom}summary"])
         desc=re.sub(r"<[^>]+>"," ",desc); desc=re.sub(r"\s+"," ",desc).strip()
         published=text_of(item,["pubDate","published","updated","{http://www.w3.org/2005/Atom}published"])
-        if title and link.startswith("http"):
-            out.append({"title":title[:300],"url":link,"summary":desc[:600],"source":urllib.parse.urlparse(link).netloc,"published_at":parse_date(published),"category":category})
+        published_at=parse_date(published)
+        story={"title":title[:300],"url":link,"summary":desc[:600],"source":urllib.parse.urlparse(link).netloc,"published_at":published_at,"category":category}
+        if title and link.startswith("http") and is_fresh_research(story):
+            out.append(story)
     return out
 ARCHIVE_QUERIES = {
  "Politics": '"politics" OR "election" OR "Congress" OR "White House" OR "Supreme Court"',
@@ -53,18 +75,6 @@ ARCHIVE_QUERIES = {
  "New York": '"New York" AND (government OR transit OR housing OR education OR economy OR infrastructure)',
  "Rochester NY": '"Rochester NY" AND (city OR county OR schools OR business OR public safety OR development)'
 }
-def fetch_archive_rss(category):
-    """Search a rolling 90-day archive of category-specific past reporting, retrying rate limits."""
-    query=ARCHIVE_QUERIES[category] + " when:90d"
-    url="https://news.google.com/rss/search?q="+urllib.parse.quote_plus(query)+"&hl=en-US&gl=US&ceid=US:en"
-    for attempt in range(3):
-        try:
-            return fetch_feed(url,category,limit=100)
-        except Exception as e:
-            if "429" not in str(e) or attempt==2: raise
-            time.sleep(12*(attempt+1))
-
-
 STOPWORDS=set("""about after again against all also among another any are around back been before being between both business could during each few from further have having here into just more most much must near only other over same should since some such than that their them then there these they this those through under until very what when where which while with would your will says said report reports reported according today yesterday tomorrow latest update updates new news may might could would likely expected forecast officials official people group groups company companies market markets city county state local national world read reading affiliate agree access finds months chronicle continue told including amid via first second third fourth fifth sixth seventh eighth ninth tenth agent agents announcement announced coverage developing development headlines headline story stories source sources read-more click here share subscribe newsletter exclusive breaking watch video photos image images newsweek reuters ap cnn bbc guardian npr bloomberg wsj times post daily gazette democrat chronicle""".split())
 def clean_theme(title,category,summary=''):
     text=(title+" "+summary).lower()
@@ -306,16 +316,14 @@ def local_forecast(stories):
       "Rochester NY": ("the Rochester community decision", "The final plan was judged by its cost, timeline and practical effect on residents.")
     }
     output=[]; research_counts={}; used_global=set()
-    cutoff=now()-timedelta(hours=72)
+    reference_time=now()
     for category in FEEDS:
         eligible=[]
         for story in stories:
             if story.get("category")!=category or not category_relevant(story,category): continue
-            try:
-                published=datetime.fromisoformat(str(story.get("published_at","")).replace("Z","+00:00"))
-                if published.tzinfo is None: published=published.replace(tzinfo=timezone.utc)
-            except Exception: continue
-            if published<cutoff or published>now()+timedelta(minutes=10): continue
+            if not is_fresh_research(story,reference_time): continue
+            published=datetime.fromisoformat(str(story.get("published_at","")).replace("Z","+00:00"))
+            if published.tzinfo is None: published=published.replace(tzinfo=timezone.utc)
             eligible.append((published,story))
         eligible.sort(key=lambda pair:pair[0],reverse=True)
         unique=[]; seen_titles=set()
@@ -327,7 +335,7 @@ def local_forecast(stories):
             seen_titles.add(norm); used_global.add(url); unique.append((published,story))
         research_counts[category]=len(unique)
         if not unique:
-            print("SKIPPING",category,"— no distinct headline published in the last 72 hours")
+            print("SKIPPING",category,"— no distinct source report published within the last 24 hours")
             continue
         for published,story in unique[:10]:
             title=html.unescape(re.sub(r"\s+"," ",story.get("title",""))).strip(" .:;—-")[:220]
@@ -369,7 +377,7 @@ def local_forecast(stories):
               "headline":headline,"dek":dek,"article":article,"category":category,
               "confidence":0,"target_time":(now()+timedelta(hours=24)).isoformat(),
               "created_at":now().isoformat(),"label":"FICTIONAL FUTURE EDITION",
-              "research_articles":len(unique),"research_window":"distinct reporting published within the last 72 hours",
+              "research_articles":len(unique),"research_window":"distinct source reporting published within the last 24 hours",
               "research_theme":focus,"research_anchor":title,
               "research_source":{"title":title,"url":story.get("url",""),"publisher":publisher,"published_at":story.get("published_at","")},
               "source_inspected":bool(inspected),"source_research_excerpt":(inspected[:420] if inspected else summary[:420]),
@@ -661,18 +669,11 @@ def main():
         for url in urls:
             try: research.extend(fetch_feed(url,category))
             except Exception as e: failures.append(url+" — "+str(e)[:120])
-    archive_counts={}; archive_errors={}
-    for category in FEEDS:
-        try:
-            archive=fetch_archive_rss(category)
-            research.extend(archive)
-            archive_counts[category]=len(archive)
-        except Exception as e:
-            archive_counts[category]=0
-            archive_errors[category]=str(e)[:240]
-            failures.append("Archive RSS "+category+" — "+str(e)[:240])
+    # Defensive final gate: no stale, undated, or future-dated source can enter research.
+    research=[item for item in research if is_fresh_research(item)]
     unique={item["url"]:item for item in research}
     research=sorted(unique.values(),key=lambda item:item["published_at"],reverse=True)
+    research_counts_fetched={category:sum(1 for item in research if item.get("category")==category) for category in FEEDS}
     engine_state="local_pattern_engine"
     if not research:
         forecasts=[]; signal="No research inputs were available; no forecast articles were generated."
@@ -697,13 +698,13 @@ def main():
     payload={
       "generated_at":now().isoformat(),
       "forecast_window":"NEXT 60 MINUTES",
-      "forecast_engine_note":"Free deterministic future-edition scenario engine; fictional outcomes are clearly labeled and grounded in distinct current reporting.",
+      "forecast_engine_note":"Free deterministic future-edition scenario engine; only source articles published within the previous 24 hours are accepted as research inputs. If none qualify, no research-based articles are generated.",
       "signal":signal,
       "forecasts":forecasts,
       "forecast_engine":engine_state,
       "research_counts":research_counts,
-      "archive_research_counts":archive_counts,
-      "archive_research_errors":archive_errors,
+      "research_freshness_hours":MAX_RESEARCH_AGE_HOURS,
+      "research_input_counts":research_counts_fetched,
       "articles_per_category":10,
       "total_forecasts":len(forecasts),
       "sports_schedule":sports_events,
@@ -719,8 +720,7 @@ def main():
     with open("data/latest.json","w",encoding="utf-8") as f:
         json.dump(payload,f,ensure_ascii=False,indent=2)
     print("Research inputs:",len(research),
-          "; archived research by category:",archive_counts,
-          "; archive errors:",archive_errors,
+          "; fresh research inputs by category:",research_counts_fetched,
           "; forecast articles:",len(forecasts),
           "; forecast articles by category:",{c:sum(1 for item in forecasts if item["category"]==c) for c in FEEDS},
           "; feed errors:",len(failures))
