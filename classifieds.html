@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free Rochester NY classifieds. Post local jobs, items for sale, lost and found pets, services and community notices on 585 News.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://jonahcorona585.github.io/the-algorithmic-drudge/classifieds.html">
+<title>585 Classifieds | Rochester Jobs, For Sale, Lost & Found</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css?v=20261226-blue-canvas-4"></head>
+<body><header class="masthead"><div class="topline"><span>INDEPENDENT LOCAL NEWS · ROCHESTER, NEW YORK</span><span>COMMUNITY MARKETPLACE</span></div><a class="brand" href="./"><span class="brand-red">585</span> <span class="brand-black">NEWS</span></a><div class="tagline">ROCHESTER FIRST. COMMUNITY ALWAYS.</div></header>
+<nav class="nav community-nav" aria-label="585 News sections">
+<a href="./">ROCHESTER NEWS</a><a href="report-news.html">REPORT NEWS</a><a href="flyers.html">EVENT FLYERS</a><a class="active" href="classifieds.html" aria-current="page">CLASSIFIEDS</a><a href="talent.html">585 TALENT</a>
+</nav>
+<main class="classifieds-main">
+<div id="ad-top" class="ad-slot" aria-label="Advertisement"></div>
+<section class="classifieds-hero"><div><div class="video-kicker">BUY · SELL · WORK · HELP YOUR NEIGHBORS</div><h1>585 Classifieds</h1><p>Rochester's free community board. Find local jobs, buy and sell items, reunite lost pets, offer services, and share useful notices. Every listing is free.</p></div><div class="flyers-price">FREE LOCAL LISTINGS</div></section>
+<div class="classifieds-toolbar"><input id="classified-search" type="search" placeholder="Search Rochester listings…" aria-label="Search listings"><select id="classified-filter" aria-label="Filter category"><option value="">All categories</option><option value="jobs">Jobs</option><option value="for-sale">For sale</option><option value="lost-found">Lost & found</option><option value="services">Services</option><option value="housing">Housing</option><option value="community">Community</option></select></div>
+<div class="classifieds-layout"><section><div class="classified-list" id="classified-list" aria-live="polite"><div class="classified-empty">Loading Rochester listings…</div></div><div id="ad-mid" class="ad-slot classified-ad-slot" aria-label="Advertisement"></div></section>
+<aside class="classified-form-panel"><h2>Post a free ad</h2><p class="classified-note">No charge to post. Listings are public for up to 30 days. Use a safe meeting place and never share payment codes or verification codes.</p>
+<form class="classified-form" id="classified-form">
+<label>Category<select name="category" required><option value="jobs">Job / hiring</option><option value="for-sale">Item for sale</option><option value="lost-found">Lost or found pet / item</option><option value="services">Local service</option><option value="housing">Housing</option><option value="community">Community / other</option></select></label>
+<label>Ad title<input name="title" maxlength="100" required placeholder="e.g. Lost golden retriever near Park Ave"></label>
+<label>Description<textarea name="description" maxlength="1800" required placeholder="Include useful details, condition, job requirements, pet description, or other information."></textarea></label>
+<label>Price (optional)<input name="price" maxlength="50" placeholder="e.g. $40, Negotiable, Free"></label>
+<label>Rochester-area location<input name="location" maxlength="120" required placeholder="Neighborhood, town, or nearby intersection"></label>
+<label>Your name / business<input name="contact_name" maxlength="80" required></label>
+<label>Contact email (at least one contact method required)<input name="contact_email" type="email" maxlength="160" placeholder="you@example.com"></label>
+<label>Contact phone<input name="contact_phone" type="tel" maxlength="35" placeholder="(585) 555-0123"></label>
+<label>Listing duration<select name="duration"><option value="14">14 days</option><option value="30" selected>30 days</option><option value="60">60 days</option></select></label>
+<label style="position:absolute;left:-10000px" aria-hidden="true">Leave this field blank<input name="website" tabindex="-1" autocomplete="off"></label>
+<button type="submit" id="classified-submit">PUBLISH FREE LISTING</button><div class="classified-status" id="classified-status" aria-live="polite">Free listings appear after the publishing service is connected.</div>
+<p class="classified-note">By posting, you confirm the listing is accurate and lawful. Do not post private information, prohibited goods, discriminatory job ads, or another person's contact details without permission. Listings may be removed for abuse or fraud.</p>
+</form></aside></div>
+<div id="ad-bottom" class="ad-slot classified-ad-slot" aria-label="Advertisement"></div>
+</main>
+<footer><strong>585 NEWS</strong><span><a href="./">ROCHESTER NEWS</a> · <a href="report-news.html">REPORT NEWS</a> · <a href="flyers.html">EVENT FLYERS</a> · <a href="privacy.html">PRIVACY</a> · ROCHESTER, NEW YORK</span></footer>
+<script src="flyer-config.js"></script><script src="ads-config.js"></script><script src="ads.js?v=20261226-14"></script>
+<script>
+(()=>{const cfg=window.FLYER_CONFIG||{},api=(cfg.apiBase||"").replace(/\/$/,"");const list=document.getElementById("classified-list"),search=document.getElementById("classified-search"),filter=document.getElementById("classified-filter"),form=document.getElementById("classified-form"),status=document.getElementById("classified-status"),submit=document.getElementById("classified-submit");let ads=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const names={"jobs":"JOBS","for-sale":"FOR SALE","lost-found":"LOST & FOUND","services":"SERVICES","housing":"HOUSING","community":"COMMUNITY"};
+const render=()=>{const q=search.value.trim().toLowerCase(),cat=filter.value;const rows=ads.filter(a=>(!cat||a.category===cat)&&(!q||[a.title,a.description,a.location,a.category].join(" ").toLowerCase().includes(q)));list.innerHTML=rows.length?rows.map(a=>'<article class="classified-card"><div class="classified-meta">'+esc(names[a.category]||"COMMUNITY")+' · '+esc(a.location)+'</div><h2>'+esc(a.title)+'</h2>'+(a.price?'<div class="classified-price">'+esc(a.price)+'</div>':'')+'<p>'+esc(a.description).replace(/\n/g,"<br>")+'</p><div class="classified-meta">Posted by '+esc(a.contact_name)+' · Expires '+esc(new Date(a.expires_at).toLocaleDateString())+'</div><div class="classified-contact">'+(a.contact_email?'<a href="mailto:'+encodeURIComponent(a.contact_email)+'">EMAIL</a>':'')+(a.contact_phone?'<a href="tel:'+encodeURIComponent(a.contact_phone)+'">CALL / TEXT</a>':'')+'</div></article>').join(""):'<div class="classified-empty">No listings match this search yet. Try another category or post the first one.</div>';};
+async function load(){if(!api){list.innerHTML='<div class="classified-empty">The free classifieds board is built, but its shared publishing service still needs to be deployed and connected.</div>';return;}try{const r=await fetch(api+"/api/classifieds",{cache:"no-store"});if(!r.ok)throw new Error("Could not load listings");ads=(await r.json()).ads||[];render();}catch(e){list.innerHTML='<div class="classified-empty">Listings are temporarily unavailable. Please try again shortly.</div>';}}
+search.addEventListener("input",render);filter.addEventListener("change",render);
+form.addEventListener("submit",async e=>{e.preventDefault();if(!api){status.textContent="Publishing is not connected yet. Your listing has not been submitted.";return;}const d=Object.fromEntries(new FormData(form).entries());if(!d.contact_email&&!d.contact_phone){status.textContent="Please provide an email address or phone number so people can contact you.";return;}submit.disabled=true;submit.textContent="PUBLISHING…";status.textContent="Submitting your free listing…";try{const r=await fetch(api+"/api/classifieds",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}),out=await r.json();if(!r.ok)throw new Error(out.error||"Could not publish listing");form.reset();status.textContent="Your free listing is now published.";await load();}catch(err){status.textContent=err.message;}finally{submit.disabled=false;submit.textContent="PUBLISH FREE LISTING";}});
+load();setInterval(load,60000);
+})();
+</script></body></html>
