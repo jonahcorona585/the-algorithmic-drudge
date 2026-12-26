@@ -39,7 +39,14 @@
   </form>
   <div id="publisher-status" hidden>
     <button id="publisher-onboard" type="button">Continue Stripe onboarding</button>
+    <button id="publisher-refresh-activity" type="button">Refresh payments and payouts</button>
+    <a href="https://dashboard.stripe.com/" target="_blank" rel="noopener">Open full Stripe Dashboard</a>
     <button id="publisher-logout" type="button">Sign out</button>
+  </div>
+  <div id="publisher-activity" hidden>
+    <h3>Advertising payments</h3><div id="publisher-orders"></div>
+    <h3>Stripe payouts</h3><div id="publisher-payouts"></div>
+    <p id="publisher-activity-message" aria-live="polite"></p>
   </div>
   <p id="publisher-message" aria-live="polite"></p>
   <p id="connect-config-message" aria-live="polite"></p>
