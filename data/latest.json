@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T21:24:17.053160+00:00",
+  "generated_at": "2026-12-26T21:24:54.322246+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
@@ -411,8 +411,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:46:53+00:00",
-      "published_at": "2026-12-26T21:24:17.128217+00:00",
-      "created_at": "2026-12-26T21:24:17.128217+00:00",
+      "published_at": "2026-12-26T21:24:54.384301+00:00",
+      "created_at": "2026-12-26T21:24:54.384301+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2020/12/kwanzaa-6.jpg?w=796",
       "writer_mode": "automated-source-digest"
     },
@@ -431,8 +431,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:37:58+00:00",
-      "published_at": "2026-12-26T21:24:17.128217+00:00",
-      "created_at": "2026-12-26T21:24:17.128217+00:00",
+      "published_at": "2026-12-26T21:24:54.384301+00:00",
+      "created_at": "2026-12-26T21:24:54.384301+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/bills-dolphins.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -451,8 +451,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:20:37+00:00",
-      "published_at": "2026-12-26T21:24:17.128217+00:00",
-      "created_at": "2026-12-26T21:24:17.128217+00:00",
+      "published_at": "2026-12-26T21:24:54.384301+00:00",
+      "created_at": "2026-12-26T21:24:54.384301+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/12/Winter-break-rec-centers-recreational-sports-camps-1.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -471,8 +471,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T12:18:40+00:00",
-      "published_at": "2026-12-26T21:24:17.128217+00:00",
-      "created_at": "2026-12-26T21:24:17.128217+00:00",
+      "published_at": "2026-12-26T21:24:54.384301+00:00",
+      "created_at": "2026-12-26T21:24:54.384301+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-3-Part-20.png",
       "writer_mode": "automated-source-digest"
     },
@@ -491,9 +491,29 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T04:10:08+00:00",
-      "published_at": "2026-12-26T21:24:17.128217+00:00",
-      "created_at": "2026-12-26T21:24:17.128217+00:00",
+      "published_at": "2026-12-26T21:24:54.384301+00:00",
+      "created_at": "2026-12-26T21:24:54.384301+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/3de93f1c-c976-4305-b543-02c70c8a715b-WEATHER1.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "b8b552170a97ace5",
+      "category": "Rochester NY",
+      "title": "\"I feel ecstatic!\": Bills fans celebrate nail-biting Christmas Day win",
+      "dek": "ROCHESTER, N.Y. (WROC) — The Buffalo Bills got their Christmas wish with a win over the Denver Broncos, and fans at The Mafia Hub on St. Paul Street in Rochester are feeling the holiday excitement. “I feel ecstatic,” said Bills fan Cierra Hawkins. Fans from across the country",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: \"I feel ecstatic!\": Bills fans celebrate nail-biting Christmas Day win. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — The Buffalo Bills got their Christmas wish with a win over the Denver Broncos, and fans at The Mafia Hub on St. Paul Street in Rochester are feeling the holiday excitement. “I feel ecstatic,” said Bills fan Cierra Hawkins. Fans from across the country\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "\"I feel ecstatic!\": Bills fans celebrate nail-biting Christmas Day win",
+          "url": "https://www.rochesterfirst.com/sports/buffalo-bills/i-feel-ecstatic-bills-fans-celebrate-nail-biting-christmas-day-win/",
+          "published_at": "2026-12-26T04:09:10+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-26T04:09:10+00:00",
+      "published_at": "2026-12-26T21:24:54.384301+00:00",
+      "created_at": "2026-12-26T21:24:54.384301+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-25-225457.png?w=553",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -617,7 +637,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 17,
+  "article_count": 18,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -628,7 +648,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-26T21:24:17.128934+00:00",
+    "last_attempt_at": "2026-12-26T21:24:54.385174+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
