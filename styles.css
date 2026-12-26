@@ -2509,3 +2509,12 @@ body.briefing-page #anchor-avatar.agent-audio-speaking #anchor-photo{
 .nye-camera-tile>a{display:block;padding:7px 10px;color:#9afaff;text-decoration:none;text-align:right;font:900 9px Arial,sans-serif;letter-spacing:.8px}
 .nye-camera-tile>a:hover{color:#fff;text-shadow:0 0 9px #00eaff}
 @media(max-width:560px){.nye-camera-wall{gap:7px;padding:0 7px}.nye-camera-label{font-size:8px;padding:7px 6px;letter-spacing:.45px}.nye-camera-tile>a{font-size:8px;padding:6px}.nye-camera-frame{aspect-ratio:4/3}}
+
+/* Main-page New Year's Eve feature: keep the live Rochester camera wall in the content area. */
+.nye-main-feature{display:none;max-width:1120px;margin:14px auto 20px;padding:0 0 12px;border:1px solid #263b59;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at top,#1b3150 0%,#080d18 62%,#03060b 100%);box-shadow:0 8px 26px #06101f26}
+.nye-main-feature.active{display:block}
+.nye-main-feature .holiday-art-frame{width:100%;max-width:none;margin:0 auto;padding:clamp(12px,2vw,22px);display:flex;flex-direction:column;align-items:center;gap:7px;overflow:visible}
+.nye-main-feature .nye-camera-wall{width:100%;padding:0;}
+.nye-main-feature .new-year-countdown-banner{width:100%;}
+.nye-main-feature .holiday-art-credit{margin-top:8px}
+@media(max-width:560px){.nye-main-feature{margin:10px 0 16px;border-radius:8px}.nye-main-feature .holiday-art-frame{padding:12px 7px}}
