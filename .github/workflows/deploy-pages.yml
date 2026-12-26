@@ -20,6 +20,8 @@ jobs:
           node --check app.js
           node --check talent-config.js
           node --check report-config.js
+          node --check flyer-config.js
+          node --check workers/flyers/src/index.js
           python -m py_compile scripts/update_news.py scripts/generate_articles.py
           python - <<'PY'
           import json
@@ -40,7 +42,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site/data
-          cp index.html rochester-now.html report-news.html talent.html talent-config.js report-config.js styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html _site/
+          cp index.html rochester-now.html report-news.html talent.html flyers.html talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html _site/
           cp -R assets _site/assets
           mkdir -p _site/assets/generated
           cp data/latest.json _site/data/latest.json
