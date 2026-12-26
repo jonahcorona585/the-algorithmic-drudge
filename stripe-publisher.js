@@ -163,7 +163,8 @@
       paymentElement.mount("#payment-element");
       byId("payment-box").hidden = false;
       byId("ad-order-form").hidden = true;
-      message("payment-message", "Order created. Complete payment securely below.");
+      const total = new Intl.NumberFormat("en-US", { style: "currency", currency: String(order.currency || "usd").toUpperCase() }).format(Number(order.amount || 0) / 100);
+      message("payment-message", "Order total: " + total + ". Complete payment securely below.");
       byId("payment-submit").onclick = async () => {
         const submit = byId("payment-submit");
         submit.disabled = true;
