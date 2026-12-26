@@ -376,3 +376,29 @@ body.holiday-new-year .holiday-greeting{color:#f6d47c}
 @media(max-width:520px){.news-grid{grid-template-columns:1fr}.news-card{display:block}.news-card h2{font-size:21px}.news-summary{font-size:14px}}
 
 .feed-label{display:block;font-size:9px;font-weight:900;letter-spacing:.7px;color:#777;margin-bottom:4px}
+
+
+/* Holiday article backdrop: a separate animated seasonal scene below the section heading. */
+#article-holiday-scene{position:relative;display:none;min-height:104px;margin:12px 0 5px;padding:13px 18px;overflow:hidden;border-radius:10px;isolation:isolate;background:linear-gradient(110deg,#172b35,#31505a 52%,#192c36);border:1px solid #ffffff24;box-shadow:inset 0 0 35px #0003}
+#article-holiday-scene.active{display:flex;align-items:center;justify-content:space-around;gap:10px}
+#article-holiday-scene .scene-glow{position:absolute;inset:-45%;z-index:-1;background:radial-gradient(ellipse at 50% 55%,#ffffff20,transparent 58%);animation:scene-glow 7s ease-in-out infinite alternate}
+#article-holiday-scene .scene-motif{display:grid;place-items:center;flex:0 1 12%;min-width:28px;font-size:clamp(23px,4vw,42px);filter:drop-shadow(0 5px 5px #0005);animation:scene-float var(--float-time,4s) ease-in-out var(--float-delay,0s) infinite alternate}
+#article-holiday-scene .scene-caption{z-index:1;color:#fff;text-align:center;font:900 clamp(9px,1.4vw,13px) Arial,sans-serif;letter-spacing:2px;text-shadow:0 2px 5px #0008}
+#article-holiday-scene .scene-caption small{display:block;margin-top:5px;font-size:8px;letter-spacing:1.2px;opacity:.8}
+@keyframes scene-float{from{transform:translateY(8px) rotate(-7deg) scale(.92)}to{transform:translateY(-9px) rotate(7deg) scale(1.08)}}
+@keyframes scene-glow{from{transform:translateX(-5%) scale(.9);opacity:.5}to{transform:translateX(5%) scale(1.12);opacity:1}}
+body.holiday-christmas #article-holiday-scene{background:linear-gradient(110deg,#123b2d,#276a49 52%,#0d3027)}
+body.holiday-new-year #article-holiday-scene{background:radial-gradient(circle at 50% 45%,#74582a,#182747 65%,#101a37)}
+body.holiday-valentines #article-holiday-scene{background:linear-gradient(110deg,#641b3b,#b53a68 52%,#51162f)}
+body.holiday-st-patricks #article-holiday-scene{background:linear-gradient(110deg,#12482c,#25824c 52%,#103b27)}
+body.holiday-easter #article-holiday-scene{background:linear-gradient(110deg,#554078,#a17bb7 52%,#66518b)}
+body.holiday-memorial #article-holiday-scene,body.holiday-independence #article-holiday-scene,body.holiday-labor #article-holiday-scene{background:linear-gradient(110deg,#172b50,#315b8e 52%,#8c2634)}
+body.holiday-halloween #article-holiday-scene{background:linear-gradient(110deg,#291a36,#783b20 52%,#171321)}
+body.holiday-thanksgiving #article-holiday-scene{background:linear-gradient(110deg,#54301b,#a65b25 52%,#492719)}
+/* Let the site's warm paper texture show through instead of boxing every story in white. */
+.forecast-card,.news-card{background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.forecast-card{border-top:0!important;border-right:0!important;border-bottom:1px solid #c8bfb5!important}
+.news-card{border-bottom:1px solid #c8bfb5!important}
+.forecast-card:hover,.news-card:hover{background:#ffffff18!important}
+@media(max-width:520px){#article-holiday-scene{min-height:82px;padding:10px 8px;gap:5px}#article-holiday-scene .scene-motif{font-size:24px}#article-holiday-scene .scene-caption{letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){#article-holiday-scene .scene-glow,#article-holiday-scene .scene-motif{animation:none!important}}
