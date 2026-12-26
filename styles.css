@@ -543,3 +543,13 @@ body.holiday-thanksgiving #article-holiday-scene{background:linear-gradient(110d
 .flyer-empty{padding:22px;border:1px dashed #ccc;color:#777;font-size:12px;text-align:center}
 @media(max-width:760px){.flyers-layout{grid-template-columns:1fr}.flyers-day{min-height:58px;padding:4px}.flyers-day-event{font-size:7px}}
 @media(max-width:420px){.flyers-day{min-height:50px}.flyers-day-event{font-size:6px}.flyers-calendar,.flyers-form-panel{padding:10px}}
+
+/* 585 News warm seasonal newsroom theme — intentionally no white story-card panels. */
+:root{--paper:#e9e1d7;--ink:#211d19;--red:#a20d20}
+html,body{min-height:100%;background:#e9e1d7!important}
+body{background:radial-gradient(ellipse at 50% 0%,#f7f0e8 0%,#e9e1d7 54%,#ded3c6 100%)!important;color:#211d19}
+.masthead{background:linear-gradient(135deg,#f5eee5 0%,#eee3d7 70%,#e7d6cb 100%)!important}
+main#page-home,.news-grid,.news-card,.full-article{background:transparent!important}
+#article-holiday-scene{min-height:112px;margin:14px 0 8px}
+.community-invite a,.method{background:#f1e9df!important}
+@media(max-width:520px){#article-holiday-scene{min-height:82px}}
