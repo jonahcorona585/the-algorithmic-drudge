@@ -374,3 +374,5 @@ body.holiday-new-year .holiday-greeting{color:#f6d47c}
 .method p{font-size:12px;line-height:1.55;color:#444}
 @media(max-width:760px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.news-card h2{font-size:17px}}
 @media(max-width:520px){.news-grid{grid-template-columns:1fr}.news-card{display:block}.news-card h2{font-size:21px}.news-summary{font-size:14px}}
+
+.feed-label{display:block;font-size:9px;font-weight:900;letter-spacing:.7px;color:#777;margin-bottom:4px}
