@@ -29,7 +29,7 @@
   const host=document.getElementById("ad-top");if(!host)return;
   host.replaceChildren();
   const script=document.createElement("script");script.async=true;
-  script.src="https://www.perchads.com/embed.js";script.setAttribute("data-space","pftrhxh739");
+  script.src="https://www.perchads.com/embed.js";script.setAttribute("data-space","ef3dyym9m8");
   const fallback=()=>{if(host.childElementCount<=1&&host.contains(script)){host.replaceChildren(houseAd());}};
   script.onerror=fallback;
   host.appendChild(script);
