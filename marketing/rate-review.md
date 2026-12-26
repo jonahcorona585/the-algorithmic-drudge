@@ -1,18 +1,16 @@
 # Advertising rate review
 
-Generated: 2026-12-25T13:40:28.508937+00:00
+Generated: 2026-12-26T13:08:29.931186+00:00
 
-No verified audience count supplied; keep the launch rate at $5/hour.
+No verified audience count supplied. Keep pricing flexible and accept advertiser offers without a fixed minimum.
 
-**Recommended hourly rate: \$5.00 USD**
+| Verified monthly unique visitors | Pricing review action |
+|---:|---|
+| 0+ | Keep rates flexible; accept reasonable advertiser offers. |
+| 1,000+ | Review a modest introductory rate. |
+| 5,000+ | Review a standard placement rate. |
+| 10,000+ | Review premium placement pricing. |
+| 25,000+ | Review higher-demand sponsorship pricing. |
+| 50,000+ | Review premium sponsorship packages. |
 
-| Verified monthly unique visitors | Suggested hourly rate |
-|---:|---:|
-| 0+ | \$5.00 |
-| 1,000+ | \$6.00 |
-| 5,000+ | \$8.00 |
-| 10,000+ | \$12.00 |
-| 25,000+ | \$20.00 |
-| 50,000+ | \$30.00 |
-
-Rates are recommendations only. They are not automatically applied to Stripe or the website. Raise prices only after analytics is verified, and update the Payment Link and public offer together. Do not claim impressions, reach, or audience demographics without measurement.
+These are review milestones, not automatic price changes. Increase rates only after analytics verifies audience growth and advertiser demand. Do not claim impressions, reach, or audience demographics without measurement.
