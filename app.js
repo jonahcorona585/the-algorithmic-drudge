@@ -17,27 +17,23 @@ const articleImageCache=new Map();
 let imageResolveRun=0;
 async function resolveUniqueArticleImages(){
  if(!cached||!Array.isArray(cached.forecasts))return;
- const run=++imageResolveRun,items=cached.forecasts,usedFiles=new Set(),usedUrls=new Set();
- const tokensOf=s=>[...new Set(String(s||"").toLowerCase().replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(w=>w.length>3))];
+ const run=++imageResolveRun,items=cached.forecasts,usedFiles=new Set(),usedUrls=new Set(),usedSubjects=[];
+ const stop=new Set(["about","after","amid","among","another","before","being","could","their","there","these","those","through","under","using","while","would","what","when","where","which","with","from","into","over","more","latest","report","reports","forecast","predicted","prediction","outlook","analysis","update","updates","today","this","that","have","will","says","said","near","across","news","article","story","sports","sport","game","games","team","teams","matchup","versus","against","preview","scheduled","professional","league","basketball","football","baseball","hockey","city","state","county","official","photo","photograph","image"]);
+ const tokensOf=s=>[...new Set(String(s||"").toLowerCase().normalize("NFKD").replace(/[^\\p{L}\\p{N} ]/gu," ").split(/\\s+/).filter(w=>w.length>3&&!stop.has(w)))];
  const identityOf=x=>String(x.sha1||x.pageid||x.title||x.url||"").trim().toLowerCase();
- const categoryQuery=f=>({
-  politics:"government parliament election civic institutions",
-  world:"international city landmark diplomacy",
-  business:"industry commerce economy workplace",
-  technology:"technology computers innovation",
-  crime:"courthouse public safety police community",
-  entertainment:"film television music stage",
-  science:"science laboratory research",
-  sports:"professional sports stadium athletes",
-  "new york":"New York City skyline streets",
-  "rochester ny":"Rochester New York skyline downtown"
- }[String(f.category||"").toLowerCase()]||"editorial news photography");
- // Retain valid source-supplied images and reserve them first.
+ const subjectTooSimilar=words=>usedSubjects.some(old=>{
+  const overlap=words.filter(w=>old.includes(w)).length;
+  const ratio=overlap/Math.max(1,Math.min(words.length,old.length));
+  return overlap>=3&&ratio>=0.58;
+ });
+ // Keep source-supplied photos only when both their URL and their described subject are unique.
  for(const f of items){
-  if(typeof f.image_url==="string"&&/^https:\/\//i.test(f.image_url)){
+  if(typeof f.image_url==="string"&&/^https:\\/\\//i.test(f.image_url)){
    const id=String(f.image_sha1||f.image_source_url||f.image_url).toLowerCase();
-   if(!usedUrls.has(f.image_url)&&!usedFiles.has(id)){usedUrls.add(f.image_url);usedFiles.add(id);}
-   else f.image_url="";
+   const subject=tokensOf((f.image_alt||"")+" "+(f.research_theme||""));
+   if(!usedUrls.has(f.image_url)&&!usedFiles.has(id)&&subject.length>=2&&!subjectTooSimilar(subject)){
+    usedUrls.add(f.image_url);usedFiles.add(id);usedSubjects.push(subject);
+   }else f.image_url="";
   }
  }
  render();
@@ -47,34 +43,43 @@ async function resolveUniqueArticleImages(){
    const index=cursor++;if(index>=items.length)return;
    const f=items[index],key=String(f.headline||"article-"+index).trim().toLowerCase();
    if(f.image_url){completed++;continue;}
+   const topic=String(f.headline||"")+" "+String(f.research_theme||"")+" "+String(f.dek||"");
+   const topicWords=tokensOf(topic);
+   if(topicWords.length<2){f.image_lookup_failed=true;completed++;continue;}
    const cachedMatch=articleImageCache.get(key);
-   let chosen=cachedMatch&&!usedFiles.has(cachedMatch.identity)&&!usedUrls.has(cachedMatch.url)?cachedMatch:null;
-   const topic=String(f.research_theme||f.headline||f.dek||"");
-   const query=topic+" "+categoryQuery(f);
+   let chosen=cachedMatch&&!usedFiles.has(cachedMatch.identity)&&!usedUrls.has(cachedMatch.url)&&!subjectTooSimilar(cachedMatch.subjectWords||[])?cachedMatch:null;
    if(!chosen){
     try{
+     const query=topicWords.slice(0,7).join(" ");
      const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch="+encodeURIComponent(query)+"&prop=imageinfo&iiprop=url|extmetadata|sha1|size&iiurlwidth=1400&format=json&origin=*";
-     const response=await fetch(endpoint,{cache:"force-cache"});
+     const response=await fetch(endpoint,{cache:"no-store"});
      if(response.ok){
-      const data=await response.json(),topicWords=tokensOf(topic);
+      const data=await response.json();
       const candidates=Object.values(data?.query?.pages||{}).map(p=>{
-       const info=p.imageinfo?.[0]||{},title=String(p.title||"");
-       const item={pageid:p.pageid,title,sha1:info.sha1||"",url:info.thumburl||info.url,width:Number(info.width||0),height:Number(info.height||0),credit:info.extmetadata?.Artist?.value||info.extmetadata?.Credit?.value||"Wikimedia Commons",license:info.extmetadata?.LicenseShortName?.value||"See source license",source:info.descriptionurl||""};
-       item.identity=identityOf(item);
-       const words=tokensOf(title);
-       item.relevance=topicWords.filter(w=>words.some(t=>t.includes(w)||w.includes(t))).length;
-       return item;
-      }).filter(x=>x.url&&/^https:\/\//i.test(x.url)&&x.identity&&x.width>=960&&x.height>=540&&x.width/x.height>=0.75&&x.width/x.height<=2.2&&!usedFiles.has(x.identity)&&!usedUrls.has(x.url));
-      candidates.sort((x,y)=>y.relevance-x.relevance||y.width*y.height-x.width*x.height);
-      chosen=candidates.find(x=>x.relevance>=1)||candidates[0]||null;
+       const info=p.imageinfo?.[0]||{},meta=info.extmetadata||{},title=String(p.title||"");
+       const plain=v=>String(v?.value||"").replace(/<[^>]*>/g," ").replace(/\\s+/g," ").trim();
+       const evidence=tokensOf(title+" "+plain(meta.ImageDescription)+" "+plain(meta.ObjectName));
+       const matched=topicWords.filter(w=>evidence.some(t=>t===w||t.startsWith(w)||w.startsWith(t)));
+       const license=plain(meta.LicenseShortName).toLowerCase();
+       const permitted=["cc0","public domain","cc by","cc-by","cc by-sa","cc-by-sa"].some(v=>license.includes(v));
+       return {pageid:p.pageid,title,sha1:info.sha1||"",url:info.thumburl||info.url,width:Number(info.width||0),height:Number(info.height||0),credit:plain(meta.Artist)||plain(meta.Credit)||"Wikimedia Commons contributor",license:plain(meta.LicenseShortName),source:info.descriptionurl||"",identity:identityOf({sha1:info.sha1,pageid:p.pageid,title,url:info.url}),evidence,matched:matched.length,subjectWords:evidence.filter(w=>!stop.has(w)) ,permitted};
+      }).filter(x=>x.url&&/^https:\\/\\//i.test(x.url)&&x.identity&&x.permitted&&x.width>=960&&x.height>=540&&x.width/x.height>=0.75&&x.width/x.height<=2.2&&x.matched>=2&&!usedFiles.has(x.identity)&&!usedUrls.has(x.url)&&!subjectTooSimilar(x.subjectWords));
+      candidates.sort((a,b)=>b.matched-a.matched||(b.width*b.height)-(a.width*a.height));
+      chosen=candidates[0]||null;
      }
-    }catch(error){console.warn("Article photo lookup failed:",f.headline,error);}
+    }catch(error){console.warn("Article-specific photo lookup failed:",f.headline,error);}
    }
    if(run!==imageResolveRun)return;
    if(chosen){
-    usedFiles.add(chosen.identity);usedUrls.add(chosen.url);articleImageCache.set(key,chosen);
-    f.image_url=chosen.url;f.image_sha1=chosen.sha1;f.image_credit=chosen.credit;f.image_license=chosen.license;f.image_source_url=chosen.source;f.image_alt=String(f.research_theme||f.headline||"Editorial photograph");
-   }else{f.image_lookup_failed=true;console.warn("No unique Commons photo found:",f.headline);}
+    const subjectWords=chosen.subjectWords||tokensOf(chosen.title);
+    usedFiles.add(chosen.identity);usedUrls.add(chosen.url);usedSubjects.push(subjectWords);
+    articleImageCache.set(key,{...chosen,subjectWords});
+    f.image_url=chosen.url;f.image_sha1=chosen.sha1;f.image_credit=chosen.credit;f.image_license=chosen.license;f.image_source_url=chosen.source;f.image_alt=chosen.title.replace(/^File:/,"").replace(/_/g," ");
+    delete f.image_lookup_failed;
+   }else{
+    f.image_url="";f.image_lookup_failed=true;
+    console.warn("No distinct, article-matched, openly licensed photo found:",f.headline);
+   }
    completed++;
    if(completed%4===0||completed===items.length)render();
   }
