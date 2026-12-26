@@ -5,6 +5,9 @@ Music discovery page: https://585rocknews.com/talent.html
 News homepage: https://585rocknews.com/
 Advertising information: https://585rocknews.com/advertise.html
 
+## Search discovery and indexing
+The site publishes a crawlable sitemap at https://585rocknews.com/sitemap.xml and allows crawlers in https://585rocknews.com/robots.txt. The GitHub Pages build creates individual story URLs in the sitemap. A public IndexNow verification key is deployed at https://585rocknews.com/indexnow-key.txt; the deployment and hourly publishing workflows notify the IndexNow endpoint after publishing updated URLs. IndexNow shares notifications with participating search engines, but does not guarantee crawling, indexing, or rankings. Google Search Console still needs the site owner to verify the property and submit https://585rocknews.com/sitemap.xml. See https://www.indexnow.org/faq and https://search.google.com/search-console/about.
+
 ## Outreach positioning
 585 ROC NEWS is a Rochester, New York community news and discovery site. The most relevant music angle is 585 Talent: a place to discover independent Rochester artists, underground hip-hop and original tracks. Pitch a useful editorial collaboration, local artist spotlight, event-calendar exchange or community resource listing. Do not ask for an undisclosed paid link or mass-submit duplicate messages. A submission is not a promise of coverage.
 
@@ -40,8 +43,8 @@ Advertising information: https://585rocknews.com/advertise.html
 2. Send a separate, tailored pitch to each hip-hop outlet. Include the Talent page and a small number of quality artist examples only after checking that the links work and artists consent to promotion.
 3. Track responses and follow each outlet's stated submission rules. Do not send repeated follow-ups or bulk unsolicited messages.
 4. For actual artist airplay/editorial consideration, use each outlet's artist-specific music form and obtain the artist's permission before submitting tracks. 585 ROC NEWS is a discovery platform, not the rights holder for artists' recordings.
-4. Ask for editorial coverage or a legitimate directory/calendar listing; never imply a paid placement has been purchased.
-5. Keep a record of published links and referral traffic to see which outreach works.
+5. Ask for editorial coverage or a legitimate directory/calendar listing; never imply a paid placement has been purchased.
+6. Keep a record of published links and referral traffic to see which outreach works.
 
 ## Outreach email — Rochester / Upstate NY
 Subject: Rochester independent hip-hop discovery resource — 585 Talent
