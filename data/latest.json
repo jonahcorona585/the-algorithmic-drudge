@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T20:26:37.035720+00:00",
+  "generated_at": "2026-12-26T20:29:27.843963+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
@@ -391,8 +391,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:46:53+00:00",
-      "published_at": "2026-12-26T20:26:37.088995+00:00",
-      "created_at": "2026-12-26T20:26:37.088995+00:00",
+      "published_at": "2026-12-26T20:29:27.905684+00:00",
+      "created_at": "2026-12-26T20:29:27.905684+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2020/12/kwanzaa-6.jpg?w=796",
       "writer_mode": "automated-source-digest"
     },
@@ -411,8 +411,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:37:58+00:00",
-      "published_at": "2026-12-26T20:26:37.088995+00:00",
-      "created_at": "2026-12-26T20:26:37.088995+00:00",
+      "published_at": "2026-12-26T20:29:27.905684+00:00",
+      "created_at": "2026-12-26T20:29:27.905684+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/bills-dolphins.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -431,8 +431,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:20:37+00:00",
-      "published_at": "2026-12-26T20:26:37.088995+00:00",
-      "created_at": "2026-12-26T20:26:37.088995+00:00",
+      "published_at": "2026-12-26T20:29:27.905684+00:00",
+      "created_at": "2026-12-26T20:29:27.905684+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/12/Winter-break-rec-centers-recreational-sports-camps-1.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -451,8 +451,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T12:18:40+00:00",
-      "published_at": "2026-12-26T20:26:37.088995+00:00",
-      "created_at": "2026-12-26T20:26:37.088995+00:00",
+      "published_at": "2026-12-26T20:29:27.905684+00:00",
+      "created_at": "2026-12-26T20:29:27.905684+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-3-Part-20.png",
       "writer_mode": "automated-source-digest"
     },
@@ -471,8 +471,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T04:10:08+00:00",
-      "published_at": "2026-12-26T20:26:37.088995+00:00",
-      "created_at": "2026-12-26T20:26:37.088995+00:00",
+      "published_at": "2026-12-26T20:29:27.905684+00:00",
+      "created_at": "2026-12-26T20:29:27.905684+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/3de93f1c-c976-4305-b543-02c70c8a715b-WEATHER1.png",
       "writer_mode": "automated-source-digest"
     },
@@ -491,8 +491,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T04:09:10+00:00",
-      "published_at": "2026-12-26T20:26:37.088995+00:00",
-      "created_at": "2026-12-26T20:26:37.088995+00:00",
+      "published_at": "2026-12-26T20:29:27.905684+00:00",
+      "created_at": "2026-12-26T20:29:27.905684+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-25-225457.png?w=553",
       "writer_mode": "automated-source-digest"
     },
@@ -628,7 +628,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-26T20:26:37.089488+00:00",
+    "last_attempt_at": "2026-12-26T20:29:27.906587+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
@@ -699,7 +699,7 @@
         ]
       }
     ],
-    "generated_at": "2026-12-26T20:26:39.369404+00:00",
+    "generated_at": "2026-12-26T20:29:31.536911+00:00",
     "provider": "Automated source-grounded script",
     "voice": "Piper en_US-ljspeech-medium",
     "source_count": 5
