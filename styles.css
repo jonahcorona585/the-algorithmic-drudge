@@ -924,3 +924,15 @@ body.home-page .video-feature-wrap,body.home-page main,body.home-page .ad-bottom
 .community-nav a.active,.community-nav a:hover{background:#a00000!important;color:#fff!important}
 .classified-card,.ad-product{background:rgba(247,251,255,.94)!important}
 @media(prefers-reduced-motion:reduce){body{background-attachment:scroll!important}}
+
+
+/* Clear, tappable category browser for Rochester classifieds. */
+.classified-browse{margin:18px 0 12px;padding:14px 16px;background:rgba(225,239,253,.9);border:1px solid rgba(24,67,105,.25);border-radius:8px}
+.classified-browse-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.classified-browse-heading h2{font:900 22px Georgia,serif;margin:0;color:#102744}
+.classified-browse-heading span{font-size:12px;font-weight:800;color:#31516f}
+.classified-category-nav{display:flex;flex-wrap:wrap;gap:8px}
+.classified-category-nav button{border:1px solid #315b80;border-radius:20px;padding:9px 14px;background:rgba(255,255,255,.88);color:#173653;font-size:12px;font-weight:900;cursor:pointer}
+.classified-category-nav button.active,.classified-category-nav button:hover{background:#173f68;color:#fff;border-color:#173f68}
+.classifieds-toolbar{margin-top:12px}
+@media(max-width:600px){.classified-browse{padding:12px}.classified-browse-heading{align-items:flex-start;flex-direction:column;gap:4px}.classified-category-nav{gap:7px}.classified-category-nav button{padding:9px 12px;font-size:11px}}
