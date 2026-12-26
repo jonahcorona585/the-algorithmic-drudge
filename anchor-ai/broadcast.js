@@ -38,7 +38,7 @@
  button.addEventListener("click",async()=>{
   if(button.disabled||!audio.src)return;
   if(audio.paused){
-   try{await audio.play();button.textContent="Ⅱ PAUSE 585 ROC NEWS";status.textContent="585 ROC News is on air. The lightweight presenter motion is active; no heavy video rendering runs in your browser.";avatar.classList.add("agent-audio-speaking");}
+   try{await audio.play();button.textContent="Ⅱ PAUSE 585 ROC NEWS";status.textContent="585 ROC News is on air. The existing presenter portrait is moving during the narration.";avatar.classList.add("agent-audio-speaking");}
    catch(error){status.textContent="Playback could not start: "+(error?.message||error);}
   }else{audio.pause();button.textContent="▶ RESUME 585 ROC NEWS";status.textContent="Broadcast paused.";avatar.classList.remove("agent-audio-speaking");}
  });
