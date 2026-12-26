@@ -35,7 +35,8 @@ function render(){
   const image=s.image_url&&/^https:\/\//i.test(s.image_url)?'<div class="article-thumbnail"><img src="'+esc(s.image_url)+'" alt="'+esc(s.title)+'" loading="lazy" onerror="this.closest(\'.article-thumbnail\').remove()"></div>':"";
   const id=usingBriefs?"source-"+briefs.indexOf(s):s.id;
   const dek=usingBriefs?(s.summary||"Open this 585 News brief for publisher details and the original report."):s.dek;
-  return '<article class="news-card"><div class="meta">ROCHESTER NY · '+(usingBriefs?esc(s.publisher||"SOURCE")+" · PUBLISHER BRIEF":"585 NEWS ORIGINAL")+' · '+esc(dateLabel(s.published_at||s.created_at))+'</div><h2><a class="internal-article-link" href="#/article/'+encodeURIComponent(id)+'">'+esc(s.title)+'</a></h2><p class="news-summary">'+esc(dek)+'</p>'+image+'<a class="read-article" href="#/article/'+encodeURIComponent(id)+'">'+(usingBriefs?"READ 585 NEWS BRIEF →":(s.writer_mode==="automated-source-digest"?"READ 585 NEWS DIGEST →":"READ 585 NEWS ARTICLE →"))+'</a></article>';
+  const bodyPreview=!usingBriefs?String(s.body||"").replace(/\\s+/g," ").trim().split(" ").slice(0,48).join(" "):"";
+  return '<article class="news-card"><div class="meta">ROCHESTER NY · '+(usingBriefs?esc(s.publisher||"SOURCE")+" · PUBLISHER BRIEF":"585 NEWS "+(s.writer_mode==="automated-source-digest"?"SOURCE DIGEST":"ORIGINAL ARTICLE"))+' · '+esc(dateLabel(s.published_at||s.created_at))+'</div><h2><a class="internal-article-link" href="#/article/'+encodeURIComponent(id)+'">'+esc(s.title)+'</a></h2><p class="news-summary">'+esc(dek)+'</p>'+(bodyPreview?'<p class="news-preview">'+esc(bodyPreview)+'…</p>':"")+image+'<a class="read-article" href="#/article/'+encodeURIComponent(id)+'">'+(usingBriefs?"READ 585 NEWS BRIEF →":(s.writer_mode==="automated-source-digest"?"READ FULL 585 NEWS DIGEST →":"READ FULL 585 NEWS ARTICLE →"))+'</a></article>';
  }).join("");
  if(window.renderNewsAds)window.renderNewsAds();
 }
