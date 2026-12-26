@@ -66,7 +66,7 @@ jobs:
           cp -R assets _site/assets
           mkdir -p _site/assets/generated
           cp data/latest.json _site/data/latest.json
-          if [ -f data/rochester-anchor.wav ]; then cp data/rochester-anchor.wav _site/data/rochester-anchor.wav; fi
+          if [ -f data/rochester-anchor.mp3 ]; then cp data/rochester-anchor.mp3 _site/data/rochester-anchor.mp3; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
