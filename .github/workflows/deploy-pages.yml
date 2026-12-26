@@ -52,7 +52,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site/data
-          cp index.html rochester-now.html report-news.html talent.html flyers.html talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html _site/
+          cp index.html rochester-now.html report-news.html talent.html flyers.html classifieds.html talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html _site/
           cp -R assets _site/assets
           mkdir -p _site/assets/generated
           cp data/latest.json _site/data/latest.json
