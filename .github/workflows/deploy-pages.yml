@@ -29,6 +29,15 @@ jobs:
           open('/tmp/flyers-inline.js', 'w', encoding='utf-8').write(scripts[-1])
           PY
           node --check /tmp/flyers-inline.js
+          python - <<'PY'
+          import re
+          html = open('rochester-now.html', encoding='utf-8').read()
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          if not scripts:
+              raise SystemExit('Rochester video briefing script missing')
+          open('/tmp/rochester-briefing-inline.js', 'w', encoding='utf-8').write(scripts[0])
+          PY
+          node --check /tmp/rochester-briefing-inline.js
           node --check talent-config.js
           node --check report-config.js
           node --check flyer-config.js
