@@ -15,6 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check out latest main revision before building
+        run: |
+          git fetch origin main
+          git checkout --detach origin/main
       - name: Validate application and article data
         run: |
           node --check app.js
