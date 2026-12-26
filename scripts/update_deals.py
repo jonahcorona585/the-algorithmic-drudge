@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"deals.json"
-URL="https://gasprices.aaa.com/page/26/?state=NY"
+URL="https://gasprices.aaa.com/page/2/?state=NY"
 
 class Text(HTMLParser):
     def __init__(self):
@@ -31,10 +31,11 @@ def refresh_gas(payload):
     price=float(match.group(1))
     deal=next((d for d in payload.get("deals",[]) if d.get("category")=="gas" and d.get("business")=="AAA Fuel Gauge"),None)
     if not deal: raise RuntimeError("AAA gas card missing from deals data")
-    deal["price"]=f"${price:.2f} / gallon"
-    deal["detail"]="Rochester metro regular average · AAA daily report"
+    deal["price"]=f"${price:.4f} / gallon"
+    deal["detail"]=f"AAA Rochester metro regular average · checked {datetime.now(timezone.utc).date().isoformat()}. Area average, not lowest station price."
     deal["status"]="verified"
     deal["sourceUpdatedAt"]=datetime.now(timezone.utc).date().isoformat()
+    deal["checkedAt"]=deal["sourceUpdatedAt"]
     deal["url"]=URL
     return price
 
