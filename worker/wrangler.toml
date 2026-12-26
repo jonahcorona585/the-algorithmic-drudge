@@ -17,3 +17,6 @@ binding = "DB"
 database_name = "grudge-report-db"
 database_id = "REPLACE_AFTER_CREATING_D1_DATABASE"
 migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/1 * * * *"]
