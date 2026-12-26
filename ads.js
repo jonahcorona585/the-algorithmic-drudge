@@ -7,8 +7,8 @@
   const a=document.createElement("div");a.className="ad-unit ad-house";
   const copy=document.createElement("div");copy.className="ad-copy";
   const label=document.createElement("span");label.className="ad-label";label.textContent="ADVERTISEMENT";
-  const title=document.createElement("strong");title.textContent="Reach readers following the next headline.";
-  const desc=document.createElement("p");desc.textContent="Sponsor an independent news intelligence publication.";
+  const title=document.createElement("strong");title.textContent="Reach Rochester readers with your local business.";
+  const desc=document.createElement("p");desc.textContent="Sponsor an independent Rochester news publication.";
   copy.append(label,title,desc);
   const link=document.createElement("a");link.className="ad-cta";link.href="advertise.html";link.textContent="ADVERTISE WITH US";
   a.append(copy,link);return a;
@@ -70,19 +70,9 @@
  window.renderAdSlot=render;
  window.renderNewsAds=function(){
   document.querySelectorAll(".ad-feed").forEach(x=>x.remove());
-  const active=document.querySelector(".page-panel.active");if(!active)return;
-  let n=1;
-  if(active.id==="page-home"){
-   n=addPositions("#forecasts",".news-card",[2,4,6],n);
-   const method=active.querySelector(".method");
-   if(method){[1,2].forEach(i=>{const p=method.querySelectorAll("p")[i-1];if(!p)return;const idNumber=n++,id="ad-feed-"+String(idNumber).padStart(2,"0");const wrap=document.createElement("div");wrap.id=id;wrap.className="ad-slot ad-feed";p.after(wrap);render(id,"feed"+String(idNumber).padStart(2,"0"),true);});}
-  }else if(active.id==="page-lottery"){
-   n=addPositions("#lottery-games",".feature-card",[3,6,9],n);
-  }else if(active.id==="page-horoscope"){
-   n=addPositions("#horoscope-grid",".zodiac-card",[4,8,12],n);
-  }else if(active.id==="page-rochester"){
-   n=addPositions("#forecasts",".news-card",[1,2,3,4,5,6],n);
-  }
+  n=addPositions("#forecasts",".news-card",[3,6,9,12,15],1);
+  const method=document.querySelector(".method");
+  if(method){const p=method.querySelector("p");if(p){const id="ad-feed-"+String(n).padStart(2,"0");const wrap=document.createElement("div");wrap.id=id;wrap.className="ad-slot ad-feed";p.after(wrap);render(id,"feed"+String(n).padStart(2,"0"),true);}}
  };
  document.addEventListener("DOMContentLoaded",function(){
   renderPerch();render("ad-mid","forecastBreak");render("ad-bottom","footer");
