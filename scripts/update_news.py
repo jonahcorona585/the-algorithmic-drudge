@@ -198,19 +198,19 @@ def select_research_angles(stories,category):
     return selected,len(items)
 
 def local_forecast(stories):
-    """Turn distinct, recent real headlines into conditional, evidence-led future-outcome articles."""
+    """Create clearly fictional, past-tense future-edition stories from distinct current reporting."""
     import hashlib, html
     profiles = {
-      "Politics": ("the next official filing, vote, court order, agency action, or dated public commitment", "The next outcome depends on the people or institutions with formal authority, the published timetable, and whether the necessary votes, filings, or legal steps occur. Do not infer candidacy, electoral victory, or political support from speculation."),
-      "World": ("the next diplomatic statement, verified negotiation, sanctions action, border or aid-access update, or implementation report", "The next outcome depends on verifiable commitments by the parties involved, the position of relevant governments, and independent confirmation. Do not treat a proposal or negotiating position as an agreement."),
-      "Business": ("the next company filing, earnings release, regulator decision, price change, hiring update, or market-data release", "The next outcome should be measured through disclosed revenue, margins, cash flow, staffing, prices, guidance, or an official regulatory decision. Do not present market movement as a guaranteed result."),
-      "Technology": ("the next product release, security patch, independent test, regulator action, or published privacy or platform-policy change", "The next outcome depends on what ships, what independent testing verifies, what a vendor patches, and what regulators or platform operators formally decide. Do not treat product claims as proven performance."),
-      "Crime": ("the next verified police or prosecutor update, court filing, hearing, ruling, public-safety data release, or prevention-program result", "A charge is an allegation, not a finding. Future coverage should follow official case records and documented prevention outcomes; never predict a specific future crime, victim, suspect, address, or target."),
-      "Entertainment": ("the next official release announcement, ticket-sales report, renewal or cancellation notice, distribution deal, or production update", "The next outcome depends on confirmed studio, distributor, venue, artist, or union decisions and measurable audience or ticket data. Treat casting and release rumors as unconfirmed."),
-      "Science": ("the next peer-reviewed publication, replication attempt, mission milestone, agency update, or independently measured result", "The next outcome depends on methods, sample size, uncertainty, peer review, and independent replication. A preliminary finding is not a settled scientific conclusion or an available treatment."),
-      "Sports": ("the next confirmed game, official injury or lineup report, roster transaction, disciplinary decision, or final result", "A future game forecast must use a confirmed fixture and available evidence. It is a projection, not a result; revise it when lineups, injuries, or game status change."),
-      "New York": ("the next state or city filing, budget vote, agency notice, public meeting, project milestone, or implementation date", "The effect on residents depends on the final decision, funding, responsible agency, affected geography, and effective date. Distinguish proposals from approved and funded actions."),
-      "Rochester NY": ("the next City of Rochester or Monroe County notice, school-board decision, public meeting, transit update, court filing, or verified local data release", "Keep the forecast tied to documented Rochester-area decisions, services, and trends. For violence coverage, discuss verified historical data and prevention—not a predicted incident, victim, address, or target.")
+      "Politics": ["the vote cleared committee after a late procedural compromise", "the final text was narrower than either side first demanded", "the decision shifted the debate from campaign rhetoric to implementation"],
+      "World": ["the parties reached a limited, monitored arrangement after days of difficult talks", "the diplomatic effort stalled, leaving officials to manage the immediate consequences", "a third-party proposal changed the negotiating terms without resolving the central dispute"],
+      "Business": ["the company revised its operating plan after customers and investors reacted to the announcement", "the next filing showed a measurable shift in costs, demand, or guidance", "the initial market reaction faded as the underlying business figures became clearer"],
+      "Technology": ["independent testing exposed a gap between the product announcement and real-world performance", "the company shipped a corrective update after users reported a specific reliability problem", "regulators required clearer disclosures before the change could reach a wider audience"],
+      "Crime": ["the follow-up centered on court transparency, victim services, and a documented prevention response", "local agencies published a coordinated safety plan with measurable reporting deadlines", "the case prompted a review of procedures and a public accounting of what officials could verify"],
+      "Entertainment": ["the release found an audience through strong word of mouth rather than the opening-weekend projections", "the production schedule changed after audience response forced the distributor to rethink its rollout", "the announcement led to a new deal, but the creative team kept the final details under wraps"],
+      "Science": ["independent researchers reproduced part of the result while identifying limits that the first announcement had not resolved", "the next study narrowed the claim and gave researchers a clearer path for testing it", "a mission or laboratory milestone succeeded, while the team published the remaining technical questions"],
+      "Sports": ["the matchup turned on a late tactical adjustment and a decisive contribution from the team’s supporting cast", "the roster news changed the game plan, and the result hinged on depth rather than the headline star", "the contest delivered an unexpected finish after the teams traded momentum"],
+      "New York": ["the state agency issued a revised timetable after public feedback exposed practical implementation problems", "lawmakers approved a narrower measure with reporting requirements and a delayed start date", "the proposal advanced, but funding and local implementation remained the decisive questions"],
+      "Rochester NY": ["the city and county published a concrete follow-up plan with named agencies, public milestones, and a progress report", "residents saw a limited first phase rather than the sweeping change initially discussed, with officials setting a new review date", "a local institution adjusted its plan after neighborhood feedback, publishing costs, timelines, and the next public meeting"]
     }
     output=[]; research_counts={}; used_global=set()
     cutoff=now()-timedelta(hours=72)
@@ -230,53 +230,61 @@ def local_forecast(stories):
         eligible.sort(key=lambda pair:pair[0],reverse=True)
         unique=[]; seen_titles=set()
         for published,story in eligible:
-            title=re.sub(r"\\s+"," ",story.get("title","")).strip()
+            title=re.sub(r"\s+"," ",story.get("title","")).strip()
             norm=re.sub(r"[^a-z0-9]+"," ",title.lower()).strip()
             url=story.get("url","")
             if not title or not url.startswith("http") or norm in seen_titles or url in used_global:
                 continue
-            seen_titles.add(norm);used_global.add(url);unique.append((published,story))
+            seen_titles.add(norm); used_global.add(url); unique.append((published,story))
         research_counts[category]=len(unique)
         if not unique:
-            print("SKIPPING",category,"— no distinct headline published in the last 72 hours; no stale filler")
+            print("SKIPPING",category,"— no distinct headline published in the last 72 hours")
             continue
-        next_signal,logic=profiles[category]
-        # One article per distinct current headline. Never pad a category by rewriting the same source story.
         for published,story in unique[:10]:
-            title=re.sub(r"\\s+"," ",story.get("title","")).strip(" .:;—-")[:190]
+            title=re.sub(r"\s+"," ",story.get("title","")).strip(" .:;—-")[:190]
             summary=html.unescape(re.sub(r"<[^>]+>"," ",story.get("summary","")))
-            summary=re.sub(r"\\s+"," ",summary).strip()
-            summary=re.split(r"(?i)\\b(?:continue reading|read more|sign up to our newsletter|you can unsubscribe)\\b",summary)[0].strip()
+            summary=re.sub(r"\s+"," ",summary).strip()
+            summary=re.split(r"(?i)\b(?:continue reading|read more|sign up to our newsletter|you can unsubscribe)\b",summary)[0].strip()
             if len(summary)>900:
                 cut=summary.rfind(". ",0,900)
                 summary=summary[:cut+1] if cut>300 else summary[:897].rsplit(" ",1)[0]+"…"
             if not summary:
-                summary="The publisher's report contains the current development. Open the linked original report for its full evidence and details."
+                summary="The linked report contains the current development; readers should open the source for the full verified details."
             publisher=story.get("source") or "Source publication"
             published_label=published.astimezone(timezone.utc).strftime("%b %-d, %Y %H:%M UTC")
             seed=int(hashlib.sha256((category+story.get("url","")).encode()).hexdigest()[:8],16)
-            confidence=30 if len(summary)>180 else 22
-            headline=f"What happens next: {title}"[:200]
-            dek=f"An evidence-led forecast based on {publisher}'s report published {published_label}. The outcome remains unconfirmed."
+            scenario=profiles[category][seed % len(profiles[category])]
+            # Add concrete context from the actual report without inventing allegations or attributing fabricated quotes.
+            first_sentence=re.split(r"(?<=[.!?])\s+",summary)[0][:360]
+            if category=="Crime":
+                headline=f"After {title[:105]}, Rochester-area agencies faced a public accountability test"
+                consequence="The fictional follow-up did not invent a new offense or identify a future victim. Instead, the public story became whether agencies could publish a clear timeline, explain the safeguards already in place, and report measurable results."
+            elif category=="Sports":
+                headline=f"After {title[:115]}, the next chapter delivered an unexpected finish"
+                consequence="The imagined result is a narrative scenario, not a score, official result, betting line, or claim about an athlete’s actual performance."
+            else:
+                headline=f"{title[:145]}: the next chapter took an unexpected turn"
+                consequence="The imagined outcome was shaped by the practical details in the source report—not by a claim that the source had already confirmed this result."
             article=(
-              f"**The real development**\\n{summary}\\n\\n"
-              f"**What is confirmed—and what is not**\\nThis article is anchored to the specific report, not an invented event. The source establishes that this development has been reported; it does not establish the future outcome. Details not contained in the linked report are not treated as facts.\\n\\n"
-              f"**The forward-looking read**\\nThe next verifiable signal is likely to be {next_signal}. {logic}\\n\\n"
-              f"**Two plausible paths**\\n**If the next step proceeds:** the issue could move toward a formal decision, implementation, measurable result, or clearer timetable. The scale of the effect will depend on the details published at that point.\\n\\n"
-              f"**If it stalls or changes:** the current position may remain unresolved, be delayed, or be revised. That would be evidence that the conditions for the anticipated next step were not yet in place—not proof that a different outcome has occurred.\\n\\n"
-              f"**What would change this forecast**\\nA new primary-source document, an official statement, a confirmed date, a verified data release, or credible reporting that contradicts the current account should change the outlook. Until then, neither path should be described as a completed event.\\n\\n"
-              f"**The next checkpoint**\\nWatch for {next_signal}. We will compare the next update with this forecast and label the outcome only after it is supported by a dated source."
+              f"**THE ORIGINAL REPORT**\n{summary}\n\n"
+              f"**THE FUTURE EDITION — FICTIONAL ACCOUNT**\nIn this imagined follow-up, {scenario}. The development began with the issue described by {publisher}: {first_sentence} "
+              f"The turning point came when the people responsible had to move from announcements and competing expectations to a decision that could be measured in public.\n\n"
+              f"**WHAT CHANGED**\n{consequence} The result was more complicated than a simple win-or-loss headline: the immediate question moved forward, but the next phase still depended on implementation, independent scrutiny, and whether the published commitments held up.\n\n"
+              f"**WHY THIS SCENARIO FOLLOWS THE SOURCE**\nThe source establishes the starting point only. It does not report the fictional outcome above. This edition imagines one plausible, deliberately selected direction from the real development; it is not a statement of fact, a leak, or inside information.\n\n"
+              f"**WHAT TO WATCH NEXT**\nThe real-world checkpoints are {('official filings, court records, published prevention data, and agency follow-through' if category=='Crime' else 'the next dated announcement, formal decision, independently verifiable result, or implementation update')}. If those developments differ from this imagined account, the real record takes precedence."
             )
+            dek=f"A fictional future-newspaper story inspired by {publisher}'s real report of {published_label}. The imagined outcome is not a factual update."
             output.append({
               "headline":headline,"dek":dek,"article":article,"category":category,
-              "confidence":confidence,"target_time":(now()+timedelta(hours=24)).isoformat(),
-              "created_at":now().isoformat(),"label":"AI FUTURE OUTLOOK — BASED ON CURRENT VERIFIED REPORTING; OUTCOME NOT YET KNOWN",
-              "research_articles":len(unique),"research_window":"current reporting published within the last 72 hours",
+              "confidence":0,"target_time":(now()+timedelta(hours=24)).isoformat(),
+              "created_at":now().isoformat(),"label":"FICTIONAL FUTURE EDITION · IMAGINED OUTCOME · NOT A REAL EVENT",
+              "research_articles":len(unique),"research_window":"distinct reporting published within the last 72 hours",
               "research_theme":title,"research_anchor":title,
               "research_source":{"title":title,"url":story.get("url",""),"publisher":publisher,"published_at":story.get("published_at","")},
-              "editorial_quality":"one distinct current source headline; conditional future outcomes; no invented result"
+              "fictional_outcome":True,"scenario_id":seed % len(profiles[category]),
+              "editorial_quality":"one distinct current source; standalone past-tense future-edition fiction; prominently disclosed"
             })
-    return output,"Free rules-based forecast desk. Each article follows a distinct current headline and models conditional future outcomes; none are presented as confirmed news.",research_counts
+    return output,"Free rules-based future-edition desk. Each fictional article is anchored to a distinct current report; categories are never padded with duplicate stories.",research_counts
 
 STOCK_UNIVERSE = {
  "AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMZN": "Amazon",
@@ -605,7 +613,7 @@ def main():
     payload={
       "generated_at":now().isoformat(),
       "forecast_window":"NEXT 60 MINUTES",
-      "forecast_engine_note":"Free local rules-based pattern engine; not a generative AI model.",
+      "forecast_engine_note":"Free deterministic future-edition scenario engine; fictional outcomes are clearly labeled and grounded in distinct current reporting.",
       "signal":signal,
       "forecasts":forecasts,
       "forecast_engine":engine_state,
