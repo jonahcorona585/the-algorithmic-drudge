@@ -32,4 +32,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: workers/flyers
-          command: d1 migrations apply 585-news-flyers --remote && deploy
+          preCommands: npx wrangler d1 migrations apply 585-news-flyers --remote
+          command: deploy
