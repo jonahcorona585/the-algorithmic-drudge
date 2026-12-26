@@ -1,9 +1,27 @@
 {
-  "generated_at": "2026-12-26T13:46:16.302975+00:00",
+  "generated_at": "2026-12-26T14:37:44.771406+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "R-Centers extending hours during December break",
+      "url": "https://www.rochesterfirst.com/news/local-news/r-centers-extending-hours-during-december-break/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-26T14:20:37+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) – Rochester Mayor Malik Evans said select Rec Centers in Rochester have extended their hours during December break this coming week. The following R-Centers will have extended hours December 28-30 from 9 a.m. to 6 p.m. and on December 31 from 9 a.m. to 3",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/12/Winter-break-rec-centers-recreational-sports-camps-1.jpg?w=900"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Multiple dead, including children, in Florida 'domestic incident'",
+      "url": "https://www.rochesterfirst.com/news/multiple-dead-including-children-in-florida-domestic-incident/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-26T14:12:09+00:00",
+      "summary": "Multiple people are dead, including children in what police in St. Petersburg, Florida are calling an attempted murder-suicide.",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/IMG_0160-e1798288249967.jpg?w=900"
+    },
     {
       "category": "Rochester NY",
       "title": "First Alert Weather: Tracking a mostly dry weekend followed by a developing nor’easter",
@@ -255,27 +273,129 @@
       "published_at": "2026-12-25T15:41:10+00:00",
       "summary": "Throughout this holiday season, our team has covered events to spread holiday cheer throughout the Rochester area. See our photos. The post SEE PHOTOS: Holiday festivities that News10NBC has covered this season appeared first on WHEC.com .",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-19-2.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Weather Forecast: A mild and quiet weekend ahead",
-      "url": "https://www.rochesterfirst.com/news/weather-forecast-lake-effect-christmas-snow/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-25T14:23:30+00:00",
-      "summary": "Saturday is a touch warmer, climbing back to the 40-degree mark. Cloudy skies persist all day, but precipitation isn't likely. Sunday should make it to the low 40s as well. Sunday night into Monday, we're watching for potential accumulating snow, but the ingredients would have",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Weekend-Weather-Special-Graphic.jpg?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "‘Like little minion brothers’; Bills players describe brotherhood between team’s top two receivers",
-      "url": "https://www.whec.com/top-news/like-little-minion-brothers-bills-players-describe-brotherhood-between-teams-top-two-receivers/",
-      "publisher": "News10NBC",
-      "published_at": "2026-12-25T13:43:18+00:00",
-      "summary": "The Buffalo Bills are in Denver on Christmas Day. Teamwork between the Bills' top two receivers could be one key to the game. The post ‘Like little minion brothers’; Bills players describe brotherhood between team’s top two receivers appeared first on WHEC.com .",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Shakir-and-Moore.png"
     }
   ],
   "articles": [
+    {
+      "id": "c487ebe422f83293",
+      "category": "Rochester NY",
+      "title": "SEE PHOTOS: Holiday festivities that News10NBC has covered this season",
+      "dek": "Throughout this holiday season, our team has covered events to spread holiday cheer throughout the Rochester area. See our photos. The post SEE PHOTOS: Holiday festivities that News10NBC has covered this season appeared first on WHEC.com .",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: SEE PHOTOS: Holiday festivities that News10NBC has covered this season. The publisher's available report summary says: Throughout this holiday season, our team has covered events to spread holiday cheer throughout the Rochester area. See our photos. The post SEE PHOTOS: Holiday festivities that News10NBC has covered this season appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "SEE PHOTOS: Holiday festivities that News10NBC has covered this season",
+          "url": "https://www.whec.com/local/see-photos-holiday-festivities-that-news10nbc-has-covered-this-season/",
+          "published_at": "2026-12-25T15:41:10+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-25T15:41:10+00:00",
+      "published_at": "2026-12-26T14:37:44.857417+00:00",
+      "created_at": "2026-12-26T14:37:44.857417+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-19-2.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "a6e483811312b7ef",
+      "category": "Rochester NY",
+      "title": "Airforce Reserve member from Chili comes home for Christmas, surprising family",
+      "dek": "A family in Chili got a heartwarming Christmas present. Steve Engles, an Airforce Reserve member, was deployed overseas but was able to return home for Christmas. The post Airforce Reserve member from Chili comes home for Christmas, surprising family appeared first on WHEC.com .",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Airforce Reserve member from Chili comes home for Christmas, surprising family. The publisher's available report summary says: A family in Chili got a heartwarming Christmas present. Steve Engles, an Airforce Reserve member, was deployed overseas but was able to return home for Christmas. The post Airforce Reserve member from Chili comes home for Christmas, surprising family appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Airforce Reserve member from Chili comes home for Christmas, surprising family",
+          "url": "https://www.whec.com/top-news/army-reserve-member-from-chili-comes-home-for-christmas-surprising-family/",
+          "published_at": "2026-12-25T18:14:48+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-25T18:14:48+00:00",
+      "published_at": "2026-12-26T14:37:44.857417+00:00",
+      "created_at": "2026-12-26T14:37:44.857417+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Chili-military-member.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "fbe7a6da6b148e67",
+      "category": "Rochester NY",
+      "title": "Trump says he likes John McEntee but questions potential 2028 GOP hopeful’s position on Iran",
+      "dek": "President Donald Trump says he likes potential GOP 2028 hopeful John McEntee but strongly disagrees with his former aide on Iran policy. Trump on Thursday said he told McEntee in a call, \"You’ve got to get your story straight.\" McEntee, whose duties included carrying Trump's",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Trump says he likes John McEntee but questions potential 2028 GOP hopeful’s position on Iran. The publisher's available report summary says: President Donald Trump says he likes potential GOP 2028 hopeful John McEntee but strongly disagrees with his former aide on Iran policy. Trump on Thursday said he told McEntee in a call, \"You’ve got to get your story straight.\" McEntee, whose duties included carrying Trump's\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Trump says he likes John McEntee but questions potential 2028 GOP hopeful’s position on Iran",
+          "url": "https://www.whec.com/ap-top-news/trump-says-he-likes-john-mcentee-but-questions-potential-2028-gop-hopefuls-position-on-iran/",
+          "published_at": "2026-12-25T19:53:18+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-25T19:53:18+00:00",
+      "published_at": "2026-12-26T14:37:44.857417+00:00",
+      "created_at": "2026-12-26T14:37:44.857417+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/apimg/2026/12/Turning_Point_48332.jpg",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "ced698d180766c9c",
+      "category": "Rochester NY",
+      "title": "Judge throws out lawsuit challenging Donald Trump’s planned presidential library tower in Miami",
+      "dek": "A federal judge has turned away the latest attempt to block Donald Trump’s future presidential library in Miami, ruling that a group of local residents doesn’t have standing to sue over the planned 47-story monument to the Republican’s legacy. U.S. District Judge Rodolfo A. Ruiz",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Judge throws out lawsuit challenging Donald Trump’s planned presidential library tower in Miami. The publisher's available report summary says: A federal judge has turned away the latest attempt to block Donald Trump’s future presidential library in Miami, ruling that a group of local residents doesn’t have standing to sue over the planned 47-story monument to the Republican’s legacy. U.S. District Judge Rodolfo A. Ruiz\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Judge throws out lawsuit challenging Donald Trump’s planned presidential library tower in Miami",
+          "url": "https://www.whec.com/ap-top-news/judge-throws-out-lawsuit-challenging-donald-trumps-planned-presidential-library-tower-in-miami/",
+          "published_at": "2026-12-25T19:53:20+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-25T19:53:20+00:00",
+      "published_at": "2026-12-26T14:37:44.857417+00:00",
+      "created_at": "2026-12-26T14:37:44.857417+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/apimg/2026/12/Trump__3741.jpg",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "6805da8d5fee003e",
+      "category": "Rochester NY",
+      "title": "Multiple dead, including children, in Florida 'domestic incident'",
+      "dek": "Multiple people are dead, including children in what police in St. Petersburg, Florida are calling an attempted murder-suicide.",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Multiple dead, including children, in Florida 'domestic incident'. The publisher's available report summary says: Multiple people are dead, including children in what police in St. Petersburg, Florida are calling an attempted murder-suicide.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Multiple dead, including children, in Florida 'domestic incident'",
+          "url": "https://www.rochesterfirst.com/news/multiple-dead-including-children-in-florida-domestic-incident/",
+          "published_at": "2026-12-26T14:12:09+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-26T14:12:09+00:00",
+      "published_at": "2026-12-26T14:37:44.857417+00:00",
+      "created_at": "2026-12-26T14:37:44.857417+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/IMG_0160-e1798288249967.jpg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "c46b225e9c1c8b29",
+      "category": "Rochester NY",
+      "title": "R-Centers extending hours during December break",
+      "dek": "ROCHESTER, N.Y. (WROC) – Rochester Mayor Malik Evans said select Rec Centers in Rochester have extended their hours during December break this coming week. The following R-Centers will have extended hours December 28-30 from 9 a.m. to 6 p.m. and on December 31 from 9 a.m. to 3",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: R-Centers extending hours during December break. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) – Rochester Mayor Malik Evans said select Rec Centers in Rochester have extended their hours during December break this coming week. The following R-Centers will have extended hours December 28-30 from 9 a.m. to 6 p.m. and on December 31 from 9 a.m. to 3\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "R-Centers extending hours during December break",
+          "url": "https://www.rochesterfirst.com/news/local-news/r-centers-extending-hours-during-december-break/",
+          "published_at": "2026-12-26T14:20:37+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-26T14:20:37+00:00",
+      "published_at": "2026-12-26T14:37:44.857417+00:00",
+      "created_at": "2026-12-26T14:37:44.857417+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/12/Winter-break-rec-centers-recreational-sports-camps-1.jpg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "ca2622d64d2d1345",
       "category": "Rochester NY",
@@ -757,7 +877,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 24,
+  "article_count": 30,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -768,7 +888,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-26T13:46:16.364105+00:00",
+    "last_attempt_at": "2026-12-26T14:37:44.857587+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
