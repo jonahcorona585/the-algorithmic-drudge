@@ -17,7 +17,6 @@ interface Env {
 }
 
 const API_VERSION = "2026-12-16.endive" as Stripe.LatestApiVersion;
-const SESSION_COOKIE = "grudge_publisher_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 12;
 const MAX_HOURS = 1000;
 
@@ -33,7 +32,7 @@ function corsHeaders(request: Request, env: Env): HeadersInit {
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Credentials": "true",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
     "Vary": "Origin",
   };
@@ -75,13 +74,9 @@ function constantTimeEqual(a: string, b: string) {
   for (let i = 0; i < length; i++) mismatch |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
   return mismatch === 0;
 }
-function cookieValue(request: Request, name: string) {
-  const cookie = request.headers.get("Cookie") || "";
-  const part = cookie.split(";").map(x => x.trim()).find(x => x.startsWith(name + "="));
-  return part ? decodeURIComponent(part.slice(name.length + 1)) : "";
-}
 async function requirePublisher(request: Request, env: Env) {
-  const token = cookieValue(request, SESSION_COOKIE);
+  const authorization = request.headers.get("Authorization") || "";
+  const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
   if (!token) throw new HttpError(401, "Publisher login required.");
   const hash = await sha256(token);
   const row = await env.DB.prepare("SELECT token_hash FROM admin_sessions WHERE token_hash = ? AND expires_at > ?")
@@ -135,7 +130,31 @@ async function updatePublisherCapability(env: Env, stripe: Stripe, accountId: st
     .bind(status, JSON.stringify(data.requirements ?? null), accountId).run();
   return status;
 }
-async function createPublisherOnboarding(env: Env) {
+async function createOnboardingLink(env: Env, stripe: Stripe, accountId: string, workerRequestUrl: string) {
+  const workerOrigin = new URL(workerRequestUrl);
+  if (workerOrigin.protocol !== "https:" || ["localhost", "127.0.0.1"].includes(workerOrigin.hostname)) {
+    throw new HttpError(503, "Stripe onboarding refresh requires a public HTTPS Worker URL, not localhost.");
+  }
+  const refreshToken = randomToken();
+  const refreshExpiry = Math.floor(Date.now() / 1000) + 1800;
+  await env.DB.prepare("INSERT INTO onboarding_refresh_tokens (token_hash, expires_at) VALUES (?, ?)")
+    .bind(await sha256(refreshToken), refreshExpiry).run();
+  const refreshUrl = new URL("/api/publisher/onboarding-refresh", workerOrigin.origin);
+  refreshUrl.searchParams.set("token", refreshToken);
+  const returnUrl = safeBaseUrl(env) + "?connect=return";
+  const link = await retryStripe(() => stripe.v2.core.accountLinks.create({
+    account: accountId,
+    use_case: {
+      type: "account_onboarding",
+      account_onboarding: {
+        refresh_url: refreshUrl.toString(),
+        return_url: returnUrl,
+      },
+    },
+  }, { idempotencyKey: "grudge-publisher-onboarding-" + randomToken(12) }));
+  return { url: link.url };
+}
+async function createPublisherOnboarding(env: Env, workerRequestUrl: string) {
   if (!env.PUBLISHER_EMAIL || !env.PUBLISHER_EMAIL.includes("@") || env.PUBLISHER_EMAIL === "SET_PUBLISHER_EMAIL") {
     throw new HttpError(503, "Set PUBLISHER_EMAIL before creating the publisher account.");
   }
@@ -165,18 +184,7 @@ async function createPublisherOnboarding(env: Env) {
     await env.DB.prepare("INSERT INTO publishers (id, stripe_account_id, card_payments_status) VALUES (1, ?, 'pending') ON CONFLICT(id) DO UPDATE SET stripe_account_id = excluded.stripe_account_id, card_payments_status = 'pending', updated_at = CURRENT_TIMESTAMP")
       .bind(accountId).run();
   }
-  const base = safeBaseUrl(env);
-  const link = await retryStripe(() => stripe.v2.core.accountLinks.create({
-    account: accountId,
-    use_case: {
-      type: "account_onboarding",
-      account_onboarding: {
-        refresh_url: base + "?connect=refresh",
-        return_url: base + "?connect=return",
-      },
-    },
-  }, { idempotencyKey: "grudge-publisher-onboarding-" + randomToken(12) }));
-  return { url: link.url };
+  return createOnboardingLink(env, stripe, accountId, workerRequestUrl);
 }
 async function processStripeEvent(raw: string, env: Env, stripe: Stripe) {
   const parsed = JSON.parse(raw) as { object?: string };
@@ -280,13 +288,28 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
     const hash = await sha256(token);
     const expires = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
     await env.DB.prepare("INSERT INTO admin_sessions (token_hash, expires_at) VALUES (?, ?)").bind(hash, expires).run();
-    return json({ ok: true }, 200, { "Set-Cookie": `${SESSION_COOKIE}=${encodeURIComponent(token)}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${SESSION_TTL_SECONDS}` });
+    return json({ ok: true, token, expiresAt: expires });
   }
   if (url.pathname === "/api/publisher/logout" && request.method === "POST") {
     assertOrigin(request, env);
-    const token = cookieValue(request, SESSION_COOKIE);
+    const authorization = request.headers.get("Authorization") || "";
+    const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
     if (token) await env.DB.prepare("DELETE FROM admin_sessions WHERE token_hash = ?").bind(await sha256(token)).run();
-    return json({ ok: true }, 200, { "Set-Cookie": `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0` });
+    return json({ ok: true });
+  }
+  if (url.pathname === "/api/publisher/onboarding-refresh" && request.method === "GET") {
+    const refreshToken = url.searchParams.get("token") || "";
+    if (!refreshToken) return json({ error: "Missing onboarding refresh token." }, 400);
+    const tokenHash = await sha256(refreshToken);
+    const valid = await env.DB.prepare("SELECT token_hash FROM onboarding_refresh_tokens WHERE token_hash = ? AND expires_at > ?")
+      .bind(tokenHash, Math.floor(Date.now() / 1000)).first();
+    if (!valid) return json({ error: "This onboarding refresh link is invalid or expired. Sign in to the publisher page to start again." }, 410);
+    await env.DB.prepare("DELETE FROM onboarding_refresh_tokens WHERE token_hash = ?").bind(tokenHash).run();
+    const publisher = await getPublisher(env);
+    if (!publisher?.stripe_account_id) return json({ error: "Publisher Stripe account has not been created." }, 404);
+    const stripe = getStripe(env);
+    const refreshed = await createOnboardingLink(env, stripe, publisher.stripe_account_id, request.url);
+    return Response.redirect(refreshed.url, 303);
   }
   if (url.pathname.startsWith("/api/publisher/")) {
     await requirePublisher(request, env);
@@ -313,7 +336,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
     }
     if (url.pathname === "/api/publisher/onboard" && request.method === "POST") {
       assertOrigin(request, env);
-      const result = await createPublisherOnboarding(env);
+      const result = await createPublisherOnboarding(env, request.url);
       return json(result);
     }
   }
