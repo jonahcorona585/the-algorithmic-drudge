@@ -1,9 +1,18 @@
 {
-  "generated_at": "2026-12-26T18:02:57.939355+00:00",
+  "generated_at": "2026-12-26T18:44:23.063508+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "One person displaced after fire destroys Wayne County home on Christmas Day",
+      "url": "https://13wham.com/news/local/one-person-displaced-after-fire-destroys-wayne-county-home-on-christmas-day",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-26T18:15:10+00:00",
+      "summary": "One person displaced after fire destroys Wayne County home on Christmas Day",
+      "image_url": "https://13wham.com/resources/media2/3x4/1536/986/0x0/90/ea57673f-ea70-4161-b8a1-7045e18a4254-Arcadiafire.jpg?crop_fill=1&size=986x554"
+    },
     {
       "category": "Rochester NY",
       "title": "A list of Kwanzaa celebrations in Rochester, taking place Dec. 26-31",
@@ -264,38 +273,9 @@
       "published_at": "2026-12-24T18:14:23+00:00",
       "summary": "Fourteen years after a deadly Christmas Eve ambush on Lake Road, community members in West Webster continue to return each year to honor two firefighters who were killed in the attack.",
       "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/d619b8f8-cd6a-4737-9194-663f7bc231fb-West_Webster_Firefighters_Composite.jpg"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "14 years later: Community remembers West Webster shooting",
-      "url": "https://www.rochesterfirst.com/community/14-years-later-community-remembers-west-webster-shooting/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-24T16:01:55+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — The Webster community is remembering a shooting that claimed the lives of two firefighters 14 years ago. On Christmas Eve, 2012, a home on Lake Road was set on fire. The West Webster Fire Department responded to the fire, where William Spengler opened",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/west-webster-memorial.png?w=900"
     }
   ],
   "articles": [
-    {
-      "id": "b8b552170a97ace5",
-      "category": "Rochester NY",
-      "title": "\"I feel ecstatic!\": Bills fans celebrate nail-biting Christmas Day win",
-      "dek": "ROCHESTER, N.Y. (WROC) — The Buffalo Bills got their Christmas wish with a win over the Denver Broncos, and fans at The Mafia Hub on St. Paul Street in Rochester are feeling the holiday excitement. “I feel ecstatic,” said Bills fan Cierra Hawkins. Fans from across the country",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: \"I feel ecstatic!\": Bills fans celebrate nail-biting Christmas Day win. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — The Buffalo Bills got their Christmas wish with a win over the Denver Broncos, and fans at The Mafia Hub on St. Paul Street in Rochester are feeling the holiday excitement. “I feel ecstatic,” said Bills fan Cierra Hawkins. Fans from across the country\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "\"I feel ecstatic!\": Bills fans celebrate nail-biting Christmas Day win",
-          "url": "https://www.rochesterfirst.com/sports/buffalo-bills/i-feel-ecstatic-bills-fans-celebrate-nail-biting-christmas-day-win/",
-          "published_at": "2026-12-26T04:09:10+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-26T04:09:10+00:00",
-      "published_at": "2026-12-26T18:02:58.037229+00:00",
-      "created_at": "2026-12-26T18:02:58.037229+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-25-225457.png?w=553",
-      "writer_mode": "automated-source-digest"
-    },
     {
       "id": "f1a55e8798e2a8d1",
       "category": "Rochester NY",
@@ -311,8 +291,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T04:10:08+00:00",
-      "published_at": "2026-12-26T18:02:58.037229+00:00",
-      "created_at": "2026-12-26T18:02:58.037229+00:00",
+      "published_at": "2026-12-26T18:44:23.121928+00:00",
+      "created_at": "2026-12-26T18:44:23.121928+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/3de93f1c-c976-4305-b543-02c70c8a715b-WEATHER1.png",
       "writer_mode": "automated-source-digest"
     },
@@ -331,8 +311,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T12:18:40+00:00",
-      "published_at": "2026-12-26T18:02:58.037229+00:00",
-      "created_at": "2026-12-26T18:02:58.037229+00:00",
+      "published_at": "2026-12-26T18:44:23.121928+00:00",
+      "created_at": "2026-12-26T18:44:23.121928+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-3-Part-20.png",
       "writer_mode": "automated-source-digest"
     },
@@ -351,8 +331,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:20:37+00:00",
-      "published_at": "2026-12-26T18:02:58.037229+00:00",
-      "created_at": "2026-12-26T18:02:58.037229+00:00",
+      "published_at": "2026-12-26T18:44:23.121928+00:00",
+      "created_at": "2026-12-26T18:44:23.121928+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/12/Winter-break-rec-centers-recreational-sports-camps-1.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -371,8 +351,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:37:58+00:00",
-      "published_at": "2026-12-26T18:02:58.037229+00:00",
-      "created_at": "2026-12-26T18:02:58.037229+00:00",
+      "published_at": "2026-12-26T18:44:23.121928+00:00",
+      "created_at": "2026-12-26T18:44:23.121928+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/bills-dolphins.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -391,9 +371,29 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:46:53+00:00",
-      "published_at": "2026-12-26T18:02:58.037229+00:00",
-      "created_at": "2026-12-26T18:02:58.037229+00:00",
+      "published_at": "2026-12-26T18:44:23.121928+00:00",
+      "created_at": "2026-12-26T18:44:23.121928+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2020/12/kwanzaa-6.jpg?w=796",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "ed8908c0d8cdd84f",
+      "category": "Rochester NY",
+      "title": "One person displaced after fire destroys Wayne County home on Christmas Day",
+      "dek": "One person displaced after fire destroys Wayne County home on Christmas Day",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: One person displaced after fire destroys Wayne County home on Christmas Day. The publisher's available report summary says: One person displaced after fire destroys Wayne County home on Christmas Day\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "One person displaced after fire destroys Wayne County home on Christmas Day",
+          "url": "https://13wham.com/news/local/one-person-displaced-after-fire-destroys-wayne-county-home-on-christmas-day",
+          "published_at": "2026-12-26T18:15:10+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-26T18:15:10+00:00",
+      "published_at": "2026-12-26T18:44:23.121928+00:00",
+      "created_at": "2026-12-26T18:44:23.121928+00:00",
+      "image_url": "https://13wham.com/resources/media2/3x4/1536/986/0x0/90/ea57673f-ea70-4161-b8a1-7045e18a4254-Arcadiafire.jpg?crop_fill=1&size=986x554",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -568,7 +568,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-26T18:02:58.037448+00:00",
+    "last_attempt_at": "2026-12-26T18:44:23.122035+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
@@ -576,20 +576,8 @@
   },
   "video_briefing": {
     "headline": "The latest Rochester Rock News",
-    "narration": "Good day. This is five, eight, five, Rock News, with the latest headlines from Rochester, New York. Here is what local publishers are reporting. Story 1. \"I feel ecstatic!\": Bills fans celebrate nail-biting Christmas Day win. According to RochesterFirst, ROCHESTER, N.Y. (WROC) — The Buffalo Bills got their Christmas wish with a win over the Denver Broncos, and fans at The Mafia Hub on St. Paul Street in Rochester are feeling the holiday excitement. “I feel ecstatic,” said Bills fan Cierra Hawkins. Fans from across the country Story 2. Neighbors in WNY embrace wintry conditions for Christmas. According to 13WHAM, Western NY residents embrace a white Christmas as snow falls in Batavia and Rochester. One local shares his shoveling routine and tips, while another urges neighbors to help out and drivers to watch for ice. Story 3. First Alert Weather: Tracking a mostly dry weekend followed by a developing nor’easter. According to News10NBC, ROCHESTER, N.Y. – A calm weekend is set for Rochester after the heavy lake effect snow event we saw yesterday on Christmas. Virtually dry but we could see a brief shower off of Erie for Saturday evening. Sunday stays dry for the morning and afternoon until some showers Story 4. R-Centers extending hours during December break. According to RochesterFirst, ROCHESTER, N.Y. (WROC) – Rochester Mayor Malik Evans said select Rec Centers in Rochester have extended their hours during December break this coming week. The following R-Centers will have extended hours December 28-30 from 9 a.m. to 6 p.m. and on December 31 from 9 a.m. to 3 Story 5. Bills vs Dolphins: When and how to watch. According to RochesterFirst, ROCHESTER, N.Y. (WROC) — After another wild, last-minute win over a tough opponent, your heart will be able to catch a break with an extra day before the next Bills game. Next up, a good ol' fashioned Sunday 1 p.m. matchup against the struggling Dolphins (1-13). That game will Those are the latest Rochester headlines available from our local publisher sources. Visit five, eight, five, Rock News for the original reports and continuing updates. I'm your five, eight, five, Rock News anchor. Thanks for watching.",
+    "narration": "Good day. This is five, eight, five, Rock News, with the latest headlines from Rochester, New York. Here is what local publishers are reporting. Story 1. Neighbors in WNY embrace wintry conditions for Christmas. According to 13WHAM, Western NY residents embrace a white Christmas as snow falls in Batavia and Rochester. One local shares his shoveling routine and tips, while another urges neighbors to help out and drivers to watch for ice. Story 2. First Alert Weather: Tracking a mostly dry weekend followed by a developing nor’easter. According to News10NBC, ROCHESTER, N.Y. – A calm weekend is set for Rochester after the heavy lake effect snow event we saw yesterday on Christmas. Virtually dry but we could see a brief shower off of Erie for Saturday evening. Sunday stays dry for the morning and afternoon until some showers Story 3. R-Centers extending hours during December break. According to RochesterFirst, ROCHESTER, N.Y. (WROC) – Rochester Mayor Malik Evans said select Rec Centers in Rochester have extended their hours during December break this coming week. The following R-Centers will have extended hours December 28-30 from 9 a.m. to 6 p.m. and on December 31 from 9 a.m. to 3 Story 4. Bills vs Dolphins: When and how to watch. According to RochesterFirst, ROCHESTER, N.Y. (WROC) — After another wild, last-minute win over a tough opponent, your heart will be able to catch a break with an extra day before the next Bills game. Next up, a good ol' fashioned Sunday 1 p.m. matchup against the struggling Dolphins (1-13). That game will Story 5. Kwanzaa Coalition to celebrate 60 years of Kwanzaa. According to RochesterFirst, ROCHESTER, N.Y. (WROC) – The Rochester Kwanzaa Coalition is inviting the community to celebrate six days of Kwanzaa in Rochester, marking 60 years of Kwanzaa and more than 30 years of the coalition. The theme this year is \"Come-Unity\": Gathered in Love, Grounded in Purpose.\" All Those are the latest Rochester headlines available from our local publisher sources. Visit five, eight, five, Rock News for the original reports and continuing updates. I'm your five, eight, five, Rock News anchor. Thanks for watching.",
     "segments": [
-      {
-        "title": "\"I feel ecstatic!\": Bills fans celebrate nail-biting Christmas Day win",
-        "summary": "ROCHESTER, N.Y. (WROC) — The Buffalo Bills got their Christmas wish with a win over the Denver Broncos, and fans at The Mafia Hub on St. Paul Street in Rochester are feeling the holiday excitement. “I feel ecstatic,” said Bills fan Cierra Hawkins. Fans from across the country",
-        "sources": [
-          {
-            "publisher": "RochesterFirst",
-            "title": "\"I feel ecstatic!\": Bills fans celebrate nail-biting Christmas Day win",
-            "url": "https://www.rochesterfirst.com/sports/buffalo-bills/i-feel-ecstatic-bills-fans-celebrate-nail-biting-christmas-day-win/",
-            "published_at": "2026-12-26T04:09:10+00:00"
-          }
-        ]
-      },
       {
         "title": "Neighbors in WNY embrace wintry conditions for Christmas",
         "summary": "Western NY residents embrace a white Christmas as snow falls in Batavia and Rochester. One local shares his shoveling routine and tips, while another urges neighbors to help out and drivers to watch for ice.",
@@ -637,9 +625,21 @@
             "published_at": "2026-12-26T14:37:58+00:00"
           }
         ]
+      },
+      {
+        "title": "Kwanzaa Coalition to celebrate 60 years of Kwanzaa",
+        "summary": "ROCHESTER, N.Y. (WROC) – The Rochester Kwanzaa Coalition is inviting the community to celebrate six days of Kwanzaa in Rochester, marking 60 years of Kwanzaa and more than 30 years of the coalition. The theme this year is \"Come-Unity\": Gathered in Love, Grounded in Purpose.\" All",
+        "sources": [
+          {
+            "publisher": "RochesterFirst",
+            "title": "Kwanzaa Coalition to celebrate 60 years of Kwanzaa",
+            "url": "https://www.rochesterfirst.com/news/local-news/kwanzaa-coalition-to-celebrate-60-years-of-kwanzaa/",
+            "published_at": "2026-12-26T14:46:53+00:00"
+          }
+        ]
       }
     ],
-    "generated_at": "2026-12-26T18:03:20.537147+00:00",
+    "generated_at": "2026-12-26T18:44:54.972559+00:00",
     "provider": "Automated source-grounded script",
     "voice": "Piper en_US-ljspeech-medium",
     "source_count": 5
