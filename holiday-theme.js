@@ -1,6 +1,8 @@
 /* Automatic U.S. holiday themes with reusable, credited Wikimedia GIF artwork. */
 (function(){
  const now=new Date(),y=now.getFullYear();
+ const scheduleMidnightRefresh=()=>{const next=new Date();next.setHours(24,0,2,0);window.setTimeout(()=>window.location.reload(),Math.max(1000,next.getTime()-Date.now()));};
+ scheduleMidnightRefresh();
  const day=(date)=>new Date(date.getFullYear(),date.getMonth(),date.getDate());
  const nth=(year,month,weekday,n)=>{const first=new Date(year,month-1,1).getDay();return new Date(year,month-1,1+((weekday-first+7)%7)+(n-1)*7);};
  const last=(year,month,weekday)=>{const d=new Date(year,month,0),dayNo=d.getDate();return new Date(year,month-1,dayNo-((d.getDay()-weekday+7)%7));};
