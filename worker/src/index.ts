@@ -255,7 +255,7 @@ async function handleWebhook(request: Request, env: Env, ctx: ExecutionContext) 
   ctx.waitUntil(processWebhookQueue(env));
   return json({ received: true, queued: true });
 }
-async function route(request: Request, env: Env): Promise<Response> {
+async function route(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const url = new URL(request.url);
   if (request.method === "OPTIONS") return new Response(null, { status: 204 });
   if (url.pathname === "/webhook" && request.method === "POST") return handleWebhook(request, env, ctx);
@@ -369,7 +369,7 @@ async function route(request: Request, env: Env): Promise<Response> {
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     try {
-      const response = await route(request, env);
+      const response = await route(request, env, ctx);
       return withCors(response, request, env);
     } catch (error) {
       const e = error as Error & { status?: number };
@@ -377,5 +377,8 @@ export default {
       if (status === 500) console.error("API request failed", e.message);
       return withCors(json({ error: status === 500 ? "The request could not be completed." : e.message }, status), request, env);
     }
+  },
+  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext) {
+    ctx.waitUntil(processWebhookQueue(env));
   },
 };
