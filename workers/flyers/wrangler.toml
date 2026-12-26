@@ -11,3 +11,6 @@ migrations_dir = "migrations"
 [[r2_buckets]]
 binding = "UPLOADS"
 bucket_name = "585-news-uploads"
+
+[triggers]
+crons = ["0 5 * * *"]
