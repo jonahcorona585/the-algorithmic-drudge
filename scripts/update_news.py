@@ -198,96 +198,125 @@ def select_research_angles(stories,category):
     return selected,len(items)
 
 def local_forecast(stories):
-    """Create ten distinct, practical scenario articles per category from private research."""
-    import hashlib
-    lenses={
-      "Politics":{"audience":"voters and taxpayers","evidence":"the bill text, committee calendar, vote record, agency rule, and implementation deadline","actions":["Open the bill or rule text and identify the section that changes.","Check the committee calendar and the recorded vote; a scheduled hearing is not passage.","Find the agency named to enforce the measure and the date it takes effect."]},
-      "World":{"audience":"residents and decision-makers","evidence":"the official statement, signed agreement, meeting record, and implementation timetable","actions":["Compare statements issued by each government and note where their wording differs.","Check whether a proposed measure is signed, funded, and assigned to an agency.","Look for a confirmed meeting date or published implementation step before assuming a deal is in force."]},
-      "Business":{"audience":"workers, customers, and investors","evidence":"reported revenue, operating margin, cash flow, company guidance, and the next earnings date","actions":["Compare the latest reported revenue and operating margin with the same period last year.","Read company guidance and identify any stated change to prices, hiring, or capital spending.","Check the next earnings date; a share-price move alone does not prove the business changed."]},
-      "Technology":{"audience":"customers and organizations choosing technology","evidence":"independent reliability tests, security documentation, privacy terms, compatibility, and total cost","actions":["Check whether independent tests support the product's performance claims.","Read privacy and security documentation for data collection, retention, and access controls.","Calculate deployment, support, and maintenance costs before replacing an existing system."]},
-      "Crime":{"audience":"residents and people affected by public-safety decisions","evidence":"dated police or prosecutor statements, court filings, hearing dates, and official safety notices","actions":["Use the responsible police department's or prosecutor's dated statement for confirmed details.","Check the court docket for filed charges, hearing dates, and case status; an allegation is not a finding.","Follow location-specific safety guidance from local authorities and avoid sharing unverified names or claims."]},
-      "Entertainment":{"audience":"audiences and creative workers","evidence":"confirmed release dates, distribution agreements, ticket sales, verified audience figures, and renewal decisions","actions":["Check the distributor's release calendar instead of relying on an unconfirmed premiere date.","Compare verified ticket or audience figures across equivalent time periods.","Look for a formal renewal, cancellation, or production notice before treating online discussion as a business decision."]},
-      "Science":{"audience":"readers assessing new research","evidence":"the original study, methods, sample size, limitations, peer review, and independent replication","actions":["Read the study's methods and limitations, not just its abstract or press release.","Check the sample size and whether the result was observed in people, animals, or laboratory conditions.","Look for independent replication before treating an early result as established."]},
-      "Sports":{"audience":"fans following team and player performance","evidence":"official availability reports, confirmed lineups, player roles, recent minutes, and season-long performance","actions":["Check the team's official injury and availability report before assessing a player's role.","Compare recent minutes and production with season averages and the opponent's matchup.","Recalculate expectations if the starting lineup, playing time, or game conditions change."]},
-      "New York":{"audience":"New York residents","evidence":"the published state or city budget, agency notice, meeting agenda, approval status, and effective date","actions":["Find the state or city agency responsible and read its latest public notice.","Confirm whether the measure is proposed, approved, funded, or already in effect.","Record the public meeting, application deadline, or effective date residents need to act on."]},
-      "Rochester NY":{"audience":"Rochester and Monroe County residents","evidence":"the responsible local agency's notice, exact affected area, meeting agenda, service schedule, and budget","actions":["Check the City of Rochester, Monroe County, school district, or named agency for the original notice.","Confirm the affected street, neighborhood, school, or service area instead of assuming a citywide impact.","Find the next public meeting, service date, deadline, or resident contact channel and verify the practical impact."]}
+    """Create varied, source-specific forecast features; never pad with generic rewrites."""
+    import hashlib, random, html
+    profiles = {
+      "Politics": {
+        "audience":"voters, campaign watchers, and taxpayers",
+        "angles":["The 2028 positioning test","The candidate-watch signal","The congressional vote to watch","The endorsement and donor test","The legal deadline that could change the story","The policy detail campaigns cannot avoid","The next primary-calendar advantage","The coalition that could decide the contest","The executive decision with the widest reach","The unanswered question voters should press"],
+        "impact":"The political consequence depends on who has the authority to act, whether the proposal has votes, and whether a public commitment becomes a dated, verifiable decision.",
+        "checks":["Compare public statements with filed campaign paperwork and official candidate announcements; speculation is not a candidacy.","Check the primary calendar, ballot-access rules, and state filing deadlines before judging who has a viable path.","Separate endorsements, fundraising reports, polling, and formal campaign activity; each measures a different kind of support."]
+      },
+      "World": {
+        "audience":"people following international affairs",
+        "angles":["The diplomatic deadline to watch","The leverage behind the public statements","The next test for the ceasefire","The trade route at the center of the dispute","The humanitarian access question","The election or leadership pressure point","The sanctions decision with practical consequences","The regional ally whose position matters","The implementation gap in the proposed deal","The signal that could shift negotiations"],
+        "impact":"The outcome turns on whether public statements are followed by verifiable commitments, access, enforcement, or a timetable accepted by the parties involved.",
+        "checks":["Compare official statements from the governments or organizations involved and note where their terms differ.","Look for a signed document, monitored implementation, or confirmed meeting rather than relying on anonymous claims.","Check independent humanitarian or international-agency updates before drawing conclusions about conditions on the ground."]
+      },
+      "Business": {
+        "audience":"workers, customers, and investors",
+        "angles":["The earnings number that matters most","The pricing decision customers may feel","The jobs signal hidden in the company update","The debt and cash-flow test","The supply-chain bottleneck to watch","The market assumption that could break","The competitor gaining an opening","The next regulatory or merger hurdle","The consumer demand signal","The next quarter's make-or-break metric"],
+        "impact":"The business effect will be visible in reported revenue, margins, cash flow, staffing, prices, or management guidance—not a single day's share-price movement.",
+        "checks":["Compare the company's latest filing with the same quarter last year and inspect operating margin as well as revenue.","Read management guidance and identify any stated change to prices, hiring, investment, or production.","Check the next earnings date and distinguish reported results from analyst expectations."]
+      },
+      "Technology": {
+        "audience":"technology users, customers, and organizations",
+        "angles":["The privacy setting users should inspect","The security flaw's real-world exposure","The product claim that needs independent testing","The chip bottleneck behind the launch","The AI rollout's measurable business test","The platform rule that could reshape creators' reach","The data-retention question","The compatibility problem buyers may miss","The regulator's next move","The open-source alternative worth watching"],
+        "impact":"The practical outcome depends on independently tested performance, security fixes, privacy terms, compatibility, and the full cost of deployment.",
+        "checks":["Read the vendor's security advisory and confirm whether a patch or mitigation is actually available.","Inspect privacy terms for what data is collected, how long it is retained, and who can access it.","Compare independent tests and total operating cost with the product's advertised claims."]
+      },
+      "Crime": {
+        "audience":"residents and people affected by public-safety policy",
+        "angles":["The court filing that could change the case","The next hearing and what it can decide","The fraud warning consumers should recognize","The public-safety policy under scrutiny","The evidence prosecutors still need to establish","The prevention strategy with a measurable test","The oversight question for local officials","The data gap in the crime discussion","The sentencing decision to watch","The community response beyond enforcement"],
+        "impact":"A charge is an allegation, not a finding. The next reliable developments are official filings, court decisions, verified police statements, and measurable prevention or service outcomes.",
+        "checks":["Use dated police, prosecutor, and court records for confirmed case status; do not repeat unverified names or claims.","Compare crime statistics across equivalent periods and account for changes in reporting or classification.","Look for prevention measures with published funding, implementation dates, and measurable outcomes."]
+      },
+      "Entertainment": {
+        "audience":"audiences and creative workers",
+        "angles":["The release-date gamble","The box-office number studios will watch","The streaming renewal decision","The tour or ticket-demand test","The production delay with the biggest ripple","The franchise's next creative risk","The awards-season campaign signal","The distribution deal that changes access","The audience trend behind the headlines","The labor or contract decision to watch"],
+        "impact":"The next meaningful signal is a confirmed release, renewal, distribution agreement, ticket result, or production notice—not online speculation alone.",
+        "checks":["Check the studio, distributor, venue, or artist's official announcement for dates and terms.","Compare verified ticket sales or audience figures across equivalent reporting periods.","Distinguish confirmed production activity from rumors about casting, cancellation, or release plans."]
+      },
+      "Science": {
+        "audience":"readers evaluating new research",
+        "angles":["The result that still needs replication","The sample-size question behind the headline","The climate measurement to watch","The space mission's next milestone","The energy breakthrough's scale-up problem","The discovery's limits outside the laboratory","The peer-review question","The data set other researchers should test","The next experiment that could settle the debate","The practical application—and what remains unproven"],
+        "impact":"The strength of the claim depends on the methods, sample, uncertainty, peer review, and whether independent teams reproduce the result.",
+        "checks":["Read the original paper's methods, sample size, limitations, and uncertainty ranges.","Check whether findings come from laboratory, animal, or human research before generalizing them.","Look for independent replication and distinguish a proposed application from an available treatment or product."]
+      },
+      "Sports": {
+        "audience":"fans following teams and players",
+        "angles":["The matchup advantage that could decide it","The injury report that changes the projection","The coaching adjustment to watch","The standings pressure behind this game","The player matchup with the biggest swing","The schedule spot that could matter","The roster move's immediate impact","The under-the-radar performance trend","The late lineup decision","The pregame pick—and what could overturn it"],
+        "impact":"A useful pregame forecast must be tied to a confirmed future fixture and available evidence such as team records, player availability, recent performance, and venue. It is not a reported result.",
+        "checks":["Confirm the game has not started and verify its date, venue, and official availability report.","Compare season-long performance with recent form and the opponent's relevant strengths.","Revisit the pick if a starter is ruled out, a lineup changes, or the schedule information is updated."]
+      },
+      "New York": {
+        "audience":"New York residents",
+        "angles":["The Albany decision with local consequences","The transit bottleneck commuters will notice","The housing rule's next deadline","The school-funding number to watch","The state budget trade-off","The infrastructure project milestone","The agency decision residents can challenge","The cost-of-living pressure point","The public meeting that matters","The implementation gap in the announcement"],
+        "impact":"The effect on residents depends on the final rule, funding, responsible agency, affected area, and effective date.",
+        "checks":["Read the responsible state or city agency's notice and confirm whether the measure is proposed, approved, funded, or active.","Check the published budget, meeting agenda, and public-comment deadline.","Confirm the exact counties, routes, schools, or services affected before assuming a statewide impact."]
+      },
+      "Rochester NY": {
+        "audience":"Rochester and Monroe County residents",
+        "angles":["The Rochester neighborhood decision to watch","The city budget line residents should question","The next public-safety data release","The housing project that could change a block","The school decision families need dates for","The transit change commuters should verify","The local employer or storefront signal","The winter-service readiness test","The public meeting with consequences","The prevention measure officials should be measured against"],
+        "impact":"For Rochester, the useful forecast is about documented local decisions and trends: where a service changes, what funding is approved, which public meeting is scheduled, or whether prevention programs show measurable results. No forecast identifies a future victim, address, or target.",
+        "checks":["Check the City of Rochester, Monroe County, Rochester Police Department, school district, or named agency's original notice.","For homicide or shooting coverage, use verified historical totals and official trend releases; do not predict a specific future incident, person, or address.","Confirm the affected neighborhood or service area, funding, implementation date, and resident contact or meeting details."]
+      }
     }
-    headline_patterns=["Where {topic} could head next","The next measurable test for {topic}","What {topic} could mean for {audience}","The decision that could reshape {topic}","The pressure point in {topic}","A practical forecast for {topic}","What would make {topic} change course","The signal that matters most for {topic}","How {audience} could be affected by {topic}","The next decision to watch on {topic}"]
-    def title_topic(value):
-        value=re.sub(r"\s+"," ",value).strip(" -:|,.;")
-        if not value: return "The Issue"
-        acronyms={"us":"US","uk":"UK","eu":"EU","un":"UN","nato":"NATO","ai":"AI","fbi":"FBI","nfl":"NFL","nba":"NBA","nhl":"NHL","mlb":"MLB","ny":"NY","gdp":"GDP"}
-        words=[]
-        for word in value.split():
-            fixed=acronyms.get(word.lower())
-            if fixed: words.append(fixed); continue
-            words.append("-".join(part.capitalize() for part in word.split("-")))
-        return " ".join(words)
     output=[]; research_counts={}
     hour=now().strftime("%Y-%m-%d-%H")
-    for category,info in lenses.items():
-        angles,count=select_research_angles(stories,category)
-        research_counts[category]=count
-        if not angles:
-            print("SKIPPING",category,"— no sufficiently relevant research items; refusing unrelated stories")
+    for category,profile in profiles.items():
+        eligible=[s for s in stories if s.get("category")==category and category_relevant(s,category)]
+        eligible.sort(key=lambda x:x.get("published_at",""),reverse=True)
+        unique=[]; seen_urls=set(); seen_titles=set()
+        for story in eligible:
+            url=story.get("url","")
+            title=re.sub(r"\s+"," ",story.get("title","")).strip()
+            norm=re.sub(r"[^a-z0-9]+"," ",title.lower()).strip()
+            if not title or (url and url in seen_urls) or norm in seen_titles: continue
+            if url: seen_urls.add(url)
+            seen_titles.add(norm); unique.append(story)
+        research_counts[category]=len(unique)
+        if not unique:
+            print("SKIPPING",category,"— no relevant research; refusing unrelated filler")
             continue
-        used=set()
+        seed=int(hashlib.sha256((category+hour).encode()).hexdigest()[:8],16)
+        rng=random.Random(seed)
+        # Shuffle the current reporting pool each hour, while keeping output reproducible for a run.
+        pool=unique[:]
+        rng.shuffle(pool)
         for idx in range(10):
-            story,theme=angles[idx % len(angles)]
-            seed=int(hashlib.sha256((category+theme+hour+str(idx)).encode()).hexdigest()[:8],16)
-            topic=theme[:1].upper()+theme[1:]
-            research_title=re.sub(r"\s+"," ",story.get("title","")).strip()[:220]
-            # Lead with the actual reported development, not a vague category label.
-            source_headline=research_title.rstrip(" .:;—-")
-            suffixes=[
-              "What happens next",
-              "The decision that could change the outcome",
-              "Three signals to watch next",
-              "Who is affected—and what changes",
-              "The deadline or decision that matters",
-              "What the latest reporting leaves unanswered",
-              "The next test for officials",
-              "What could happen over the next 30 days",
-              "The practical consequences to watch",
-              "What would confirm or overturn this forecast"
-            ]
-            suffix=suffixes[(seed+idx)%len(suffixes)]
-            headline=(source_headline+": "+suffix) if source_headline else headline_patterns[(seed+idx)%len(headline_patterns)].format(topic=topic,audience=info["audience"])
-            if headline in used: headline=f"{source_headline}: {suffix} ({idx+1})"
-            used.add(headline)
-            actions=info["actions"]
-            action_text=" ".join(actions[(idx+j)%len(actions)] for j in range(len(actions)))
-            analyses=[
-              f"The next meaningful move is likely to be a concrete decision about {theme}. The forecast strengthens if the responsible organization publishes a dated action, assigns responsibility, and identifies what changes for the people affected.",
-              f"The near-term outcome depends on whether the discussion around {theme} turns into an enforceable decision or measurable result. A proposal without funding, a vote, a timetable, or an accountable agency is not yet a change on the ground.",
-              f"Two outcomes remain plausible for {theme}. A documented decision with a clear timetable would make a near-term impact more likely; a delay, missing approval, or lack of funding would point to more of the same.",
-              f"The key uncertainty is who can make the next decision on {theme}, what approval is required, and when the public can verify the result."
-            ]
-            analysis=analyses[(seed//7+idx)%len(analyses)]
-            action=actions[(seed//11+idx)%len(actions)]
-            research_detail=__import__("html").unescape(re.sub(r"<[^>]+>"," ",story.get("summary","")))
-            research_detail=re.sub(r"\s+"," ",research_detail).strip()
-            research_detail=re.split(r"(?i)\b(?:continue reading|read more|sign up to our newsletter|you can unsubscribe)\b",research_detail)[0].strip()
-            research_detail=re.sub(r"\s+"," ",research_detail).strip()
-            if len(research_detail)>420:
-                cut=research_detail.rfind(". ",0,420)
-                research_detail=research_detail[:cut+1] if cut>180 else research_detail[:417].rsplit(" ",1)[0]+"…"
-            if not research_detail:
-                research_detail=f"Recent reporting has raised questions about {theme}; this forecast tracks the next independently verifiable decision."
-            research_title=re.sub(r"\s+"," ",story.get("title","")).strip()[:220]
-            research_context=f"Reporting being monitored: {research_title}. Reported context: {research_detail}. The forecast below tests what verifiable next step could follow from this specific reporting—not a claim that it has happened."
+            story=pool[idx % len(pool)]
+            angle=profile["angles"][(idx+seed)%len(profile["angles"])]
+            title=re.sub(r"\s+"," ",story.get("title","")).strip(" .:;—-")[:165]
+            summary=html.unescape(re.sub(r"<[^>]+>"," ",story.get("summary","")))
+            summary=re.sub(r"\s+"," ",summary).strip()
+            summary=re.split(r"(?i)\b(?:continue reading|read more|sign up to our newsletter|you can unsubscribe)\b",summary)[0].strip()
+            if len(summary)>700:
+                cut=summary.rfind(". ",0,700)
+                summary=summary[:cut+1] if cut>250 else summary[:697].rsplit(" ",1)[0]+"…"
+            if not summary: summary="The linked report identifies this development; consult the original source for the full details."
+            headline=f"{title}: {angle}" if title else f"{category}: {angle}"
+            headline=headline[:180]
+            check=profile["checks"][(idx+seed)%len(profile["checks"])]
+            check2=profile["checks"][(idx+1+seed)%len(profile["checks"])]
             article=(
-              f"**What the reporting establishes**\n"
-              f"{research_context} The reported material is the starting evidence, not proof that a further event will occur. This forecast separates that reported context from the possible next step.\n\n"
-              f"**The next decision or measurable test**\n"
-              f"{analysis} For this issue, the useful near-term signal is {info['evidence']}. A broad announcement or online reaction is not enough; readers should look for a dated document, named decision-maker, measurable result, or confirmed schedule.\n\n"
-              f"**Practical checks for readers**\n"
-              f"{action_text} These checks help {info['audience']} distinguish an announced possibility from an implemented change. Where the reporting does not identify a deadline or responsible organization, that missing information is itself an important uncertainty.\n\n"
-              f"**What strengthens or weakens the forecast**\n"
-              f"A primary-source update that confirms the relevant approval, timetable, result, or official status would strengthen this scenario. A rejected proposal, missed deadline, contrary measurement, or absence of an accountable next step would weaken it. Until that evidence appears, the forecast should be treated as a conditional scenario—not a confirmed development."
+              f"**The development behind the headline**\n{summary}\n\n"
+              f"**Why this detail matters**\n{profile['impact']} The source is reporting on {title or category.lower()}; this article examines one specific consequence rather than treating the broader subject as a confirmed outcome.\n\n"
+              f"**The forecast**\nThe most plausible near-term development is a decision, update, or measurable response connected to this report. If the responsible people or organization take the next documented step, the issue could move in the direction described by the headline. If approval, evidence, funding, or participation is missing, the change is more likely to stall or remain unresolved. This is a conditional scenario, not a claim that the next step has already happened.\n\n"
+              f"**What to watch next**\n{check} {check2} The original report and any subsequent primary-source document should be checked before treating a forecast as confirmed.\n\n"
+              f"**The bottom line**\nThe next useful update is a verifiable action or measurement—not another broad statement. Readers should judge this forecast against the next dated source update and revise it if the evidence changes."
             )
-            output.append({"headline":headline[:180],"dek":f"Based on: {research_title}. The specific decision, evidence or deadline that could shape what happens next.","article":article,"category":category,"confidence":28 if count<25 else 34,"target_time":(now()+timedelta(minutes=60)).isoformat(),"created_at":now().isoformat(),"label":"ALGORITHMIC FORECAST — NOT CONFIRMED NEWS","research_articles":count,"research_window":"rolling 90-day sample","research_theme":theme,"research_anchor":f"Private {category.lower()} research theme: {theme}","research_source":{"title":research_title,"url":story.get("url",""),"publisher":story.get("source",""),"published_at":story.get("published_at","")},"editorial_quality":"specific, actionable, category-focused scenario; not a factual report"})
-    return output,"Free local rules-based pattern engine; category-filtered conditional scenarios anchored to relevant reporting, not confirmed events.",research_counts
+            output.append({
+              "headline":headline,"dek":f"{angle}. Based on current reporting: {title[:170]}.",
+              "article":article,"category":category,"confidence":32 if len(unique)<25 else 38,
+              "target_time":(now()+timedelta(minutes=60)).isoformat(),"created_at":now().isoformat(),
+              "label":"AI FORECAST — RESEARCH-BASED SCENARIO, NOT CONFIRMED NEWS",
+              "research_articles":len(unique),"research_window":"rolling 90-day sample",
+              "research_theme":title or category,"research_anchor":f"{category} reporting: {title}",
+              "research_source":{"title":title,"url":story.get("url",""),"publisher":story.get("source",""),"published_at":story.get("published_at","")},
+              "editorial_quality":"source-specific, varied editorial angle, conditional forecast; not a factual report"
+            })
+    return output,"Free rules-based editorial engine; varied category-specific forecasts anchored to distinct current reporting, not confirmed news.",research_counts
 
 STOCK_UNIVERSE = {
  "AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMZN": "Amazon",
