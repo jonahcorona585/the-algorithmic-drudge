@@ -2816,3 +2816,32 @@ body.deals-page footer{font-size:13px}
 .rochester-live-player iframe{display:block;position:absolute;inset:0;width:100%;height:100%;margin:auto;border:0;object-fit:contain;object-position:center center}
 .rochester-live-card>a{text-align:center}
 @media(max-width:700px){.rochester-live-grid{grid-template-columns:minmax(0,1fr)}.rochester-live-card{padding:10px}.rochester-live-player{aspect-ratio:16/9}}
+
+
+/* Deals tab: prevent card text, prices, and section labels from colliding. */
+body.deals-page .desk-section,
+body.deals-page .desk-entry,
+body.deals-page .desk-entry-main,
+body.deals-page .desk-entry-copy{min-width:0;max-width:100%}
+body.deals-page .desk-entry-main{grid-template-columns:minmax(0,1fr) minmax(90px,auto);column-gap:clamp(10px,2vw,18px);align-items:start}
+body.deals-page .desk-entry-copy>*,
+body.deals-page .desk-entry h3,
+body.deals-page .desk-description,
+body.deals-page .desk-business{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal}
+body.deals-page .desk-entry h3{line-height:1.3}
+body.deals-page .desk-description{line-height:1.55}
+body.deals-page .desk-price{min-width:0;max-width:180px;white-space:normal;overflow-wrap:anywhere;word-break:normal;text-align:right}
+body.deals-page .desk-price strong{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+body.deals-page .desk-section-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px 12px;min-width:0}
+body.deals-page .desk-section-heading h2,
+body.deals-page .desk-section-heading span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:700px){
+ body.deals-page .desk-entry-main{grid-template-columns:minmax(0,1fr);gap:6px}
+ body.deals-page .desk-price{max-width:100%;text-align:left}
+ body.deals-page .desk-price strong{display:inline-block}
+}
+@media(max-width:380px){
+ body.deals-page .desk-entry{padding-inline:8px}
+ body.deals-page .desk-section-heading{align-items:flex-start}
+ body.deals-page .desk-section-heading span{font-size:10px}
+}
