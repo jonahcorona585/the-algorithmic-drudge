@@ -173,7 +173,7 @@
       "restrictions": "21+ for alcoholic beverages. Confirm current availability.",
       "url": "https://ocallspub.com/",
       "verifyUrl": "https://ocallspub.com/",
-      "status": "verified",
+      "status": "check",
       "featured": false,
       "highlight": false,
       "sourceName": "O'Callaghan's Pub — Official Happy Hour",
@@ -184,7 +184,7 @@
         "SAT & SUN",
         "11AM-7PM"
       ],
-      "verificationNote": ""
+      "verificationNote": "Offer terms were not fully confirmed on the business source during today's check; confirm directly before visiting."
     },
     {
       "category": "beer",
@@ -200,7 +200,7 @@
       "restrictions": "21+ for alcoholic beverages. Confirm current availability.",
       "url": "https://ocallspub.com/",
       "verifyUrl": "https://ocallspub.com/",
-      "status": "verified",
+      "status": "check",
       "featured": false,
       "highlight": false,
       "sourceName": "O'Callaghan's Pub — Official Happy Hour",
@@ -212,7 +212,7 @@
         "MON-FRI",
         "11AM-7PM"
       ],
-      "verificationNote": ""
+      "verificationNote": "Offer terms were not fully confirmed on the business source during today's check; confirm directly before visiting."
     },
     {
       "category": "restaurants",
@@ -228,7 +228,7 @@
       "restrictions": "Ask staff which starter items qualify before ordering.",
       "url": "https://ocallspub.com/menu/",
       "verifyUrl": "https://ocallspub.com/menu/",
-      "status": "verified",
+      "status": "check",
       "featured": false,
       "highlight": false,
       "sourceName": "O'Callaghan's Pub — Official Daily Specials Menu",
@@ -238,7 +238,7 @@
         "25% OFF STARTERS",
         "Sat."
       ],
-      "verificationNote": ""
+      "verificationNote": "Offer terms were not fully confirmed on the business source during today's check; confirm directly before visiting."
     }
   ],
   "gasRefresh": "success",
