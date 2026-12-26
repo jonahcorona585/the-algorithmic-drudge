@@ -2277,6 +2277,18 @@ body.briefing-page #anchor-avatar.agent-rendering #anchor-photo{
 }
 
 
+body.briefing-page #anchor-avatar.agent-audio-speaking #anchor-photo{
+ animation:585-agent-speaking 1.15s ease-in-out infinite;
+ filter:brightness(1.045) contrast(1.045);
+}
+@keyframes 585-agent-speaking{
+ 0%,100%{transform:translate3d(0,0,0) scale(1.012)}
+ 25%{transform:translate3d(0,-2px,0) scale(1.025)}
+ 50%{transform:translate3d(1px,1px,0) scale(1.018)}
+ 75%{transform:translate3d(-1px,-1px,0) scale(1.024)}
+}
+@media(prefers-reduced-motion:reduce){body.briefing-page #anchor-avatar.agent-audio-speaking #anchor-photo{animation:none}}
+
 /* Photorealistic 1980s silver boombox treatment, guided by vintage dual-speaker cassette-radio references. */
 body.talent-page .talent-player{position:relative;isolation:isolate;overflow:hidden;max-width:920px;margin:24px auto;padding:22px clamp(12px,3vw,30px) 18px;background:linear-gradient(112deg,transparent 0 12%,#ffffff26 18%,transparent 26% 62%,#ffffff18 70%,transparent 78%),repeating-linear-gradient(90deg,#ffffff08 0 1px,#00000008 1px 2px),linear-gradient(180deg,#f1f1ec 0%,#aeb5b5 5%,#e1e1da 12%,#777f81 19%,#c9cecb 28%,#737c7f 72%,#d0d1c9 88%,#596165 100%);border:7px solid #20282b;border-radius:17px;box-shadow:0 28px 48px #000e,0 4px 0 #e8e7df,inset 0 2px 3px #fff,inset 0 -8px 14px #1118}
 body.talent-page .talent-player:before{content:"";position:absolute;inset:5px;border:1px solid #ffffff8c;border-radius:9px;box-shadow:inset 0 0 0 1px #17212666;pointer-events:none;z-index:-1}
