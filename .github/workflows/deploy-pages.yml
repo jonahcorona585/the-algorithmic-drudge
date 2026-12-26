@@ -65,6 +65,7 @@ jobs:
           cp -R assets _site/assets
           mkdir -p _site/assets/generated
           cp data/latest.json _site/data/latest.json
+          python scripts/build_sitemap.py _site
           cp data/deals.json _site/data/deals.json
       - uses: actions/upload-pages-artifact@v3
         with:
