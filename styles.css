@@ -2212,7 +2212,8 @@ body.briefing-page .studio-landmark-montage{
   z-index:0;
   inset:0;
   display:grid;
-  grid-template-columns:1.02fr 1fr 1fr;
+  /* Give High Falls the dominant view so the landmark reads clearly behind the anchor. */
+  grid-template-columns:2fr .72fr .72fr;
   gap:3px;
   overflow:hidden;
 }
