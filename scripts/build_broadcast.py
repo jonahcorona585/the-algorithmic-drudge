@@ -4,7 +4,7 @@ import json, os, re, subprocess, sys
 from datetime import datetime, timezone, timedelta
 
 DATA = "data/latest.json"
-VOICE = "en_US-john-medium"
+VOICE = "en_US-ljspeech-medium"
 AUDIO = "data/rochester-anchor.wav"
 
 def parse_date(value):
@@ -61,7 +61,7 @@ def main():
         "segments": segments,
         "generated_at": now.isoformat(),
         "provider": "Automated source-grounded script",
-        "voice": "Piper en_US-john-medium",
+        "voice": "Piper en_US-ljspeech-medium",
         "source_count": sum(len(s["sources"]) for s in segments)
     }
     with open(DATA, "w", encoding="utf-8") as f:
