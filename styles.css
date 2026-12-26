@@ -504,3 +504,42 @@ body.holiday-thanksgiving #article-holiday-scene{background:linear-gradient(110d
 .talent-track{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #d8d1c8;background:#fff}
 .talent-track button{border:0;background:transparent;color:#8f0000;font-weight:900;cursor:pointer}
 @media(max-width:560px){.community-invite{grid-template-columns:1fr}.community-nav{justify-content:stretch}.community-nav a{flex:1;text-align:center;padding:10px 7px;font-size:9px}.talent-track{align-items:flex-start;flex-direction:column}}
+
+/* 585 Flyers local event board */
+.flyers-hero{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin:20px 0}
+.flyers-hero h1{font:900 clamp(30px,5vw,46px) Georgia,serif;margin:5px 0}
+.flyers-price{font:900 18px Georgia,serif;color:#a00000;white-space:nowrap}
+.flyers-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);gap:20px;align-items:start}
+.flyers-calendar,.flyers-form-panel{border:1px solid #d8d1c8;background:#faf8f5;padding:16px}
+.flyers-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.flyers-calendar-head h2{font:700 21px Georgia,serif;margin:0}
+.flyers-calendar-head button{border:1px solid #bbb;background:#fff;padding:8px 10px;cursor:pointer}
+.flyers-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.flyers-weekday{text-align:center;font-size:9px;font-weight:900;color:#777;padding:7px 0}
+.flyers-day{position:relative;min-height:72px;border:1px solid #e0d9d1;background:#fff;padding:5px;text-align:left;overflow:hidden}
+.flyers-day.muted{background:#f2f0ed;color:#aaa}
+.flyers-day.today{border:2px solid #a00000}
+.flyers-day.selected{background:#fff0ed;border-color:#a00000}
+.flyers-day-number{font-size:10px;font-weight:900}
+.flyers-day-event{display:block;margin-top:4px;padding:3px;background:#f1e1dc;color:#5d0808;font-size:8px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+.flyers-day button{all:unset;cursor:pointer;display:block;width:100%;height:100%}
+.flyers-day.has-events{background:#fffaf6}
+.flyers-list{display:grid;gap:10px;margin-top:18px}
+.flyer-card{background:#fff;border:1px solid #ddd;padding:14px}
+.flyer-card img{display:block;width:100%;max-height:190px;object-fit:cover;margin-bottom:10px}
+.flyer-card h3{font:700 21px Georgia,serif;margin:5px 0}
+.flyer-card p{font-size:12px;line-height:1.5;color:#555}
+.flyer-card-meta{font-size:10px;font-weight:900;letter-spacing:.4px;color:#8c0000}
+.flyer-card a{color:#a00000;font-weight:800;font-size:11px}
+.flyers-form-panel h2{font:700 22px Georgia,serif;margin:0 0 12px}
+.flyer-form{display:grid;gap:10px}
+.flyer-form label{display:grid;gap:5px;font-size:10px;font-weight:900;letter-spacing:.4px}
+.flyer-form input,.flyer-form textarea{width:100%;padding:10px;border:1px solid #c9c2b9;background:#fff;font:13px Arial,sans-serif}
+.flyer-form textarea{min-height:90px;resize:vertical}
+.flyer-form button{border:0;background:#a00000;color:#fff;padding:13px;font-size:11px;font-weight:900;letter-spacing:.8px;cursor:pointer}
+.flyer-form button:disabled{opacity:.5;cursor:wait}
+.flyer-disclosure{font-size:10px;line-height:1.5;color:#777}
+.flyer-status{padding:10px;background:#f0ede8;font-size:11px;line-height:1.45}
+.flyer-empty{padding:22px;border:1px dashed #ccc;color:#777;font-size:12px;text-align:center}
+@media(max-width:760px){.flyers-layout{grid-template-columns:1fr}.flyers-day{min-height:58px;padding:4px}.flyers-day-event{font-size:7px}}
+@media(max-width:420px){.flyers-day{min-height:50px}.flyers-day-event{font-size:6px}.flyers-calendar,.flyers-form-panel{padding:10px}}
