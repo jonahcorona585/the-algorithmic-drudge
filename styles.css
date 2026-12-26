@@ -1756,3 +1756,21 @@ body.talent-page .subway-car .subway-background-video{display:none!important}
  body.talent-page .talent-page-background-video{display:none}
  html:has(body.talent-page){background:#101820 url("https://images.unsplash.com/photo-1683590572581-65aab76854b0?fm=jpg&ixlib=rb-4.1.0&q=85&w=2200") center/cover fixed!important}
 }
+
+
+/* Make the entire WATCH LIVE section red, including the area around the button. */
+body.home-page .video-feature-wrap{
+  background:linear-gradient(110deg,#8f0b1c 0%,#c4142c 52%,#8f0b1c 100%)!important;
+  border:1px solid #f05b6d;
+  border-radius:10px;
+  box-shadow:0 8px 24px #0005,inset 0 1px #ffffff35;
+  padding:14px 16px!important;
+}
+body.home-page .video-feature.watch-live-feature{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+@media(max-width:600px){
+ body.home-page .video-feature-wrap{padding:10px!important}
+}
