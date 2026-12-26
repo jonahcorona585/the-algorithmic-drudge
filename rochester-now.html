@@ -91,7 +91,10 @@
   document.querySelectorAll(".generated-story").forEach((el,n)=>el.classList.toggle("selected",n===index));
  }
  function makeList(){
-  $("video-story-list").innerHTML=stories.map((s,i)=>'<article class="generated-story'+(i===0?' selected':'')+'"><span>ROCHESTER STORY '+String(i+1).padStart(2,"0")+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.summary||"Open the original report for details.")+'</p><div>'+((s.sources||[]).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.publisher||"SOURCE")+' · ORIGINAL REPORT ↗</a>').join(" &nbsp; · &nbsp;'))+'</div></article>').join("");
+  $("video-story-list").innerHTML=stories.map((s,i)=>{
+   const links=(s.sources||[]).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.publisher||"SOURCE")+' · ORIGINAL REPORT ↗</a>').join(" &nbsp; · &nbsp;");
+   return '<article class="generated-story'+(i===0?' selected':'')+'"><span>ROCHESTER STORY '+String(i+1).padStart(2,"0")+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.summary||"Open the original report for details.")+'</p><div>'+links+'</div></article>';
+  }).join("");
  }
  function startVideo(){
   if(!canvas.captureStream||!video){canvas.hidden=false;$("video-status").textContent="Animated Rochester video scene is playing in the canvas player.";return;}
@@ -110,7 +113,7 @@
   if(!window.speechSynthesis){$("video-status").textContent="Anchor audio is not supported by this browser.";return;}
   stopAudio();speaking=true;$("audio-toggle").textContent="Ⅱ STOP ANCHOR AUDIO";
   voiceQueue.push({storyIndex:0,text:"This is 585 News Now, your hourly Rochester, New York news briefing."});
-  stories.forEach((s,i)=>voiceQueue.push({storyIndex:i,text="Story "+(i+1)+". "+s.title+". "+(s.summary||"For details, read the original publisher report.")}));
+  stories.forEach((s,i)=>voiceQueue.push({storyIndex:i,text:"Story "+(i+1)+". "+s.title+". "+(s.summary||"For details, read the original publisher report.")}));
   voiceQueue.push({storyIndex:Math.max(0,stories.length-1),text:"Those are the latest local headlines from 585 News. Follow the source links for continuing coverage."});
   $("video-status").textContent="Anchor audio playing · video continues";playNextVoice();
  }
