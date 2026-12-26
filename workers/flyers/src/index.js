@@ -18,6 +18,7 @@ async function ensureTalentSchema(env){
  try{await env.DB.prepare("ALTER TABLE talent_tracks ADD COLUMN up_votes INTEGER NOT NULL DEFAULT 0").run();}catch(e){}
  try{await env.DB.prepare("ALTER TABLE talent_tracks ADD COLUMN down_votes INTEGER NOT NULL DEFAULT 0").run();}catch(e){}
  try{await env.DB.prepare("ALTER TABLE talent_tracks ADD COLUMN last_vote_at TEXT").run();}catch(e){}
+ await env.DB.prepare("UPDATE talent_tracks SET last_vote_at=(SELECT MAX(created_at) FROM talent_votes WHERE talent_votes.track_id=talent_tracks.id) WHERE last_vote_at IS NULL AND EXISTS (SELECT 1 FROM talent_votes WHERE talent_votes.track_id=talent_tracks.id)").run();
 }
 async function removeTalentTrack(env,track){
  const key=decodeURIComponent(new URL(track.public_url).pathname.slice(7));
