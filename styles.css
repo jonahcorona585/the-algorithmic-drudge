@@ -411,3 +411,22 @@ body.holiday-thanksgiving #article-holiday-scene{background:linear-gradient(110d
 .news-card .meta{line-height:1.4}
 @media(max-width:470px){.article-thumbnail{width:116px;height:74px}.news-card .news-summary{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.article-thumbnail img{transition:none}}
+
+/* Original 585 News article reader */
+.internal-article-link{color:#111;text-decoration:none}
+.internal-article-link:hover{text-decoration:underline;color:#a00}
+.read-article{display:inline-block;margin:10px 0 2px;color:#a00;font-size:11px;font-weight:900;letter-spacing:.5px;text-decoration:none}
+.full-article{grid-column:1/-1;max-width:820px;width:100%;margin:0 auto;padding:clamp(8px,2vw,22px) 0 36px}
+.back-to-news{border:0;background:transparent;color:#a00;font-weight:900;font-size:12px;letter-spacing:.7px;padding:10px 0;cursor:pointer}
+.full-article h1{font:900 clamp(30px,5vw,48px)/1.08 Georgia,serif;margin:14px 0}
+.article-dek{font:20px/1.45 Georgia,serif;color:#514d48;margin:0 0 14px}
+.article-byline{font:700 11px Arial,sans-serif;color:#777;border-bottom:1px solid #c8bfb5;padding:0 0 13px;margin-bottom:18px}
+.article-hero{display:block;max-width:100%;max-height:460px;object-fit:cover;margin:15px 0}
+.article-body{font:18px/1.75 Georgia,serif;color:#24211f}
+.article-body p{margin:0 0 1.2em}
+.article-sources{border-top:3px solid #111;margin:28px 0 16px;padding:14px 0}
+.article-sources h2{font:900 15px Georgia,serif;letter-spacing:.7px}
+.article-sources p,.article-sources li{font:13px/1.6 Arial,sans-serif;color:#514d48}
+.article-sources ol{padding-left:22px}
+.article-sources a{color:#8b1717;overflow-wrap:anywhere}
+.article-disclosure{font:11px/1.5 Arial,sans-serif;color:#777;border-top:1px solid #c8bfb5;padding-top:12px}
