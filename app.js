@@ -19,7 +19,7 @@ async function resolveUniqueArticleImages(){
  if(!cached||!Array.isArray(cached.forecasts))return;
  const run=++imageResolveRun,items=cached.forecasts,usedFiles=new Set(),usedUrls=new Set(),usedSubjects=[];
  const stop=new Set(["about","after","amid","among","another","before","being","could","their","there","these","those","through","under","using","while","would","what","when","where","which","with","from","into","over","more","latest","report","reports","forecast","predicted","prediction","outlook","analysis","update","updates","today","this","that","have","will","says","said","near","across","news","article","story","sports","sport","game","games","team","teams","matchup","versus","against","preview","scheduled","professional","league","basketball","football","baseball","hockey","city","state","county","official","photo","photograph","image"]);
- const tokensOf=s=>[...new Set(String(s||"").toLowerCase().normalize("NFKD").replace(/[^\\p{L}\\p{N} ]/gu," ").split(/\\s+/).filter(w=>w.length>3&&!stop.has(w)))];
+ const tokensOf=s=>[...new Set(String(s||"").toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(w=>w.length>3&&!stop.has(w)))];
  const identityOf=x=>String(x.sha1||x.pageid||x.title||x.url||"").trim().toLowerCase();
  const subjectTooSimilar=words=>usedSubjects.some(old=>{
   const overlap=words.filter(w=>old.includes(w)).length;
@@ -28,7 +28,7 @@ async function resolveUniqueArticleImages(){
  });
  // Keep source-supplied photos only when both their URL and their described subject are unique.
  for(const f of items){
-  if(typeof f.image_url==="string"&&/^https:\\/\\//i.test(f.image_url)){
+  if(typeof f.image_url==="string"&&/^https:\/\//i.test(f.image_url)){
    const id=String(f.image_sha1||f.image_source_url||f.image_url).toLowerCase();
    const subject=tokensOf((f.image_alt||"")+" "+(f.research_theme||""));
    if(!usedUrls.has(f.image_url)&&!usedFiles.has(id)&&subject.length>=2&&!subjectTooSimilar(subject)){
@@ -57,13 +57,13 @@ async function resolveUniqueArticleImages(){
       const data=await response.json();
       const candidates=Object.values(data?.query?.pages||{}).map(p=>{
        const info=p.imageinfo?.[0]||{},meta=info.extmetadata||{},title=String(p.title||"");
-       const plain=v=>String(v?.value||"").replace(/<[^>]*>/g," ").replace(/\\s+/g," ").trim();
+       const plain=v=>String(v?.value||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
        const evidence=tokensOf(title+" "+plain(meta.ImageDescription)+" "+plain(meta.ObjectName));
        const matched=topicWords.filter(w=>evidence.some(t=>t===w||t.startsWith(w)||w.startsWith(t)));
        const license=plain(meta.LicenseShortName).toLowerCase();
        const permitted=["cc0","public domain","cc by","cc-by","cc by-sa","cc-by-sa"].some(v=>license.includes(v));
        return {pageid:p.pageid,title,sha1:info.sha1||"",url:info.thumburl||info.url,width:Number(info.width||0),height:Number(info.height||0),credit:plain(meta.Artist)||plain(meta.Credit)||"Wikimedia Commons contributor",license:plain(meta.LicenseShortName),source:info.descriptionurl||"",identity:identityOf({sha1:info.sha1,pageid:p.pageid,title,url:info.url}),evidence,matched:matched.length,subjectWords:evidence.filter(w=>!stop.has(w)) ,permitted};
-      }).filter(x=>x.url&&/^https:\\/\\//i.test(x.url)&&x.identity&&x.permitted&&x.width>=960&&x.height>=540&&x.width/x.height>=0.75&&x.width/x.height<=2.2&&x.matched>=2&&!usedFiles.has(x.identity)&&!usedUrls.has(x.url)&&!subjectTooSimilar(x.subjectWords));
+      }).filter(x=>x.url&&/^https:\/\//i.test(x.url)&&x.identity&&x.permitted&&x.width>=960&&x.height>=540&&x.width/x.height>=0.75&&x.width/x.height<=2.2&&x.matched>=2&&!usedFiles.has(x.identity)&&!usedUrls.has(x.url)&&!subjectTooSimilar(x.subjectWords));
       candidates.sort((a,b)=>b.matched-a.matched||(b.width*b.height)-(a.width*a.height));
       chosen=candidates[0]||null;
      }
