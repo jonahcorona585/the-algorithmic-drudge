@@ -5,10 +5,18 @@ on:
     branches: [stripe-connect-publisher]
     paths:
       - "worker/**"
+      - "stripe-publisher.js"
+      - "ads-config.js"
+      - "advertise.html"
+      - "privacy.html"
       - ".github/workflows/stripe-connect-worker-check.yml"
   pull_request:
     paths:
       - "worker/**"
+      - "stripe-publisher.js"
+      - "ads-config.js"
+      - "advertise.html"
+      - "privacy.html"
       - ".github/workflows/stripe-connect-worker-check.yml"
 
 jobs:
@@ -26,3 +34,5 @@ jobs:
           cache-dependency-path: worker/package.json
       - run: npm install --no-audit --no-fund
       - run: npm run typecheck
+      - run: node --check ../stripe-publisher.js
+      - run: node --check ../ads-config.js
