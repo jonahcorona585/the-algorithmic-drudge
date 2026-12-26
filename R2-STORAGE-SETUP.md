@@ -1,0 +1,42 @@
+# 585 News shared file storage (free Cloudflare R2 tier)
+
+585 News now uses Cloudflare R2 as its shared object store for:
+- Event flyer images
+- Classifieds attachments
+- 585 Talent audio uploads
+
+The website code does not contain storage credentials. Uploads are sent to the Cloudflare Worker, which writes files to a private R2 bucket and serves approved public files through the Worker.
+
+## Free allowance
+
+Cloudflare R2 Standard currently includes 10 GB-month of storage, 1 million Class A operations, 10 million Class B operations, and free egress each month. Usage beyond those limits can be billed. Keep the bucket on **Standard** storage and monitor usage in Cloudflare.
+
+## One-time Cloudflare setup
+
+1. Open https://dash.cloudflare.com/ and select the account for 585 News.
+2. Open **R2 Object Storage** and create a bucket named `585-news-uploads`. Keep the storage class Standard.
+3. Open **Workers & Pages** and select the Worker named `585-news-flyers` (or create/deploy it from `workers/flyers`).
+4. In the Worker settings, add an R2 bucket binding:
+   - Variable name: `UPLOADS`
+   - Bucket: `585-news-uploads`
+5. Keep the D1 binding named `DB` configured as described in `FLYERS-SETUP.md`. The Worker needs both bindings.
+6. Deploy the Worker after the R2 binding is saved. Its URL will look like `https://585-news-flyers.<your-account-subdomain>.workers.dev`.
+7. Copy that exact Worker URL into:
+   - `flyer-config.js`: `window.FLYER_CONFIG.apiBase`
+   - `talent-config.js`: `window.TALENT_CONFIG.apiBase`
+   Both files are public configuration and should contain only the Worker URL, never secrets.
+8. Commit the two config changes to GitHub. Wait for the Pages workflow to succeed.
+
+## Upload limits and supported files
+
+- Event flyer image: PNG, JPG/JPEG or WebP, maximum 1 MB.
+- Classifieds attachment: PDF, PNG, JPG/JPEG, WebP, TXT or DOCX, maximum 1 MB.
+- 585 Talent audio: common browser audio formats (MP3, M4A/MP4, AAC, WAV, OGG/OGA, Opus, WebM, FLAC and AIFF), maximum 50 MB. Browser/device codec support still determines whether a particular file can play.
+
+Files are assigned random object keys. The original filenames are metadata only. Public file URLs are served through the Worker; the R2 bucket itself does not need to be made public.
+
+## Important status
+
+The application code and R2 binding declaration are committed, but storage is **not live yet** until the bucket is created, the Worker is deployed with its R2 binding, and the Worker URL is entered in both public config files. The existing Supabase database is still used for Talent track metadata, likes and comments; its project URL and anon key must also be configured before the public playlist can publish or load tracks.
+
+No paid plan or paid API key is required for the R2 free allowance. If usage exceeds the free allowance, Cloudflare may charge for the excess; check the account's billing settings and usage dashboard regularly.
