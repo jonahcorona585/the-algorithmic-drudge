@@ -153,17 +153,30 @@ let Engine = null, checkBrowser = null;
    renderedEdition = renderEdition;
    button.disabled = false;
    button.textContent = "▶ PLAY AI NEWS AGENT";
-   status.textContent = "Photorealistic presenter video is ready. Press play to watch the Rochester edition.";
+   status.textContent = "Photorealistic presenter video is ready. Switching to synchronized playback…";
    try {
-    // The visitor may already be listening to the narration while the AI video renders.
-    // Resume the generated MP4 at the matching point instead of making the broadcast appear stalled.
-    if (Number.isFinite(audio.currentTime) && audio.currentTime > 0 && audio.currentTime < video.duration) {
-     video.currentTime = audio.currentTime;
+    // Wait for the encoded MP4 metadata before reading its duration or seeking.
+    // The generated MP4 contains this exact narration track, so switching at the
+    // matching timestamp keeps the presenter's lips and voice in sync.
+    if (video.readyState < 1) {
+     await new Promise((resolve, reject) => {
+      const onReady = () => { cleanup(); resolve(); };
+      const onError = () => { cleanup(); reject(new Error("The generated presenter video could not be decoded.")); };
+      const cleanup = () => {
+       video.removeEventListener("loadedmetadata", onReady);
+       video.removeEventListener("error", onError);
+      };
+      video.addEventListener("loadedmetadata", onReady, {once:true});
+      video.addEventListener("error", onError, {once:true});
+     });
     }
+    const spokenTime = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+    const seekTime = spokenTime > 0 && spokenTime < Math.max(0, video.duration - 0.25) ? spokenTime : 0;
     audio.pause();
+    if (seekTime > 0) video.currentTime = seekTime;
     await video.play();
     button.textContent = "Ⅱ PAUSE AI NEWS AGENT";
-    status.textContent = "585 ROC News AI broadcast is playing.";
+    status.textContent = "585 ROC News presenter is speaking in sync with the broadcast audio.";
    } catch (_) {
     status.textContent = "Video is ready. Press play on the video to hear the narration.";
    }
