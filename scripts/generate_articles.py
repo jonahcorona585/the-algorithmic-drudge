@@ -48,7 +48,8 @@ def call_gemini(sources):
   excerpt=(page or s.get("summary") or s.get("title",""))[:8500]
   prepared.append({"source_id":i,"category":s.get("category"),"publisher":s.get("publisher"),"title":s.get("title"),"published_at":s.get("published_at"),"url":s.get("url"),"reported_text":excerpt})
  prompt="""You are the newsroom writing desk for 585 News, an independent Rochester NY digital publication.
-Create one original concise news article for each supplied source. Use only facts explicitly supported by that source's supplied text. Do not invent quotes, names, numbers, causes, chronology, reactions, weather details, outcomes, or context. If the source text is too thin to support an article, omit it. Do not copy sentences; write a fresh factual summary. Preserve uncertainty and allegations as allegations. No predictions, fictional scenarios, fabricated events, or claims of independent reporting. Each article should be 250-400 words, with a factual headline, a 1-2 sentence dek, and 4-6 short paragraphs. For multi-source overlap, cite all relevant source IDs. Return ONLY valid JSON: {"articles":[{"source_ids":[0],"title":"...","dek":"...","body":"paragraphs separated by blank lines","category":"..."}]}. Use exact category and source IDs from input.
+Create one original concise news article for each supplied source. Use only facts explicitly supported by that source's supplied text. Do not invent quotes, names, numbers, causes, chronology, reactions, weather details, outcomes, or context. If the source text is too thin to support an article, omit it. Do not copy sentences; write a fresh factual summary. Preserve uncertainty and allegations as allegations. No predictions, fictional scenarios, fabricated events, or claims of independent reporting. Each article should be 250-400 words, with a factual headline, a 1-2 sentence dek, and 4-6 short paragraphs. For multi-source overlap, cite all relevant source IDs.
+Also create "rochester_video_briefing": a 60-90 second anchor-style spoken script for Rochester, NY using ONLY supplied sources whose category is exactly "Rochester NY". Include a concise opening, 3-5 story items, and a sign-off. Each story item must cite its source_ids. Use natural spoken language, avoid unsupported transitions and invented facts. If no Rochester source has enough facts, set rochester_video_briefing to null. Return ONLY valid JSON with keys "articles" and "rochester_video_briefing". Shape: {"articles":[{"source_ids":[0],"title":"...","dek":"...","body":"paragraphs separated by blank lines","category":"..."}],"rochester_video_briefing":{"headline":"...","narration":"...","segments":[{"source_ids":[0],"title":"...","summary":"..."}]}}. Source IDs must refer to the supplied input.
 SOURCES:
 """+json.dumps(prepared,ensure_ascii=False)
  payload={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"temperature":0.2,"responseMimeType":"application/json","maxOutputTokens":9000}}
@@ -68,6 +69,16 @@ SOURCES:
  except Exception as exc:
   print("Gemini response was not valid JSON:",str(exc)[:300]);return []
  made=[];now=datetime.now(timezone.utc).isoformat()
+ video=parsed.get("rochester_video_briefing")
+ if isinstance(video,dict) and video.get("narration") and video.get("segments"):
+  segments=[]
+  for seg in video.get("segments",[]):
+   ids=[i for i in seg.get("source_ids",[]) if isinstance(i,int) and 0<=i<len(sources) and sources[i].get("category")=="Rochester NY"]
+   if ids:
+    segments.append({"title":str(seg.get("title",""))[:180],"summary":str(seg.get("summary",""))[:500],"sources":[{"publisher":sources[i].get("publisher",""),"title":sources[i].get("title",""),"url":sources[i].get("url","")} for i in ids]})
+  if segments:
+   payload_video={"headline":str(video.get("headline","Rochester in 60 Seconds"))[:180],"narration":str(video["narration"])[:5000],"segments":segments,"generated_at":now,"provider":"Google Gemini"}
+   return made,payload_video
  for item in parsed.get("articles",[]):
   ids=item.get("source_ids",[])
   ids=[i for i in ids if isinstance(i,int) and 0<=i<len(sources)]
@@ -85,7 +96,7 @@ SOURCES:
   identity="|".join(sorted(r["url"] for r in refs))
   article_id=hashlib.sha256(identity.encode()).hexdigest()[:16]
   made.append({"id":article_id,"category":category,"title":title[:180],"dek":str(item.get("dek","")).strip()[:400],"body":body,"sources":refs,"publisher_feed_date":primary.get("published_at",""),"published_at":now,"created_at":now,"image_url":primary.get("image_url","")})
- return made
+ return made,locals().get("payload_video")
 
 def main():
  path="data/latest.json"
@@ -97,7 +108,8 @@ def main():
  candidates=[s for s in sources if s.get("url") and s.get("title") and s.get("published_at")]
  candidates.sort(key=lambda s:s.get("published_at",""),reverse=True)
  candidates=candidates[:MAX_NEW]
- generated=call_gemini(candidates)
+ generated,video_briefing=call_gemini(candidates)
+ if video_briefing:payload["video_briefing"]=video_briefing
  for article in generated:
   if article["id"] not in existing_ids:
    archive.insert(0,article);existing_ids.add(article["id"])
@@ -108,5 +120,5 @@ def main():
  payload["article_count"]=len(archive)
  payload["article_generation"]={"provider":"Google Gemini API","model":MODEL,"last_attempt_at":datetime.now(timezone.utc).isoformat(),"new_articles_this_run":len(generated),"free_tier_only":True}
  with open(path,"w",encoding="utf-8") as f:json.dump(payload,f,ensure_ascii=False,indent=2)
- print("585 News article archive:",len(archive),"; newly generated:",len(generated),"; current source reports:",len(sources))
+ print("585 News article archive:",len(archive),"; newly generated:",len(generated),"; video briefing generated:",bool(video_briefing),"; current source reports:",len(sources))
 if __name__=="__main__":main()
