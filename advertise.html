@@ -53,7 +53,7 @@
 <script>
 (() => {
   const PUBLISHABLE_KEY = "pk_live_REPLACE_WITH_YOUR_PUBLISHABLE_KEY";
-  const WORKER_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+  const WORKER_URL = "https://the-algorithmic-drudge.jonahsanchez83.workers.dev";
   const amountInput = document.getElementById("ad-amount");
   const total = document.getElementById("ad-total");
   const button = document.getElementById("start-checkout");
@@ -76,8 +76,8 @@
       status.textContent = "Enter a payment amount from $0.50 to $999,999.99 USD, with no more than two decimal places.";
       return;
     }
-    if (PUBLISHABLE_KEY.includes("REPLACE_") || WORKER_URL.includes("YOUR-WORKER")) {
-      status.textContent = "Checkout setup is not finished yet. The publisher must configure the live Stripe key and deployed Worker URL.";
+    if (PUBLISHABLE_KEY.includes("REPLACE_")) {
+      status.textContent = "Checkout setup is not finished yet. The publisher must configure the live Stripe publishable key.";
       return;
     }
     checkoutStarted = true;
