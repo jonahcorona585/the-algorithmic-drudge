@@ -2714,3 +2714,25 @@ body.flyers-page .live-event-open{margin:9px 0 0!important;text-align:right}
 body.flyers-page .live-event-open a,body.talent-page .talent-live-open a{display:inline-block;padding:8px 10px;border:1px solid #ffc857;border-radius:5px;color:#ffd77c!important;text-decoration:none;font:900 9px Arial,sans-serif;letter-spacing:.7px}
 body.flyers-page .live-event-open a:hover,body.talent-page .talent-live-open a:hover{background:#ffc857;color:#111!important}
 body.talent-page .talent-live-open{margin:9px 0 0;text-align:right}
+
+
+/* Deals listings: four essentials only — business, offer, price, location. */
+body.deals-page .desk-highlights{display:none!important}
+body.deals-page .desk-entry{padding:11px 13px;border-bottom:1px solid #414b5d}
+body.deals-page .desk-entry-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:0}
+body.deals-page .desk-entry-copy{min-width:0}
+body.deals-page .desk-entry h3{margin:0 0 3px;font:800 15px/1.2 Arial,sans-serif;color:#fff}
+body.deals-page .desk-description{margin:0;color:#e0e4eb;font:12px/1.4 Arial,sans-serif}
+body.deals-page .desk-business{margin:3px 0 0;color:#aeb8c8;font:10px/1.3 Arial,sans-serif}
+body.deals-page .desk-price{align-self:center;text-align:right;white-space:nowrap}
+body.deals-page .desk-price strong{font:900 16px/1.2 Arial,sans-serif;color:#ffc857}
+body.deals-page .desk-section{margin:12px 0 18px}
+body.deals-page .desk-section-heading{padding:7px 11px}
+body.deals-page .desk-section-heading h2{font-size:14px}
+@media(max-width:470px){
+ body.deals-page .desk-entry{padding:10px 9px}
+ body.deals-page .desk-entry-main{gap:7px}
+ body.deals-page .desk-entry h3{font-size:14px}
+ body.deals-page .desk-description{font-size:11px}
+ body.deals-page .desk-price strong{font-size:14px}
+}
