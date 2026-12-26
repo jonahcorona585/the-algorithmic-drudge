@@ -652,47 +652,70 @@ body.holiday-thanksgiving #article-holiday-scene{background:linear-gradient(110d
 .flyer-gallery::-webkit-scrollbar-thumb{background:#9a8877;border-radius:9px}
 
 
-/* 585 News Flower City blue identity: a blue site-wide canvas with evenly tiled floral marks. */
-:root{--paper:#dcecff;--ink:#102744;--red:#b21d35}
-html,body{
- min-height:100%;
+/* Flower City blue canvas belongs ONLY to the main Rochester News page. */
+body.home-page{
+ --paper:#dcecff;--ink:#102744;--red:#b21d35;
+ min-height:100vh;color:#102744!important;
  background-color:#0756a4!important;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg transform='translate(90 90)' fill='%23d8ecff' fill-opacity='.20' stroke='%23e8f4ff' stroke-opacity='.16' stroke-width='1.5'%3E%3Cellipse cy='-22' rx='10' ry='19'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(45)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(90)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(135)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(180)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(225)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(270)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(315)'/%3E%3Ccircle r='9' fill='%23f4d889' fill-opacity='.7' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#0b63b5 0%,#064783 52%,#073b70 100%)!important;
- background-attachment:fixed!important;
- background-size:180px 180px,cover!important;
- color:#102744
+ background-attachment:fixed!important;background-size:180px 180px,cover!important;
 }
-body{background-color:#0756a4!important}
-.masthead,.nav,.feature-nav,.video-feature-wrap,main,.ad-bottom{background:transparent!important}
-main#page-home,.news-grid,.news-card,.full-article{background:transparent!important}
-footer{background:rgba(3,29,61,.94)!important;color:#fff!important}
-footer span,footer a{color:#eaf4ff!important}
-.topline{color:#eaf4ff;border-color:rgba(255,255,255,.45)}
-.brand-black{color:#fff!important}
-.tagline,.forecast-clock,.forecast-head p,.section-bar span{color:#eaf4ff!important}
-.forecast-head,.section-bar{border-color:rgba(255,255,255,.75)!important}
-.forecast-head h1,.section-bar h2{color:#fff!important}
-.nav{border-color:rgba(255,255,255,.55)!important}
-.nav a{background:rgba(2,34,71,.82)!important;color:#fff!important}
-.nav a.active,.nav a:hover{background:#b21d35!important;color:#fff!important}
-.feature-nav button{background:rgba(2,34,71,.88)!important;color:#fff!important}
-.feature-nav button.active,.feature-nav button:hover{background:#b21d35!important}
-.forecast-card,.feature-heading,.feature-card,.zodiac-card,.stock-card,.sports-game,.method,.advertise-main,.visitor-counter,.talent-track,.flyer-card,.flyers-day,.flyers-day.has-events,.community-invite a,.talent-player,.community-panel,.flyers-calendar,.flyers-form-panel,.flyer-art-choice{
- background:rgba(226,240,255,.94)!important;color:#102744!important;border-color:rgba(7,47,88,.28)!important
+body.home-page .masthead,body.home-page .nav,body.home-page .feature-nav,
+body.home-page .video-feature-wrap,body.home-page main,body.home-page .ad-bottom{background:transparent!important}
+body.home-page main#page-home,body.home-page .news-grid,body.home-page .news-card,
+body.home-page .full-article{background:transparent!important}
+body.home-page footer{background:rgba(3,29,61,.94)!important;color:#fff!important}
+body.home-page footer span,body.home-page footer a{color:#eaf4ff!important}
+body.home-page .topline{color:#eaf4ff;border-color:rgba(255,255,255,.45)}
+body.home-page .brand-black{color:#fff!important}
+body.home-page .tagline,body.home-page .forecast-clock,body.home-page .forecast-head p,
+body.home-page .section-bar span{color:#eaf4ff!important}
+body.home-page .forecast-head,body.home-page .section-bar{border-color:rgba(255,255,255,.75)!important}
+body.home-page .forecast-head h1,body.home-page .section-bar h2{color:#fff!important}
+body.home-page .nav{border-color:rgba(255,255,255,.55)!important}
+body.home-page .nav a{background:rgba(2,34,71,.82)!important;color:#fff!important}
+body.home-page .nav a.active,body.home-page .nav a:hover{background:#b21d35!important;color:#fff!important}
+body.home-page .feature-nav button{background:rgba(2,34,71,.88)!important;color:#fff!important}
+body.home-page .feature-nav button.active,body.home-page .feature-nav button:hover{background:#b21d35!important}
+body.home-page .forecast-card,body.home-page .feature-heading,body.home-page .feature-card,
+body.home-page .zodiac-card,body.home-page .stock-card,body.home-page .sports-game,
+body.home-page .method,body.home-page .advertise-main,body.home-page .visitor-counter,
+body.home-page .talent-track,body.home-page .flyer-card,body.home-page .flyers-day,
+body.home-page .flyers-day.has-events,body.home-page .community-invite a,
+body.home-page .talent-player,body.home-page .community-panel,body.home-page .flyers-calendar,
+body.home-page .flyers-form-panel,body.home-page .flyer-art-choice{
+ background:rgba(226,240,255,.94)!important;color:#102744!important;
+ border-color:rgba(7,47,88,.28)!important
 }
-.news-card{background:transparent!important}
-.news-card h3 a,.news-card p,.news-preview,.news-summary,.forecast-body,.forecast-card h3,.forecast-card p,.feature-heading h1,.feature-heading p,.feature-card h2,.feature-card p,.method h2,.method p,.advertise-main h1,.advertise-main p,.flyer-card h3,.flyer-card p,.talent-player h2,.community-panel h2,.talent-track-head strong,.talent-comment p,.flyers-form-panel h2{color:#102744!important}
-.news-card .meta,.forecast-card .meta,.forecast-card .eyebrow{color:#8c1930!important}
-.method .disclaimer,.feature-heading .disclaimer{background:rgba(255,255,255,.7)!important;color:#334b66!important}
-.ad-unit,.ad-available{background:rgba(226,240,255,.94)!important;color:#102744!important}
-.ad-unit strong,.ad-unit p,.ad-unit a{color:#102744!important}
-#article-holiday-scene{border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 8px 24px rgba(0,20,50,.3)!important}
-.flyers-day.selected{background:#f3d9d4!important}
-.flyers-day.muted{background:rgba(190,216,242,.8)!important}
-.flyer-gallery .flyer-card{background:rgba(226,240,255,.97)!important}
-.talent-track{background:rgba(226,240,255,.97)!important}
-.talent-social button{color:#8d1420!important}
-@media(prefers-reduced-motion:reduce){html,body{background-attachment:scroll!important}}
+body.home-page .news-card{background:transparent!important}
+body.home-page .news-card h3 a,body.home-page .news-card p,body.home-page .news-preview,
+body.home-page .news-summary,body.home-page .forecast-body,body.home-page .forecast-card h3,
+body.home-page .forecast-card p,body.home-page .feature-heading h1,body.home-page .feature-heading p,
+body.home-page .feature-card h2,body.home-page .feature-card p,body.home-page .method h2,
+body.home-page .method p,body.home-page .advertise-main h1,body.home-page .advertise-main p,
+body.home-page .flyer-card h3,body.home-page .flyer-card p,body.home-page .talent-player h2,
+body.home-page .community-panel h2,body.home-page .talent-track-head strong,
+body.home-page .talent-comment p,body.home-page .flyers-form-panel h2{color:#102744!important}
+body.home-page .news-card .meta,body.home-page .forecast-card .meta,
+body.home-page .forecast-card .eyebrow{color:#8c1930!important}
+body.home-page .method .disclaimer,body.home-page .feature-heading .disclaimer{
+ background:rgba(255,255,255,.7)!important;color:#334b66!important
+}
+body.home-page .ad-unit,body.home-page .ad-available{
+ background:rgba(226,240,255,.94)!important;color:#102744!important
+}
+body.home-page .ad-unit strong,body.home-page .ad-unit p,body.home-page .ad-unit a{color:#102744!important}
+body.home-page #article-holiday-scene{border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 8px 24px rgba(0,20,50,.3)!important}
+body.home-page .flyers-day.selected{background:#f3d9d4!important}
+body.home-page .flyers-day.muted{background:rgba(190,216,242,.8)!important}
+body.home-page .flyer-gallery .flyer-card,body.home-page .talent-track{background:rgba(226,240,255,.97)!important}
+body.home-page .talent-social button{color:#8d1420!important}
+@media(prefers-reduced-motion:reduce){body.home-page{background-attachment:scroll!important}}
+
+/* Compact ad inventory: keep space reserved without adding noisy house-ad cards. */
+.ad-available{min-height:24px;padding:4px 8px;border:0;background:transparent!important}
+.ad-available .ad-label{font-size:7px;color:#8a8a8a}
+.ad-available a{font-size:9px;color:#888}
 
 
 /* Live New Year's Eve countdown to the Times Square midnight ball drop. */
@@ -718,3 +741,34 @@ footer span,footer a{color:#eaf4ff!important}
  .times-square-countdown-target{font-size:7px}
  .holiday-greeting{bottom:7px}
 }
+
+/* 585 Classifieds */
+.classifieds-main{max-width:1160px;margin:20px auto;padding:0 16px}
+.classifieds-hero{display:flex;justify-content:space-between;align-items:end;gap:16px;border-bottom:3px double #222;padding:12px 0}
+.classifieds-hero h1{font:900 clamp(30px,5vw,46px) Georgia,serif;margin:4px 0}
+.classifieds-hero p{font-size:13px;line-height:1.55;color:#555;max-width:70ch}
+.classifieds-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:22px;align-items:start;padding:16px 0}
+.classifieds-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.classifieds-toolbar input,.classifieds-toolbar select,.classified-form input,.classified-form select,.classified-form textarea{width:100%;padding:10px;border:1px solid #aaa;border-radius:3px;background:#fff;color:#171717;font:14px Arial}
+.classifieds-toolbar input{flex:1;min-width:180px}
+.classifieds-toolbar select{width:auto;min-width:150px}
+.classified-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.classified-card{min-width:0;border:1px solid #d0d0d0;background:#fff;padding:13px;border-radius:5px;box-shadow:0 2px 8px #0000000b}
+.classified-card h2{font:700 19px/1.2 Georgia,serif;margin:5px 0}
+.classified-card p{font-size:12px;line-height:1.5;color:#444;overflow-wrap:anywhere}
+.classified-meta{font-size:9px;font-weight:900;letter-spacing:.8px;color:#9c1c2b;text-transform:uppercase}
+.classified-price{font:bold 17px Georgia,serif;margin:7px 0}
+.classified-contact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.classified-contact a{font-size:11px;font-weight:bold;color:#174c78;text-decoration:underline}
+.classified-form-panel{position:sticky;top:72px;border:1px solid #ccc;background:#f7f7f7;padding:15px;border-radius:5px}
+.classified-form-panel h2{font:900 21px Georgia,serif;margin:0 0 7px}
+.classified-form{display:grid;gap:10px}
+.classified-form label{display:grid;gap:5px;font-size:11px;font-weight:800}
+.classified-form textarea{min-height:105px;resize:vertical}
+.classified-form button,.classified-button{border:0;background:#171717;color:#fff;padding:12px 14px;font-size:11px;font-weight:900;cursor:pointer}
+.classified-note{font-size:10px;color:#666;line-height:1.45}
+.classified-status{font-size:11px;padding:8px;background:#eef4fa;color:#203d58}
+.classified-empty{padding:22px 10px;color:#666;text-align:center;border:1px dashed #bbb;grid-column:1/-1}
+.classified-ad-slot{margin:10px 0;min-height:20px}
+.classified-ad-slot:empty{display:none}
+@media(max-width:760px){.classifieds-layout{grid-template-columns:1fr}.classified-form-panel{position:static;grid-row:1}.classified-list{grid-template-columns:1fr}.classifieds-hero{display:block}}
