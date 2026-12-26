@@ -124,18 +124,20 @@
    const bannerYear=document.createElement("span");
    bannerYear.className="new-year-banner-year";
    bannerYear.textContent="2027";
-   const cameraWall=document.createElement("section");
-   cameraWall.className="nye-camera-wall";
-   cameraWall.setAttribute("aria-label","Live Rochester camera feeds");
-   const cameraHeading=document.createElement("div");
-   cameraHeading.className="nye-camera-heading";
-   cameraHeading.textContent="LIVE AROUND ROCHESTER";
-   cameraWall.appendChild(cameraHeading);
+   const cameraWall=document.body.classList.contains("home-page")?document.createElement("section"):null;
+   if(cameraWall){
+    cameraWall.className="nye-camera-wall";
+    cameraWall.setAttribute("aria-label","Live Rochester camera feeds");
+    const cameraHeading=document.createElement("div");
+    cameraHeading.className="nye-camera-heading";
+    cameraHeading.textContent="LIVE AROUND ROCHESTER";
+    cameraWall.appendChild(cameraHeading);
+   }
    const cameras=[
     {name:"GREATER ROC SKY EYE · ROCHESTER",embed:"https://www.youtube.com/embed/live_stream?channel=UCzocYTD8J3ezkaoND4iQPGA&autoplay=1&mute=1&playsinline=1",source:"https://www.youtube.com/@News8WROC/live"},
     {name:"CHARLOTTE–GENESEE LIGHTHOUSE · LAKE ONTARIO",embed:"https://www.youtube.com/embed/IqTaQuaFN1g?autoplay=1&mute=1&playsinline=1",source:"https://www.youtube.com/watch?v=IqTaQuaFN1g"}
    ];
-   cameras.forEach(camera=>{
+   if(cameraWall)cameras.forEach(camera=>{
     const tile=document.createElement("article");tile.className="nye-camera-tile";
     const title=document.createElement("div");title.className="nye-camera-label";title.textContent=camera.name;
     const frameBox=document.createElement("div");frameBox.className="nye-camera-frame";
@@ -144,7 +146,9 @@
     const link=document.createElement("a");link.href=camera.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN LIVE CAMERA ↗";
     tile.append(title,frameBox,link);cameraWall.appendChild(tile);
    });
-   frame.append(bannerEyebrow,bannerTitle,bannerYear,cameraWall,countdown,credit);
+   frame.append(bannerEyebrow,bannerTitle,bannerYear);
+   if(cameraWall)frame.appendChild(cameraWall);
+   frame.append(countdown,credit);
   }else{
    frame.append(img,greeting,credit);
   }
