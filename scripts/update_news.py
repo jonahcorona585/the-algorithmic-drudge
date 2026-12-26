@@ -112,7 +112,13 @@ def main():
  for category in FEEDS:
   items=by_category.get(category,[])
   articles.extend(items[:30 if category=="Rochester NY" else 18])
- payload={"generated_at":datetime.now(timezone.utc).isoformat(),"publisher_feed_only":True,"ai_generated_content":False,"predictions":False,"articles":articles,"article_count":len(articles),"feed_errors":errors}
+ # Preserve original 585 News articles from the previous hourly run.
+ previous={}
+ try:
+  with open("data/latest.json",encoding="utf-8") as prior:previous=json.load(prior)
+ except (OSError,ValueError):pass
+ archive=[a for a in previous.get("articles",[]) if isinstance(a,dict) and a.get("body") and a.get("id")]
+ payload={"generated_at":datetime.now(timezone.utc).isoformat(),"publisher_feed_only":False,"ai_generated_content":bool(archive),"predictions":False,"sources":articles,"articles":archive,"article_count":len(articles),"feed_errors":errors}
  with open("data/latest.json","w",encoding="utf-8") as out:json.dump(payload,out,ensure_ascii=False,indent=2)
- print("585 News: source-linked articles:",len(articles),"; by category:",{c:sum(a["category"]==c for a in articles) for c in FEEDS},"; feed errors:",len(errors))
+ print("585 News: source reports:",len(articles),"; archived original articles:",len(archive),"; feed errors:",len(errors))
 if __name__=="__main__":main()
