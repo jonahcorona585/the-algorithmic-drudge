@@ -1502,3 +1502,130 @@ body.home-page .news-grid .news-card .article-thumbnail img {
   object-position:center;
   background:rgba(12,20,29,.92);
 }
+
+
+/* 585 News readability refresh — all public pages except the dedicated Talent subway experience. */
+body:not(.talent-page) {
+  color:#f4f7fb;
+  background-color:#101923;
+}
+body:not(.talent-page) main,
+body:not(.talent-page) .community-page,
+body:not(.talent-page) .advertise-main,
+body:not(.talent-page) .video-page,
+body:not(.talent-page) .classifieds-main {
+  color:#f5f7fa;
+}
+body:not(.talent-page) main p,
+body:not(.talent-page) main li,
+body:not(.talent-page) main label,
+body:not(.talent-page) main small,
+body:not(.talent-page) .community-lead,
+body:not(.talent-page) .video-intro {
+  color:#e4ebf2;
+  line-height:1.65;
+}
+body:not(.talent-page) main h1,
+body:not(.talent-page) main h2,
+body:not(.talent-page) main h3,
+body:not(.talent-page) .section-heading,
+body:not(.talent-page) .video-kicker {
+  color:#fff;
+  text-shadow:0 1px 2px #0008;
+}
+body:not(.talent-page) .community-panel,
+body:not(.talent-page) .ad-product,
+body:not(.talent-page) .classified-browse,
+body:not(.talent-page) .classifieds-hero,
+body:not(.talent-page) .flyers-hero,
+body:not(.talent-page) .flyers-calendar,
+body:not(.talent-page) .flyer-form,
+body:not(.talent-page) .video-stage,
+body:not(.talent-page) .video-page-top,
+body:not(.talent-page) .news-card,
+body:not(.talent-page) .story-card,
+body:not(.talent-page) .forecast-card,
+body:not(.talent-page) .news-section,
+body:not(.talent-page) .content-panel,
+body:not(.talent-page) .ad-products article {
+  color:#17212b;
+  background:linear-gradient(145deg,#f8fafc 0%,#e8eef3 100%);
+  border-color:#b8c5d0;
+  box-shadow:0 8px 24px #0003;
+}
+body:not(.talent-page) .community-panel p,
+body:not(.talent-page) .ad-product p,
+body:not(.talent-page) .classified-browse p,
+body:not(.talent-page) .classifieds-hero p,
+body:not(.talent-page) .flyers-hero p,
+body:not(.talent-page) .flyers-calendar p,
+body:not(.talent-page) .video-stage p,
+body:not(.talent-page) .news-card p,
+body:not(.talent-page) .story-card p,
+body:not(.talent-page) .forecast-card p,
+body:not(.talent-page) .content-panel p,
+body:not(.talent-page) .community-panel li,
+body:not(.talent-page) .ad-product li {
+  color:#293846;
+}
+body:not(.talent-page) .community-panel h1,
+body:not(.talent-page) .community-panel h2,
+body:not(.talent-page) .community-panel h3,
+body:not(.talent-page) .ad-product h2,
+body:not(.talent-page) .classified-browse h2,
+body:not(.talent-page) .flyers-calendar h2,
+body:not(.talent-page) .video-stage h2,
+body:not(.talent-page) .news-card h2,
+body:not(.talent-page) .story-card h2,
+body:not(.talent-page) .forecast-card h2,
+body:not(.talent-page) .content-panel h2 {
+  color:#142231;
+  text-shadow:none;
+}
+body:not(.talent-page) main a:not(.button):not(.btn) {
+  color:#075eaa;
+  font-weight:700;
+}
+body:not(.talent-page) main a:not(.button):not(.btn):hover {
+  color:#b21f2d;
+}
+body:not(.talent-page) input,
+body:not(.talent-page) select,
+body:not(.talent-page) textarea {
+  color:#17212b;
+  background:#fff;
+  border:1px solid #9eacb9;
+}
+body:not(.talent-page) input::placeholder,
+body:not(.talent-page) textarea::placeholder {
+  color:#647383;
+  opacity:1;
+}
+body:not(.talent-page) button,
+body:not(.talent-page) .button,
+body:not(.talent-page) .btn {
+  filter:brightness(1.12);
+}
+body:not(.talent-page) .community-nav {
+  background:linear-gradient(180deg,#f4f7fa,#dce5ec);
+  border-color:#c1ccd5;
+  box-shadow:0 4px 14px #0004;
+}
+body:not(.talent-page) .community-nav a {
+  color:#172635;
+}
+body:not(.talent-page) .community-nav a.active,
+body:not(.talent-page) .community-nav a[aria-current="page"] {
+  color:#fff;
+  background:#a91f2b;
+}
+body:not(.talent-page) footer {
+  color:#e8edf2;
+}
+@media (prefers-contrast:more) {
+  body:not(.talent-page) main p,
+  body:not(.talent-page) main li { color:#fff; }
+  body:not(.talent-page) .community-panel p,
+  body:not(.talent-page) .ad-product p,
+  body:not(.talent-page) .news-card p { color:#111; }
+}
