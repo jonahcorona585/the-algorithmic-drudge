@@ -495,146 +495,83 @@ def sports_forecast_articles(events):
     return articles
 
 def fetch_commons_images(forecasts):
-    """Find reusable Wikimedia Commons photos; retain source, license and attribution."""
-    categories={}
-    for item in forecasts:
-        category=item.get("category","news")
-        categories.setdefault(category,category)
-    images={}
+    """Find a separately searched, topic-matched, freely licensed photo for each article."""
+    from concurrent.futures import ThreadPoolExecutor
     allowed=("cc0","public domain","cc by","cc-by","cc by-sa","cc-by-sa","cc by 4.0","cc by-sa 4.0")
-    search_queries={
-      "Politics":"United States Capitol",
-      "World":"world map",
-      "Business":"stock market",
-      "Technology":"computer",
-      "Crime":"police car",
-      "Entertainment":"movie theater",
-      "Science":"laboratory",
-      "Sports":"sports stadium",
-      "New York":"New York City skyline",
-      "Rochester NY":"Rochester New York"
-    }
-    relevant_terms={
-      "Politics":("capitol","congress","white house","parliament","government","president","senate","politic"),
-      "World":("world","united nations","international","diplomacy","country","flag","summit","city"),
-      "Business":("stock","market","exchange","finance","business","wall street","bank","trading","econom"),
-      "Technology":("computer","technology","digital","data","internet","server","chip","software","robot"),
-      "Crime":("police","patrol","law enforcement","court","justice","safety","crime"),
-      "Entertainment":("film","movie","cinema","television","music","concert","theater","actor","studio"),
-      "Science":("science","laboratory","lab","research","scientist","experiment","telescope","space","nasa"),
-      "Sports":("sport","stadium","football","basketball","baseball","hockey","soccer","athlete","team","game"),
-      "New York":("new york","manhattan","brooklyn","empire state","york city","nyc"),
-      "Rochester NY":("rochester","monroe","new york","city hall","genesee")
-    }
-    for category in categories:
-        try:
-            query=search_queries.get(category,category+" photography")
-            params={"action":"query","format":"json","generator":"search","gsrnamespace":6,"gsrsearch":query,"gsrlimit":50,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200}
-            url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
-            data=fetch_json_url(url,timeout=12)
-            pages=(data.get("query",{}).get("pages",{}) or {}).values()
-            candidates=[]
-            for page in pages:
-                info=(page.get("imageinfo") or [{}])[0]
-                meta=info.get("extmetadata",{})
-                lic=re.sub("<[^>]+>","",meta.get("LicenseShortName",{}).get("value","")).strip()
-                liclow=lic.lower()
-                if not any(term in liclow for term in allowed): continue
-                title=page.get("title","").replace("File:","").replace("_"," ")
-                titlelow=title.lower()
-                # Keep licensed Commons search matches even when filenames use different synonyms.
-                img=info.get("thumburl") or info.get("url")
-                if not img or not img.startswith("https://"): continue
-                artist=re.sub("<[^>]+>","",meta.get("Artist",{}).get("value","")).strip()
-                page_url=info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/"+urllib.parse.quote(page.get("title","").replace(" ","_")))
-                candidates.append({"url":img,"alt":title,"credit":artist or "Wikimedia Commons contributor","license":lic or "License details","source_url":page_url})
-            if candidates: images[category]=candidates
-        except Exception as e:
-            print("Commons image lookup failed",category,str(e)[:160])
-        time.sleep(3)
-    # Verified CC0 / CC BY / CC BY-SA image fallbacks keep every section illustrated
-    # even when the Commons search API returns no category-specific candidates.
-    static_fallbacks={
-      "Politics":[{"url":"https://commons.wikimedia.org/wiki/Special:FilePath/United_States_Capitol_Building_2024.jpg?width=960","alt":"United States Capitol building western front","credit":"Raydann","license":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:United_States_Capitol_Building_2024.jpg"}],
-      "Science":[{"url":"https://commons.wikimedia.org/wiki/Special:FilePath/Scientists_are_working_in_the_lab.1.jpg?width=960","alt":"Scientists working in a laboratory","credit":"Yakuzakorat","license":"CC BY 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Scientists_are_working_in_the_lab.1.jpg"}],
-      "Business":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/New_York_Stock_Exchange%2C_Wall_Street.jpg/960px-New_York_Stock_Exchange%2C_Wall_Street.jpg","alt":"New York Stock Exchange on Wall Street","credit":"Mike Peel","license":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange,_Wall_Street.jpg"}],
-      "Technology":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Computer_1.jpg/960px-Computer_1.jpg","alt":"Laptop with technology and open-source stickers","credit":"Leo Jiménez","license":"CC BY 4.0","source_url":"https://commons.wikimedia.org/wiki/File:Computer_1.jpg"}],
-      "Crime":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Boone_County_Sheriff_car_in_downtown_Harrison%2C_Arkansas.jpg/960px-Boone_County_Sheriff_car_in_downtown_Harrison%2C_Arkansas.jpg","alt":"Sheriff patrol car on a town street","credit":"Brandonrush","license":"CC0 1.0","source_url":"https://commons.wikimedia.org/wiki/File:Boone_County_Sheriff_car_in_downtown_Harrison,_Arkansas.jpg"}],
-      "Entertainment":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Cinema-long-exposure-hdr-0a.jpg/960px-Cinema-long-exposure-hdr-0a.jpg","alt":"Movie theater during a film screening","credit":"Adamantios","license":"CC BY-SA 3.0","source_url":"https://commons.wikimedia.org/wiki/File:Cinema-long-exposure-hdr-0a.jpg"}],
-      "World":[
-        {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/United_Nations_General_Assembly_2024.jpg/960px-United_Nations_General_Assembly_2024.jpg","alt":"United Nations General Assembly hall in 2024","credit":"Mojnsen","license":"CC BY-SA 4.0","source_url":"https://commons.wikimedia.org/wiki/File:United_Nations_General_Assembly_2024.jpg"},
-        {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Earth_viewed_from_space.jpg/960px-Earth_viewed_from_space.jpg","alt":"Earth viewed from space","credit":"NASA","license":"Public domain","source_url":"https://commons.wikimedia.org/wiki/File:Earth_viewed_from_space.jpg"}
-      ],
-      "Sports":[
-        {"url":"https://upload.wikimedia.org/wikipedia/commons/f/f5/WorcesterArenaInterior.jpg","alt":"Basketball game inside the University of Worcester Arena","credit":"Bblfan","license":"CC0 1.0","source_url":"https://commons.wikimedia.org/wiki/File:WorcesterArenaInterior.jpg"},
-        {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/East-West_Stadium_during_a_football_game%2C_November_2018.jpg/960px-East-West_Stadium_during_a_football_game%2C_November_2018.jpg","alt":"Football game at East-West Stadium","credit":"NaturalSoundsYEAH!","license":"CC0 1.0","source_url":"https://commons.wikimedia.org/wiki/File:East-West_Stadium_during_a_football_game,_November_2018.jpg"},
-        {"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Pexels-jonathan-petersson-399187.jpg/960px-Pexels-jonathan-petersson-399187.jpg","alt":"Football field illuminated at night","credit":"Jonathan Petersson","license":"CC0 1.0","source_url":"https://commons.wikimedia.org/wiki/File:Pexels-jonathan-petersson-399187.jpg"}
-      ],
-      "New York":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/New_York_City_skyline_from_ferry.jpg/960px-New_York_City_skyline_from_ferry.jpg","alt":"Color view of the Manhattan skyline from the Staten Island Ferry","credit":"FrameOverdose","license":"CC0 1.0","source_url":"https://commons.wikimedia.org/wiki/File:New_York_City_skyline_from_ferry.jpg"}],
-      "Rochester NY":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Rochester_skyline.png/960px-Rochester_skyline.png","alt":"Downtown Rochester skyline along the Genesee River","credit":"Bpp88520","license":"CC0 1.0","source_url":"https://commons.wikimedia.org/wiki/File:Rochester_skyline.png"}]
-    }
-    # Prefer verified editorial photos over misleading search hits such as Capitol-riot
-    # photos for general politics or blank maps for world diplomacy.
-    # Keep real Commons search results; the old forced-static override replaced
-    # every article in a category with the same single photograph.
-    for category,items in static_fallbacks.items():
-        if not images.get(category):
-            images[category]=items
-    # Preserve distinct source-supplied images first (notably team-specific assets).
-    used_urls=set()
-    for item in forecasts:
-        url=item.get("image_url","")
-        if url and url not in used_urls:
-            used_urls.add(url)
-        elif url:
-            item["image_url"]=""
-    # Assign each article a different Commons image. Never cycle a short list.
-    category_offsets={}
-    unresolved=[]
-    for item in forecasts:
-        category=item.get("category","news")
-        if item.get("image_url"):
-            continue
-        choices=images.get(category,[])
-        offset=category_offsets.get(category,0)
-        chosen=next((candidate for candidate in choices[offset:] if candidate.get("url") not in used_urls),None)
-        if chosen:
-            category_offsets[category]=choices.index(chosen)+1
-            item["image_url"]=chosen["url"]; item["image_alt"]=chosen["alt"]
-            item["image_credit"]=chosen["credit"]; item["image_license"]=chosen["license"]
-            item["image_source_url"]=chosen["source_url"]
-            used_urls.add(chosen["url"])
-        else:
-            unresolved.append(item)
-    # Search with each remaining article's own subject when its category pool runs out.
-    for item in unresolved:
-        category=item.get("category","news")
-        topic=(item.get("research_theme") or item.get("headline") or category).strip()
+    stop={"about","after","amid","among","another","before","being","could","their","there","these","those","through","under","using","while","would","what","when","where","which","with","from","into","over","more","latest","report","reports","forecast","predicted","prediction","outlook","analysis","update","updates","today","this","that","have","will","says","said","near","across"}
+    def words(value):
+        return {w for w in re.findall(r"[a-z0-9]+",str(value or "").lower()) if len(w)>2 and w not in stop}
+    def search_one(index,item):
+        headline=(item.get("headline") or "").strip()
+        theme=(item.get("research_theme") or "").strip()
+        summary=(item.get("summary") or item.get("description") or "").strip()
+        # Each query is built from this article's own headline and specific reporting angle.
+        topic=" ".join(dict.fromkeys((headline+" "+theme).split()))[:220]
+        key=words(headline+" "+theme)
+        if not topic or not key:
+            return index,[]
         try:
             params={"action":"query","format":"json","generator":"search","gsrnamespace":6,
                     "gsrsearch":topic,"gsrlimit":50,"prop":"imageinfo",
                     "iiprop":"url|extmetadata","iiurlwidth":1200}
             url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
-            data=fetch_json_url(url,timeout=12)
+            data=fetch_json_url(url,timeout=15)
+            candidates=[]
             for page in (data.get("query",{}).get("pages",{}) or {}).values():
                 info=(page.get("imageinfo") or [{}])[0]
                 meta=info.get("extmetadata",{})
                 lic=re.sub("<[^>]+>","",meta.get("LicenseShortName",{}).get("value","")).strip()
                 if not any(term in lic.lower() for term in allowed): continue
                 img=info.get("thumburl") or info.get("url")
-                if not img or not img.startswith("https://") or img in used_urls: continue
+                if not img or not img.startswith("https://"): continue
                 title=page.get("title","").replace("File:","").replace("_"," ")
+                description=re.sub("<[^>]+>"," ",meta.get("ImageDescription",{}).get("value",""))
+                object_name=re.sub("<[^>]+>"," ",meta.get("ObjectName",{}).get("value",""))
+                evidence=words(title+" "+description+" "+object_name)
+                overlap=key & evidence
+                # Commons search must also be corroborated by the file's own title/description.
+                if not overlap: continue
+                score=len(overlap)/max(1,len(key))
+                if len(key)>=5 and len(overlap)<2: continue
+                if score<0.16: continue
                 artist=re.sub("<[^>]+>","",meta.get("Artist",{}).get("value","")).strip()
-                item["image_url"]=img;item["image_alt"]=title
-                item["image_credit"]=artist or "Wikimedia Commons contributor"
-                item["image_license"]=lic or "License details"
-                item["image_source_url"]=info.get("descriptionurl","")
-                used_urls.add(img)
-                break
+                page_url=info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/"+urllib.parse.quote(page.get("title","").replace(" ","_")))
+                candidates.append({"url":img,"alt":title,"credit":artist or "Wikimedia Commons contributor",
+                                   "license":lic or "License details","source_url":page_url,"score":score})
+            candidates.sort(key=lambda x:x["score"],reverse=True)
+            return index,candidates
         except Exception as e:
-            print("Per-article Commons image lookup failed",topic,str(e)[:120])
-        time.sleep(0.15)
-    return {k:len(v) for k,v in images.items()}
+            print("Article-specific Commons image lookup failed",headline[:100],str(e)[:160])
+            return index,[]
+    results={}
+    # Parallelize independent article searches, then allocate unique photos deterministically.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures=[pool.submit(search_one,i,item) for i,item in enumerate(forecasts)]
+        for future in futures:
+            index,candidates=future.result()
+            results[index]=candidates
+    used=set()
+    matched=0
+    for index,item in enumerate(forecasts):
+        # Do not retain category-level or previously recycled images.
+        item["image_url"]=""
+        item.pop("image_alt",None);item.pop("image_credit",None)
+        item.pop("image_license",None);item.pop("image_source_url",None)
+        item.pop("image_match_score",None)
+        candidate=next((c for c in results.get(index,[]) if c["url"] not in used),None)
+        if not candidate:
+            print("No sufficiently article-specific licensed image found:",(item.get("headline") or "")[:140])
+            continue
+        item["image_url"]=candidate["url"]
+        item["image_alt"]=candidate["alt"]
+        item["image_credit"]=candidate["credit"]
+        item["image_license"]=candidate["license"]
+        item["image_source_url"]=candidate["source_url"]
+        item["image_match_score"]=round(candidate["score"],3)
+        used.add(candidate["url"]);matched+=1
+    print("Article-specific image matches:",matched,"of",len(forecasts),
+          "| unique photos:",len(used))
+    return {"article_specific_matches":matched,"articles":len(forecasts),"unique_photos":len(used)}
 
 
 def main():
