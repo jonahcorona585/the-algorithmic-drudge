@@ -132,16 +132,14 @@
    cameraHeading.textContent="LIVE AROUND ROCHESTER";
    cameraWall.appendChild(cameraHeading);
    const cameras=[
-    {name:"MAIN ST · UNIVERSITY / INNER LOOP",embed:"https://livetrafficcam.com/embed/cam/6352429-main-st-at-university-inner-loop/",source:"https://livetrafficcam.com/cam/6352429-main-st-at-university-inner-loop/"},
-    {name:"ST. PAUL ST · INNER LOOP",embed:"https://livetrafficcam.com/embed/cam/6351248-st-paul-st-at-inner-loop/",source:"https://livetrafficcam.com/cam/6351248-st-paul-st-at-inner-loop/"},
-    {name:"WEST MAIN ST · SOUTH PLYMOUTH",embed:"https://livetrafficcam.com/embed/cam/6352433-west-main-st-at-south-plymouth-ave/",source:"https://livetrafficcam.com/cam/6352433-west-main-st-at-south-plymouth-ave/"},
-    {name:"SOUTH AVE · BROAD ST",embed:"https://livetrafficcam.com/embed/cam/6352444-south-ave-at-broad-st/",source:"https://livetrafficcam.com/cam/6352444-south-ave-at-broad-st/"}
+    {name:"GREATER ROC SKY EYE · ROCHESTER",embed:"https://www.youtube.com/embed/live_stream?channel=UCzocYTD8J3ezkaoND4iQPGA&autoplay=1&mute=1&playsinline=1",source:"https://www.youtube.com/@News8WROC/live"},
+    {name:"CHARLOTTE–GENESEE LIGHTHOUSE · LAKE ONTARIO",embed:"https://www.youtube.com/embed/IqTaQuaFN1g?autoplay=1&mute=1&playsinline=1",source:"https://www.youtube.com/watch?v=IqTaQuaFN1g"}
    ];
    cameras.forEach(camera=>{
     const tile=document.createElement("article");tile.className="nye-camera-tile";
     const title=document.createElement("div");title.className="nye-camera-label";title.textContent=camera.name;
     const frameBox=document.createElement("div");frameBox.className="nye-camera-frame";
-    const iframe=document.createElement("iframe");iframe.src=camera.embed;iframe.title=camera.name+" live camera";iframe.loading="eager";iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";iframe.setAttribute("allowfullscreen","");
+    const iframe=document.createElement("iframe");iframe.src=camera.embed;iframe.title=camera.name+" live camera";iframe.loading="eager";iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";iframe.setAttribute("allowfullscreen","");iframe.setAttribute("allow","autoplay; fullscreen; picture-in-picture; encrypted-media");
     frameBox.appendChild(iframe);
     const link=document.createElement("a");link.href=camera.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN LIVE CAMERA ↗";
     tile.append(title,frameBox,link);cameraWall.appendChild(tile);
