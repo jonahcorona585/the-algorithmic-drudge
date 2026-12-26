@@ -101,7 +101,7 @@ def refresh_gas(payload):
     crosscheck_note = ""
     try:
         _, cross_page = fetch_page(GAS_CROSSCHECK)
-        cross_match = re.search(r"Lowest\\s+\\$?([0-9]+\\.[0-9]{2})", cross_page.text, re.I)
+        cross_match = re.search(r"Lowest\s+\$?([0-9]+\.[0-9]{2})", cross_page.text, re.I)
         if cross_match:
             crosscheck_note = " Independent cross-check: GasWiser listed its lowest station at $" + cross_match.group(1) + "/gal; Speedway's reported listing was lower when checked."
     except Exception as exc:
