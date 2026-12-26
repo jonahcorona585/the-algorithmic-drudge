@@ -1,0 +1,19 @@
+{
+  "package_revision": "7200e67e3522fb4875bd64d3024d58872ad36445",
+  "files": {
+    "ampixa_talkinghead/__init__.py": "",
+    "ampixa_talkinghead/_compositor.py": "",
+    "ampixa_talkinghead/detector.py": "",
+    "ampixa_talkinghead/gestures.py": "",
+    "ampixa_talkinghead/weights.py": "",
+    "ampixa_talkinghead/mp203_index.json": "",
+    "ampixa_talkinghead/ops/__init__.py": "",
+    "ampixa_talkinghead/ops/audio2motion.py": "",
+    "ampixa_talkinghead/ops/condition_handler.py": "",
+    "ampixa_talkinghead/ops/crop.py": "",
+    "ampixa_talkinghead/ops/eye_info.py": "",
+    "ampixa_talkinghead/ops/get_mask.py": "",
+    "ampixa_talkinghead/ops/motion_stitch.py": "",
+    "ampixa_talkinghead/ops/smooth.py": ""
+  }
+}
