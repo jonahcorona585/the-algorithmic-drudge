@@ -212,3 +212,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Trigger the existing Pages publisher when site presentation assets are updated.
