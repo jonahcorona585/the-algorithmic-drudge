@@ -122,6 +122,7 @@ def main():
  # Newest first; one Gemini request produces a small batch to conserve free quota.
  candidates=[s for s in sources if s.get("url") and s.get("title") and s.get("published_at")]
  candidates.sort(key=lambda s:s.get("published_at",""),reverse=True)
+ candidates=[s for s in candidates if hashlib.sha256(s["url"].encode()).hexdigest()[:16] not in existing_ids]
  candidates=candidates[:MAX_NEW]
  generated,video_briefing=call_gemini(candidates)
  if video_briefing:payload["video_briefing"]=video_briefing
