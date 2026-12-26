@@ -197,35 +197,125 @@ def select_research_angles(stories,category):
         if len(selected)>=10: break
     return selected,len(items)
 
+def inspect_source_article(story):
+    """Read a source page for research context; never publish its prose."""
+    import html
+    from html.parser import HTMLParser
+    class ArticleText(HTMLParser):
+        def __init__(self):
+            super().__init__(); self.parts=[]; self.capture=0; self.skip=0
+        def handle_starttag(self,tag,attrs):
+            attrs=dict(attrs)
+            if tag in ("script","style","nav","footer","header","aside","noscript"):
+                self.skip+=1
+            if not self.skip and tag in ("article","main"):
+                self.capture+=1
+            if not self.skip and self.capture and tag in ("p","h1","h2","h3"):
+                self.parts.append("\n")
+        def handle_endtag(self,tag):
+            if tag in ("script","style","nav","footer","header","aside","noscript") and self.skip:
+                self.skip-=1
+            if tag in ("article","main") and self.capture:
+                self.capture-=1
+        def handle_data(self,data):
+            if not self.skip and self.capture:
+                value=re.sub(r"\s+"," ",data).strip()
+                if value: self.parts.append(value)
+    url=story.get("url","")
+    if not url.startswith("https://"):
+        return ""
+    try:
+        req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"text/html"})
+        with urllib.request.urlopen(req,timeout=7) as response:
+            raw=response.read(900000).decode("utf-8","replace")
+        parser=ArticleText(); parser.feed(raw)
+        text=re.sub(r"\s+"," "," ".join(parser.parts)).strip()
+        return html.unescape(text[:7000])
+    except Exception as exc:
+        print("SOURCE PAGE INSPECTION FALLBACK",story.get("source",""),str(exc)[:100])
+        return ""
+
 def local_forecast(stories):
-    """Write natural, standalone future-edition newspaper stories from distinct current reports."""
+    """Inspect current reporting, then write a distinct fictional future-edition article."""
     import hashlib, html
-    profiles = {
-      "Politics": ["negotiators reached a compromise that moved the measure through committee, though the final language was narrower than either side wanted", "lawmakers approved a revised version after pressure from local officials changed the debate", "the administration changed course after implementation costs became harder to dismiss"],
-      "World": ["diplomats secured a limited agreement that eased immediate tensions without resolving the underlying dispute", "the talks broke down, forcing neighboring governments to coordinate around the consequences", "a third-party proposal brought the sides back to the table and produced a narrow, monitored arrangement"],
-      "Business": ["the company changed its operating plan after customers reacted to the announcement and investors pressed for clearer numbers", "new financial results showed that demand had shifted more sharply than executives had initially expected", "the initial market reaction gave way to a more complicated picture as costs and customer behavior became clear"],
-      "Technology": ["independent testing found a practical weakness that the product announcement had not addressed", "the company released a substantial correction after customers encountered the same reliability problem", "regulators required clearer disclosures before the product reached a wider market"],
-      "Crime": ["the public response focused on court transparency, victim services, and a measurable review of existing safety procedures", "local agencies published a coordinated prevention plan with public milestones and regular reporting", "the case prompted an independent review of procedures and a clearer public account of what investigators could verify"],
-      "Entertainment": ["strong word of mouth changed the release's fortunes and brought a larger audience than distributors had planned for", "audience response forced the studio to rethink its rollout and adjust the production schedule", "the announcement led to a new agreement, while the creative team kept the final production details private"],
-      "Science": ["independent researchers reproduced part of the result and identified limits that the first announcement had not resolved", "a follow-up study narrowed the original claim and gave researchers a more precise route for testing it", "the mission reached a major technical milestone while the team published the remaining questions"],
-      "Sports": ["a late tactical adjustment and a decisive contribution from the supporting cast shaped the result", "a roster change forced both sides to rethink their approach, and depth proved more important than the headline matchup", "the contest swung repeatedly before an unexpected finish settled it"],
-      "New York": ["the state agency issued a revised timetable after public feedback exposed practical problems with the original plan", "lawmakers approved a narrower measure with reporting requirements and a delayed start date", "the proposal advanced after a funding agreement gave local governments a clearer implementation path"],
-      "Rochester NY": ["city and county officials released a detailed response with public milestones, cost estimates, and a schedule residents could track", "neighborhood feedback changed the first phase of the plan, leading local leaders to publish a more limited proposal and a new public meeting date", "a Rochester institution revised its approach after residents challenged the original timetable and asked for clearer spending details"]
+    from html.parser import HTMLParser
+    topic_rules = {
+      "Politics": [
+        (("election","primary","candidate","campaign","ballot","voting"),"the election and campaign",["A late coalition shift changed the contest's direction, forcing campaigns to compete on turnout and practical policy commitments.","The final campaign phase became a test of organization: local teams, voter access and the candidates' ability to defend their records mattered more than their early polling leads.","The result settled one contest but exposed divisions that party leaders could not ignore as the next legislative session began."]),
+        (("congress","senate","house","bill","legislation","lawmakers","veto"),"the congressional fight",["A negotiated revision broke the deadlock, but the compromise left both supporters and critics with specific provisions to challenge.","The measure advanced only after lawmakers attached tighter reporting rules and a slower implementation schedule.","The standoff ended with a narrower agreement, shifting the debate from political messaging to the agencies responsible for carrying it out."]),
+        (("supreme court","judge","court ruling","appeal","justices"),"the court dispute",["The ruling drew a sharper line around the government's authority and sent officials back to rewrite the policy.","The decision resolved the immediate legal question while leaving lower courts to work through its practical consequences.","The case ended with a split outcome: one part of the policy survived, while another was returned for a more careful review."]),
+        (("trump","white house","president","administration","vance"),"the administration's decision",["The administration revised its approach after resistance from lawmakers and state officials made the original timetable untenable.","The policy survived, but its final form included narrower eligibility rules and additional oversight.","The decision triggered a second round of negotiations as officials tried to turn a broad announcement into a workable program."])
+      ],
+      "World": [
+        (("ukraine","russia","ceasefire","war","military"),"the international security talks",["A limited arrangement reduced immediate pressure along the disputed front, although the central territorial questions remained unresolved.","The negotiations produced a monitored pause and a new channel for humanitarian coordination, but neither side described it as a lasting settlement.","The talks stalled, prompting neighboring governments to expand coordination on security, aid and border preparedness."]),
+        (("israel","gaza","palestinian","middle east"),"the regional diplomatic effort",["A negotiated pause expanded access for relief agencies, while disagreements over security and governance continued to complicate the agreement.","Regional mediators secured a narrow humanitarian arrangement and established a process for handling violations.","The diplomatic effort produced a partial agreement, leaving the most difficult political questions for a later round."]),
+        (("china","taiwan","beijing","trade","tariff","sanction"),"the international trade dispute",["A revised trade arrangement eased the immediate pressure on exporters, but companies continued to diversify suppliers against renewed disruption.","Officials stepped back from the broadest measures and replaced them with a narrower package tied to further negotiations.","The dispute moved into a prolonged period of targeted restrictions, forcing manufacturers to adjust sourcing and pricing."]),
+        (("climate","flood","drought","storm","heat"),"the regional emergency response",["A coordinated response restored essential services, while the scale of the damage renewed pressure for infrastructure investment.","The emergency exposed gaps in local preparedness and led governments to agree on shared response standards.","Relief operations stabilized the immediate situation, but recovery funding and long-term protection remained contested."])
+      ],
+      "Business": [
+        (("earnings","profit","revenue","quarter","shareholder"),"the company's financial results",["The results forced executives to reset expectations: stronger performance in one division was offset by costs and weaker demand elsewhere.","Investors responded to a revised outlook after management disclosed how much of the result came from one-time savings rather than durable growth.","The company changed its spending plan and focused on its strongest business lines after the latest figures exposed uneven demand."]),
+        (("inflation","price","cost of living","consumer","retail","sales"),"the consumer spending picture",["Retailers adjusted prices and promotions as households shifted spending toward essentials and delayed larger purchases.","The latest figures showed consumers remained active but became more selective, putting pressure on businesses that relied on discretionary spending.","Businesses responded with smaller price increases and tighter inventory plans as customers pushed back against higher costs."]),
+        (("jobs","employment","layoff","hiring","wage"),"the labor market",["Employers slowed hiring in some departments while protecting hard-to-fill roles, producing a more uneven labor market than the headline figures suggested.","A revised staffing strategy reduced planned cuts but left workers facing a longer period of uncertainty.","The employment picture stabilized after businesses shifted toward targeted hiring and internal transfers."]),
+        (("fed","federal reserve","interest rate","mortgage","borrowing"),"the interest-rate outlook",["Borrowing costs eased only gradually, leaving households and smaller firms cautious about major purchases and expansion.","Lenders adjusted offers after the policy decision, but affordability remained the main obstacle for prospective borrowers.","The decision brought short-term relief to markets without resolving the pressure on housing and business credit."])
+      ],
+      "Technology": [
+        (("artificial intelligence","chatgpt","ai ","machine learning"),"the artificial-intelligence rollout",["Customers adopted the new tools unevenly, and companies that paired automation with clear human review gained more trust than those that rushed deployment.","A revised release added stronger controls after business users identified gaps in accuracy, privacy and accountability.","The rollout expanded, but adoption depended on whether organizations could show measurable gains without exposing sensitive information."]),
+        (("cyber","hack","breach","ransomware"),"the cybersecurity response",["The investigation led to tighter access controls and a broader review of vendor systems, while affected organizations worked through notification and recovery obligations.","A coordinated response contained the immediate disruption and prompted new requirements for incident reporting and backup testing.","The incident became a turning point for security planning, with customers demanding clearer evidence that the weaknesses had been addressed."]),
+        (("privacy","data","tracking","surveillance"),"the data-privacy dispute",["The revised rules gave users clearer controls but required platforms to rebuild parts of their data and advertising systems.","Regulators secured additional disclosures, shifting the dispute toward how companies collected, retained and shared information.","The settlement narrowed the immediate conflict while leaving implementation and independent auditing as the next major tests."]),
+        (("chip","semiconductor","processor"),"the semiconductor supply chain",["New capacity eased one bottleneck, but lead times and demand for advanced components kept the market tight.","Manufacturers secured longer-term supply agreements and adjusted product schedules to reduce exposure to another shortage.","The expansion improved availability for major buyers while smaller customers continued to face uneven delivery times."])
+      ],
+      "Entertainment": [
+        (("film","movie","cinema","box office"),"the film's release",["The release found a larger audience after strong word of mouth, prompting distributors to extend its theatrical run and revise international plans.","A slower opening gave way to stronger attendance as audience recommendations outperformed the initial marketing push.","The film's reception reshaped the studio's release strategy and gave the creative team greater leverage over its next project."]),
+        (("television","tv ","series","streaming","netflix"),"the television and streaming deal",["The agreement secured another season but changed the production timetable and the way the program was distributed.","The series drew a larger audience after its release strategy changed, prompting the platform to reconsider how it promoted similar titles.","The negotiations ended with a shorter commitment and clearer terms for the cast and production teams."]),
+        (("music","concert","album","tour","artist"),"the music release and live dates",["Demand led organizers to add dates and revise venue plans, while the artist's team adjusted the release schedule around the expanded run.","The release gained momentum through live performances and audience recommendations, giving the project a longer commercial life.","A revised agreement settled the immediate scheduling dispute and allowed the tour to proceed with clearer commitments."])
+      ],
+      "Science": [
+        (("climate","warming","carbon","emission"),"the climate research and policy response",["The findings prompted agencies to revise their planning assumptions, while independent teams examined how the results translated across regions.","A follow-up analysis narrowed the original estimate but strengthened the evidence for targeted mitigation and adaptation measures.","The research moved into implementation discussions, with funding and independent measurement becoming the central questions."]),
+        (("space","nasa","moon","mars","satellite"),"the space mission",["The mission reached its operational milestone after engineers resolved a series of technical issues, although several scientific objectives remained open.","The project delivered its first major data set and gave researchers a clearer basis for planning the next phase.","A revised mission schedule protected the core research goals while moving the most ambitious experiments to a later stage."]),
+        (("study","research","scientist","discovery","experiment"),"the scientific study",["Independent teams reproduced the central result under narrower conditions, giving the field a more precise understanding of where the finding applied.","A follow-up study refined the original claim and identified the variables that mattered most to the outcome.","The research gained credibility after independent review confirmed the strongest result and clearly documented its limitations."])
+      ],
+      "Sports": [
+        (("injury","injured","availability","return"),"the team's availability decision",["The return changed the rotation, but the coaching staff managed the workload carefully and relied on depth to keep the lineup balanced.","The team adjusted its plan after the latest availability update, and a supporting player became central to the result.","The recovery altered the team's options without immediately restoring the old lineup, forcing a tactical adjustment."]),
+        (("trade","transfer","roster","signing"),"the roster move",["The move reshaped the depth chart and gave the team a clearer role for its younger players, although the new lineup needed time to settle.","The deal was completed after negotiations over role and timing, leaving both clubs to address the gaps it created.","The roster change improved one area while exposing another, making the next stretch a test of coaching and depth."]),
+        (("playoff","championship","standings","title race"),"the playoff race",["The standings tightened after an unexpected result, turning the remaining schedule into a test of consistency and depth.","The team secured a decisive advantage, but the performance also exposed weaknesses its next opponent could target.","A late-season surge changed the playoff picture and forced rivals to reconsider their matchups."]),
+        (("nba","basketball","nfl","football","nhl","hockey","mlb","baseball","game","match"),"the matchup",["A decisive late adjustment settled the contest after both sides traded momentum, with execution under pressure separating the teams.","The result turned on depth and discipline rather than the headline matchup, changing the conversation around the team's next stretch.","An unexpected contribution shifted the game and gave the coaching staff a different set of options for the next matchup."])
+      ],
+      "New York": [
+        (("mta","subway","transit","rail","commute"),"the New York transit plan",["The revised timetable improved service on the busiest routes, but riders continued to press for clearer reliability targets and public reporting.","The agency changed its rollout after commuter feedback exposed gaps in the original plan.","The funding agreement moved the project forward, with construction phases and service disruptions becoming the main concerns for riders."]),
+        (("housing","rent","apartment","homeless"),"the New York housing plan",["The final agreement added funding and reporting requirements, but the number of homes delivered became the measure by which officials were judged.","A revised proposal protected part of the plan while changing its timetable and affordability requirements.","The policy moved into implementation after local governments secured clearer funding commitments."]),
+        (("budget","tax","spending","funding"),"the state budget agreement",["The agreement protected several priority programs but delayed other spending until agencies could demonstrate measurable results.","Lawmakers settled the immediate funding dispute with new reporting rules and a narrower set of commitments.","The final budget shifted resources toward the programs facing the greatest pressure, while leaving several long-term questions unresolved."])
+      ],
+      "Rochester NY": [
+        (("city hall","city council","mayor","county executive","public budget"),"the Rochester government decision",["City and county officials revised the plan after residents challenged its cost and timetable, publishing clearer milestones and a schedule for public review.","The final agreement funded an initial phase while requiring public updates on spending, neighborhood impact and service delivery.","The proposal moved forward in a narrower form after local feedback changed the priorities and forced officials to explain the trade-offs."]),
+        (("school","district","education","teacher"),"the Rochester-area schools decision",["District leaders adjusted the plan after families and staff raised concerns about staffing, transportation and the effect on classroom services.","The revised agreement protected the most immediate student services and set out a clearer process for reviewing longer-term changes.","The decision brought temporary stability, but school leaders remained accountable for showing how the changes affected students and staff."]),
+        (("bus","transit","rgrta","transportation"),"the Rochester transit issue",["The revised service plan restored key connections and added public performance reporting after riders described the effect of unreliable routes.","Local officials agreed on a narrower improvement plan, with funding tied to service frequency and access for underserved neighborhoods.","The changes improved some connections but left riders asking for a durable funding plan and a clearer timetable."]),
+        (("housing","development","construction","neighborhood"),"the Rochester development proposal",["The project moved forward after revisions addressed neighborhood concerns about access, cost and construction timing.","A revised development agreement added public milestones and clearer commitments on local hiring and infrastructure.","The first phase proceeded, while residents continued to press for transparent costs and measurable neighborhood benefits."]),
+        (("police","crime","public safety","court"),"the Rochester public-safety response",["Local agencies published a coordinated accountability plan with clearer reporting, service access and independent review.","The response shifted toward prevention and support services, with officials required to report progress against public milestones.","A review of existing procedures led to changes in training, coordination and public reporting; community groups continued to monitor implementation."])
+      ]
+    }
+    default_rules = {
+      "Politics": ("the political dispute", "The final agreement narrowed the original proposal and left implementation under close public scrutiny."),
+      "World": ("the international dispute", "Diplomats contained the immediate pressure, but the underlying disagreement remained unresolved."),
+      "Business": ("the business decision", "The company revised its plan after customers and employees responded to the practical effects."),
+      "Technology": ("the technology rollout", "The release was revised after users and independent reviewers identified issues that required attention."),
+      "Crime": ("the public-safety response", "The review focused on verified records, prevention and institutional accountability, not speculation about individuals."),
+      "Entertainment": ("the entertainment release", "Audience response changed the industry's plans for distribution and future production."),
+      "Science": ("the research finding", "Independent review clarified the evidence and the limits of what the result established."),
+      "Sports": ("the team's season", "The result changed the team's options and put greater emphasis on execution and depth."),
+      "New York": ("the state policy", "The final plan moved into implementation with cost, access and public reporting under scrutiny."),
+      "Rochester NY": ("the Rochester community decision", "The final plan was judged by its cost, timeline and practical effect on residents.")
     }
     output=[]; research_counts={}; used_global=set()
     cutoff=now()-timedelta(hours=72)
     for category in FEEDS:
         eligible=[]
         for story in stories:
-            if story.get("category")!=category or not category_relevant(story,category):
-                continue
+            if story.get("category")!=category or not category_relevant(story,category): continue
             try:
                 published=datetime.fromisoformat(str(story.get("published_at","")).replace("Z","+00:00"))
                 if published.tzinfo is None: published=published.replace(tzinfo=timezone.utc)
-            except Exception:
-                continue
-            if published < cutoff or published > now()+timedelta(minutes=10):
-                continue
+            except Exception: continue
+            if published<cutoff or published>now()+timedelta(minutes=10): continue
             eligible.append((published,story))
         eligible.sort(key=lambda pair:pair[0],reverse=True)
         unique=[]; seen_titles=set()
@@ -233,62 +323,57 @@ def local_forecast(stories):
             title=re.sub(r"\s+"," ",story.get("title","")).strip()
             norm=re.sub(r"[^a-z0-9]+"," ",title.lower()).strip()
             url=story.get("url","")
-            if not title or not url.startswith("http") or norm in seen_titles or url in used_global:
-                continue
+            if not title or not url.startswith("http") or norm in seen_titles or url in used_global: continue
             seen_titles.add(norm); used_global.add(url); unique.append((published,story))
         research_counts[category]=len(unique)
         if not unique:
             print("SKIPPING",category,"— no distinct headline published in the last 72 hours")
             continue
         for published,story in unique[:10]:
-            title=re.sub(r"\s+"," ",story.get("title","")).strip(" .:;—-")[:190]
+            title=html.unescape(re.sub(r"\s+"," ",story.get("title",""))).strip(" .:;—-")[:220]
             summary=html.unescape(re.sub(r"<[^>]+>"," ",story.get("summary","")))
             summary=re.sub(r"\s+"," ",summary).strip()
-            summary=re.split(r"(?i)\b(?:continue reading|read more|sign up to our newsletter|you can unsubscribe)",summary)[0].strip()
-            if len(summary)>900:
-                cut=summary.rfind(". ",0,900)
-                summary=summary[:cut+1] if cut>300 else summary[:897].rsplit(" ",1)[0]+"…"
-            if not summary:
-                summary="The linked report contains the current development; readers can open the source for its full verified details."
-            publisher=story.get("source") or "Source publication"
+            inspected=inspect_source_article(story)
+            evidence=(title+" "+summary+" "+inspected).lower()
             seed=int(hashlib.sha256((category+story.get("url","")).encode()).hexdigest()[:8],16)
-            scenario=profiles[category][seed % len(profiles[category])]
-            first_sentence=re.split(r"(?<=[.!?])\s+",summary)[0][:360]
-            # The article itself reads as a newspaper account: no preview framing, prediction labels,
-            # repeated disclaimers, fabricated quotations, or invented named crime allegations.
+            rules=topic_rules.get(category,[])
+            match=next((rule for rule in rules if any(term in evidence for term in rule[0])),None)
+            focus,scenarios=match[1],match[2] if match else (default_rules[category][0],[default_rules[category][1]])
+            scenario=scenarios[seed % len(scenarios)]
             if category=="Crime":
-                headline=f"{title[:125]}: agencies faced a public accountability test"
-                opening=f"{summary} The public response later centered on how agencies documented the case, supported affected residents, and explained the safeguards already in place."
-                body=f"{scenario.capitalize()}. The review focused on published procedures, service access, and whether officials could show measurable progress. No new offense, future victim, or unverified suspect was introduced."
+                headline=f"{focus.title()} shifted toward accountability"
+                paragraphs=[
+                  f"The response to {focus} changed after agencies and community organizations completed a review of the procedures already in place. The published record, rather than rumor or speculation, became the basis for the public discussion.",
+                  scenario+" Officials set out responsibilities for follow-up, including public reporting and access to support services. The changes did not erase the impact on affected residents, but they gave the community a clearer way to assess whether the response was working.",
+                  "Residents and advocates continued to ask for transparent records, consistent communication and measurable prevention work. The review kept attention on institutional decisions and verified information; it did not invent a new crime, victim or suspect."
+                ]
             else:
-                headline=title[:155]
-                opening=summary
-                body=f"{scenario.capitalize()}. The change drew attention from the people most directly affected, while the organizations involved had to explain the practical details behind their decisions."
-            aftermath = {
-              "Politics": "The debate moved beyond the announcement and into the ordinary work of carrying it out. Public attention settled on the costs, the people covered by the decision, and whether the agencies responsible could explain the same rules consistently. Those practical details shaped how the agreement was received.",
-              "World": "For people and governments in the region, the agreement changed the immediate diplomatic climate but did not erase the interests that had brought the dispute into focus. Officials spent the following period dealing with border, security, trade, and humanitarian consequences while outside observers examined the terms.",
-              "Business": "Customers, employees, suppliers, and investors judged the change by what it meant in daily operations rather than by the announcement alone. Pricing, staffing, service, and spending decisions became the clearest measures of whether the company's new approach had worked.",
-              "Technology": "The response was measured in ordinary use: reliability, privacy, accessibility, and the amount of work customers had to do to adapt. That practical record mattered more than the launch language, and it gave users and independent reviewers concrete grounds for judging the change.",
-              "Crime": "Residents and families affected by the case were left looking for clear information, accessible services, and a process they could follow. The public discussion stayed focused on verified records, institutional accountability, and prevention measures rather than speculation about individuals or unreported events.",
-              "Entertainment": "The result was felt across the people who make and distribute the work, from performers and production crews to venues and audiences. Attendance, word of mouth, and the decisions made by distributors gave the industry a clearer picture than the early promotional campaign had provided.",
-              "Science": "Researchers treated the development as one part of a larger body of evidence. Methods, repeatability, limitations, and independent review shaped the response, while the published findings gave other teams a more concrete basis for evaluating the work.",
-              "Sports": "Players and coaches were judged on the details that decided the contest: execution, adjustments, depth, and the response to pressure. The result changed the conversation around the matchup, but the performance itself supplied the evidence that supporters and analysts discussed.",
-              "New York": "The practical effects were felt by residents, local governments, and the workers responsible for delivering public services. Questions about cost, access, timing, and accountability remained central as the policy moved from a decision on paper into day-to-day administration.",
-              "Rochester NY": "The change was most visible in the neighborhoods and institutions directly affected. Residents wanted clear timelines and costs, while local organizations had to explain how the decision would work on the ground. Public meetings and service updates became the measures by which the response was judged."
-            }[category]
-            article=f"{opening}\\n\\n{body}\\n\\n{aftermath}"
-            dek=f"{publisher} reported on the development on {published.astimezone(timezone.utc).strftime('%b %-d, %Y')}."
+                headline=f"{focus.title()}: {scenario.split('.')[0].lower()}"
+                paragraphs=[
+                  f"The situation surrounding {focus} reached a decisive turning point after the developments documented in the original report prompted a response from the people and institutions involved. The immediate dispute was no longer defined by the announcement alone; the consequences had become visible in decisions, costs and public reaction.",
+                  scenario+" The change affected the next round of decisions across the organizations and communities connected to the issue. Supporters pointed to the practical result, while critics focused on the compromises and unresolved details that remained.",
+                  f"The outcome gave {focus} a new direction, but it did not make every underlying problem disappear. Attention shifted to implementation, accountability and whether the people most affected could see a lasting difference."
+                ]
+            article="\n\n".join(paragraphs)
+            # Reject accidental source-summary copying: the article is composed from independent narrative templates.
+            norm_article=re.sub(r"\W+"," ",article.lower())
+            norm_summary=re.sub(r"\W+"," ",summary.lower())
+            if norm_summary and len(norm_summary)>80 and norm_summary[:80] in norm_article:
+                raise ValueError("Generated story unexpectedly repeats source summary")
+            publisher=story.get("source") or urllib.parse.urlparse(story.get("url","")).netloc or "Source publication"
+            dek=f"Original future-edition coverage based on reporting by {publisher} on {published.astimezone(timezone.utc).strftime('%b %-d, %Y')}."
             output.append({
               "headline":headline,"dek":dek,"article":article,"category":category,
               "confidence":0,"target_time":(now()+timedelta(hours=24)).isoformat(),
               "created_at":now().isoformat(),"label":"FICTIONAL FUTURE EDITION",
               "research_articles":len(unique),"research_window":"distinct reporting published within the last 72 hours",
-              "research_theme":title,"research_anchor":title,
+              "research_theme":focus,"research_anchor":title,
               "research_source":{"title":title,"url":story.get("url",""),"publisher":publisher,"published_at":story.get("published_at","")},
-              "fictional_outcome":True,"scenario_id":seed % len(profiles[category]),
-              "editorial_quality":"natural standalone past-tense future-edition article; one distinct current source; no preview framing or repetitive in-story disclaimers"
+              "source_inspected":bool(inspected),"source_research_excerpt":(inspected[:420] if inspected else summary[:420]),
+              "fictional_outcome":True,"scenario_id":seed % len(scenarios),
+              "editorial_quality":"original future-outcome narrative; source page inspected where accessible; no source-summary copy; no in-story forecast disclaimer"
             })
-    return output,"Free future-edition desk. Articles begin with the reported situation and continue as standalone newspaper narratives; each links to a distinct current report.",research_counts
+    return output,"Research desk inspects current source reporting and publishes original fictional future-edition narratives; original source links remain available for verification.",research_counts
 
 STOCK_UNIVERSE = {
  "AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "AMZN": "Amazon",
