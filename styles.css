@@ -2807,7 +2807,12 @@ body.deals-page footer{font-size:13px}
  body.deals-page .desk-source{font-size:11px}
 }
 
-/* Global free-stream entry point, available from every section navigation. */
-.nav-live-stream-link{margin-left:auto!important;background:#ffc857!important;color:#101114!important;border-radius:5px;padding:9px 11px!important;font-weight:900!important;white-space:nowrap;box-shadow:0 0 14px #ffc85730}
-.nav-live-stream-link:hover{background:#ff4f79!important;color:#fff!important}
-@media(max-width:760px){.nav-live-stream-link{margin-left:0!important}}
+
+/* Rochester camera players: center the embedded viewport and use the full available frame. */
+.rochester-live-grid{justify-items:center;align-items:stretch}
+.rochester-live-card{width:100%;max-width:100%;display:flex;flex-direction:column;align-items:stretch;text-align:center}
+.rochester-live-card h3{text-align:center}
+.rochester-live-player{display:flex;align-items:center;justify-content:center;width:100%;min-height:0;aspect-ratio:16/9;margin-inline:auto;background:#000;overflow:hidden}
+.rochester-live-player iframe{display:block;position:absolute;inset:0;width:100%;height:100%;margin:auto;border:0;object-fit:contain;object-position:center center}
+.rochester-live-card>a{text-align:center}
+@media(max-width:700px){.rochester-live-grid{grid-template-columns:minmax(0,1fr)}.rochester-live-card{padding:10px}.rochester-live-player{aspect-ratio:16/9}}
