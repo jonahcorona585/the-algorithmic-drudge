@@ -1844,7 +1844,7 @@ body.briefing-page #broadcast-status{color:#d8e3eb;font:700 12px/1.5 Arial}
 @media(prefers-reduced-motion:reduce){body.briefing-page .broadcast-live-label i{animation:none}}
 
 
-/* 585 Rock News: cinematic Rochester newsroom and high-contrast headline desk. */
+/* 585 ROC News: cinematic Rochester newsroom and high-contrast headline desk. */
 body.briefing-page .anchor-studio{
  background:
   radial-gradient(ellipse at 50% -18%,#d9efff44 0,transparent 38%),
@@ -1939,7 +1939,7 @@ body.briefing-page .studio-desk:before{
  box-shadow:0 0 12px #a8d3f0aa;
 }
 body.briefing-page .studio-desk:after{
- content:"585 ROCK NEWS";position:absolute;top:36%;left:50%;
+ content:"585 ROC NEWS";position:absolute;top:36%;left:50%;
  transform:translateX(-50%);color:#d6e5f0;
  font:900 clamp(13px,2vw,21px) Arial;letter-spacing:4px;
  text-shadow:0 2px 8px #000,0 0 15px #b4d5eb55;
@@ -1997,7 +1997,7 @@ body.briefing-page .generated-story a{color:#8bcaff!important}
 }
 
 
-/* 585 Rock News studio pass 3: deeper set lighting, glass, monitor detail and presenter separation. */
+/* 585 ROC News studio pass 3: deeper set lighting, glass, monitor detail and presenter separation. */
 body.briefing-page .anchor-studio{
   perspective:1100px;
   background:
@@ -2242,7 +2242,7 @@ body.briefing-page .studio-screen-label{z-index:4}
 }
 
 
-/* 585 Rock News photorealistic AI presenter video stage. */
+/* 585 ROC News photorealistic AI presenter video stage. */
 body.briefing-page #anchor-avatar{width:100%;height:100%;min-height:280px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#344c60 0%,#101e2d 62%,#08111d 100%)}
 body.briefing-page #anchor-photo,body.briefing-page #anchor-video{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center 28%;background:#0a1724}
 body.briefing-page #anchor-photo[hidden],body.briefing-page #anchor-video[hidden]{display:none}
