@@ -1,6 +1,6 @@
-/* Set apiBase to the deployed 585-news-flyers Worker URL. Supabase is optional for likes/comments only. */
+/* Cloudflare Worker hosts public audio uploads and the shared playlist. Supabase remains optional for likes/comments only. */
 window.TALENT_CONFIG = {
-  apiBase: "",
+  apiBase: "https://585-news-flyers.jonahsanchez83.workers.dev",
   supabaseUrl: "",
   supabaseAnonKey: ""
 };
