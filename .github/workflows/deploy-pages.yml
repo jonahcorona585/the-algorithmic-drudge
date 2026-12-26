@@ -18,6 +18,16 @@ jobs:
       - name: Validate application and article data
         run: |
           node --check app.js
+          node --check workers/flyers/src/index.js
+          python - <<'PY'
+          import re
+          html = open('flyers.html', encoding='utf-8').read()
+          scripts = re.findall(r'<script>([\\s\\S]*?)</script>', html)
+          if not scripts:
+              raise SystemExit('Flyers page inline script missing')
+          open('/tmp/flyers-inline.js', 'w', encoding='utf-8').write(scripts[-1])
+          PY
+          node --check /tmp/flyers-inline.js
           node --check talent-config.js
           node --check report-config.js
           node --check flyer-config.js
