@@ -1,0 +1,6 @@
+name = "grudge-report-stripe"
+main = "src/index.js"
+compatibility_date = "2026-12-26"
+
+[vars]
+ALLOWED_ORIGIN = "https://jonahcorona585.github.io"
