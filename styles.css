@@ -2400,3 +2400,37 @@ body:not(.talent-page) :is(.news-card h2 a,.news-card h3 a,.forecast-card h2 a,.
   .story-card h2 a,.story-card h3 a):hover{
   color:#873607!important;
 }
+
+
+/* High-contrast newsroom colors: vivid blue headlines, vivid teal article copy.
+   Target the actual h3/a markup used by the live homepage story cards. */
+body:not(.talent-page) #forecasts .news-card h3,
+body:not(.talent-page) #forecasts .news-card h3 a,
+body:not(.talent-page) #forecasts .forecast-card h3,
+body:not(.talent-page) #forecasts .forecast-card h3 a,
+body:not(.talent-page) .news-grid .news-card h3,
+body:not(.talent-page) .news-grid .news-card h3 a,
+body:not(.talent-page) .forecast-grid .forecast-card h3,
+body:not(.talent-page) .forecast-grid .forecast-card h3 a,
+body:not(.talent-page) .generated-story h3 {
+  color:#2457d6!important;
+  -webkit-text-fill-color:#2457d6!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.55)!important;
+}
+body:not(.talent-page) #forecasts .news-card p,
+body:not(.talent-page) #forecasts .forecast-card p,
+body:not(.talent-page) #forecasts .forecast-card .forecast-dek,
+body:not(.talent-page) #forecasts .forecast-card .forecast-body,
+body:not(.talent-page) .news-grid .news-card p,
+body:not(.talent-page) .forecast-grid .forecast-card p,
+body:not(.talent-page) .forecast-grid .forecast-card .forecast-dek,
+body:not(.talent-page) .forecast-grid .forecast-card .forecast-body,
+body:not(.talent-page) .generated-story p {
+  color:#087f73!important;
+  -webkit-text-fill-color:#087f73!important;
+}
+body:not(.talent-page) #forecasts .news-card h3 a:hover,
+body:not(.talent-page) .news-grid .news-card h3 a:hover {
+  color:#153b9d!important;
+  -webkit-text-fill-color:#153b9d!important;
+}
