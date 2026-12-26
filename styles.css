@@ -693,3 +693,28 @@ footer span,footer a{color:#eaf4ff!important}
 .talent-track{background:rgba(226,240,255,.97)!important}
 .talent-social button{color:#8d1420!important}
 @media(prefers-reduced-motion:reduce){html,body{background-attachment:scroll!important}}
+
+
+/* Live New Year's Eve countdown to the Times Square midnight ball drop. */
+.times-square-countdown{
+ position:absolute;z-index:2;left:50%;top:10px;transform:translateX(-50%);
+ width:min(94%,560px);padding:8px 12px 9px;border:1px solid rgba(255,255,255,.65);
+ border-radius:7px;background:rgba(4,15,35,.82);color:#fff;text-align:center;
+ box-shadow:0 4px 18px rgba(0,0,0,.35);backdrop-filter:blur(4px)
+}
+.times-square-countdown-title{display:block;font:900 clamp(9px,1.6vw,13px) Arial,sans-serif;letter-spacing:2px;color:#ffe18a;margin-bottom:6px}
+.times-square-countdown-digits{display:flex;justify-content:center;gap:clamp(8px,2.5vw,22px)}
+.times-square-countdown-digits>span{display:flex;flex-direction:column;min-width:38px}
+.times-square-countdown-digits b{font:900 clamp(19px,4vw,32px)/1 Arial,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.times-square-countdown-digits small{font:800 8px Arial,sans-serif;letter-spacing:1px;color:#cfe5ff;margin-top:4px}
+.times-square-countdown-target{display:block;margin-top:6px;font:800 8px Arial,sans-serif;letter-spacing:1px;color:#fff}
+@media(max-width:520px){
+ .times-square-countdown{top:6px;padding:6px 5px;width:96%}
+ .times-square-countdown-digits{gap:7px}
+ .times-square-countdown-digits>span{min-width:32px}
+ .times-square-countdown-digits b{font-size:20px}
+ .times-square-countdown-digits small{font-size:7px}
+ .times-square-countdown-title{font-size:9px;letter-spacing:1.2px}
+ .times-square-countdown-target{font-size:7px}
+ .holiday-greeting{bottom:7px}
+}
