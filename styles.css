@@ -2548,3 +2548,55 @@ body.flyers-page .stream-field-note{display:block;margin-top:6px;color:#b7c2d2;f
 .nye-main-feature .nye-camera-frame{aspect-ratio:16/9;min-height:260px}
 .nye-main-feature .nye-camera-tile>a{font-size:10px;padding:9px 12px}
 @media(max-width:700px){.nye-main-feature .nye-camera-wall{grid-template-columns:1fr;gap:14px}.nye-main-feature .nye-camera-frame{min-height:0;aspect-ratio:16/9}}
+
+
+/* 585 DEALS — Rochester industrial / Flower City poster theme */
+body.deals-page{background:#07131d;color:#edf3f7}
+body.deals-page .masthead{background:linear-gradient(115deg,#07131d,#132b3b 58%,#8c251e);border-bottom:3px solid #e7a13a}
+body.deals-page .brand-black{color:#fff}
+body.deals-page .tagline{color:#f2c078}
+body.deals-page .community-nav{flex-wrap:wrap}
+body.deals-page .community-nav a.active{background:#e7a13a;color:#111}
+.deals-main{max-width:1240px;margin:22px auto 44px;padding:0 18px}
+.deals-hero{position:relative;overflow:hidden;min-height:250px;padding:clamp(28px,5vw,58px);border:1px solid #d88a39;border-radius:15px;background:linear-gradient(110deg,rgba(5,15,23,.96),rgba(12,35,49,.9)),repeating-linear-gradient(135deg,#f0a34211 0 2px,transparent 2px 14px);box-shadow:0 18px 50px #0008}
+.deals-hero:before{content:"FLOWER CITY • ROCHESTER • 585";position:absolute;right:-18px;bottom:-20px;color:#fff;opacity:.045;font:1000 clamp(32px,8vw,100px)/1 Arial,sans-serif;white-space:nowrap;transform:rotate(-7deg)}
+.deals-hero-kicker,.deals-eyebrow,.deals-featured-label{color:#f0ae4f;font:900 11px/1.3 Arial,sans-serif;letter-spacing:2px}
+.deals-hero h1{margin:14px 0 8px;color:#fff!important;font:1000 clamp(42px,8vw,86px)/.95 Impact,"Arial Narrow",sans-serif;letter-spacing:-1px}
+.deals-hero h1 em{color:#f0a23c;font-style:normal}
+.deals-hero p{max-width:560px;color:#d3e0e8;font:500 16px/1.6 Arial,sans-serif}
+.deals-hero-stamp{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:8px 12px;border:1px solid #e8a64a;border-radius:4px;color:#f6d49b;font:900 10px Arial,sans-serif;letter-spacing:1px}
+.deals-hero-stamp span:first-child{font:1000 20px Impact,Arial,sans-serif;color:#fff}
+.deals-toolbar{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:26px 0 16px}
+.deals-toolbar h2,.deals-results-head h2,.deals-submit h2{margin:5px 0;color:#fff!important;font:900 clamp(22px,3vw,32px)/1.1 Arial,sans-serif}
+.deals-toolbar p{margin:5px 0;color:#a9bfca;font:12px Arial,sans-serif}
+#deals-search{width:min(360px,100%);padding:13px 15px;border:1px solid #526b78;border-radius:7px;background:#102431;color:#fff;font:14px Arial,sans-serif}
+.deals-categories{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.deals-categories button{padding:10px 13px;border:1px solid #385365;border-radius:5px;background:#102431;color:#c6d8e2;font:900 10px Arial,sans-serif;letter-spacing:.5px;cursor:pointer}
+.deals-categories button span{margin-right:6px}
+.deals-categories button.selected,.deals-categories button:hover{background:#e7a13a;border-color:#e7a13a;color:#101820}
+.deals-featured{margin:0 0 26px}
+.deals-featured-label{margin:0 0 10px}
+.deals-featured-grid,.deals-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.deal-card{display:flex;flex-direction:column;min-width:0;padding:17px;border:1px solid #2c4858;border-radius:9px;background:linear-gradient(155deg,#132b3a,#0b1b27);box-shadow:0 8px 22px #0003}
+.deal-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.deal-category-tag{color:#f0b45f;font:900 9px Arial,sans-serif;letter-spacing:1px}
+.deal-status{padding:5px 7px;border-radius:3px;background:#1d473f;color:#9fe4c5;font:900 8px Arial,sans-serif;letter-spacing:.5px}
+.deal-status.estimate{background:#44391e;color:#f8d58c}.deal-status.check{background:#263847;color:#b7c8d4}
+.deal-card h3{margin:14px 0 4px;color:#fff!important;font:900 18px/1.2 Arial,sans-serif}
+.deal-business{color:#9bb6c5;font:700 11px Arial,sans-serif}
+.deal-card p{min-height:54px;color:#c5d3dc;font:13px/1.5 Arial,sans-serif}
+.deal-price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:auto;padding:12px 0;border-top:1px solid #294354}
+.deal-price-row strong{color:#f4b34f;font:1000 22px/1 Arial,sans-serif}
+.deal-price-row span{color:#9bb0bc;font:10px/1.4 Arial,sans-serif}
+.deal-card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#8ea6b4;font:10px Arial,sans-serif}
+.deal-card-foot a,.deals-submit-link{color:#f3b34e;font:900 10px Arial,sans-serif;letter-spacing:.7px;text-decoration:none}
+.deal-card-foot a:hover,.deals-submit-link:hover{color:#fff}
+.deals-results-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px;padding-bottom:10px;border-bottom:1px solid #385365}
+.deals-results-head span{color:#94adbb;font:11px Arial,sans-serif}
+.deals-empty,.deals-loading{grid-column:1/-1;padding:25px;border:1px dashed #496171;border-radius:8px;color:#c0d0d9;text-align:center}
+.deals-submit{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:34px 0 18px;padding:24px;border:1px solid #c47c32;border-radius:10px;background:linear-gradient(110deg,#182d3b,#42251d)}
+.deals-submit p{color:#c6d5dd;font:13px/1.5 Arial,sans-serif}
+.deals-submit-link{flex:none;padding:13px 17px;border:1px solid #e7a13a;border-radius:5px}
+.deals-disclaimer{color:#8199a7;font:11px/1.6 Arial,sans-serif}
+@media(max-width:900px){.deals-featured-grid,.deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.deals-main{padding:0 11px}.deals-toolbar{align-items:stretch;flex-direction:column}.deals-featured-grid,.deals-grid{grid-template-columns:1fr}.deals-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.deals-categories button{text-align:left}.deal-card p{min-height:0}.deals-submit{align-items:flex-start;flex-direction:column}.deals-results-head{align-items:flex-start;flex-direction:column;gap:5px}}
