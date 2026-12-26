@@ -69,7 +69,8 @@ def is_rochester_local(item):
  url=(item.get("url") or "").lower()
  # WHEC's AP Top News feed is a national wire feed, not Rochester reporting.
  if "/ap-top-news/" in url or "apnews.com/" in url:return False
- text=" ".join(str(item.get(k,"")) for k in ("title","summary","dek","body","url"))
+ path=urllib.parse.urlparse(url).path.replace("-"," ").replace("_"," ")
+ text=" ".join(str(item.get(k,"")) for k in ("title","summary","dek","body"))+" "+path
  return bool(ROCHESTER_LOCAL_RE.search(text))
 def fetch(url,category):
  req=urllib.request.Request(url,headers={"User-Agent":UA})
