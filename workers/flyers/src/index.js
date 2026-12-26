@@ -111,6 +111,5 @@ if(url.pathname==="/api/events"&&request.method==="GET"){await ensureFlyerStream
    .bind(id,category,title,description,price||null,location,contactName,email||null,phone||null,attachmentData?attachmentName:null,attachmentData?attachmentType:null,storedAttachment,created.toISOString(),expires.toISOString()).run();
   return json({ok:true,id,expires_at:expires.toISOString()},201);
  }
- if(url.pathname==="/api/status"&&request.method==="GET"){const sid=clean(url.searchParams.get("session_id"),200);if(!sid)return json({error:"Missing session ID"},400);const row=await env.DB.prepare("SELECT status,title,end_at FROM flyers WHERE checkout_session_id=?").bind(sid).first();return row?json({status:row.status,title:row.title,end_at:row.end_at}):json({error:"Not found"},404);}
  return json({error:"Not found"},404);
  }catch(e){return json({error:e.message||"Unexpected server error"},e.status||500);}}};
