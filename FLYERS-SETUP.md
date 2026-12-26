@@ -41,3 +41,7 @@ Subscribe to `checkout.session.completed` and `checkout.session.async_payment_su
 - The existing Perch Ads placement remains separate and unchanged.
 - Virtual ticket behavior is intentionally not included until its pricing/claim model is confirmed.
 - Classifieds do not use Stripe and have no posting fee. Categories include jobs, for-sale, lost-and-found, services, housing and community.
+
+
+## Classifieds file attachments
+Apply migration `0004_add_classified_attachments.sql` after migration 0003. The form accepts PDF, PNG, JPG, WebP, TXT and DOCX files up to 1 MB. Attachments are stored with each listing in D1 and returned by the public classifieds API for visitors to view or download. Posting remains free.
