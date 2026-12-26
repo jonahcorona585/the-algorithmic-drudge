@@ -1735,3 +1735,24 @@ body.talent-page .scene-bottom-sign{z-index:2!important}
  body.talent-page .subway-car .subway-background-video{display:none}
  body.talent-page .subway-car.photo-subway-car{background-image:linear-gradient(180deg,#07131c66,transparent 30%,#06101ac9),url("https://images.unsplash.com/photo-1683590572581-65aab76854b0?fm=jpg&ixlib=rb-4.1.0&q=85&w=2200")!important;background-size:cover!important}
 }
+
+
+/* The subway footage is the page-wide Talent background, not just a hero panel. */
+html:has(body.talent-page){background:#05090e!important}
+body.talent-page{position:relative;isolation:isolate;background:transparent!important}
+body.talent-page .talent-page-background-video{
+  position:fixed;z-index:-1;inset:0;width:100vw;height:100vh;height:100dvh;
+  display:block;max-width:none!important;object-fit:cover;object-position:center;
+  filter:brightness(.42) contrast(1.12) saturate(.72);pointer-events:none;
+}
+body.talent-page .masthead{background:rgba(8,14,20,.72)!important;backdrop-filter:blur(3px)}
+body.talent-page .community-nav{background:rgba(25,5,10,.86)!important;backdrop-filter:blur(3px)}
+body.talent-page .talent-station{
+  background:linear-gradient(90deg,rgba(5,12,18,.48),rgba(7,15,22,.34) 48%,rgba(5,12,18,.5))!important;
+}
+body.talent-page .subway-car.photo-subway-car{background-image:none!important;background-color:transparent!important}
+body.talent-page .subway-car .subway-background-video{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ body.talent-page .talent-page-background-video{display:none}
+ html:has(body.talent-page){background:#101820 url("https://images.unsplash.com/photo-1683590572581-65aab76854b0?fm=jpg&ixlib=rb-4.1.0&q=85&w=2200") center/cover fixed!important}
+}
