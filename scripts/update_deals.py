@@ -87,7 +87,7 @@ def refresh_gas(payload):
     text = detail.text
     exact_price = re.search(r"Regular\s*\$?([0-9]+\.[0-9]{3})", text, re.I)
     updated = re.search(r"Updated\s+([A-Za-z]+\s+\d{1,2},\s+\d{4})", text, re.I)
-    address = re.search(r"(\d+\s+[^\n]{3,90}?,\s*Rochester,\s*NY\s*\d{5})", text, re.I)
+    address = next((label for label, href in detail.anchors if re.match(r"^\d+\s+.+,\s*Rochester,\s*NY\s*\d{5}$", label, re.I)), None)
     phone = re.search(r"(\(\d{3}\)\s*\d{3}-\d{4})", text)
     if not exact_price or exact_price.group(1) != price:
         raise RuntimeError("Station detail page did not confirm the lowest listed price")
@@ -112,8 +112,8 @@ def refresh_gas(payload):
         "title": "Lowest reported regular gas price found in Rochester today",
         "business": "Speedway",
         "price": f"${price} / gallon",
-        "location": address.group(1),
-        "address": address.group(1),
+        "location": address,
+        "address": address,
         "phone": phone.group(1) if phone else "",
         "description": "Lowest Rochester regular-gas listing found in the station-price tracker checked for this report. This is a third-party reported price, not a guaranteed pump quote." + crosscheck_note,
         "detail": "Regular unleaded. Confirm the roadside sign or call before driving over; station prices can change without notice.",
@@ -135,7 +135,7 @@ def refresh_gas(payload):
         payload.setdefault("researchSources", []).append(cross_source)
     cross_source["checkedAt"] = TODAY
     cross_source["summary"] = crosscheck_note.strip() or "Secondary comparison unavailable today."
-    return price, address.group(1), station_url
+    return price, address, station_url
 
 
 def refresh_offers(payload):
