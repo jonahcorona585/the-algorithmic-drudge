@@ -22,7 +22,7 @@ jobs:
           python - <<'PY'
           import re
           html = open('flyers.html', encoding='utf-8').read()
-          scripts = re.findall(r'<script>([\\s\\S]*?)</script>', html)
+          scripts = re.findall(r'<script[^>]*>(.*?)</script>', html, re.S)
           if not scripts:
               raise SystemExit('Flyers page inline script missing')
           open('/tmp/flyers-inline.js', 'w', encoding='utf-8').write(scripts[-1])
