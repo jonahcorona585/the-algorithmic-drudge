@@ -143,24 +143,21 @@ body.flyers-page::before{
 body.flyers-page::after{
   content:"";
   position:fixed;
-  inset:-25%;
+  inset:0;
   z-index:-1;
   pointer-events:none;
-  opacity:.48;
-  background:
-    linear-gradient(112deg,transparent 0 37%,rgba(0,220,255,0) 39%,rgba(0,220,255,.28) 39.3%,rgba(0,220,255,.72) 39.55%,rgba(0,220,255,.08) 39.8%,transparent 40.2% 100%),
-    linear-gradient(68deg,transparent 0 49%,rgba(255,0,128,0) 50%,rgba(255,0,128,.2) 50.3%,rgba(255,0,128,.68) 50.55%,rgba(255,0,128,.08) 50.8%,transparent 51.2% 100%),
-    linear-gradient(128deg,transparent 0 61%,rgba(255,190,40,0) 62%,rgba(255,190,40,.22) 62.3%,rgba(255,190,40,.62) 62.55%,rgba(255,190,40,.06) 62.8%,transparent 63.2% 100%),
-    linear-gradient(82deg,transparent 0 22%,rgba(134,70,255,0) 23%,rgba(134,70,255,.18) 23.3%,rgba(134,70,255,.55) 23.55%,rgba(134,70,255,.05) 23.8%,transparent 24.2% 100%);
-  filter:blur(1.5px) saturate(1.35);
+  opacity:.42;
+  background-image:url("liquor-bottles.svg");
+  background-repeat:repeat;
+  background-size:520px 620px;
+  background-position:0 0;
+  filter:saturate(.9) contrast(1.08);
   mix-blend-mode:screen;
-  transform:translate3d(-2%,0,0) rotate(-2deg);
-  animation:flyer-laser-cascade 34s ease-in-out infinite alternate;
+  animation:flyer-bottle-cascade 48s linear infinite;
 }
-@keyframes flyer-laser-cascade{
-  0%{transform:translate3d(-5%,-2%,0) rotate(-3deg);background-position:0 0,0 0,0 0,0 0;opacity:.3}
-  50%{transform:translate3d(3%,2%,0) rotate(2deg);background-position:180px 80px,-130px 110px,90px -70px,-170px 60px;opacity:.55}
-  100%{transform:translate3d(7%,-1%,0) rotate(4deg);background-position:360px 160px,-260px 220px,180px -140px,-340px 120px;opacity:.38}
+@keyframes flyer-bottle-cascade{
+  from{background-position:0 0;opacity:.32}
+  to{background-position:0 620px;opacity:.48}
 }
 body.flyers-page .flyers-hero,
 body.flyers-page .flyers-calendar,
