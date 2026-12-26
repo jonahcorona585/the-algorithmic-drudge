@@ -1842,3 +1842,156 @@ body.briefing-page #broadcast-status{color:#d8e3eb;font:700 12px/1.5 Arial}
  body.briefing-page .broadcast-ticker small{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){body.briefing-page .broadcast-live-label i{animation:none}}
+
+
+/* 585 Rock News: cinematic Rochester newsroom and high-contrast headline desk. */
+body.briefing-page .anchor-studio{
+ background:
+  radial-gradient(ellipse at 50% -18%,#d9efff44 0,transparent 38%),
+  radial-gradient(ellipse at 82% 22%,#e2a95a20 0,transparent 28%),
+  linear-gradient(135deg,#07111d 0%,#142b3d 48%,#050b13 100%);
+ border:1px solid #7890a3;
+ box-shadow:0 28px 75px #000c,inset 0 1px #ffffff2b;
+}
+body.briefing-page .anchor-studio:before{
+ content:"";position:absolute;z-index:1;inset:0;pointer-events:none;
+ background:
+  linear-gradient(90deg,#07101b 0%,transparent 13%,transparent 85%,#07101b 100%),
+  linear-gradient(180deg,#07101b22 0%,transparent 34%,#03091277 100%),
+  repeating-linear-gradient(0deg,transparent 0 4px,#ffffff05 5px);
+}
+body.briefing-page .studio-back-wall{
+ inset:0 0 23% 0;grid-template-columns:.72fr 1.75fr .78fr;gap:2.2%;
+ padding:5% 4% 0;
+ background:
+  linear-gradient(90deg,#081522 0 4%,transparent 4% 96%,#081522 96%),
+  repeating-linear-gradient(90deg,#b8d3e20b 0 1px,transparent 1px 8.33%);
+}
+body.briefing-page .studio-brand{
+ padding:14px 15px;background:linear-gradient(145deg,#08131feF,#152e43dc);
+ border-left:3px solid #e71f3b;border-top:1px solid #a8c1d344;
+ box-shadow:0 12px 32px #0008,inset 0 1px #ffffff1a;
+}
+body.briefing-page .studio-brand b{
+ color:#f42b48;text-shadow:0 0 24px #f42b4855,0 3px 8px #000;
+ letter-spacing:-5px;
+}
+body.briefing-page .studio-brand span{letter-spacing:2.2px;text-shadow:0 2px 5px #000}
+body.briefing-page .studio-window{
+ border:7px solid #233a4e;border-bottom:15px solid #152638;
+ border-radius:3px;
+ background:
+  linear-gradient(180deg,#071b2a20,#071b2a22),
+  url("https://upload.wikimedia.org/wikipedia/commons/d/d9/Rochester_NY_Skyline.jpg") center 52%/cover no-repeat;
+ box-shadow:0 0 0 1px #b8d4e044,0 15px 35px #0009,inset 0 0 35px #0008;
+ animation:roch-news-city-drift 38s ease-in-out infinite alternate;
+}
+body.briefing-page .studio-skyline{
+ display:none;
+}
+body.briefing-page .studio-window:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(110deg,#07152255 0%,transparent 35%,#e9f4ff20 54%,transparent 75%,#07152255 100%);
+ box-shadow:inset 0 0 50px #07152299;
+}
+body.briefing-page .studio-window-glow{
+ z-index:1;inset:0;
+ background:linear-gradient(115deg,transparent 20%,#ffffff18 43%,transparent 54%),
+ repeating-linear-gradient(0deg,transparent 0 3px,#06111b12 4px);
+ animation:roch-news-glass-glint 13s linear infinite;
+}
+body.briefing-page .studio-screen-label{
+ position:absolute;z-index:2;left:12px;bottom:10px;
+ padding:6px 9px;background:#071522d9;border-left:2px solid #ed3048;
+ color:#fff;font:900 9px Arial;letter-spacing:2px;
+}
+body.briefing-page .studio-side-screen{
+ padding:14px 15px;background:
+ linear-gradient(145deg,#10283cF2,#07131feF);
+ border:1px solid #8da8bd55;border-top:3px solid #e72a40;
+ box-shadow:0 14px 30px #0009,inset 0 1px #ffffff20;
+}
+body.briefing-page .studio-side-screen strong{
+ font-size:clamp(16px,2.5vw,28px);line-height:.98;
+ text-shadow:0 2px 8px #000;
+}
+body.briefing-page .anchor-portrait-wrap{
+ right:14%;top:3%;bottom:12%;width:43%;
+ filter:drop-shadow(0 16px 26px #000b);
+}
+body.briefing-page #anchor-avatar{
+ transform:scale(1.08);
+ transform-origin:center 58%;
+}
+body.briefing-page #anchor-avatar canvas{
+ filter:contrast(1.06) saturate(1.04);
+}
+body.briefing-page .studio-desk{
+ height:26%;
+ background:
+  linear-gradient(180deg,#7892a4 0,#263d51 4%,#102235 19%,#071321 100%);
+ border-top:2px solid #a9c0d2;
+ box-shadow:0 -8px 28px #0009,inset 0 3px 10px #ffffff22;
+}
+body.briefing-page .studio-desk:before{
+ top:20%;height:2px;
+ background:linear-gradient(90deg,transparent,#e2edf6bb 25%,#e2edf6bb 75%,transparent);
+ box-shadow:0 0 12px #a8d3f0aa;
+}
+body.briefing-page .studio-desk:after{
+ content:"585 ROCK NEWS";position:absolute;top:36%;left:50%;
+ transform:translateX(-50%);color:#d6e5f0;
+ font:900 clamp(13px,2vw,21px) Arial;letter-spacing:4px;
+ text-shadow:0 2px 8px #000,0 0 15px #b4d5eb55;
+}
+body.briefing-page .broadcast-lower-third{
+ bottom:14%;background:linear-gradient(90deg,#061321f8,#0c2034f2 68%,#071522eF);
+ border-left:8px solid #ed233c;
+ box-shadow:0 9px 25px #000a,inset 0 1px #ffffff20;
+}
+body.briefing-page .broadcast-lower-third span{color:#ff8190}
+body.briefing-page .broadcast-ticker{
+ background:linear-gradient(90deg,#9d1026,#d01d39 35%,#a70e27);
+ box-shadow:0 -3px 15px #0008,inset 0 1px #ffffff35;
+}
+body.briefing-page .studio-photo-credit{
+ margin:7px 2px 0;color:#aebdca;font:10px/1.5 Arial,sans-serif;
+}
+body.briefing-page .studio-photo-credit a{color:#d8e7f2;text-decoration:underline}
+body.briefing-page .generated-story-panel{
+ background:#080d14!important;color:#f7f9fc!important;
+ border:1px solid #405064!important;border-radius:9px;
+ box-shadow:0 16px 38px #0008,inset 0 1px #ffffff12;
+}
+body.briefing-page .generated-story-heading{
+ border-bottom:1px solid #536273;
+}
+body.briefing-page .generated-story-heading h2{color:#fff!important}
+body.briefing-page .generated-story-heading>span{color:#ff6a7c!important}
+body.briefing-page .generated-story{
+ border-bottom:1px solid #344252;color:#f4f7fa;
+}
+body.briefing-page .generated-story.selected{background:#182330}
+body.briefing-page .generated-story h3{color:#fff!important}
+body.briefing-page .generated-story p{color:#d3dce6!important}
+body.briefing-page .generated-story>span{color:#ff7889!important}
+body.briefing-page .generated-story a{color:#8bcaff!important}
+@keyframes roch-news-city-drift{
+ from{background-position:46% 52%}
+ to{background-position:56% 48%}
+}
+@keyframes roch-news-glass-glint{
+ 0%{transform:translateX(-18%);opacity:.45}
+ 50%{opacity:.9}
+ 100%{transform:translateX(18%);opacity:.45}
+}
+@media(max-width:680px){
+ body.briefing-page .studio-back-wall{inset:0 0 26% 0;grid-template-columns:.7fr 1.4fr;gap:3%;padding:7% 4% 0}
+ body.briefing-page .studio-window{grid-column:2}
+ body.briefing-page .anchor-portrait-wrap{right:2%;top:11%;bottom:17%;width:62%}
+ body.briefing-page .anchor-photo-credit{font-size:9px}
+ body.briefing-page .studio-desk:after{letter-spacing:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.briefing-page .studio-window,body.briefing-page .studio-window-glow{animation:none}
+}
