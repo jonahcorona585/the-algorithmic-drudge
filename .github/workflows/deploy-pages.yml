@@ -32,7 +32,7 @@ jobs:
           python - <<'PY'
           import re
           html = open('rochester-now.html', encoding='utf-8').read()
-          scripts = re.findall(r'<script\b[^>]*>(.*?)</script>', html, re.S)
+          scripts = re.findall(r'<script type="module">(.*?)</script>', html, re.S)
           if not scripts:
               raise SystemExit('Rochester video briefing script missing')
           open('/tmp/rochester-briefing-inline.js', 'w', encoding='utf-8').write(scripts[0])
