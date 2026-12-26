@@ -2082,3 +2082,24 @@ body.briefing-page .studio-photo-credit{opacity:.9}
 @media(prefers-reduced-motion:reduce){
   body.briefing-page .anchor-studio:after{display:none}
 }
+
+/* Main homepage: reduce editorial story photos by 50% in both dimensions. */
+body.home-page .news-grid .news-card .article-thumbnail{
+  width:50%!important;
+  height:clamp(170px,24vw,310px)!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  margin:0 0 14px!important;
+}
+body.home-page .news-grid .news-card .article-thumbnail img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center;
+}
+@media(max-width:700px){
+  body.home-page .news-grid .news-card .article-thumbnail{
+    height:clamp(135px,24vw,210px)!important;
+  }
+}
