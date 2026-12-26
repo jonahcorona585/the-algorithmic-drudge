@@ -2379,3 +2379,24 @@ body:not(.talent-page) :is(.news-card h3 a,.forecast-card h3 a,.classified-card 
   color:#e87516;
 }
 body:not(.talent-page) :is(h1,h2,h3) a{color:inherit}
+
+ 
+/* Distinct, vivid editorial palette: headlines and article copy no longer share a color. */
+body:not(.talent-page) :is(.news-card h2,.news-card h3,.news-card h2 a,.news-card h3 a,
+  .forecast-card h2,.forecast-card h3,.forecast-card h2 a,.forecast-card h3 a,
+  .story-card h2,.story-card h3,.story-card h2 a,.story-card h3 a,
+  .generated-story h3,.full-article h1,.full-article h2,.article-sources h2){
+  color:#b84a0b!important;
+  text-shadow:none!important;
+}
+body:not(.talent-page) :is(.news-card p,.news-card .news-summary,.news-card .news-preview,
+  .forecast-card p,.forecast-card .forecast-dek,.forecast-body,
+  .story-card p,.generated-story p,
+  .full-article .article-dek,.full-article .article-body,.full-article .article-body p,
+  .full-article .article-sources li,.full-article .article-sources p){
+  color:#315b72!important;
+}
+body:not(.talent-page) :is(.news-card h2 a,.news-card h3 a,.forecast-card h2 a,.forecast-card h3 a,
+  .story-card h2 a,.story-card h3 a):hover{
+  color:#873607!important;
+}
