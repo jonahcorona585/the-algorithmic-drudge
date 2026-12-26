@@ -97,9 +97,12 @@
   }).join("");
  }
  function startVideo(){
-  if(!canvas.captureStream||!video){canvas.hidden=false;$("video-status").textContent="Animated Rochester video scene is playing in the canvas player.";return;}
-  try{stream=canvas.captureStream(24);video.srcObject=stream;video.hidden=false;canvas.hidden=true;video.play().then(()=>$("video-status").textContent="ROCHESTER VIDEO PLAYING · SOUND AVAILABLE BELOW").catch(()=>{$("video-status").textContent="Press play on the video to begin.";video.controls=true;});}
-  catch(e){video.hidden=true;canvas.hidden=false;$("video-status").textContent="Animated Rochester video scene is playing.";}
+  // Render directly to the visible canvas. Do not depend on captureStream(),
+  // MediaStream video playback, or autoplay policies to show the newsroom scene.
+  if(video){video.pause();video.removeAttribute("src");video.srcObject=null;video.hidden=true;}
+  canvas.hidden=false;
+  canvas.style.display="block";
+  $("video-status").textContent="ANIMATED ROCHESTER NEWS VIDEO · PLAYING";
  }
  function stopAudio(){if(window.speechSynthesis)window.speechSynthesis.cancel();speaking=false;voiceQueue=[];$("audio-toggle").textContent="▶ PLAY ANCHOR AUDIO";}
  function playNextVoice(){
@@ -137,7 +140,7 @@
   $("video-status").textContent="Building a "+stories.length+"-story Rochester video from the latest local articles…";
   makeList();setStory(0);startVideo();draw();
   $("audio-toggle").disabled=!window.speechSynthesis;
-  $("video-toggle").addEventListener("click",()=>{paused=!paused;$("video-toggle").textContent=paused?"▶ RESUME VIDEO":"Ⅱ PAUSE VIDEO";if(video){if(paused)video.pause();else video.play().catch(()=>{});} });
+  $("video-toggle").addEventListener("click",()=>{paused=!paused;$("video-toggle").textContent=paused?"▶ RESUME VIDEO":"Ⅱ PAUSE VIDEO";$("video-status").textContent=paused?"VIDEO PAUSED":"ANIMATED ROCHESTER NEWS VIDEO · PLAYING";});
   $("audio-toggle").addEventListener("click",()=>{if(speaking)stopAudio();else playAudio();});
   timer=setInterval(()=>{if(!paused&&!speaking)setStory(index+1);},11000);
   $("video-status").textContent="VIDEO PLAYING · "+stories.length+" LOCAL STORIES · AUDIO OFF";
