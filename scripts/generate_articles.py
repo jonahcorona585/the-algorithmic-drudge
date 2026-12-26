@@ -134,7 +134,7 @@ def main():
  payload["sources"]=sources
  payload["ai_generated_content"]=any(a.get("writer_mode")!="automated-source-digest" for a in archive)
  payload["article_count"]=len(archive)
- payload["article_generation"]={"provider":"Google Gemini API","model":MODEL,"last_attempt_at":datetime.now(timezone.utc).isoformat(),"new_articles_this_run":len(generated),"free_tier_only":True,"source_digest_fallback":not bool(API_KEY),"writer_mode":"gemini" if API_KEY else "automated-source-digest"}
+ payload["article_generation"]={"provider":"Google Gemini API" if API_KEY else "Local source-digest fallback","model":MODEL,"last_attempt_at":datetime.now(timezone.utc).isoformat(),"new_articles_this_run":len(generated),"free_tier_only":True,"source_digest_fallback":not bool(API_KEY),"writer_mode":"gemini" if API_KEY else "automated-source-digest"}
  with open(path,"w",encoding="utf-8") as f:json.dump(payload,f,ensure_ascii=False,indent=2)
  print("585 News article archive:",len(archive),"; newly generated:",len(generated),"; video briefing generated:",bool(video_briefing),"; current source reports:",len(sources))
 if __name__=="__main__":main()
