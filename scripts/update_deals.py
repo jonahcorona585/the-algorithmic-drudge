@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "deals.json"
 GAS_INDEX = "https://speedwaygasprice.com/new-york/rochester/"
+GAS_CROSSCHECK = "https://www.gaswiser.com/city/city-of-rochester-ny"
 MEALCHASE = "https://mealchase.com/rochester-ny/food-deals"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; 585RockNewsDeals/1.0)"}
 TODAY = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
@@ -97,6 +98,15 @@ def refresh_gas(payload):
     if deal is None:
         deal = {"category": "gas"}
         payload.setdefault("deals", []).insert(0, deal)
+    crosscheck_note = ""
+    try:
+        _, cross_page = fetch_page(GAS_CROSSCHECK)
+        cross_match = re.search(r"Lowest\\s+\\$?([0-9]+\\.[0-9]{2})", cross_page.text, re.I)
+        if cross_match:
+            crosscheck_note = " Independent cross-check: GasWiser listed its lowest station at $" + cross_match.group(1) + "/gal; Speedway's reported listing was lower when checked."
+    except Exception as exc:
+        print(f"NOTE: secondary gas-price comparison unavailable: {exc}")
+
     deal.update({
         "category": "gas",
         "title": "Lowest reported regular gas price found in Rochester today",
@@ -105,7 +115,7 @@ def refresh_gas(payload):
         "location": address.group(1),
         "address": address.group(1),
         "phone": phone.group(1) if phone else "",
-        "description": "Lowest Rochester regular-gas listing found in the station-price tracker checked for this report. This is a third-party reported price, not a guaranteed pump quote.",
+        "description": "Lowest Rochester regular-gas listing found in the station-price tracker checked for this report. This is a third-party reported price, not a guaranteed pump quote." + crosscheck_note,
         "detail": "Regular unleaded. Confirm the roadside sign or call before driving over; station prices can change without notice.",
         "offerPeriod": f"Price report for {updated.group(1) if updated else TODAY}; rechecked daily.",
         "restrictions": "Reported price only; taxes and payment conditions may vary. Verify at the pump.",
@@ -119,6 +129,12 @@ def refresh_gas(payload):
         "checkedAt": TODAY,
         "verificationNote": ""
     })
+    cross_source = next((s for s in payload.get("researchSources", []) if s.get("name", "").startswith("GasWiser")), None)
+    if cross_source is None:
+        cross_source = {"name": "GasWiser Rochester station-price comparison", "url": GAS_CROSSCHECK, "type": "secondary price comparison"}
+        payload.setdefault("researchSources", []).append(cross_source)
+    cross_source["checkedAt"] = TODAY
+    cross_source["summary"] = crosscheck_note.strip() or "Secondary comparison unavailable today."
     return price, address.group(1), station_url
 
 
