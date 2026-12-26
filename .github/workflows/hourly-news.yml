@@ -10,6 +10,8 @@ on:
       - ".github/workflows/hourly-news.yml"
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: main-writers
   cancel-in-progress: true
@@ -40,3 +42,24 @@ jobs:
           git add data/latest.json
           git diff --cached --quiet || git commit -m "Hourly original 585 News articles"
           git push
+
+  publish:
+    needs: research
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble refreshed Rochester news site
+        run: |
+          mkdir -p _site/data
+          cp index.html rochester-now.html report-news.html talent.html flyers.html talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html _site/
+          cp -R assets _site/assets
+          cp data/latest.json _site/data/latest.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publish hourly Rochester news update
+        id: deployment
+        uses: actions/deploy-pages@v4
