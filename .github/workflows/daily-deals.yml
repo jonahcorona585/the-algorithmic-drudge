@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: "23 11 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_deals.py"
 permissions:
   contents: write
 concurrency:
