@@ -92,6 +92,7 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveT
   if(!env.FLYER_ADMIN_TOKEN)return json({error:"Flyer admin is not configured. Add the FLYER_ADMIN_TOKEN Worker secret."},503);
   if(request.headers.get("Authorization")!=="Bearer "+env.FLYER_ADMIN_TOKEN)return json({error:"Unauthorized. Enter the private admin token."},401);
   if(flyerAdminPath==="/api/admin/flyers"&&request.method==="GET"){
+   await ensureFlyerStreamSchema(env);
    const {results}=await env.DB.prepare("SELECT id,business_name,email,title,description,venue,start_at,end_at,event_url,stream_url,image_data,created_at FROM flyers WHERE status='pending' ORDER BY created_at ASC LIMIT 200").all();
    return json({flyers:results||[]});
   }
