@@ -179,7 +179,53 @@ async function createPublisherOnboarding(env: Env) {
   }, { idempotencyKey: "grudge-publisher-onboarding-" + randomToken(12) }));
   return { url: link.url };
 }
-async function handleWebhook(request: Request, env: Env) {
+async function processStripeEvent(raw: string, env: Env, stripe: Stripe) {
+  const parsed = JSON.parse(raw) as { object?: string };
+  if (parsed.object === "v2.core.event") {
+    const event = stripe.parseEventNotificationWithoutVerification(raw) as any;
+    const eventType = event.type as string;
+    if (["v2.core.account.updated", "v2.core.account[requirements].updated", "v2.core.account[configuration.merchant].capability_status_updated", "v2.core.account[configuration.*].capability_status_updated"].includes(eventType)) {
+      const related = await event.fetchRelatedObject();
+      const accountId = related?.id || event.related_object?.id;
+      if (accountId) await updatePublisherCapability(env, stripe, accountId);
+    }
+    return;
+  }
+  const event = stripe.webhooks.constructEventWithoutVerification(raw) as any;
+  const eventType = event.type as string;
+  const obj = event.data?.object || {};
+  const connectedAccount = event.account || "";
+  if (eventType === "payment_intent.succeeded") {
+    await env.DB.prepare("UPDATE orders SET status = 'paid', updated_at = CURRENT_TIMESTAMP WHERE payment_intent_id = ?").bind(obj.id).run();
+  } else if (eventType === "payment_intent.payment_failed") {
+    await env.DB.prepare("UPDATE orders SET status = 'payment_failed', updated_at = CURRENT_TIMESTAMP WHERE payment_intent_id = ?").bind(obj.id).run();
+  } else if (eventType === "charge.dispute.created") {
+    await env.DB.prepare("UPDATE orders SET status = 'disputed', updated_at = CURRENT_TIMESTAMP WHERE payment_intent_id = ?").bind(obj.payment_intent || "").run();
+  } else if (eventType === "charge.refunded") {
+    await env.DB.prepare("UPDATE orders SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE payment_intent_id = ?")
+      .bind(obj.refunded ? "refunded" : "partially_refunded", obj.payment_intent || "").run();
+  } else if (eventType === "payout.failed") {
+    await env.DB.prepare("INSERT OR IGNORE INTO payout_events (event_id, payout_id, connected_account_id, failure_code) VALUES (?, ?, ?, ?)")
+      .bind(event.id, obj.id || null, connectedAccount, obj.failure_code || null).run();
+  }
+}
+async function processWebhookQueue(env: Env) {
+  const stripe = getStripe(env);
+  const queued = await env.DB.prepare("SELECT event_id, payload FROM webhook_queue ORDER BY created_at ASC LIMIT 20").all<{event_id:string;payload:string}>();
+  for (const item of queued.results || []) {
+    try {
+      await processStripeEvent(item.payload, env, stripe);
+      const eventType = (JSON.parse(item.payload) as {type?:string}).type || "thin_event";
+      await env.DB.prepare("INSERT OR IGNORE INTO webhook_events (event_id, event_type) VALUES (?, ?)").bind(item.event_id, eventType).run();
+      await env.DB.prepare("DELETE FROM webhook_queue WHERE event_id = ?").bind(item.event_id).run();
+    } catch (error) {
+      const message = (error as Error).message.slice(0, 500);
+      await env.DB.prepare("UPDATE webhook_queue SET attempts = attempts + 1, last_error = ? WHERE event_id = ?").bind(message, item.event_id).run();
+      console.error("Stripe webhook queued for retry", { eventId: item.event_id, message });
+    }
+  }
+}
+async function handleWebhook(request: Request, env: Env, ctx: ExecutionContext) {
   if (!env.STRIPE_WEBHOOK_SECRET) return json({ error: "Webhook signing secret is missing." }, 503);
   const signature = request.headers.get("stripe-signature");
   if (!signature) return json({ error: "Missing Stripe signature." }, 400);
@@ -187,17 +233,14 @@ async function handleWebhook(request: Request, env: Env) {
   const stripe = getStripe(env);
   let eventType = "";
   let eventId = "";
-  let thin = false;
-  let event: any;
   try {
-    const parsed = JSON.parse(raw) as { object?: string };
-    thin = parsed.object === "v2.core.event";
-    if (thin) {
-      event = await stripe.parseEventNotificationAsync(raw, signature, env.STRIPE_WEBHOOK_SECRET);
+    const parsed = JSON.parse(raw) as { object?: string; type?: string; id?: string };
+    if (parsed.object === "v2.core.event") {
+      const event = await stripe.parseEventNotificationAsync(raw, signature, env.STRIPE_WEBHOOK_SECRET, undefined, Stripe.createSubtleCryptoProvider());
       eventType = event.type;
       eventId = event.id;
     } else {
-      event = await stripe.webhooks.constructEventAsync(raw, signature, env.STRIPE_WEBHOOK_SECRET, undefined, Stripe.createSubtleCryptoProvider());
+      const event = await stripe.webhooks.constructEventAsync(raw, signature, env.STRIPE_WEBHOOK_SECRET, undefined, Stripe.createSubtleCryptoProvider());
       eventType = event.type;
       eventId = event.id;
     }
@@ -205,46 +248,17 @@ async function handleWebhook(request: Request, env: Env) {
     return json({ error: "Webhook signature verification failed." }, 400);
   }
   if (!eventId || !eventType) return json({ error: "Malformed Stripe event." }, 400);
-  const already = await env.DB.prepare("SELECT event_id FROM webhook_events WHERE event_id = ?").bind(eventId).first();
-  if (already) return json({ received: true, duplicate: true });
-  try {
-    if (thin) {
-      if (["v2.core.account.updated", "v2.core.account[requirements].updated", "v2.core.account[configuration.merchant].capability_status_updated", "v2.core.account[configuration.*].capability_status_updated"].includes(eventType)) {
-        const related = await event.fetchRelatedObject();
-        const accountId = related?.id || event.related_object?.id;
-        if (accountId) await updatePublisherCapability(env, stripe, accountId);
-      }
-    } else {
-      const obj = event.data?.object || {};
-      const connectedAccount = event.account || "";
-      if (eventType === "payment_intent.succeeded") {
-        await env.DB.prepare("UPDATE orders SET status = 'paid', updated_at = CURRENT_TIMESTAMP WHERE payment_intent_id = ?")
-          .bind(obj.id).run();
-      } else if (eventType === "payment_intent.payment_failed") {
-        await env.DB.prepare("UPDATE orders SET status = 'payment_failed', updated_at = CURRENT_TIMESTAMP WHERE payment_intent_id = ?")
-          .bind(obj.id).run();
-      } else if (eventType === "charge.dispute.created") {
-        await env.DB.prepare("UPDATE orders SET status = 'disputed', updated_at = CURRENT_TIMESTAMP WHERE payment_intent_id = ?")
-          .bind(obj.payment_intent || "").run();
-      } else if (eventType === "charge.refunded") {
-        await env.DB.prepare("UPDATE orders SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE payment_intent_id = ?")
-          .bind(obj.refunded ? "refunded" : "partially_refunded", obj.payment_intent || "").run();
-      } else if (eventType === "payout.failed") {
-        await env.DB.prepare("INSERT OR IGNORE INTO payout_events (event_id, payout_id, connected_account_id, failure_code) VALUES (?, ?, ?, ?)")
-          .bind(eventId, obj.id || null, connectedAccount, obj.failure_code || null).run();
-      }
-    }
-    await env.DB.prepare("INSERT OR IGNORE INTO webhook_events (event_id, event_type) VALUES (?, ?)").bind(eventId, eventType).run();
-    return json({ received: true });
-  } catch (error) {
-    console.error("Stripe webhook processing failed", { eventId, eventType, message: (error as Error).message });
-    return json({ error: "Webhook processing failed; Stripe should retry." }, 500);
-  }
+  const done = await env.DB.prepare("SELECT event_id FROM webhook_events WHERE event_id = ?").bind(eventId).first();
+  if (done) return json({ received: true, duplicate: true });
+  await env.DB.prepare("INSERT OR IGNORE INTO webhook_queue (event_id, event_type, payload) VALUES (?, ?, ?)")
+    .bind(eventId, eventType, raw).run();
+  ctx.waitUntil(processWebhookQueue(env));
+  return json({ received: true, queued: true });
 }
 async function route(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   if (request.method === "OPTIONS") return new Response(null, { status: 204 });
-  if (url.pathname === "/webhook" && request.method === "POST") return handleWebhook(request, env);
+  if (url.pathname === "/webhook" && request.method === "POST") return handleWebhook(request, env, ctx);
   if (url.pathname === "/health" && request.method === "GET") return json({ ok: true, service: "grudge-report-connect-api" });
 
   if (url.pathname === "/api/publisher/login" && request.method === "POST") {
@@ -353,7 +367,7 @@ async function route(request: Request, env: Env): Promise<Response> {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     try {
       const response = await route(request, env);
       return withCors(response, request, env);
