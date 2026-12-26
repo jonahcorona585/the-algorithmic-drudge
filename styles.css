@@ -222,3 +222,77 @@ body.holiday-theme .ticker{border-radius:0 0 4px 4px}
 .sports-status{display:inline-block;margin-top:4px;font-size:10px;font-weight:900;color:#8b0000;text-transform:uppercase}
 .sports-note{font-size:11px;color:#555;margin:8px 0 14px}
 @media(max-width:600px){.forecast-image{max-height:210px}.sports-game-grid{grid-template-columns:1fr}}
+
+
+/* Visual refresh: stronger editorial hierarchy, image-led stories and easier navigation. */
+:root{--red:#bd101c;--ink:#171717;--paper:#f4f2ef;--muted:#6b6762;--accent:#f2c14e}
+body{background:var(--paper);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
+.masthead{max-width:none;padding:10px max(16px,calc((100% - 1160px)/2)) 0;background:linear-gradient(135deg,#fff 0%,#fff 68%,#f7e9e6 100%);border-bottom:1px solid #ddd}
+.topline{font-size:10px;color:#6d625f;border-color:#d8d0cc}
+.brand{font-size:clamp(43px,7.5vw,88px);letter-spacing:-4px;text-shadow:0 2px 0 #00000008}
+.tagline{display:inline-block;background:#171717;color:#fff;padding:7px 13px;margin:7px 0 13px;border-radius:2px;letter-spacing:2px}
+.nav{position:sticky;top:0;z-index:30;max-width:none;padding:9px max(12px,calc((100% - 1160px)/2));background:#171717;border:0;box-shadow:0 5px 16px #0002;gap:5px}
+.nav button{background:#303030;color:#f5f2ef;border-radius:3px;padding:10px 13px;font-size:10px;transition:background .18s,transform .18s}
+.nav button.active,.nav button:hover{background:var(--red);color:#fff;transform:translateY(-1px)}
+.feature-nav{max-width:none;padding:9px max(12px,calc((100% - 1160px)/2));background:#e7e2dc;border:0;gap:7px}
+.feature-nav button{border-radius:3px;background:#fff;color:#292522;box-shadow:0 1px 2px #00000010}
+.feature-nav button.active,.feature-nav button:hover{background:var(--red);color:#fff}
+main{max-width:1160px;padding:0 18px}
+#page-home{padding-top:10px}
+.section-bar{border-top:5px solid var(--red);border-bottom:1px solid #c9c1bb;padding:9px 2px;margin-top:8px}
+.section-bar h2{font-size:clamp(20px,2.5vw,26px);letter-spacing:-.7px}
+.section-bar span{color:#766d67}
+.forecast-grid{column-gap:22px}
+.forecast-card{position:relative;background:#fff;border:1px solid #e3ddd7;border-radius:7px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #24170e0b;overflow:hidden}
+.forecast-card:hover{box-shadow:0 8px 22px #24170e14;transform:translateY(-1px);transition:transform .18s,box-shadow .18s}
+.forecast-card:first-child{border:1px solid #dfd4cc;border-top:5px solid var(--red);border-radius:8px;padding:20px;box-shadow:0 8px 25px #24170e12}
+.forecast-card .meta,.news-card .meta{display:inline-block;background:#fff0ed;color:#a30b17;border-radius:3px;padding:5px 7px;font-size:9px;letter-spacing:.9px}
+.forecast-card h3{color:#171311}
+.forecast-card .forecast-dek{color:#504943}
+.forecast-figure{border-radius:6px;overflow:hidden;margin:12px 0 15px;background:#e8e3de}
+.forecast-image{height:clamp(180px,26vw,330px);max-height:none!important;object-fit:cover;border:0;margin:0;transition:transform .35s}
+.forecast-card:hover .forecast-image{transform:scale(1.015)}
+.forecast-card:first-child .forecast-image{height:clamp(230px,34vw,410px)}
+.image-credit{background:#f2efeb;font-size:9px}
+.forecast-body{color:#332e2a}
+.confidence{color:#635a54}
+.confidence span{background:#f6f2ed;border:1px solid #e5ddd5;border-radius:3px}
+.method{background:#fff;border:1px solid #e5ddd5;border-top:4px solid #222;border-radius:6px;box-shadow:0 3px 12px #24170e0a}
+.ad-slot{border-radius:5px;overflow:hidden}
+.ad-unit{border:1px dashed #d6c9b9;background:linear-gradient(100deg,#fffaf2,#f4eee5);border-radius:5px}
+.ad-house .ad-cta{background:#171717;color:#fff;border-radius:3px;border:0}
+.ad-house .ad-cta:hover{background:var(--red);color:#fff}
+.ad-available{background:#fffaf2;border-color:#d6c9b9;border-radius:4px}
+.feature-heading{background:#fff;border:1px solid #e5ddd5;border-top:5px solid var(--red);border-radius:7px;padding:20px;margin:14px 0}
+.feature-heading h1{letter-spacing:-1px}
+.feature-grid{gap:14px}
+.feature-card,.zodiac-card,.stock-card{background:#fff;border:1px solid #e5ddd5;border-radius:7px;box-shadow:0 3px 12px #24170e09;transition:transform .18s,box-shadow .18s}
+.feature-card:hover,.zodiac-card:hover,.stock-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #24170e12}
+.feature-card h2,.zodiac-card h2{color:#211a16}
+.number-picks span{background:linear-gradient(145deg,#252525,#090909);box-shadow:inset 0 -2px 0 #ffffff20}
+.number-picks span:nth-child(odd){background:linear-gradient(145deg,#c51a27,#8f0913)}
+.sports-game{border:1px solid #e2d9d1;border-left:4px solid var(--red);border-radius:6px;box-shadow:0 2px 8px #00000009}
+.stock-projection{border-radius:4px;background:#f5f1ec}
+footer{margin-top:28px;background:#171717;padding-top:20px;padding-bottom:20px}
+.advertise-main{max-width:900px;background:#fff;margin:28px auto;padding:28px;border:1px solid #e5ddd5;border-radius:9px;box-shadow:0 8px 28px #24170e0d}
+.advertise-main h1{font-size:clamp(34px,5vw,50px);letter-spacing:-1.4px}
+.ad-product{border:1px solid #e5ddd5;border-radius:7px;background:linear-gradient(150deg,#fff,#f8f4ef);box-shadow:0 3px 12px #24170e08}
+.ad-products{gap:12px}
+.advertise-main .unavailable{padding:10px;background:#fff6e7;border-left:3px solid #bb781c;border-radius:3px}
+@media(min-width:701px){
+ .forecast-card:first-child .forecast-figure{max-width:58%;float:right;margin:0 0 14px 22px}
+ .forecast-card:first-child .forecast-body{max-width:none}
+}
+@media(max-width:700px){
+ .masthead{padding-left:12px;padding-right:12px}
+ .brand{letter-spacing:-2.5px}
+ .nav{padding-left:10px;padding-right:10px}
+ .forecast-grid{gap:0}
+ .forecast-card,.forecast-card:first-child{padding:15px;margin:9px 0}
+ .forecast-card:first-child .forecast-image{height:220px}
+ .forecast-card h3{font-size:23px}
+ .forecast-body{font-size:14px;line-height:1.62}
+ .feature-nav{padding-left:10px;padding-right:10px}
+ .advertise-main{margin:14px 10px;padding:19px}
+}
+@media(prefers-reduced-motion:reduce){.forecast-card,.feature-card,.zodiac-card,.stock-card,.forecast-image,.nav button{transition:none!important}}
