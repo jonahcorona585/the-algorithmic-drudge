@@ -14,7 +14,7 @@ function render(){
  if(!stories.length){root.innerHTML='<div class="empty">No current stories were returned by the selected publishers. Check back soon or open another section.</div>';return;}
  root.innerHTML=stories.map(s=>{
   const image=s.image_url&&/^https:\/\//i.test(s.image_url)?'<img class="news-image" src="'+esc(s.image_url)+'" alt="" loading="lazy" onerror="this.remove()">':"";
-  const summary=s.summary?'<p class="news-summary">'+esc(s.summary)+'</p>':"";
+  const summary=s.summary?'<p class="news-summary"><span class="feed-label">PUBLISHER FEED DESCRIPTION</span>'+esc(s.summary)+'</p>':"";
   return '<article class="news-card">'+image+'<div class="meta">'+esc(s.category.toUpperCase())+' · '+esc(s.publisher||"SOURCE")+' · '+esc(dateLabel(s.published_at))+'</div><h2><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a></h2>'+summary+'<div class="source-link"><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">READ ORIGINAL REPORT ↗</a></div></article>';
  }).join("");
  if(window.renderNewsAds)window.renderNewsAds();
