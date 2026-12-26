@@ -37,7 +37,7 @@
   <div class="anchor-studio">
    <div class="studio-back-wall">
     <div class="studio-brand"><b>585</b><span>ROCK NEWS</span></div>
-    <div class="studio-window" role="img" aria-label="Photographic view of downtown Rochester across the Genesee River"><div class="studio-skyline"></div><div class="studio-window-glow"></div><div class="studio-screen-label">LIVE ROCHESTER SKYLINE</div></div>
+    <div class="studio-window" role="img" aria-label="Photographic view of downtown Rochester across the Genesee River"><div class="studio-skyline"></div><div class="studio-window-glow"></div><div class="studio-screen-label">HIGH FALLS · KODAK TOWER · GENESEE RIVER</div></div>
     <div class="studio-side-screen"><span>585 ROCK NEWS</span><strong>ROCHESTER<br>REPORTS.</strong><small>LOCAL · INDEPENDENT · SOURCE-LINKED</small></div>
    </div>
    <div class="anchor-portrait-wrap">
@@ -53,7 +53,7 @@
    </div>
    <div class="broadcast-ticker"><b>585 ROCK NEWS</b><span>ROCHESTER · MONROE COUNTY · WESTERN NEW YORK</span><small id="anchor-edition">HOURLY EDITION</small></div>
   </div>
-  <p class="studio-photo-credit">Rochester skyline photograph by Theresa Marconi · <a href="https://commons.wikimedia.org/wiki/File:Rochester_NY_Skyline.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></p>
+  <p class="studio-photo-credit">Rochester studio landmarks: High Falls by Evilarry (<a href="https://commons.wikimedia.org/wiki/File:Highfallsrochester.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a>); Kodak Tower &amp; High Falls by Larry (<a href="https://commons.wikimedia.org/wiki/File:Kodak_Tower_and_High_Falls.JPG" target="_blank" rel="noopener">CC BY-SA 3.0</a>); Frederick Douglass–Susan B. Anthony Bridge by Warren LeMay (<a href="https://commons.wikimedia.org/wiki/File:Frederick_Douglass_Susan_B_Anthony_Bridge_from_Broad_Street_Bridge,_Rochester,_NY_(54420635196).jpg" target="_blank" rel="noopener">CC BY-SA 2.0</a>).</p>
   <div class="anchor-control-bar">
    <button type="button" id="broadcast-toggle" class="anchor-play-button" disabled>LOADING NEWS ANCHOR…</button>
    <span id="broadcast-status" role="status" aria-live="polite">Loading the 3D anchor and this hour's news…</span>
@@ -77,7 +77,7 @@ import { AVATARS, TalkingAvatar } from "@interviewflowai/talking-avatar";
  const AUDIO = "./data/rochester-anchor.mp3";
  const host = $("anchor-avatar");
  let avatar = null, ready = false, playing = false, broadcastOptIn = false, edition = "", refreshTimer = null;
- let audioClip = null, audioEdition = "";
+ let audioClip = null, audioEdition = ""; // ArrayBuffer keeps AudioContext creation inside the user's click.
  let currentSegments = [];
 
  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -138,8 +138,9 @@ import { AVATARS, TalkingAvatar } from "@interviewflowai/talking-avatar";
   if (audioClip && audioEdition === edition) return;
   const response = await fetch(AUDIO + "?edition=" + encodeURIComponent(edition), { cache:"no-store" });
   if (!response.ok) throw new Error("Anchor audio file returned HTTP " + response.status);
-  const clip = await response.blob();
-  if (clip.size < 10000) throw new Error("Anchor audio file is empty or incomplete.");
+  const clip = await response.arrayBuffer();
+  if (clip.byteLength < 10000) throw new Error("Anchor audio file is empty or incomplete.");
+  // ArrayBuffer avoids an async Blob.arrayBuffer() before TalkingAvatar creates its AudioContext.
   audioClip = clip;
   audioEdition = edition;
   $("broadcast-toggle").disabled = !ready;
