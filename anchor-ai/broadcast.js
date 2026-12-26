@@ -4,7 +4,7 @@
  const AUDIO = new URL("../data/rochester-anchor.mp3", import.meta.url).href;
  const photo = $("anchor-photo"), video = $("anchor-video"), audio = $("anchor-audio");
  const avatar = $("anchor-avatar"), button = $("broadcast-toggle"), status = $("broadcast-status");
- let edition = "", audioUrl = null, refreshTimer = null;
+ let edition = "", audioUrl = null, refreshTimer = null, audioContext = null, analyser = null, mediaSource = null, motionFrame = 0;
  const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const formatDate = value => {const d=new Date(value||"");return Number.isNaN(d.getTime())?"LATEST UPDATE":d.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});};
  function renderStories(segments){
@@ -18,7 +18,7 @@
   const response=await fetch(AUDIO+"?edition="+encodeURIComponent(edition)+"&t="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw new Error("Anchor narration returned HTTP "+response.status);
   const blob=await response.blob();if(blob.size<10000)throw new Error("Anchor narration is empty or incomplete.");
-  if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);audio.src=audioUrl;audio.hidden=false;
+  if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);audio.src=audioUrl;audio.load();audio.hidden=false;
   button.disabled=false;button.textContent="▶ PLAY 585 ROC NEWS";
   status.textContent="Natural neural narration is ready. Press play to hear this Rochester edition.";
  }
@@ -35,17 +35,47 @@
   $("anchor-kicker").textContent="THE LATEST FROM 585 ROC NEWS · "+segments.length+" STORIES";renderStories(segments);
   if(changed||!audio.src)await loadAudio();
  }
+ function stopReactiveMotion(){
+  if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;
+  avatar.classList.remove("agent-audio-speaking","agent-audio-reactive");
+  photo.style.animation="";photo.style.transform="";photo.style.filter="";
+ }
+ function startReactiveMotion(){
+  if(!("AudioContext" in window)||!audio.src){avatar.classList.add("agent-audio-speaking");return;}
+  try{
+   if(!audioContext){
+    audioContext=new AudioContext();analyser=audioContext.createAnalyser();analyser.fftSize=256;
+    mediaSource=audioContext.createMediaElementSource(audio);mediaSource.connect(analyser);analyser.connect(audioContext.destination);
+   }
+   audioContext.resume().catch(()=>{});
+   avatar.classList.add("agent-audio-speaking","agent-audio-reactive");
+   photo.style.animation="none";
+   const samples=new Uint8Array(analyser.frequencyBinCount);
+   const tick=()=>{
+    if(audio.paused||audio.ended){stopReactiveMotion();return;}
+    analyser.getByteFrequencyData(samples);
+    let sum=0;for(let i=2;i<Math.min(18,samples.length);i++)sum+=samples[i];
+    const energy=Math.min(1,(sum/Math.max(1,Math.min(16,samples.length-2))/255)*2.1);
+    photo.style.transform="translate3d(0,"+(-1-energy*4.5).toFixed(2)+"px,0) scale("+(1.025+energy*.018).toFixed(4)+")";
+    photo.style.filter="brightness("+(1.025+energy*.09).toFixed(3)+") contrast(1.045)";
+    motionFrame=requestAnimationFrame(tick);
+   };
+   if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=requestAnimationFrame(tick);
+  }catch(error){avatar.classList.add("agent-audio-speaking");status.textContent="Audio is playing; enhanced motion is unavailable in this browser.";}
+ }
  button.addEventListener("click",async()=>{
   if(button.disabled||!audio.src)return;
   if(audio.paused){
-   try{await audio.play();button.textContent="Ⅱ PAUSE 585 ROC NEWS";status.textContent="585 ROC News is on air. The existing presenter portrait is moving during the narration.";avatar.classList.add("agent-audio-speaking");}
-   catch(error){status.textContent="Playback could not start: "+(error?.message||error);}
-  }else{audio.pause();button.textContent="▶ RESUME 585 ROC NEWS";status.textContent="Broadcast paused.";avatar.classList.remove("agent-audio-speaking");}
+   try{if(audioContext&&audioContext.state==="suspended")await audioContext.resume();await audio.play();button.textContent="Ⅱ PAUSE 585 ROC NEWS";status.textContent="585 ROC News is on air. Presenter movement responds to the narration's audio levels.";startReactiveMotion();}
+   catch(error){status.textContent="Playback could not start: "+(error?.message||error);button.textContent="▶ RETRY 585 ROC NEWS";}
+  }else{audio.pause();button.textContent="▶ RESUME 585 ROC NEWS";status.textContent="Broadcast paused.";stopReactiveMotion();}
  });
- audio.addEventListener("play",()=>avatar.classList.add("agent-audio-speaking"));
- audio.addEventListener("pause",()=>avatar.classList.remove("agent-audio-speaking"));
- audio.addEventListener("ended",()=>{avatar.classList.remove("agent-audio-speaking");button.textContent="↻ REPLAY 585 ROC NEWS";status.textContent="This Rochester edition has finished.";});
- window.addEventListener("pagehide",()=>{if(refreshTimer)clearInterval(refreshTimer);if(audioUrl)URL.revokeObjectURL(audioUrl);});
+ audio.addEventListener("play",()=>startReactiveMotion());
+ audio.addEventListener("pause",()=>stopReactiveMotion());
+ audio.addEventListener("ended",()=>{stopReactiveMotion();button.textContent="↻ REPLAY 585 ROC NEWS";status.textContent="This Rochester edition has finished.";});
+ audio.addEventListener("waiting",()=>{status.textContent="Buffering this Rochester edition…";});
+ audio.addEventListener("error",()=>{stopReactiveMotion();status.textContent="The broadcast audio could not be decoded or loaded. Reload the edition to retry.";button.textContent="↻ RELOAD 585 ROC NEWS";});
+ window.addEventListener("pagehide",()=>{if(refreshTimer)clearInterval(refreshTimer);stopReactiveMotion();if(audioUrl)URL.revokeObjectURL(audioUrl);if(audioContext)audioContext.close().catch(()=>{});});
  async function init(){
   photo.hidden=false;video.hidden=true;avatar.classList.add("anchor-agent-idle");
   try{await refreshEdition();refreshTimer=setInterval(()=>refreshEdition().catch(e=>{status.textContent="News refresh: "+e.message;}),5*60*1000);}
