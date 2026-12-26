@@ -5,7 +5,7 @@ from datetime import datetime, timezone, timedelta
 
 DATA = "data/latest.json"
 VOICE = "en_US-ljspeech-medium"
-AUDIO = "data/rochester-anchor.wav"
+AUDIO = "data/rochester-anchor.mp3"
 
 def parse_date(value):
     if not value: return None
@@ -73,10 +73,10 @@ def main():
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     os.makedirs("data", exist_ok=True)
-    subprocess.run([sys.executable, "-m", "piper_tts", "-m", VOICE, "-f", AUDIO, "--", narration], check=True)
+    subprocess.run([sys.executable, "-m", "edge_tts", "--voice", "en-US-JennyNeural", "--rate=-3%", "--text", narration, "--write-media", AUDIO], check=True)
     if not os.path.exists(AUDIO) or os.path.getsize(AUDIO) < 10000:
-        raise SystemExit("Piper did not produce a valid Rochester anchor audio file.")
-    print(f"Built synchronized Rochester anchor broadcast: {len(segments)} stories, {os.path.getsize(AUDIO)} audio bytes.")
+        raise SystemExit("Neural TTS did not produce a valid Rochester anchor audio file.")
+    print(f"Built Rochester anchor broadcast with neural voice: {len(segments)} stories, {os.path.getsize(AUDIO)} audio bytes.")
 
 if __name__ == "__main__":
     main()
