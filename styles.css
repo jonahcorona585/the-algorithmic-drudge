@@ -2302,3 +2302,72 @@ body.talent-page .boombox-deck{color:#e5e6df;background:linear-gradient(180deg,#
 body.talent-page .cassette-window{background:linear-gradient(180deg,#161d20,#060a0c);border:2px solid #a9b0a9;box-shadow:inset 0 0 7px #000;color:#c8d4c4}
 body.talent-page .boombox-buttons span{background:linear-gradient(180deg,#f0f0e9,#b9bdb6 55%,#6b7374);border:1px solid #252d30;box-shadow:0 3px 0 #101618,inset 0 1px 1px #fff}
 @media(max-width:600px){body.talent-page .talent-player{padding:13px 8px 12px;border-width:5px}body.talent-page .boombox-face{grid-template-columns:clamp(58px,18vw,82px) minmax(0,1fr) clamp(58px,18vw,82px);gap:6px;padding:8px 0 3px}body.talent-page .boombox-speaker{border-width:5px}body.talent-page .boombox-center{padding:6px}body.talent-page .boombox-dials{gap:8px}body.talent-page .boombox-dials i{width:15px;height:15px}}
+
+
+/* 585 Classifieds redesign: high-contrast marketplace, clearer browsing and posting. */
+.classifieds-main{max-width:1280px;padding:0 clamp(14px,2.5vw,30px);margin:24px auto 42px;color:#142338}
+.classifieds-main .classifieds-hero{
+ position:relative;align-items:center;min-height:190px;padding:clamp(22px,4vw,42px);
+ border:0;border-left:8px solid #d51f36;border-radius:12px;overflow:hidden;
+ background:radial-gradient(ellipse at 85% 12%,#395777 0,transparent 38%),linear-gradient(115deg,#08182b 0%,#142e49 62%,#203f5e 100%);
+ box-shadow:0 14px 32px #07172b24;color:#fff
+}
+.classifieds-main .classifieds-hero:after{content:"585";position:absolute;right:4%;bottom:-.28em;font:900 clamp(100px,19vw,230px)/1 Arial,sans-serif;color:#ffffff0b;pointer-events:none}
+.classifieds-main .classifieds-hero>div{position:relative;z-index:1}
+.classifieds-main .classifieds-hero .video-kicker{font:900 11px Arial,sans-serif;letter-spacing:2px;color:#ffb6bf}
+.classifieds-main .classifieds-hero h1{font:900 clamp(34px,5vw,54px)/1.05 Arial,sans-serif;letter-spacing:-1.5px;color:#fff;margin:10px 0}
+.classifieds-main .classifieds-hero p{max-width:660px;font:500 16px/1.55 Arial,sans-serif;color:#e1eaf3;margin:0}
+.classifieds-main .flyers-price{position:relative;z-index:1;flex:0 0 auto;padding:12px 16px;border:1px solid #ffffff6b;border-radius:7px;background:#d51f36;color:#fff;font:900 12px Arial,sans-serif;letter-spacing:1px;box-shadow:0 5px 15px #0004}
+.classified-browse{margin:20px 0 14px;padding:18px 20px;background:#f1f5f9;border:1px solid #cbd7e3;border-radius:10px;box-shadow:0 4px 14px #10243a0a}
+.classified-browse-heading{margin-bottom:14px}
+.classified-browse-heading h2{font:900 23px Arial,sans-serif;color:#142b43}
+.classified-browse-heading span{padding:6px 10px;border-radius:20px;background:#dce8f2;color:#1d3b59;font:800 12px Arial,sans-serif}
+.classified-category-nav{gap:9px}
+.classified-category-nav button{min-height:42px;padding:10px 16px;border:1px solid #aebdcb;border-radius:6px;background:#fff;color:#19344f;font:900 12px Arial,sans-serif;letter-spacing:.35px;box-shadow:0 2px 4px #10243a0b;transition:background .15s,border-color .15s,transform .15s}
+.classified-category-nav button.active,.classified-category-nav button:hover{background:#c91e35;border-color:#c91e35;color:#fff;box-shadow:0 4px 10px #c91e3533}
+.classified-category-nav button:focus-visible,.classifieds-toolbar input:focus-visible,.classifieds-toolbar select:focus-visible,.classified-form input:focus-visible,.classified-form select:focus-visible,.classified-form textarea:focus-visible{outline:3px solid #e7a52c;outline-offset:2px}
+.classifieds-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px;margin:14px 0 18px}
+.classifieds-toolbar input,.classifieds-toolbar select{min-height:48px;padding:12px 14px;border:1px solid #9eafc0;border-radius:7px;background:#fff;color:#142b43;font:600 15px Arial,sans-serif;box-shadow:0 2px 7px #10243a0a}
+.classifieds-toolbar input::placeholder{color:#65788b}
+.classifieds-layout{grid-template-columns:minmax(0,1.7fr) minmax(300px,.8fr);gap:24px;padding:8px 0}
+.classified-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.classified-category-group{margin-bottom:22px}
+.classified-category-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px;padding:0 0 9px;border-bottom:2px solid #d7e0e8}
+.classified-category-heading h2{margin:0;color:#142b43;font:900 17px Arial,sans-serif;letter-spacing:.5px}
+.classified-category-heading span{color:#536b82;font:800 11px Arial,sans-serif}
+.classified-card{display:flex;flex-direction:column;min-height:210px;padding:17px;border:1px solid #cbd6e0;border-top:4px solid #c91e35;border-radius:9px;background:#fff;box-shadow:0 5px 16px #10243a0d;transition:transform .16s,box-shadow .16s}
+.classified-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px #10243a18}
+.classified-card .classified-meta{color:#526a81;font:800 11px/1.45 Arial,sans-serif;letter-spacing:.55px}
+.classified-card h2{margin:9px 0 5px;color:#122b45;font:800 20px/1.25 Arial,sans-serif}
+.classified-card p{color:#3e5266;font:500 14px/1.55 Arial,sans-serif;margin:8px 0;overflow-wrap:anywhere}
+.classified-price{display:inline-block;align-self:flex-start;margin:5px 0;padding:6px 10px;border-radius:5px;background:#e8f3eb;color:#17623b;font:900 18px Arial,sans-serif}
+.classified-contact{margin-top:auto;padding-top:13px}
+.classified-contact a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 13px;border-radius:5px;background:#173d60;color:#fff;text-decoration:none;font:900 12px Arial,sans-serif;letter-spacing:.35px}
+.classified-contact a:hover{background:#c91e35}
+.classified-form-panel{top:18px;padding:21px;border:1px solid #c8d5e1;border-top:6px solid #c91e35;border-radius:10px;background:#f5f8fb;box-shadow:0 8px 24px #10243a12}
+.classified-form-panel h2{color:#142b43;font:900 24px Arial,sans-serif}
+.classified-form-panel>.classified-note{color:#52677b;font:500 13px/1.5 Arial,sans-serif}
+.classified-form{gap:13px}
+.classified-form label{gap:6px;color:#1d354d;font:800 13px Arial,sans-serif}
+.classified-form input,.classified-form select,.classified-form textarea{min-height:43px;padding:11px 12px;border:1px solid #aebdcb;border-radius:6px;background:#fff;color:#152c43;font:500 14px Arial,sans-serif}
+.classified-form textarea{min-height:120px}
+.classified-form button{min-height:48px;border-radius:6px;background:#c91e35;color:#fff;font:900 13px Arial,sans-serif;letter-spacing:.65px;box-shadow:0 4px 10px #c91e3533}
+.classified-form button:hover{background:#a91529}
+.classified-note{color:#53687c;font:500 12px/1.5 Arial,sans-serif}
+.classified-status{padding:11px;border:1px solid #c9d8e6;border-radius:6px;background:#e8f0f7;color:#183b5b;font:700 12px/1.45 Arial,sans-serif}
+.classified-empty{padding:32px 18px;border:1px dashed #9eafc0;border-radius:9px;background:#f5f8fb;color:#425a70;font:600 15px/1.5 Arial,sans-serif}
+@media(max-width:900px){.classifieds-layout{grid-template-columns:minmax(0,1fr) 300px;gap:16px}.classified-list{grid-template-columns:1fr}.classified-card{min-height:0}}
+@media(max-width:760px){
+ .classifieds-main{margin-top:12px}
+ .classifieds-main .classifieds-hero{display:block;min-height:0;padding:24px 20px}
+ .classifieds-main .flyers-price{display:inline-block;margin-top:17px}
+ .classified-browse{padding:14px}
+ .classified-category-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .classified-category-nav button{width:100%;padding:10px 7px;font-size:11px}
+ .classifieds-toolbar{grid-template-columns:1fr}
+ .classifieds-layout{grid-template-columns:1fr;gap:18px}
+ .classified-form-panel{position:static;grid-row:1}
+ .classified-list{grid-template-columns:1fr}
+ .classified-card{padding:16px}
+}
+@media(max-width:380px){.classifieds-main .classifieds-hero h1{font-size:32px}.classified-browse-heading h2{font-size:20px}}
