@@ -1346,3 +1346,19 @@ body.talent-page .community-panel{background:linear-gradient(145deg,#25323c,#111
 body.talent-page .community-panel input,body.talent-page .community-panel select{background:#f4f6f8;color:#17212a;border:1px solid #8a969e}
 body.talent-page .talent-track{background:linear-gradient(110deg,#202c35,#10171d);border:1px solid #63727d;color:#f4f7fa;box-shadow:0 4px 12px #0006}body.talent-page .talent-track strong{color:#fff}body.talent-page .talent-track .community-note,body.talent-page .talent-track small{color:#c7d5df}
 body.talent-page footer{background:#070c11;border-top:1px solid #667783}
+
+
+/* Talent subway: use a real, licensed NYC subway photograph instead of the CSS illustration. */
+body.talent-page .subway-car.photo-subway-car{position:relative;isolation:isolate;display:block;min-height:clamp(430px,58vw,650px);height:clamp(430px,58vw,650px);margin:24px auto 38px;overflow:hidden;border:8px solid #111a20;border-radius:24px 24px 12px 12px;background:#111 url("https://images.unsplash.com/photo-1683590572581-65aab76854b0?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE5fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=85&w=2400") center 48%/cover no-repeat;box-shadow:0 28px 55px #000d,inset 0 0 0 2px #d6d0bb}
+body.talent-page .photo-subway-car:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#07101866 0%,transparent 28%,transparent 66%,#07101877 100%);pointer-events:none}
+body.talent-page .photo-ad{position:absolute;z-index:2;padding:7px;background:rgba(12,18,21,.92);border:3px solid #b8a77f;border-radius:4px;box-shadow:0 5px 20px #000c;backdrop-filter:blur(3px);min-width:0}
+body.talent-page .photo-ad>small{display:block;margin:0 0 5px;color:#f3e8ce;text-align:center;font:900 8px Arial,sans-serif;letter-spacing:1.2px}
+body.talent-page .photo-ad .ad-available,body.talent-page .photo-ad .noonans-house-ad,body.talent-page .photo-ad .ad-unit{min-height:54px!important;padding:7px!important;background:#f4ead5!important;color:#171717!important;border:1px solid #a48d62!important}
+body.talent-page .photo-ad .ad-available a,body.talent-page .photo-ad .noonans-house-ad a{color:#7b1720!important;font-weight:900}
+body.talent-page .photo-ad-top{top:18px;left:50%;transform:translateX(-50%);width:min(48%,470px)}
+body.talent-page .photo-ad-wall{right:18px;top:36%;width:min(25%,245px)}
+body.talent-page .photo-ad-seat{left:18px;bottom:18%;width:min(23%,220px)}
+body.talent-page .photo-ad-floor{right:18px;bottom:18px;width:min(23%,220px)}
+body.talent-page .photo-scene-caption{position:absolute;z-index:2;left:12px;bottom:7px;color:#fff;font:700 8px Arial,sans-serif;letter-spacing:.5px;text-shadow:0 1px 4px #000}
+body.talent-page .photo-scene-caption a{color:#fff;text-decoration:underline}
+@media(max-width:600px){body.talent-page .subway-car.photo-subway-car{height:560px;min-height:560px;background-position:center center}.photo-ad-top{width:74%!important;top:12px!important}.photo-ad-wall{right:8px!important;top:36%!important;width:43%!important}.photo-ad-seat{left:8px!important;bottom:16%!important;width:43%!important}.photo-ad-floor{right:8px!important;bottom:16%!important;width:43%!important}.photo-scene-caption{font-size:7px!important;max-width:95%}}
