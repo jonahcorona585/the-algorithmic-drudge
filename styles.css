@@ -610,3 +610,17 @@ body.holiday-halloween #article-holiday-scene{background:linear-gradient(110deg,
 body.holiday-thanksgiving #article-holiday-scene{background:linear-gradient(110deg,#54301b,#a65b25 52%,#492719)}
 @media(max-width:520px){#article-holiday-scene{min-height:94px;padding:10px 7px;gap:4px}#article-holiday-scene .scene-motif{font-size:23px;min-width:20px}#article-holiday-scene .scene-caption{letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){#article-holiday-scene .scene-glow,#article-holiday-scene .scene-motif{animation:none!important}}
+
+
+/* Carry the non-white Rochester editorial palette across every site page. */
+.forecast-card,.feature-heading,.feature-card,.zodiac-card,.stock-card,.sports-game,
+.method,.advertise-main,.visitor-counter,.talent-track,.flyer-card,
+.flyers-day,.flyers-day.has-events,.feature-nav button{
+  background-color:rgba(247,238,226,.92)!important;
+}
+.news-card{background:transparent!important}
+.forecast-card{border-color:#d2c3b2;box-shadow:0 3px 12px rgba(50,35,22,.08)}
+.feature-heading,.feature-card,.advertise-main,.method{border-color:#d2c3b2}
+.flyers-day.selected{background:#f3d9d4!important}
+.flyers-day button{background:transparent}
+.feature-nav button{color:#292522}
