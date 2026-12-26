@@ -206,7 +206,14 @@ let Engine = null, checkBrowser = null;
   const payload = await response.json();
   const changed = showEdition(payload);
   if (changed) {
-   await loadAnchorAudio();
+   try {
+    await loadAnchorAudio();
+   } catch (error) {
+    // Keep the newsroom and retry control alive if the narration file is temporarily missing.
+    button.disabled = false;
+    button.textContent = "↻ RETRY AI NEWS AGENT";
+    status.textContent = "The Rochester headlines loaded, but narration could not be fetched: " + (error?.message || error) + ". Press retry after the audio feed is restored.";
+   }
    if (broadcastOptIn && engineReady && !rendering) renderCurrentEdition();
   }
  }
