@@ -1,12 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Watch 585 News Now: an automatically generated hourly Rochester, NY video briefing built from current local reporting and source-linked 585 News articles.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="585 News Now: an hourly Rochester, NY news broadcast with a 3D AI anchor, synchronized neural narration and source-linked local headlines.">
 <meta name="robots" content="index,follow">
 <title>Watch Live | 585 News Now — Rochester NY</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261226-watch-live">
-<link rel="stylesheet" href="styles.css?v=20261226-watch-live-1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261226-anchor">
+<link rel="stylesheet" href="styles.css?v=20261226-anchor-1">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+    "@interviewflowai/talking-avatar": "https://cdn.jsdelivr.net/npm/@interviewflowai/talking-avatar@0.3.0/dist/index.js"
+  }
+}
+</script>
 </head>
 <body class="briefing-page">
 <header class="masthead">
@@ -19,134 +29,174 @@
 </nav>
 <main class="video-page live-briefing">
  <div class="video-page-top">
-  <div><div class="video-kicker">THE FLOWER CITY · HOURLY VIDEO DESK</div><h1>585 News Now</h1><p class="video-intro">A continuously generated Rochester-only video briefing, built from the latest local reports and 585 News articles.</p></div>
+  <div><div class="video-kicker">THE FLOWER CITY · HOURLY NEWS BROADCAST</div><h1>585 News Now</h1><p class="video-intro">Your Rochester headlines, delivered by one on-screen AI anchor. The voice and lip movement play together as a single broadcast.</p></div>
   <a href="./">← BACK TO ROCHESTER NEWS</a>
  </div>
- <section class="generated-video-shell" aria-label="585 News Now video player">
-  <div class="generated-video-top"><span class="generated-live-dot"></span><strong>LIVE NEWS DESK</strong><span id="video-edition">ROCHESTER, NEW YORK</span><span class="generated-video-clock" id="video-clock">585</span></div>
-  <video id="briefing-video" class="generated-video" autoplay muted playsinline aria-label="Automatically generated Rochester news video"></video>
-  <canvas id="briefing-canvas" width="1280" height="720" aria-label="Animated 585 News video scene"></canvas>
-  <div class="generated-video-lower">
-   <span id="video-section-label">ROCHESTER HEADLINES</span>
-   <strong id="video-current-headline">Building your Rochester news video…</strong>
-   <span id="video-current-summary">Collecting the latest local articles.</span>
+
+ <section class="anchor-broadcast" aria-label="585 News Now anchor broadcast">
+  <div class="anchor-studio">
+   <div class="studio-back-wall">
+    <div class="studio-brand"><b>585</b><span>NEWS NOW</span></div>
+    <div class="studio-window"><div class="studio-skyline"></div><div class="studio-window-glow"></div></div>
+    <div class="studio-side-screen"><span>ROCHESTER</span><strong>LOCAL<br>FIRST.</strong><small>NEW YORK</small></div>
+   </div>
+   <div class="anchor-portrait-wrap">
+    <div id="anchor-avatar" aria-label="Three-dimensional AI news anchor"></div>
+    <div class="anchor-nameplate"><strong>585 NEWS ANCHOR</strong><span>ROCHESTER, NEW YORK</span></div>
+   </div>
+   <div class="studio-desk"></div>
+   <div class="broadcast-live-label"><i></i> ON AIR · ROCHESTER NY</div>
+   <div class="broadcast-lower-third">
+    <span id="anchor-kicker">THE LATEST FROM THE 585</span>
+    <strong id="anchor-headline">Preparing today's Rochester headlines…</strong>
+    <small id="anchor-summary">Connecting to verified local publisher reports.</small>
+   </div>
+   <div class="broadcast-ticker"><b>585 NEWS</b><span>ROCHESTER · MONROE COUNTY · WESTERN NEW YORK</span><small id="anchor-edition">HOURLY EDITION</small></div>
+  </div>
+  <div class="anchor-control-bar">
+   <button type="button" id="broadcast-toggle" class="anchor-play-button" disabled>LOADING NEWS ANCHOR…</button>
+   <span id="broadcast-status" role="status" aria-live="polite">Loading the 3D anchor and this hour's news…</span>
   </div>
  </section>
- <div class="generated-video-controls">
-  <button type="button" id="video-toggle" class="watch-control">Ⅱ PAUSE VIDEO</button>
-  <button type="button" id="audio-toggle" class="watch-control secondary" disabled>▶ PLAY ANCHOR AUDIO</button>
-  <span id="video-status" role="status" aria-live="polite">Generating the hourly Rochester video…</span>
- </div>
- <div class="generated-video-progress"><span id="video-progress-fill"></span></div>
+
  <section class="generated-story-panel">
-  <div class="generated-story-heading"><h2>Stories in this briefing</h2><span>ROCHESTER & THE 585</span></div>
+  <div class="generated-story-heading"><h2>Today's Rochester headlines</h2><span id="story-source-count">SOURCE-LINKED LOCAL REPORTING</span></div>
   <div id="video-story-list"><p>Loading the latest Rochester articles…</p></div>
  </section>
- <p class="video-disclosure">The video scene is assembled automatically from the current 585 News article feed. When the free Gemini newsroom service is available, its Rochester-only script is used; otherwise, the briefing uses a clearly labeled source-based script. Anchor audio uses your browser’s built-in voice. Every story links to its original publisher. This is an automated news presentation, not a live television broadcast.</p>
+ <p class="video-disclosure">The on-screen presenter is a browser-rendered 3D avatar. Its mouth is animated from the same neural-generated voice audio it plays, so there is no separate narration track. Each hourly script is assembled only from current Rochester publisher headlines and supplied summaries; every item links to its original report. This is an automated digital news presentation, not a live human anchor or a claim of independent eyewitness reporting.</p>
 </main>
 <div id="ad-bottom" class="ad-slot ad-bottom" aria-label="Advertisement"></div>
 <footer><strong>585 NEWS</strong><span><a href="./">ROCHESTER NEWS</a> · <a href="report-news.html">REPORT NEWS</a> · <a href="flyers.html">EVENT FLYERS</a> · <a href="classifieds.html">CLASSIFIEDS</a> · <a href="talent.html">585 TALENT</a> · <a href="privacy.html">PRIVACY</a> · ROCHESTER, NEW YORK</span></footer>
-<script>
-(function(){
- const DATA="./data/latest.json", $=id=>document.getElementById(id);
- const canvas=$("briefing-canvas"),ctx=canvas.getContext("2d"),video=$("briefing-video");
- let stories=[],index=0,frame=0,paused=false,stream=null,raf=0,timer=0,voiceQueue=[],speaking=false;
- const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const date=s=>{if(!s)return "LATEST UPDATE";const d=new Date(s);return isNaN(d)?"LATEST UPDATE":d.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});};
- const wrap=(text,max)=>{const words=String(text||"").split(/\s+/),lines=[];let line="";for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);return lines;};
- function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
- function draw(){
-  if(paused){raf=requestAnimationFrame(draw);return;}
-  const w=canvas.width,h=canvas.height,t=frame++/60,s=stories[index]||{title:"Rochester news is updating",summary:"The local news desk is checking the latest publisher reports."};
-  const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#071522");bg.addColorStop(.55,"#123047");bg.addColorStop(1,"#090f19");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-  // Moving studio lights and subtle broadcast scan lines.
-  for(let i=0;i<7;i++){const x=((i*227+t*24)%(w+260))-130;ctx.fillStyle="rgba(54,180,220,.055)";ctx.beginPath();ctx.ellipse(x,190,115,440,-.18,0,Math.PI*2);ctx.fill();}
-  // Rochester skyline silhouette with gently moving illuminated windows.
-  ctx.fillStyle="#09121d";ctx.beginPath();ctx.moveTo(0,590);const buildings=[[55,430,88],[150,475,74],[238,390,112],[360,455,80],[455,345,128],[590,425,100],[710,380,125],[845,450,88],[955,350,118],[1080,430,95],[1190,390,100],[1280,450,80]];for(const b of buildings){ctx.lineTo(b[0],b[1]);ctx.lineTo(b[0]+b[2]/2,b[1]-35);ctx.lineTo(b[0]+b[2],b[1]);}ctx.lineTo(w,720);ctx.lineTo(0,720);ctx.closePath();ctx.fill();
-  for(let x=0;x<w;x+=23){for(let y=430;y<600;y+=25){if(((x*7+y*3)%5)<2){ctx.fillStyle="rgba(255,205,105,"+(.18+.12*Math.sin(t+x+y)+.22)+")";ctx.fillRect(x+3,y+3,5,8);}}}
-  // Broadcast header.
-  rounded(44,38,1192,72,13,"rgba(3,10,17,.82)");
-  ctx.fillStyle="#ef233c";ctx.font="900 34px Arial";ctx.fillText("585",68,85);
-  ctx.fillStyle="#fff";ctx.font="900 28px Arial";ctx.fillText("NEWS NOW",165,83);
-  rounded(1005,54,190,40,20,"#d7192d");ctx.fillStyle="#fff";ctx.font="900 18px Arial";ctx.fillText("● LIVE · ROCHESTER",1021,81);
-  ctx.fillStyle="rgba(255,255,255,.66)";ctx.font="600 16px Arial";ctx.fillText("ROCHESTER, NEW YORK  ·  "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),70,145);
-  // Main headline panel.
-  rounded(58,190,1164,350,22,"rgba(3,12,21,.84)");
-  ctx.fillStyle="#ff4054";ctx.font="900 17px Arial";ctx.fillText("THE LATEST FROM THE 585",92,235);
-  ctx.fillStyle="#fff";ctx.font="900 43px Arial";
-  const titleLines=wrap(s.title,1050).slice(0,3);titleLines.forEach((line,i)=>ctx.fillText(line,92,302+i*56));
-  ctx.fillStyle="#d5e3ed";ctx.font="500 24px Arial";
-  const summaryLines=wrap(s.summary||"Read the original report for the latest details.",1040).slice(0,3);summaryLines.forEach((line,i)=>ctx.fillText(line,92,440+i*36));
-  // Moving lower ticker.
-  ctx.fillStyle="#c91d32";ctx.fillRect(0,630,w,90);ctx.fillStyle="#fff";ctx.font="900 20px Arial";ctx.fillText("585 NEWS  |  ROCHESTER FIRST",54,666);
-  ctx.font="700 18px Arial";ctx.fillText("LOCAL HEADLINES  •  LOCAL REPORTING  •  YOUR CITY",54,697);
-  ctx.fillStyle="rgba(255,255,255,.75)";ctx.font="700 17px Arial";ctx.fillText("STORY "+String(index+1).padStart(2,"0")+" / "+String(stories.length).padStart(2,"0"),1030,683);
-  raf=requestAnimationFrame(draw);
- }
- function setStory(i){
-  if(!stories.length)return;index=(i+stories.length)%stories.length;
-  const s=stories[index];$("video-section-label").textContent="ROCHESTER HEADLINE "+(index+1)+" / "+stories.length;
-  $("video-current-headline").textContent=s.title;$("video-current-summary").textContent=s.summary||"See the source report for details.";
-  $("video-progress-fill").style.width=((index+1)/stories.length*100)+"%";
-  document.querySelectorAll(".generated-story").forEach((el,n)=>el.classList.toggle("selected",n===index));
- }
- function makeList(){
-  $("video-story-list").innerHTML=stories.map((s,i)=>{
-   const links=(s.sources||[]).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.publisher||"SOURCE")+' · ORIGINAL REPORT ↗</a>').join(" &nbsp; · &nbsp;");
-   return '<article class="generated-story'+(i===0?' selected':'')+'"><span>ROCHESTER STORY '+String(i+1).padStart(2,"0")+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.summary||"Open the original report for details.")+'</p><div>'+links+'</div></article>';
+<script type="module">
+import { AVATARS, TalkingAvatar } from "@interviewflowai/talking-avatar";
+
+(() => {
+ const $ = id => document.getElementById(id);
+ const DATA = "./data/latest.json";
+ const AUDIO = "./data/rochester-anchor.wav";
+ const host = $("anchor-avatar");
+ let avatar = null, ready = false, playing = false, edition = "", refreshTimer = null;
+ let currentSegments = [];
+
+ const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+ const formatDate = value => {
+  if (!value) return "LATEST UPDATE";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "LATEST UPDATE" : date.toLocaleString([], {
+   month:"short",day:"numeric",hour:"numeric",minute:"2-digit"
+  });
+ };
+
+ function renderStories(segments) {
+  currentSegments = segments || [];
+  $("video-story-list").innerHTML = currentSegments.map((story, i) => {
+   const links = (story.sources || []).map(source =>
+    '<a href="' + safe(source.url) + '" target="_blank" rel="noopener noreferrer">' +
+    safe(source.publisher || "SOURCE") + ' · ORIGINAL REPORT ↗</a>'
+   ).join(" &nbsp; · &nbsp; ");
+   return '<article class="generated-story"><span>ROCHESTER HEADLINE ' +
+    String(i + 1).padStart(2, "0") + '</span><h3>' + safe(story.title) +
+    '</h3><p>' + safe(story.summary || "Open the original report for details.") +
+    '</p><div>' + links + '</div></article>';
   }).join("");
+  $("story-source-count").textContent = currentSegments.length +
+   " STORIES · SOURCE LINKS INCLUDED";
  }
- function startVideo(){
-  // Render directly to the visible canvas. Do not depend on captureStream(),
-  // MediaStream video playback, or autoplay policies to show the newsroom scene.
-  if(video){video.pause();video.removeAttribute("src");video.srcObject=null;video.hidden=true;}
-  canvas.hidden=false;
-  canvas.style.display="block";
-  $("video-status").textContent="ANIMATED ROCHESTER NEWS VIDEO · PLAYING";
- }
- function stopAudio(){if(window.speechSynthesis)window.speechSynthesis.cancel();speaking=false;voiceQueue=[];$("audio-toggle").textContent="▶ PLAY ANCHOR AUDIO";}
- function playNextVoice(){
-  if(!voiceQueue.length){speaking=false;$("audio-toggle").textContent="▶ PLAY ANCHOR AUDIO";$("video-status").textContent="Briefing video continues · narration complete";return;}
-  const item=voiceQueue.shift();setStory(item.storyIndex);
-  const u=new SpeechSynthesisUtterance(item.text);u.rate=.94;u.pitch=1;
-  const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(voice)u.voice=voice;
-  u.onend=playNextVoice;u.onerror=playNextVoice;window.speechSynthesis.speak(u);
- }
- function playAudio(){
-  if(!window.speechSynthesis){$("video-status").textContent="Anchor audio is not supported by this browser.";return;}
-  stopAudio();speaking=true;$("audio-toggle").textContent="Ⅱ STOP ANCHOR AUDIO";
-  voiceQueue.push({storyIndex:0,text:"This is 585 News Now, your hourly Rochester, New York news briefing."});
-  stories.forEach((s,i)=>voiceQueue.push({storyIndex:i,text:"Story "+(i+1)+". "+s.title+". "+(s.summary||"For details, read the original publisher report.")}));
-  voiceQueue.push({storyIndex:Math.max(0,stories.length-1),text:"Those are the latest local headlines from 585 News. Follow the source links for continuing coverage."});
-  $("video-status").textContent="Anchor audio playing · video continues";playNextVoice();
- }
- function load(payload){
-  const ai=payload.video_briefing;
-  if(ai&&Array.isArray(ai.segments)&&ai.segments.length){
-   stories=ai.segments.filter(s=>(s.sources||[]).every(x=>!x.category||x.category==="Rochester NY")).slice(0,6);
-   $("video-edition").textContent=(ai.provider==="Google Gemini"?"AI SCRIPT":"AUTO SCRIPT")+" · ROCHESTER NY";
+
+ function showEdition(payload) {
+  const briefing = payload.video_briefing;
+  if (!briefing || !Array.isArray(briefing.segments) || !briefing.segments.length) {
+   throw new Error("The latest hourly anchor script is not ready yet. The newsroom will not invent headlines.");
   }
-  if(!stories.length){
-   stories=(payload.articles||[]).filter(a=>a.category==="Rochester NY").slice(0,6).map(a=>({title:a.title,summary:a.dek||String(a.body||"").split(/\n\s*\n/)[0]||"",sources:a.sources||[]}));
-   $("video-edition").textContent="AUTO-GENERATED FROM 585 NEWS ARTICLES";
+  const segments = briefing.segments.filter(story =>
+   Array.isArray(story.sources) && story.sources.some(source => source.url)
+  );
+  if (!segments.length) throw new Error("No source-linked Rochester stories are ready for this edition.");
+  const newEdition = briefing.generated_at || payload.generated_at || "";
+  const changed = newEdition !== edition;
+  edition = newEdition;
+  $("briefing-updated").textContent = "ROCHESTER DESK · " + formatDate(payload.generated_at).toUpperCase();
+  $("anchor-edition").textContent = "EDITION · " + formatDate(newEdition).toUpperCase();
+  $("anchor-headline").textContent = segments[0].title;
+  $("anchor-summary").textContent = segments[0].summary || "See the original source report.";
+  $("anchor-kicker").textContent = "THE LATEST FROM THE 585 · " + segments.length + " STORIES";
+  renderStories(segments);
+  if (changed && playing && avatar) {
+   avatar.stopSpeaking();
+   playing = false;
+   $("broadcast-toggle").textContent = "▶ WATCH THIS HOUR'S BROADCAST";
+   $("broadcast-status").textContent = "A new hourly edition is ready. Start the updated broadcast.";
+  } else if (!playing) {
+   $("broadcast-status").textContent = "This hour's Rochester edition is ready. Press Watch Broadcast to start the synchronized anchor video and voice.";
   }
-  if(!stories.length){
-   stories=(payload.sources||[]).filter(s=>s.category==="Rochester NY").slice(0,6).map(s=>({title:s.title,summary:s.summary||"",sources:[{publisher:s.publisher,url:s.url}]}));
-   $("video-edition").textContent="LOCAL PUBLISHER FEED";
-  }
-  if(!stories.length)throw new Error("No Rochester articles were returned by the local news desk.");
-  $("briefing-updated").textContent="ROCHESTER DESK · "+date(payload.generated_at).toUpperCase();
-  $("video-clock").textContent=date(payload.generated_at).toUpperCase();
-  $("video-status").textContent="Building a "+stories.length+"-story Rochester video from the latest local articles…";
-  makeList();setStory(0);startVideo();draw();
-  $("audio-toggle").disabled=!window.speechSynthesis;
-  $("video-toggle").addEventListener("click",()=>{paused=!paused;$("video-toggle").textContent=paused?"▶ RESUME VIDEO":"Ⅱ PAUSE VIDEO";$("video-status").textContent=paused?"VIDEO PAUSED":"ANIMATED ROCHESTER NEWS VIDEO · PLAYING";});
-  $("audio-toggle").addEventListener("click",()=>{if(speaking)stopAudio();else playAudio();});
-  timer=setInterval(()=>{if(!paused&&!speaking)setStory(index+1);},11000);
-  $("video-status").textContent="VIDEO PLAYING · "+stories.length+" LOCAL STORIES · AUDIO OFF";
+  $("broadcast-toggle").disabled = !ready;
+  $("broadcast-toggle").textContent = "▶ WATCH THIS HOUR'S BROADCAST";
  }
- fetch(DATA+"?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("The Rochester news feed returned "+r.status);return r.json();}).then(load).catch(e=>{$("video-current-headline").textContent="The Rochester video is temporarily unavailable";$("video-current-summary").textContent=e.message;$("video-status").textContent="Unable to build the local video. Please refresh.";});
- window.addEventListener("pagehide",()=>{cancelAnimationFrame(raf);clearInterval(timer);stopAudio();if(stream)stream.getTracks().forEach(t=>t.stop());});
+
+ async function refreshEdition() {
+  const response = await fetch(DATA + "?t=" + Date.now(), { cache:"no-store" });
+  if (!response.ok) throw new Error("Rochester news feed returned " + response.status);
+  const payload = await response.json();
+  showEdition(payload);
+ }
+
+ async function startBroadcast() {
+  if (!ready || !edition) return;
+  if (playing) {
+   avatar.stopSpeaking();
+   playing = false;
+   $("broadcast-toggle").textContent = "▶ RESUME BROADCAST";
+   $("broadcast-status").textContent = "Broadcast stopped.";
+   return;
+  }
+  playing = true;
+  $("broadcast-toggle").textContent = "Ⅱ STOP BROADCAST";
+  $("broadcast-status").textContent = "585 News Now is on air. Anchor voice and lip-sync are playing together.";
+  try {
+   await avatar.speak(AUDIO + "?edition=" + encodeURIComponent(edition));
+   playing = false;
+   $("broadcast-toggle").textContent = "▶ REPLAY BROADCAST";
+   $("broadcast-status").textContent = "This edition has finished. Replay it or wait for the next hourly update.";
+  } catch (error) {
+   playing = false;
+   $("broadcast-toggle").textContent = "▶ RETRY BROADCAST";
+   $("broadcast-status").textContent = "Anchor playback failed: " + (error?.message || "audio could not be loaded");
+  }
+ }
+
+ $("broadcast-toggle").addEventListener("click", startBroadcast);
+ window.addEventListener("pagehide", () => {
+  if (refreshTimer) clearInterval(refreshTimer);
+  if (avatar) avatar.dispose();
+ });
+
+ async function init() {
+  try {
+   avatar = new TalkingAvatar({
+    container: host,
+    avatarUrl: AVATARS.female,
+    onError: error => {
+     $("broadcast-status").textContent = "3D anchor error: " + (error?.message || "could not render");
+    }
+   });
+   await avatar.ready;
+   ready = true;
+   $("broadcast-toggle").disabled = false;
+   $("broadcast-status").textContent = "3D anchor ready. Loading the current Rochester edition…";
+   await refreshEdition();
+   refreshTimer = setInterval(() => {
+    refreshEdition().catch(error => {
+     if (!playing) $("broadcast-status").textContent = "Hourly refresh check: " + error.message;
+    });
+   }, 5 * 60 * 1000);
+  } catch (error) {
+   $("broadcast-status").textContent = "The free 3D anchor could not load. Check your connection and refresh. " + (error?.message || "");
+   $("broadcast-toggle").textContent = "ANCHOR UNAVAILABLE";
+  }
+ }
+ init();
 })();
 </script>
 <script src="ads-config.js"></script><script src="ads.js?v=20261226-14"></script>
