@@ -17,7 +17,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate application and article data
         run: |
-          node --check app.js\n          node --check talent-config.js\n          node --check report-config.js
+          node --check app.js
+          node --check talent-config.js
+          node --check report-config.js
           python -m py_compile scripts/update_news.py scripts/generate_articles.py
           python - <<'PY'
           import json
