@@ -1257,3 +1257,51 @@ body.talent-page .talent-ad-frame .ad-available a,body.talent-page .overhead-ad 
  body.talent-page .car-bottom-ad{padding:6px}
 }
 @media(max-width:370px){body.talent-page .car-poster{width:27%}body.talent-page .boombox-face{grid-template-columns:50px minmax(0,1fr) 50px}.boombox-speaker{border-width:4px}}
+
+
+/* High-contrast editorial reading: brighter article text on the dark Rochester canvas. */
+body.home-page .news-grid .news-card,
+body.home-page .full-article{
+  color:#f7fbff!important;
+}
+body.home-page .news-grid .news-card{
+  background:rgba(7,25,45,.82)!important;
+  border:1px solid rgba(205,226,246,.22)!important;
+  border-radius:9px;
+  padding:18px!important;
+}
+body.home-page .news-grid .news-card h2,
+body.home-page .news-grid .news-card h3,
+body.home-page .news-grid .news-card h2 a,
+body.home-page .news-grid .news-card h3 a,
+body.home-page .full-article h1,
+body.home-page .article-sources h2{
+  color:#ffffff!important;
+}
+body.home-page .news-grid .news-card p,
+body.home-page .news-grid .news-card .news-summary,
+body.home-page .news-grid .news-card .news-preview,
+body.home-page .full-article .article-dek,
+body.home-page .full-article .article-body,
+body.home-page .full-article .article-body p,
+body.home-page .full-article .article-sources li,
+body.home-page .full-article .article-sources p{
+  color:#f0f6ff!important;
+}
+body.home-page .news-grid .news-card .meta,
+body.home-page .full-article .meta,
+body.home-page .full-article .article-byline,
+body.home-page .full-article .article-disclosure{
+  color:#c5d9ed!important;
+}
+body.home-page .news-grid .news-card .read-article,
+body.home-page .full-article .back-to-news,
+body.home-page .full-article .article-sources a{
+  color:#ffd27a!important;
+}
+body.home-page .full-article{
+  background:rgba(7,25,45,.86)!important;
+  border:1px solid rgba(205,226,246,.24);
+  border-radius:10px;
+  padding:clamp(16px,3vw,30px)!important;
+}
