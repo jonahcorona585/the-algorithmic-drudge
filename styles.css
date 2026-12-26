@@ -941,3 +941,81 @@ body.home-page .video-feature-wrap,body.home-page main,body.home-page .ad-bottom
 .classified-form label small{display:block;margin-top:5px;color:#38536c;font-size:12px;line-height:1.4}
 .classified-attachment{margin:12px 0!important;padding:10px;background:rgba(220,237,252,.9);border:1px solid rgba(24,67,105,.25);border-radius:6px;overflow-wrap:anywhere}
 .classified-attachment a{font-weight:900;color:#123e68;text-decoration:underline}
+
+
+/* 585 Talent: Rochester subway-platform scene and vintage boombox radio. */
+body.talent-page{
+ background:#17212b url("talent-subway.svg?v=20261226-1") center top/cover fixed no-repeat!important;
+ color:#f5f0e5;
+}
+body.talent-page::before{display:none!important}
+body.talent-page .masthead,body.talent-page .nav,body.talent-page footer{background:rgba(9,16,22,.88)!important;color:#f4eee3;border-color:#5d6871}
+body.talent-page .brand-black,body.talent-page .tagline,body.talent-page .topline{color:#f4eee3}
+body.talent-page .community-page{max-width:1000px;padding:28px 18px 52px;background:linear-gradient(180deg,rgba(12,19,25,.58),rgba(12,19,25,.84));color:#fff}
+body.talent-page .community-page h1{color:#fff;text-shadow:0 3px 8px #000;font-size:clamp(34px,5vw,52px)}
+body.talent-page .video-kicker{color:#f0b84d;letter-spacing:2px}
+body.talent-page .community-lead{color:#f1e9dc;text-shadow:0 2px 4px #000;max-width:800px}
+body.talent-page .community-page>h2{color:#fff;text-shadow:0 2px 5px #000}
+body.talent-page .community-panel{background:rgba(19,28,35,.94)!important;border:2px solid #c2a36b!important;border-top:5px solid #b9272f;color:#f7f0e4;box-shadow:0 9px 24px #0008}
+body.talent-page .community-panel h2,body.talent-page .community-panel label{color:#fff}
+body.talent-page .community-note{color:#e0d5c4}
+body.talent-page .community-form input,body.talent-page .community-form textarea,body.talent-page .community-form select{background:#f6f0e6;color:#17212b;border:2px solid #9b886c}
+body.talent-page .talent-track{background:rgba(18,27,34,.95)!important;border:1px solid #a88c5d;color:#fff;box-shadow:0 5px 15px #0007}
+body.talent-page .talent-track-head strong,body.talent-page .talent-comments h3,body.talent-page .talent-comment p{color:#fff}
+body.talent-page .talent-play-count,body.talent-page .talent-anon-label,body.talent-page .talent-comment small{color:#d8c9ad}
+body.talent-page .talent-comment{border-color:#655944}
+body.talent-page .talent-comment-form textarea{background:#f7f1e7;color:#111}
+body.talent-page .talent-social{border-color:#756448}
+body.talent-page .talent-social button{color:#ffd36a;border-color:#9e8152}
+body.talent-page .talent-ad-frame{
+ position:relative;display:flex;align-items:center;justify-content:center;
+ min-height:118px;margin:22px auto;padding:12px;
+ width:min(100%,760px);background:linear-gradient(135deg,#1b242b,#10171d);
+ border:10px solid #b58d53;border-radius:3px;
+ box-shadow:inset 0 0 0 2px #e5c98e,0 10px 24px #000b;
+}
+body.talent-page .talent-ad-frame::before{
+ content:"";position:absolute;inset:7px;border:1px solid rgba(255,231,176,.65);pointer-events:none
+}
+body.talent-page .talent-ad-frame .ad-available,body.talent-page .talent-ad-frame .ad-unit{
+ width:100%;min-height:82px;padding:12px 18px;background:#f3e8cf!important;
+ border:2px solid #3b3024!important;color:#171717!important;
+ box-shadow:0 2px 8px #0008;
+}
+body.talent-page .talent-ad-frame .ad-label{color:#5c4630}
+body.talent-page .talent-ad-frame a{color:#8d1820;font-weight:900}
+body.talent-page .talent-ad-frame-bottom{margin-top:34px}
+body.talent-page .talent-player{
+ position:relative;margin:28px auto 34px;padding:18px 22px 16px;
+ max-width:820px;color:#f8e8c6;
+ background:linear-gradient(145deg,#d9d4c8 0%,#777b7b 18%,#30383b 48%,#151b1f 100%);
+ border:5px solid #161a1b;border-radius:18px;
+ box-shadow:0 18px 35px #000b,inset 0 2px 2px #fff9,inset 0 -5px 12px #000;
+}
+body.talent-page .boombox-brand{display:flex;justify-content:space-between;gap:10px;color:#24292a;font:900 11px/1 Arial,sans-serif;letter-spacing:2px;padding:2px 6px 9px;text-shadow:0 1px #fff8}
+body.talent-page .talent-player h2{color:#f8e8c6;text-align:center;font:900 clamp(20px,3vw,27px)/1 Georgia,serif;letter-spacing:2px;text-transform:uppercase;margin:4px 0 14px;text-shadow:0 2px 3px #000}
+body.talent-page .boombox-face{display:grid;grid-template-columns:minmax(90px,1fr) minmax(190px,1.25fr) minmax(90px,1fr);align-items:center;gap:14px}
+body.talent-page .boombox-speaker{aspect-ratio:1;border-radius:50%;padding:12px;background:repeating-radial-gradient(circle,#111 0 3px,#333 4px 6px,#171b1c 7px 9px);border:8px solid #b3b3aa;box-shadow:inset 0 0 0 3px #202426,0 3px 7px #0009}
+body.talent-page .boombox-speaker span{display:block;width:32%;height:32%;margin:34% auto;border-radius:50%;background:radial-gradient(circle,#d7c7a1 0 15%,#4c5556 18% 60%,#171b1d 63%);border:3px solid #92948d}
+body.talent-page .boombox-center{text-align:center;min-width:0}
+body.talent-page .talent-now{margin:0 auto 10px;padding:12px 10px;min-height:48px;background:#18251e;border:4px inset #85877b;border-radius:4px;color:#a9f58a;font:700 15px/1.35 'Courier New',monospace;text-shadow:0 0 8px #77f26b;overflow-wrap:anywhere}
+body.talent-page .boombox-tuner{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 5px 10px;color:#292e2d;font:900 9px Arial,sans-serif}
+body.talent-page .tuner-line{height:5px;flex:1;border-radius:4px;background:linear-gradient(90deg,#d4d0b8 0 15%,#b5272d 15% 17%,#d4d0b8 17% 100%);border:1px solid #343b3b}
+body.talent-page .talent-controls{justify-content:center;gap:7px}
+body.talent-page .talent-controls button{background:linear-gradient(#c9b78e,#7f6a45);color:#171b1d;border:2px solid #25292a;border-radius:5px;padding:10px 12px;box-shadow:0 2px 0 #0b0e0f;font-size:10px}
+body.talent-page .talent-controls button:hover{background:linear-gradient(#f1dba7,#a88a53)}
+body.talent-page .video-status{display:block;color:#f2e2bd;font-size:10px;margin-top:8px}
+body.talent-page .boombox-deck{display:flex;justify-content:space-between;gap:8px;margin-top:15px;padding:9px 12px;background:linear-gradient(#202629,#090d0f);border:2px solid #6e7470;border-radius:5px;color:#c6b28c;font:900 9px Arial,sans-serif;letter-spacing:1px}
+@media(max-width:600px){
+ body.talent-page .community-page{padding:20px 12px 36px}
+ body.talent-page .talent-player{padding:14px 10px;border-width:4px;border-radius:13px}
+ body.talent-page .boombox-face{grid-template-columns:68px minmax(0,1fr) 68px;gap:7px}
+ body.talent-page .boombox-speaker{padding:5px;border-width:5px}
+ body.talent-page .talent-now{font-size:12px;padding:9px 5px}
+ body.talent-page .talent-controls{gap:5px}
+ body.talent-page .talent-controls button{font-size:9px;padding:9px 7px}
+ body.talent-page .boombox-brand{font-size:9px;letter-spacing:1px}
+ body.talent-page .boombox-deck{font-size:7px;letter-spacing:.5px;padding:8px 5px}
+ body.talent-page .talent-ad-frame{min-height:100px;border-width:7px;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){body.talent-page{background-attachment:scroll!important}}
