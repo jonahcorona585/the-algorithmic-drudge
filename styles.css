@@ -2275,3 +2275,30 @@ body.briefing-page #anchor-avatar.agent-rendering #anchor-photo{
  body.briefing-page #anchor-avatar.anchor-agent-idle #anchor-photo,
  body.briefing-page #anchor-avatar.agent-rendering #anchor-photo{animation:none}
 }
+
+
+/* Photorealistic 1980s silver boombox treatment, guided by vintage dual-speaker cassette-radio references. */
+body.talent-page .talent-player{position:relative;isolation:isolate;overflow:hidden;max-width:920px;margin:24px auto;padding:22px clamp(12px,3vw,30px) 18px;background:linear-gradient(112deg,transparent 0 12%,#ffffff26 18%,transparent 26% 62%,#ffffff18 70%,transparent 78%),repeating-linear-gradient(90deg,#ffffff08 0 1px,#00000008 1px 2px),linear-gradient(180deg,#f1f1ec 0%,#aeb5b5 5%,#e1e1da 12%,#777f81 19%,#c9cecb 28%,#737c7f 72%,#d0d1c9 88%,#596165 100%);border:7px solid #20282b;border-radius:17px;box-shadow:0 28px 48px #000e,0 4px 0 #e8e7df,inset 0 2px 3px #fff,inset 0 -8px 14px #1118}
+body.talent-page .talent-player:before{content:"";position:absolute;inset:5px;border:1px solid #ffffff8c;border-radius:9px;box-shadow:inset 0 0 0 1px #17212666;pointer-events:none;z-index:-1}
+body.talent-page .boombox-topline{color:#20292c;text-shadow:0 1px #fff9;font-size:9px;letter-spacing:1.7px;border-bottom:1px solid #3c454766;padding:0 6px 9px}
+body.talent-page .boombox-topline>b{font-size:17px;letter-spacing:2px}
+body.talent-page .boombox-handle{position:relative;height:24px;width:43%;margin:0 auto -2px;border:7px solid #252d30;border-bottom:0;border-radius:18px 18px 0 0;background:linear-gradient(90deg,#525b5d,#d7d9d3 20%,#667073 48%,#e3e4df 76%,#424b4e);box-shadow:0 -2px 4px #fff8,inset 0 2px 3px #0008}
+body.talent-page .boombox-face{grid-template-columns:minmax(105px,1fr) minmax(210px,1.25fr) minmax(105px,1fr);gap:clamp(10px,2vw,20px);padding:12px 8px 4px}
+body.talent-page .boombox-speaker{position:relative;aspect-ratio:1;border-radius:50%;padding:0;overflow:hidden;border:9px solid #c7c9c1;background:repeating-radial-gradient(circle at 50% 50%,#151a1c 0 1px,#343b3d 1.5px 2px,#111719 2.5px 3px),radial-gradient(circle,#202729 0 59%,#687174 60% 63%,#101618 64% 70%,#bfc2ba 72% 77%,#444d50 79% 100%);box-shadow:inset 0 0 0 2px #eef0e8,inset 0 0 0 6px #242c2f,0 4px 9px #000b,0 1px 2px #fff9}
+body.talent-page .boombox-speaker:before{content:"";position:absolute;inset:12%;border-radius:50%;border:2px solid #8e9693;box-shadow:inset 0 2px 5px #000c,0 1px 2px #fff8;background:radial-gradient(circle,#222a2c 0 46%,#101618 48% 52%,#50595b 54% 57%,#171e20 60% 100%)}
+body.talent-page .boombox-speaker:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffffff0c 0 1deg,transparent 1deg 5deg);pointer-events:none}
+body.talent-page .boombox-speaker span{position:absolute;z-index:1;left:50%;top:50%;width:24%;height:24%;margin:0;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #9ca29d;background:radial-gradient(circle at 35% 30%,#d7d8d0 0 5%,#8b9694 12%,#303a3c 35%,#111719 72%,#596365 100%);box-shadow:0 2px 6px #000d,inset 0 1px 3px #fff8}
+body.talent-page .boombox-center{padding:10px;background:linear-gradient(145deg,#3d484b,#171f22 55%,#596164);border:3px solid #d2d3ca;border-radius:5px;box-shadow:inset 0 2px 7px #000c,0 2px 4px #fff8}
+body.talent-page .radio-display{padding:9px 10px 7px;border:4px solid #8e9690;border-radius:2px;background:linear-gradient(180deg,#101a19,#24352e 48%,#0b1412);box-shadow:inset 0 0 16px #000,0 1px 1px #fff8}
+body.talent-page .radio-display>small{color:#c3d2b0;font-size:7px;letter-spacing:1.5px}
+body.talent-page .talent-now{color:#c6f7a8;text-shadow:0 0 7px #a0ff83;font:700 13px/1.3 "Courier New",monospace}
+body.talent-page .display-meter i{background:linear-gradient(90deg,#4d9e4c,#b5f78c);box-shadow:0 0 5px #8efc6c}
+body.talent-page .boombox-tuner{margin:9px 5px;color:#e2e3da;text-shadow:0 1px #000;font-size:9px}
+body.talent-page .tuner-line{height:7px;background:linear-gradient(90deg,#e5e2d4 0 12%,#bd3030 12.5% 14%,#d9d8cd 14.5% 100%);border:1px solid #161d1f;box-shadow:inset 0 1px 2px #0008}
+body.talent-page .talent-controls button{background:linear-gradient(180deg,#f2f0e7,#a7aaa2 48%,#5f696b);border:1px solid #20282a;border-radius:3px;color:#182023;box-shadow:0 3px 0 #111,inset 0 1px 1px #fff}
+body.talent-page .boombox-dials{color:#20282b;text-shadow:0 1px #fff9}
+body.talent-page .boombox-dials i{width:22px;height:22px;border:2px solid #242c2e;background:radial-gradient(circle at 35% 28%,#f2f2e9,#8d9694 38%,#30393b 70%,#121719 100%);box-shadow:0 3px 4px #000a,inset 0 1px 2px #fff}
+body.talent-page .boombox-deck{color:#e5e6df;background:linear-gradient(180deg,#101719,#3b4547 18%,#101719 100%);border:2px solid #b9bdb5;box-shadow:inset 0 2px 6px #000}
+body.talent-page .cassette-window{background:linear-gradient(180deg,#161d20,#060a0c);border:2px solid #a9b0a9;box-shadow:inset 0 0 7px #000;color:#c8d4c4}
+body.talent-page .boombox-buttons span{background:linear-gradient(180deg,#f0f0e9,#b9bdb6 55%,#6b7374);border:1px solid #252d30;box-shadow:0 3px 0 #101618,inset 0 1px 1px #fff}
+@media(max-width:600px){body.talent-page .talent-player{padding:13px 8px 12px;border-width:5px}body.talent-page .boombox-face{grid-template-columns:clamp(58px,18vw,82px) minmax(0,1fr) clamp(58px,18vw,82px);gap:6px;padding:8px 0 3px}body.talent-page .boombox-speaker{border-width:5px}body.talent-page .boombox-center{padding:6px}body.talent-page .boombox-dials{gap:8px}body.talent-page .boombox-dials i{width:15px;height:15px}}
