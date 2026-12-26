@@ -582,3 +582,31 @@ main#page-home,.news-grid,.news-card,.full-article{background:transparent!import
 .talent-comment-form textarea{width:100%;min-height:68px;padding:9px;border:1px solid #b9aa9b;background:#fffaf5;font:13px Arial,sans-serif;resize:vertical}
 .talent-comment-form button{justify-self:start}
 @media(max-width:470px){.talent-track-head{align-items:flex-start;flex-direction:column}.talent-track-head button{align-self:flex-start}.talent-player,.community-panel{padding:14px}}
+
+
+/* 585 News visual correction: warm editorial canvas, never a plain white page. */
+html,body{min-height:100%;background:#e8ded2!important}
+body{background:radial-gradient(ellipse at 50% 0%,#f4eadd 0%,#e8ded2 52%,#d9cabb 100%) fixed!important;color:#211d19}
+.masthead{background:linear-gradient(180deg,rgba(248,239,226,.96),rgba(232,222,210,.82))}
+main{background:transparent}
+.nav{background:rgba(232,222,210,.82)}
+.feature-nav{background:rgba(232,222,210,.82)}
+.news-card,.forecast-card{background:transparent}
+#article-holiday-scene{position:relative;display:flex!important;min-height:126px;margin:14px 0 10px;padding:14px 18px;overflow:hidden;border:1px solid rgba(255,255,255,.3);border-radius:12px;isolation:isolate;align-items:center;justify-content:space-around;gap:clamp(8px,2vw,22px);background:linear-gradient(112deg,#142c3c 0%,#315b69 48%,#1d3443 100%);box-shadow:0 8px 24px rgba(36,42,45,.2)}
+#article-holiday-scene:before{content:"";position:absolute;inset:auto 0 0;height:38%;z-index:-1;background:linear-gradient(180deg,transparent,rgba(5,17,25,.58))}
+#article-holiday-scene .scene-glow{position:absolute;inset:-45%;z-index:-1;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.24),transparent 58%);animation:rochester-glow 8s ease-in-out infinite alternate}
+#article-holiday-scene .scene-motif{display:grid;place-items:center;flex:0 1 10%;min-width:25px;font-size:clamp(23px,4vw,42px);filter:drop-shadow(0 5px 5px rgba(0,0,0,.35));animation:rochester-float var(--float-time,4s) ease-in-out var(--float-delay,0s) infinite alternate}
+#article-holiday-scene .scene-caption{z-index:1;color:#fff;text-align:center;font:900 clamp(9px,1.4vw,13px) Arial,sans-serif;letter-spacing:2px;text-shadow:0 2px 5px rgba(0,0,0,.55)}
+#article-holiday-scene .scene-caption small{display:block;margin-top:5px;font-size:8px;letter-spacing:1.2px;opacity:.85}
+@keyframes rochester-float{from{transform:translateY(7px) rotate(-5deg) scale(.94)}to{transform:translateY(-8px) rotate(5deg) scale(1.08)}}
+@keyframes rochester-glow{from{transform:translateX(-5%) scale(.9);opacity:.5}to{transform:translateX(5%) scale(1.12);opacity:1}}
+body.holiday-christmas #article-holiday-scene{background:linear-gradient(110deg,#123b2d,#276a49 52%,#0d3027)}
+body.holiday-new-year #article-holiday-scene{background:radial-gradient(circle at 50% 45%,#74582a,#182747 65%,#101a37)}
+body.holiday-valentines #article-holiday-scene{background:linear-gradient(110deg,#641b3b,#b53a68 52%,#51162f)}
+body.holiday-st-patricks #article-holiday-scene{background:linear-gradient(110deg,#12482c,#25824c 52%,#103b27)}
+body.holiday-easter #article-holiday-scene{background:linear-gradient(110deg,#554078,#a17bb7 52%,#66518b)}
+body.holiday-memorial #article-holiday-scene,body.holiday-independence #article-holiday-scene,body.holiday-labor #article-holiday-scene{background:linear-gradient(110deg,#172b50,#315b8e 52%,#8c2634)}
+body.holiday-halloween #article-holiday-scene{background:linear-gradient(110deg,#291a36,#783b20 52%,#171321)}
+body.holiday-thanksgiving #article-holiday-scene{background:linear-gradient(110deg,#54301b,#a65b25 52%,#492719)}
+@media(max-width:520px){#article-holiday-scene{min-height:94px;padding:10px 7px;gap:4px}#article-holiday-scene .scene-motif{font-size:23px;min-width:20px}#article-holiday-scene .scene-caption{letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){#article-holiday-scene .scene-glow,#article-holiday-scene .scene-motif{animation:none!important}}
