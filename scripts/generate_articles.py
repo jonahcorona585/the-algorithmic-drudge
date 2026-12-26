@@ -130,6 +130,8 @@ def main():
   if article["id"] not in existing_ids:
    archive.insert(0,article);existing_ids.add(article["id"])
  archive=archive[:MAX_ARCHIVE]
+ # Keep the newest publisher reports at the top; insertion order alone reverses each generated batch.
+ archive.sort(key=lambda a: str(a.get("publisher_feed_date") or a.get("published_at") or ""), reverse=True)
  payload["articles"]=archive
  payload["sources"]=sources
  payload["ai_generated_content"]=any(a.get("writer_mode")!="automated-source-digest" for a in archive)
