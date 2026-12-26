@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>585 ROC NEWS · Flyer Approval</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1a2430;--line:#344252;--text:#f5f7fa;--muted:#aeb9c6;--accent:#f3b53f;--green:#2fa36b;--red:#bd4c4c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}header{padding:24px max(18px,calc((100vw - 1050px)/2));background:#0b1017;border-bottom:1px solid var(--line)}header strong{letter-spacing:.12em;color:var(--accent)}main{max-width:1050px;margin:28px auto;padding:0 18px}.panel,.flyer{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}h1{font-size:clamp(24px,4vw,34px);margin:0 0 8px}h2{font-size:20px;margin:0 0 10px}.muted,small{color:var(--muted)}label{display:block;font-weight:650;margin:14px 0 6px}input{width:100%;padding:13px;border:1px solid var(--line);border-radius:8px;background:#0d141d;color:var(--text);font:inherit}button{border:0;border-radius:8px;padding:12px 16px;font:700 14px system-ui;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.primary{background:var(--accent);color:#171717}.approve{background:var(--green);color:white}.reject{background:var(--red);color:white}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.status{margin-top:12px;color:var(--muted);min-height:24px}.flyer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.flyer{margin:0;overflow:hidden}.flyer img{width:100%;max-height:360px;object-fit:contain;background:#0d141d;border-radius:8px}.flyer h3{margin:14px 0 6px;font-size:21px}.meta{font-size:14px;color:var(--muted);margin:4px 0}.ref{padding:10px 12px;border:1px dashed var(--accent);border-radius:8px;overflow-wrap:anywhere;margin:12px 0}.tag{display:inline-block;background:#303d4c;border-radius:20px;padding:3px 9px;font-size:12px;margin-bottom:8px}.hidden{display:none!important}a{color:#f6c66c}
+</style>
+</head>
+<body>
+<header><strong>585 ROC NEWS</strong> <span class="muted">/ PRIVATE FLYER APPROVAL</span></header>
+<main>
+<section class="panel">
+<h1>Flyer approval queue</h1>
+<p class="muted">Check the matching $5 Cash App transaction in your own account before approving. A screenshot or a payment-link click is not proof of payment.</p>
+<div id="login">
+<label for="admin-token">Private admin token</label>
+<input id="admin-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter the Worker secret">
+<div class="actions"><button class="primary" id="connect">OPEN APPROVAL QUEUE</button></div>
+</div>
+<div id="session" class="hidden"><span id="queue-count" class="tag">0 pending</span><button id="refresh" class="primary">REFRESH QUEUE</button><button id="logout">LOCK ADMIN PAGE</button></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+</section>
+<section id="queue" class="flyer-grid" aria-live="polite"></section>
+</main>
+<script src="flyer-config.js"></script>
+<script>
+(()=> {
+ const api=(window.FLYER_CONFIG?.apiBase||"").replace(/\/$/,"");
+ const login=document.getElementById("login"),session=document.getElementById("session"),status=document.getElementById("status"),queue=document.getElementById("queue"),tokenInput=document.getElementById("admin-token");
+ let token="";
+ const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const date=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?String(value||"—"):d.toLocaleString([], {dateStyle:"medium",timeStyle:"short"});};
+ async function apiCall(path,options={}) {
+  const response=await fetch(api+path,{...options,headers:{...(options.headers||{}),Authorization:"Bearer "+token}});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Request failed ("+response.status+").");
+  return data;
+ }
+ function lock(){token="";tokenInput.value="";login.classList.remove("hidden");session.classList.add("hidden");queue.innerHTML="";status.textContent="Admin page locked. The token is held only in this page's memory.";}
+ async function load(){
+  status.textContent="Loading pending flyers…";
+  try{
+   const data=await apiCall("/api/admin/flyers");
+   const flyers=data.flyers||[];
+   document.getElementById("queue-count").textContent=flyers.length+" pending";
+   queue.innerHTML=flyers.length?flyers.map(f=>'<article class="flyer"><span class="tag">PAYMENT NOT YET VERIFIED</span>'+(f.image_data?'<img src="'+esc(f.image_data)+'" alt="Flyer artwork for '+esc(f.title)+'">':'')+'<h3>'+esc(f.title)+'</h3><p class="meta"><strong>'+esc(f.business_name)+'</strong> · '+esc(f.email)+'</p><p>'+esc(f.description)+'</p><p class="meta">Venue: '+esc(f.venue)+'</p><p class="meta">Starts: '+esc(date(f.start_at))+'<br>Ends: '+esc(date(f.end_at))+'</p>'+(f.event_url?'<p><a href="'+esc(f.event_url)+'" target="_blank" rel="noopener noreferrer">Event website</a></p>':'')+'<div class="ref"><strong>Flyer payment reference</strong><br>'+esc(f.id)+'<br><button type="button" data-copy="'+esc(f.id)+'">COPY REFERENCE</button></div><p class="meta">Submitted: '+esc(date(f.created_at))+'</p><div class="actions"><button class="approve" data-action="approve" data-id="'+esc(f.id)+'">PAYMENT VERIFIED — APPROVE & PUBLISH</button><button class="reject" data-action="reject" data-id="'+esc(f.id)+'">REJECT FLYER</button></div></article>').join(""):'<div class="panel"><h2>No pending flyers</h2><p class="muted">New submissions awaiting payment verification will appear here.</p></div>';
+   status.textContent="Queue loaded. Verify each $5 transaction in Cash App before publishing.";
+  }catch(error){status.textContent=error.message;if(/unauthorized/i.test(error.message))lock();}
+ }
+ document.getElementById("connect").addEventListener("click",async()=>{
+  if(!api){status.textContent="Flyer API is not configured.";return;}
+  token=tokenInput.value.trim();
+  if(!token){status.textContent="Enter the private admin token.";return;}
+  try{await apiCall("/api/admin/flyers");login.classList.add("hidden");session.classList.remove("hidden");await load();}
+  catch(error){status.textContent=error.message;token="";}
+ });
+ document.getElementById("refresh").addEventListener("click",load);
+ document.getElementById("logout").addEventListener("click",lock);
+ queue.addEventListener("click",async event=>{
+  const copy=event.target.closest("[data-copy]");
+  if(copy){try{await navigator.clipboard.writeText(copy.dataset.copy);status.textContent="Flyer reference copied.";}catch(e){status.textContent="Copy unavailable; select the reference text manually.";}return;}
+  const button=event.target.closest("[data-action]");
+  if(!button)return;
+  const action=button.dataset.action,id=button.dataset.id;
+  if(action==="approve"&&!window.confirm("Only continue if you personally confirmed the matching $5 payment in Cash App. Approve and publish this flyer?"))return;
+  if(action==="reject"&&!window.confirm("Reject this flyer submission?"))return;
+  button.disabled=true;status.textContent=action==="approve"?"Publishing verified flyer…":"Rejecting flyer…";
+  try{await apiCall("/api/admin/flyers/"+encodeURIComponent(id)+"/"+action,{method:"POST"});status.textContent=action==="approve"?"Flyer approved and published.":"Flyer rejected.";await load();}
+  catch(error){status.textContent=error.message;button.disabled=false;}
+ });
+})();
+</script>
+</body>
+</html>
