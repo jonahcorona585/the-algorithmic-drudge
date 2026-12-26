@@ -35,6 +35,10 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check "piper-tts"
           python -m piper_tts.download_voices en_US-ljspeech-medium
+      - name: Install free audio encoder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
       - name: Build synchronized Rochester anchor broadcast
         run: |
           python scripts/build_broadcast.py
