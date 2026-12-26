@@ -109,7 +109,7 @@ def main():
   with open("data/latest.json",encoding="utf-8") as prior:previous=json.load(prior)
  except (OSError,ValueError):pass
  archive=[a for a in previous.get("articles",[]) if isinstance(a,dict) and a.get("body") and a.get("id") and a.get("category")=="Rochester NY"]
- payload={"generated_at":datetime.now(timezone.utc).isoformat(),"publisher_feed_only":False,"ai_generated_content":bool(archive),"predictions":False,"sources":articles,"articles":archive,"article_count":len(articles),"feed_errors":errors}
+ payload={"generated_at":datetime.now(timezone.utc).isoformat(),"publisher_feed_only":False,"ai_generated_content":bool(archive),"predictions":False,"sources":articles,"articles":archive,"article_count":len(archive),"feed_errors":errors}
  with open("data/latest.json","w",encoding="utf-8") as out:json.dump(payload,out,ensure_ascii=False,indent=2)
  print("585 News: source reports:",len(articles),"; archived original articles:",len(archive),"; feed errors:",len(errors))
 if __name__=="__main__":main()
