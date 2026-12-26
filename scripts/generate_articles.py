@@ -41,7 +41,7 @@ def fetch_context(source):
 def call_gemini(sources):
  if not API_KEY:
   print("GEMINI_API_KEY is not configured. Kept existing articles; no AI calls made.")
-  return []
+  return [],None
  prepared=[]
  for i,s in enumerate(sources):
   page=fetch_context(s)
@@ -60,14 +60,14 @@ SOURCES:
  except urllib.error.HTTPError as exc:
   detail=exc.read().decode("utf-8","replace")[:1200]
   print("Gemini request failed; no article was fabricated:",exc.code,detail)
-  return []
+  return [],None
  except Exception as exc:
-  print("Gemini request failed; keeping existing archive:",str(exc)[:500]);return []
+  print("Gemini request failed; keeping existing archive:",str(exc)[:500]);return [],None
  try:
   text=result["candidates"][0]["content"]["parts"][0]["text"]
   parsed=json.loads(text)
  except Exception as exc:
-  print("Gemini response was not valid JSON:",str(exc)[:300]);return []
+  print("Gemini response was not valid JSON:",str(exc)[:300]);return [],None
  made=[];now=datetime.now(timezone.utc).isoformat()
  video=parsed.get("rochester_video_briefing")
  if isinstance(video,dict) and video.get("narration") and video.get("segments"):
@@ -78,7 +78,6 @@ SOURCES:
     segments.append({"title":str(seg.get("title",""))[:180],"summary":str(seg.get("summary",""))[:500],"sources":[{"publisher":sources[i].get("publisher",""),"title":sources[i].get("title",""),"url":sources[i].get("url","")} for i in ids]})
   if segments:
    payload_video={"headline":str(video.get("headline","Rochester in 60 Seconds"))[:180],"narration":str(video["narration"])[:5000],"segments":segments,"generated_at":now,"provider":"Google Gemini"}
-   return made,payload_video
  for item in parsed.get("articles",[]):
   ids=item.get("source_ids",[])
   ids=[i for i in ids if isinstance(i,int) and 0<=i<len(sources)]
