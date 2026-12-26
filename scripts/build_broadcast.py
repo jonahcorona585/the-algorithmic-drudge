@@ -42,7 +42,7 @@ def main():
     if not candidates:
         raise SystemExit("No sufficiently current Rochester articles with source links; refusing to voice stale or unsupported headlines.")
 
-    lines = ["Good day. This is 585 News Now, with the latest headlines from Rochester, New York. Here is what local publishers are reporting."]
+    lines = ["Good day. This is Five Eight Five Rock News, with the latest headlines from Rochester, New York. Here is what local publishers are reporting."]
     segments = []
     for number, (article, sources, title, summary) in enumerate(candidates, 1):
         publisher = clean(sources[0].get("publisher")) or "the original publisher"
@@ -53,10 +53,10 @@ def main():
             "summary": summary[:500],
             "sources": [{"publisher": s.get("publisher", ""), "title": s.get("title", ""), "url": s.get("url", ""), "published_at": s.get("published_at", "")} for s in sources]
         })
-    lines.append("Those are the latest Rochester headlines available from our local publisher sources. Visit 585 News for the original reports and continuing updates. I'm your 585 News Now anchor. Thanks for watching.")
+    lines.append("Those are the latest Rochester headlines available from our local publisher sources. Visit Five Eight Five Rock News for the original reports and continuing updates. I'm your Five Eight Five Rock News anchor. Thanks for watching.")
     narration = " ".join(lines)
     payload["video_briefing"] = {
-        "headline": "The latest from Rochester",
+        "headline": "The latest Rochester Rock News",
         "narration": narration,
         "segments": segments,
         "generated_at": now.isoformat(),
