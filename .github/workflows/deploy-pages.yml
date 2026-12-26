@@ -23,13 +23,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate category content and browser script
         run: |
-          node --check app.js
+          node --check app.js\n          python -m py_compile scripts/update_news.py scripts/generate_articles.py
           python - <<'PY'
           import json
           from collections import Counter
           with open("data/latest.json", encoding="utf-8") as f:
               payload = json.load(f)
-          forecasts = payload.get("forecasts", [])
+          articles = payload.get("articles", [])\n          if not isinstance(articles, list):\n              raise SystemExit("Article archive must be a list")\n          if any(not a.get("id") or not a.get("title") or not a.get("body") or not a.get("sources") for a in articles):\n              raise SystemExit("Refusing to deploy an incomplete original article")\n          forecasts = payload.get("forecasts", [])
           counts = Counter(item.get("category") for item in forecasts)
           researched = payload.get("research_counts", {})
           required_categories = ("Politics", "World", "Crime", "Sports", "Rochester NY")
