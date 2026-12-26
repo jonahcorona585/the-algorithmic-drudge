@@ -51,21 +51,18 @@ export default {
     }
 
     const params = new URLSearchParams();
-    params.set("ui_mode", "form");
+    params.set("ui_mode", "hosted_page");
     params.set("mode", "payment");
     params.set("billing_address_collection", "auto");
-    params.set("phone_number_collection[enabled]", "false");
+    params.set("phone_number_collection[enabled]", "true");
     params.set("automatic_tax[enabled]", "false");
+    params.set("allow_promotion_codes", "false");
     params.set("submit_type", "auto");
-    params.set("tax_id_collection[enabled]", "true");
-    params.set("tax_id_collection[required]", "if_supported");
-    params.set("name_collection[individual][enabled]", "true");
-    params.set("name_collection[individual][optional]", "true");
-    params.set("name_collection[business][enabled]", "true");
-    params.set("name_collection[business][optional]", "true");
     params.set("saved_payment_method_options[payment_method_save]", "enabled");
-    params.set("integration_identifier", "custom_embedded_web_0001");
-    params.set("return_url", "https://jonahcorona585.github.io/the-algorithmic-drudge/advertise.html?session_id={CHECKOUT_SESSION_ID}");
+    params.set("integration_identifier", "hosted_web_0001");
+    params.set("origin_context", "web");
+    params.set("success_url", "https://example.com/success?session_id={CHECKOUT_SESSION_ID}");
+    params.set("cancel_url", "https://example.com/cancel");
     params.set("line_items[0][price_data][currency]", "usd");
     params.set("line_items[0][price_data][product_data][name]", "The Grudge Report advertising payment");
     params.set("line_items[0][price_data][unit_amount]", String(amountCents));
