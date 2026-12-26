@@ -2708,3 +2708,9 @@ body.deals-page .deals-empty,body.deals-page .deals-loading{background:rgba(17,2
 body.deals-page footer{position:relative;z-index:1;background:#070a10;color:#fff;border-top:1px solid #394456}
 body.deals-page footer span{color:#b7c0ce}body.deals-page footer a{color:#fff}
 @media(max-width:620px){body.deals-page .desk-kicker{font-size:8px}body.deals-page .desk-masthead{padding:19px 15px}body.deals-page .desk-controls{grid-template-columns:1fr}body.deals-page .desk-highlights{grid-template-columns:1fr}body.deals-page .desk-highlight{border-right:0;border-bottom:1px solid #394456}body.deals-page .desk-highlight:last-child{border-bottom:0}body.deals-page .desk-entry-main{grid-template-columns:1fr;gap:7px}body.deals-page .desk-price{text-align:left}body.deals-page .desk-price strong{font-size:19px}body.deals-page .desk-report-head{align-items:flex-start}body.deals-page .deals-submit{align-items:flex-start;flex-direction:column}}
+
+/* Stream fallback links remain visible even when an embed provider blocks playback. */
+body.flyers-page .live-event-open{margin:9px 0 0!important;text-align:right}
+body.flyers-page .live-event-open a,body.talent-page .talent-live-open a{display:inline-block;padding:8px 10px;border:1px solid #ffc857;border-radius:5px;color:#ffd77c!important;text-decoration:none;font:900 9px Arial,sans-serif;letter-spacing:.7px}
+body.flyers-page .live-event-open a:hover,body.talent-page .talent-live-open a:hover{background:#ffc857;color:#111!important}
+body.talent-page .talent-live-open{margin:9px 0 0;text-align:right}
