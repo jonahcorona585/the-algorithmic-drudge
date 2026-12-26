@@ -23,13 +23,13 @@
 <p>Reach readers across politics, world news, business, technology, crime, entertainment, science, sports, New York and Rochester. Every paid placement is clearly labeled and kept separate from editorial forecasts.</p>
 <p>Already purchased or saved a payment method? <a href="https://billing.stripe.com/p/login/00wcMX7eRdHz6Xo0rRbZe00">Manage your billing and payment details securely through Stripe</a>.</p>
 <section class="ad-product">
-<div class="eyebrow red">DIRECT ADVERTISING · STRIPE CHECKOUT</div><h2>Book advertising by the hour</h2>
-<div class="price">$5 per hour</div>
-<p>Choose how many hours you would like to reserve. Your request is subject to creative review and availability. Payment does not automatically publish an advertisement.</p>
+<div class="eyebrow red">DIRECT ADVERTISING · STRIPE CHECKOUT</div><h2>Choose your advertising payment</h2>
+<p>Enter the amount you want to pay toward an advertising request. There is no hourly rate, fixed package, or publisher-set booking minimum. Requests remain subject to creative review and availability. Payment does not automatically publish an advertisement.</p>
 <div class="checkout-panel">
-<label for="ad-hours">Advertising hours</label>
-<input id="ad-hours" type="number" min="1" max="168" step="1" value="1">
-<p id="ad-total" aria-live="polite">Total: $5.00 USD</p>
+<label for="ad-amount">Your payment amount (USD)</label>
+<input id="ad-amount" type="number" min="0.50" max="999999.99" step="0.01" inputmode="decimal" placeholder="Enter amount">
+<p>Stripe requires card payments to be at least $0.50 USD. This is Stripe’s processing limit, not a Grudge Report package minimum.</p>
+<p id="ad-total" aria-live="polite">Payment amount: Not selected</p>
 <button id="start-checkout" type="button">Continue to secure checkout</button>
 <p id="checkout-status" role="status" aria-live="polite"></p>
 <div id="checkout-form"></div>
@@ -54,7 +54,7 @@
 (() => {
   const PUBLISHABLE_KEY = "pk_live_REPLACE_WITH_YOUR_PUBLISHABLE_KEY";
   const WORKER_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
-  const hoursInput = document.getElementById("ad-hours");
+  const amountInput = document.getElementById("ad-amount");
   const total = document.getElementById("ad-total");
   const button = document.getElementById("start-checkout");
   const status = document.getElementById("checkout-status");
@@ -62,17 +62,18 @@
   let checkoutStarted = false;
 
   function updateTotal() {
-    const hours = Math.max(1, Math.min(168, Math.floor(Number(hoursInput.value) || 1)));
-    total.textContent = "Total: $" + (hours * 5).toFixed(2) + " USD";
+    const amount = Number(amountInput.value);
+    total.textContent = Number.isFinite(amount) && amount > 0 ? "Payment amount: $" + amount.toFixed(2) + " USD" : "Payment amount: Not selected";
   }
-  hoursInput.addEventListener("input", updateTotal);
+  amountInput.addEventListener("input", updateTotal);
   updateTotal();
 
   button.addEventListener("click", async () => {
     if (checkoutStarted) return;
-    const hours = Number(hoursInput.value);
-    if (!Number.isInteger(hours) || hours < 1 || hours > 168) {
-      status.textContent = "Choose between 1 and 168 hours.";
+    const amount = Number(amountInput.value);
+    const amountCents = Math.round(amount * 100);
+    if (!Number.isFinite(amount) || !Number.isInteger(amountCents) || amountCents < 50 || amountCents > 99999999 || Math.abs(amount * 100 - amountCents) > 0.000001) {
+      status.textContent = "Enter a payment amount from $0.50 to $999,999.99 USD, with no more than two decimal places.";
       return;
     }
     if (PUBLISHABLE_KEY.includes("REPLACE_") || WORKER_URL.includes("YOUR-WORKER")) {
@@ -86,7 +87,7 @@
       const response = await fetch(WORKER_URL + "/api/create-checkout-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ hours })
+        body: JSON.stringify({ amountCents })
       });
       const result = await response.json();
       if (!response.ok || !result.client_secret) throw new Error(result.error || "Unable to start checkout.");
