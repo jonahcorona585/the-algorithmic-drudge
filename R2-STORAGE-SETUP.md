@@ -37,6 +37,6 @@ Files are assigned random object keys. The original filenames are metadata only.
 
 ## Important status
 
-The application code and R2 binding declaration are committed, but storage is **not live yet** until the bucket is created, the Worker is deployed with its R2 binding, and the Worker URL is entered in both public config files. The existing Supabase database is still used for Talent track metadata, likes and comments; its project URL and anon key must also be configured before the public playlist can publish or load tracks.
+The application code and R2 binding declaration are committed, but storage is **not live yet** until the bucket is created, the Worker is deployed with its R2 binding, and the Worker URL is entered in both public config files. Talent track metadata and play counts now use the same Worker + D1 backend, so Supabase is no longer required for audio upload or the public playlist. The older Supabase likes/comments feature remains optional and stays hidden unless Supabase is separately configured. Apply D1 migration `0005_create_talent_tracks.sql` before testing Talent uploads.
 
 No paid plan or paid API key is required for the R2 free allowance. If usage exceeds the free allowance, Cloudflare may charge for the excess; check the account's billing settings and usage dashboard regularly.
