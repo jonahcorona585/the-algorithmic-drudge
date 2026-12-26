@@ -78,7 +78,9 @@
  window.renderAdSlot=render;
  window.renderNewsAds=function(){
   document.querySelectorAll(".ad-feed").forEach(x=>x.remove());
-  n=addPositions("#forecasts",".news-card",[3,6,9,12,15],1);
+  const articleCount=document.querySelectorAll("#forecasts .news-card").length;
+  const betweenArticlePositions=Array.from({length:Math.min(17,Math.max(0,articleCount-1))},(_,i)=>i+1);
+  n=addPositions("#forecasts",".news-card",betweenArticlePositions,1);
   const method=document.querySelector(".method");
   if(method){const p=method.querySelector("p");if(p){const id="ad-feed-"+String(n).padStart(2,"0");const wrap=document.createElement("div");wrap.id=id;wrap.className="ad-slot ad-feed";p.after(wrap);render(id,"feed"+String(n).padStart(2,"0"),true);}}
  };
