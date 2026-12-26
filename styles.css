@@ -2600,3 +2600,58 @@ body.deals-page .community-nav a.active{background:#e7a13a;color:#111}
 .deals-disclaimer{color:#8199a7;font:11px/1.6 Arial,sans-serif}
 @media(max-width:900px){.deals-featured-grid,.deals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.deals-main{padding:0 11px}.deals-toolbar{align-items:stretch;flex-direction:column}.deals-featured-grid,.deals-grid{grid-template-columns:1fr}.deals-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.deals-categories button{text-align:left}.deal-card p{min-height:0}.deals-submit{align-items:flex-start;flex-direction:column}.deals-results-head{align-items:flex-start;flex-direction:column;gap:5px}}
+
+/* 585 Deals Desk — editorial information-desk layout */
+.deals-page{background:#f0eee9;color:#171717}
+.deals-main{max-width:1120px;margin:0 auto;padding:0 16px 26px}
+.desk-masthead{background:#111;color:#f7f4ee;padding:clamp(20px,4vw,38px);margin:16px 0 0;border-bottom:5px solid #b00000}
+.desk-kicker{display:flex;justify-content:space-between;gap:10px;color:#d2c9bc;font-size:9px;font-weight:900;letter-spacing:1.6px}
+.desk-masthead h1{font:900 clamp(34px,7vw,68px)/.95 Georgia,serif;letter-spacing:-2px;margin:20px 0 10px}
+.desk-masthead h1 em{color:#e13b32;font-style:normal}
+.desk-intro{max-width:720px;color:#ddd5ca;font:15px/1.6 Georgia,serif;margin:0 0 22px}
+.desk-statusline{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #555;padding-top:10px;color:#c7c0b6;font-size:9px;font-weight:900;letter-spacing:1px}
+.desk-statusline i{display:inline-block;width:7px;height:7px;background:#c92323;border-radius:50%;margin-right:6px}
+.desk-controls{display:grid;grid-template-columns:2fr 1fr;gap:12px;padding:15px 0;border-bottom:3px double #111}
+.desk-controls label{display:block;font-size:9px;font-weight:900;letter-spacing:1.3px;margin-bottom:6px}
+.desk-controls input,.desk-controls select{width:100%;min-height:42px;padding:10px 12px;border:1px solid #aaa;background:#fff;border-radius:0;font-size:13px}
+.desk-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#fff;border:1px solid #ccc;border-top:0}
+.desk-highlight{padding:13px 15px;border-right:1px solid #ddd;display:flex;flex-direction:column;gap:5px;min-width:0}
+.desk-highlight:last-child{border-right:0}
+.desk-highlight span{font-size:8px;letter-spacing:1.1px;color:#a00000;font-weight:900}
+.desk-highlight b{font:900 clamp(18px,2.5vw,25px) Georgia,serif}
+.desk-highlight strong{font:700 12px Georgia,serif}
+.desk-highlight small{font-size:9px;color:#666}
+.desk-report-head{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:20px 0 9px;border-bottom:4px solid #111}
+.desk-report-head>div>span{font-size:9px;font-weight:900;color:#a00000;letter-spacing:1.5px}
+.desk-report-head h2{font:700 clamp(21px,3vw,29px) Georgia,serif;margin:3px 0 0}
+.desk-report-head>span{font-size:9px;color:#666;white-space:nowrap}
+.desk-section{margin:17px 0 24px;background:#fff;border:1px solid #d1cec8}
+.desk-section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 14px;background:#e5e1da;border-bottom:2px solid #171717}
+.desk-section-heading h2{font:900 18px Georgia,serif;margin:0}
+.desk-section-heading span{font-size:8px;font-weight:900;letter-spacing:1px;color:#666}
+.desk-entry{padding:13px 15px 11px;border-bottom:1px solid #ddd}
+.desk-entry:last-child{border-bottom:0}
+.desk-entry-meta{display:flex;justify-content:space-between;gap:10px;font-size:8px;letter-spacing:1px;font-weight:900;color:#a00000}
+.desk-entry-meta b{color:#65615b;text-align:right}
+.desk-entry-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(135px,220px);gap:18px;align-items:start;margin-top:7px}
+.desk-entry h3{font:700 18px/1.18 Georgia,serif;margin:0 0 4px}
+.desk-business{font-size:10px;color:#555;font-weight:700;margin:0 0 6px}
+.desk-description{font:13px/1.5 Georgia,serif;margin:0;color:#292929}
+.desk-fineprint{font-size:10px;line-height:1.45;color:#665b4c;margin:7px 0 0;padding-left:9px;border-left:2px solid #b00000}
+.desk-price{text-align:right;align-self:center}
+.desk-price strong{font:900 clamp(17px,2.2vw,23px) Georgia,serif;display:block}
+.desk-price small{font-size:9px;line-height:1.4;color:#666;display:block;margin-top:4px}
+.desk-source{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px dotted #ccc;font-size:9px}
+.desk-source>span{font-weight:900;letter-spacing:.7px;color:#777}
+.desk-source a{color:#a00000;text-decoration:underline;font-weight:900}
+.desk-source small{color:#777}
+.desk-source-policy{background:#e6e2da;border-left:4px solid #111;padding:15px 18px;margin:23px 0}
+.desk-source-policy h2{font:900 13px Georgia,serif;letter-spacing:1px;margin:0 0 7px}
+.desk-source-policy p{font:12px/1.6 Georgia,serif;color:#444;margin:6px 0}
+.deals-submit{background:#171717;color:#fff;padding:18px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.deals-submit h2{font:700 22px Georgia,serif;margin:5px 0}
+.deals-submit p{font-size:12px;color:#ccc;max-width:650px;line-height:1.5;margin:4px 0}
+.deals-submit .deals-eyebrow{font-size:9px;font-weight:900;letter-spacing:1.4px;color:#ef6a60}
+.deals-submit-link{white-space:nowrap;background:#b00000;color:#fff;padding:12px 15px;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:1px}
+.deals-disclaimer{font-size:10px;line-height:1.5;color:#666;margin:14px 0}
+@media(max-width:620px){.desk-kicker{font-size:8px}.desk-controls{grid-template-columns:1fr}.desk-highlights{grid-template-columns:1fr}.desk-highlight{border-right:0;border-bottom:1px solid #ddd}.desk-highlight:last-child{border-bottom:0}.desk-entry-main{grid-template-columns:1fr;gap:7px}.desk-price{text-align:left}.desk-price strong{font-size:19px}.desk-report-head{align-items:start}.deals-submit{align-items:flex-start;flex-direction:column}}
