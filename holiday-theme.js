@@ -83,7 +83,41 @@
   img.onerror=()=>{img.onerror=null;img.src="assets/holidays/"+holiday.key+".svg";img.alt=holiday.label+" original holiday artwork";frame.classList.add("holiday-art-fallback");};
   const greeting=document.createElement("span");greeting.className="holiday-greeting";greeting.textContent=holiday.label;
   const credit=document.createElement("a");credit.className="holiday-art-credit";credit.href=art.page;credit.target="_blank";credit.rel="noopener noreferrer";credit.textContent="IMAGE: "+art.credit+" · WIKIMEDIA COMMONS";
-  frame.append(img,greeting,credit);decor.replaceChildren(frame);
+  if(holiday.key==="new-year"){
+   const countdown=document.createElement("div");
+   countdown.className="times-square-countdown";
+   countdown.setAttribute("role","timer");
+   countdown.setAttribute("aria-live","off");
+   const heading=document.createElement("strong");
+   heading.className="times-square-countdown-title";
+   heading.textContent="TIMES SQUARE BALL DROP";
+   const digits=document.createElement("div");
+   digits.className="times-square-countdown-digits";
+   const targetLabel=document.createElement("small");
+   targetLabel.className="times-square-countdown-target";
+   countdown.append(heading,digits,targetLabel);
+   const renderCountdown=()=>{
+    const current=Date.now();
+    const currentYear=new Date(current).getUTCFullYear();
+    let targetYear=currentYear;
+    let target=Date.UTC(targetYear,0,1,5,0,0);
+    if(current>=target){targetYear+=1;target=Date.UTC(targetYear,0,1,5,0,0);}
+    let remaining=Math.max(0,target-current);
+    const days=Math.floor(remaining/86400000);remaining%=86400000;
+    const hours=Math.floor(remaining/3600000);remaining%=3600000;
+    const minutes=Math.floor(remaining/60000);remaining%=60000;
+    const seconds=Math.floor(remaining/1000);
+    const unit=(value,label)=>'<span><b>'+String(value).padStart(2,"0")+'</b><small>'+label+'</small></span>';
+    digits.innerHTML=unit(days,"DAYS")+unit(hours,"HRS")+unit(minutes,"MIN")+unit(seconds,"SEC");
+    targetLabel.textContent="JANUARY 1, "+targetYear+" · 12:00 AM EASTERN";
+   };
+   renderCountdown();
+   window.setInterval(renderCountdown,1000);
+   frame.append(img,greeting,countdown,credit);
+  }else{
+   frame.append(img,greeting,credit);
+  }
+  decor.replaceChildren(frame);
  }
  if(holiday.key==="christmas"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
   const layer=document.createElement("div");layer.className="snow-layer";layer.setAttribute("aria-hidden","true");
