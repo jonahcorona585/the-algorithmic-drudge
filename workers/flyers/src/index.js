@@ -14,21 +14,21 @@ export default {async fetch(request,env){const url=new URL(request.url);if(reque
   const now=new Date().toISOString(),category=clean(url.searchParams.get("category"),30),q=clean(url.searchParams.get("q"),80);
   const allowed=["jobs","for-sale","lost-found","services","housing","community"];
   if(category&&!allowed.includes(category))return json({error:"Invalid category"},400);
-  let sql="SELECT id,category,title,description,price,location,contact_name,contact_email,contact_phone,created_at,expires_at FROM classified_ads WHERE status='published' AND expires_at>?";
+  let sql="SELECT id,category,title,description,price,location,contact_name,contact_email,contact_phone,attachment_name,attachment_type,attachment_data,created_at,expires_at FROM classified_ads WHERE status='published' AND expires_at>?";
   const args=[now];if(category){sql+=" AND category=?";args.push(category);}
   if(q){sql+=" AND (title LIKE ? OR description LIKE ? OR location LIKE ?)";const term="%"+q.replace(/[%_]/g,"")+"%";args.push(term,term,term);}
   sql+=" ORDER BY created_at DESC LIMIT 200";
   const {results}=await env.DB.prepare(sql).bind(...args).all();return json({ads:results||[]});
  }
  if(url.pathname==="/api/classifieds"&&request.method==="POST"){
-  const d=await request.json(),category=clean(d.category,30),title=clean(d.title,100),description=clean(d.description,1800),price=clean(d.price,50),location=clean(d.location,120),contactName=clean(d.contact_name,80),email=clean(d.contact_email,160),phone=clean(d.contact_phone,35);
+  const d=await request.json(),category=clean(d.category,30),title=clean(d.title,100),description=clean(d.description,1800),price=clean(d.price,50),location=clean(d.location,120),contactName=clean(d.contact_name,80),email=clean(d.contact_email,160),phone=clean(d.contact_phone,35),attachmentName=clean(d.attachment_name,120).replace(/[\\/]/g,"_"),attachmentType=clean(d.attachment_type,100),attachmentData=clean(d.attachment_data,1400000);
   if(clean(d.website,200))return json({ok:true});
   const allowed=["jobs","for-sale","lost-found","services","housing","community"];
   if(!allowed.includes(category)||!title||!description||!location||!contactName||(!email&&!phone)||email&&!emailOk(email))return json({error:"Complete the required fields and provide a valid email or phone number."},400);
-  const duration=Number(d.duration);if(![14,30,60].includes(duration))return json({error:"Choose a 14, 30 or 60 day listing duration."},400);
+  if(attachmentData){const types=["application/pdf","image/png","image/jpeg","image/webp","text/plain","application/vnd.openxmlformats-officedocument.wordprocessingml.document"];const pattern=/^data:(application\/pdf|image\/(png|jpeg|webp)|text\/plain|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document);base64,[A-Za-z0-9+/=]+$/;if(!types.includes(attachmentType)||!pattern.test(attachmentData)||attachmentData.length>1400000||!attachmentName||!attachmentData.startsWith("data:"+attachmentType+";base64,"))return json({error:"Attachment must be a PDF, PNG, JPG, WebP, TXT or DOCX file no larger than 1 MB."},400);}const duration=Number(d.duration);if(![14,30,60].includes(duration))return json({error:"Choose a 14, 30 or 60 day listing duration."},400);
   const id=crypto.randomUUID(),created=new Date(),expires=new Date(created.getTime()+duration*86400000);
-  await env.DB.prepare("INSERT INTO classified_ads (id,category,title,description,price,location,contact_name,contact_email,contact_phone,status,created_at,expires_at) VALUES (?,?,?,?,?,?,?,?,?,'published',?,?)")
-   .bind(id,category,title,description,price||null,location,contactName,email||null,phone||null,created.toISOString(),expires.toISOString()).run();
+  await env.DB.prepare("INSERT INTO classified_ads (id,category,title,description,price,location,contact_name,contact_email,contact_phone,attachment_name,attachment_type,attachment_data,status,created_at,expires_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'published',?,?)")
+   .bind(id,category,title,description,price||null,location,contactName,email||null,phone||null,attachmentData?attachmentName:null,attachmentData?attachmentType:null,attachmentData||null,created.toISOString(),expires.toISOString()).run();
   return json({ok:true,id,expires_at:expires.toISOString()},201);
  }
  if(url.pathname==="/api/status"&&request.method==="GET"){const sid=clean(url.searchParams.get("session_id"),200);if(!sid)return json({error:"Missing session ID"},400);const row=await env.DB.prepare("SELECT status,title,end_at FROM flyers WHERE checkout_session_id=?").bind(sid).first();return row?json({status:row.status,title:row.title,end_at:row.end_at}):json({error:"Not found"},404);}
