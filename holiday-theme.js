@@ -114,7 +114,17 @@
    };
    renderCountdown();
    window.setInterval(renderCountdown,1000);
-   frame.append(img,greeting,countdown,credit);
+   frame.classList.add("new-year-countdown-banner");
+   const bannerEyebrow=document.createElement("span");
+   bannerEyebrow.className="new-year-banner-eyebrow";
+   bannerEyebrow.textContent="ROCHESTER · NEW YORK · TIMES SQUARE";
+   const bannerTitle=document.createElement("strong");
+   bannerTitle.className="new-year-banner-title";
+   bannerTitle.textContent="NEW YEAR’S EVE";
+   const bannerYear=document.createElement("span");
+   bannerYear.className="new-year-banner-year";
+   bannerYear.textContent="2027";
+   frame.append(bannerEyebrow,bannerTitle,bannerYear,countdown,credit);
   }else{
    frame.append(img,greeting,credit);
   }
