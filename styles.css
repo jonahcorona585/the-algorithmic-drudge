@@ -1127,3 +1127,42 @@ body.talent-page .roc-station-scene .ad-available a{color:#8e1e27;font-weight:90
 .scene-poster .noonans-house-ad{min-height:78px}
 .scene-floor-ad .noonans-house-ad{min-height:52px;padding:4px}
 @media(max-width:620px){.noonans-eyebrow{font-size:6px;letter-spacing:.5px}.noonans-name{font-size:12px}.noonans-address{font-size:7px}.noonans-house-ad a{font-size:7px;padding:4px 7px}}
+
+
+/* Balanced Rochester evening palette. The Talent subway page is deliberately excluded. */
+body:not(.talent-page){--app-bg:#282e35;--app-panel:#343c45;--app-text:#e1e5e8;--app-muted:#b9c2ca;--app-border:#59646f;--app-link:var(--holiday-accent,#d2b47b);background:var(--app-bg)!important;color:var(--app-text)!important;color-scheme:dark}
+body:not(.talent-page) .masthead{background:linear-gradient(145deg,#343d46,#2b323a)!important;border-bottom:1px solid var(--app-border)}
+body:not(.talent-page) .topline{color:#c0c8d0;border-color:var(--app-border)}
+body:not(.talent-page) .brand-black{color:#e4e7e9!important}
+body:not(.talent-page) .brand-red{color:var(--holiday-accent,#d2b47b)!important}
+body:not(.talent-page) .brand::after{content:"ROCHESTER, NEW YORK · THE FLOWER CITY";display:block;margin:7px auto 0;color:#b9c3cc;font:900 8px/1.2 Arial,sans-serif;letter-spacing:2.2px;text-align:center}
+body:not(.talent-page) .tagline{color:#c4ccd3}
+body:not(.talent-page) .nav,body:not(.talent-page) .feature-nav{background:#303841!important;border-color:var(--app-border)!important}
+body:not(.talent-page) .nav a,body:not(.talent-page) .nav button,body:not(.talent-page) .feature-nav a,body:not(.talent-page) .feature-nav button{background:#424b55!important;color:#e0e4e8!important;border:1px solid #5c6873!important}
+body:not(.talent-page) .nav a.active,body:not(.talent-page) .nav a:hover,body:not(.talent-page) .nav button.active,body:not(.talent-page) .nav button:hover,body:not(.talent-page) .feature-nav button.active,body:not(.talent-page) .feature-nav button:hover{background:var(--holiday-accent,#8d6b3d)!important;color:#f5f0e7!important;border-color:var(--holiday-accent,#8d6b3d)!important}
+body:not(.talent-page) :where(p,li,dd,dt,label,small,legend,figcaption,.community-lead,.community-note,.classified-note,.video-intro,.video-disclosure,.source,.empty,.loading,.section-note,.official-link,.feature-heading p,.forecast-card p,.news-card p,.method p,.advertise-main p){color:var(--app-muted)}
+body:not(.talent-page) :where(h1,h2,h3,h4,strong,b,.forecast-body,.forecast-dek,.news-card h3 a,.evidence a,.video-story a,.official-link a){color:#e2e6e9}
+body:not(.talent-page) a{color:var(--app-link)}
+body:not(.talent-page) :where(.community-panel,.community-invite,.feature-card,.zodiac-card,.stock-card,.sports-game,.classified-form-panel,.flyers-form-panel,.flyers-calendar,.flyer-card,.classified-card,.ad-product,.method,.video-story,.video-controls,.video-page-top,.classifieds-toolbar,.classified-browse,.flyers-list,.community-form,.classified-form,.flyer-form){background:var(--app-panel)!important;color:var(--app-text)!important;border-color:var(--app-border)!important}
+body:not(.talent-page) :where(.feature-heading,.forecast-head,.section-bar,.classified-browse-heading,.flyers-calendar-head,.stock-card-top){border-color:var(--app-border)!important}
+body:not(.talent-page) :where(input,textarea,select){background:#3a434c!important;color:#e4e7e9!important;border:1px solid #65717c!important;box-shadow:none}
+body:not(.talent-page) :where(input::placeholder,textarea::placeholder){color:#aeb8c1}
+body:not(.talent-page) :where(button,.button,.video-control-button,.community-form button,.classified-form button,.flyer-form button){background:#4a5661;color:#f0f1f2;border:1px solid #74808b}
+body:not(.talent-page) .ticker{background:#39434d!important;color:#e3e7ea!important;border-top:1px solid #56616c}
+body:not(.talent-page) .forecast-clock,body:not(.talent-page) .eyebrow,body:not(.talent-page) .video-kicker,body:not(.talent-page) .forecast-card .meta,body:not(.talent-page) .news-card .meta{color:var(--holiday-accent,#d5ad68)!important}
+body:not(.talent-page) .forecast-card,body:not(.talent-page) .news-card,body:not(.talent-page) .stock-card,body:not(.talent-page) .feature-card,body:not(.talent-page) .zodiac-card,body:not(.talent-page) .sports-game{border-color:var(--app-border)!important}
+body:not(.talent-page) .confidence span,body:not(.talent-page) .stock-projection,body:not(.talent-page) .number-picks span,body:not(.talent-page) .pick-extra b{background:#4a545f!important;color:#edf0f2!important;border-color:#697581!important}
+body:not(.talent-page) .ad-unit,body:not(.talent-page) .ad-available{background:#3a434c!important;color:#e0e4e8!important;border-color:#69747f!important}
+body:not(.talent-page) .ad-unit p,body:not(.talent-page) .ad-label,body:not(.talent-page) .ad-disclosure{color:#bdc6ce!important}
+body:not(.talent-page) footer{background:#303840!important;color:#e1e5e8!important;border-top:1px solid #65717b}
+body:not(.talent-page) footer span{color:#b8c1c9!important}
+body:not(.talent-page) footer a{color:#e5c98f!important}
+body:not(.talent-page) .holiday-art-frame{border:1px solid #68737e;box-shadow:0 5px 18px #1115}
+body:not(.talent-page) .holiday-greeting{background:#343d46e8!important;color:#f0e9dc!important}
+body:not(.talent-page) #article-holiday-scene{background:linear-gradient(135deg,#39434d,#303942)!important;border:1px solid #66717c}
+body:not(.talent-page) .video-stage{background:linear-gradient(145deg,#3b4651,#2d353e)!important;border:1px solid #697580}
+body:not(.talent-page) .video-stage :where(h1,h2,p,span,b){color:#e3e7ea}
+body:not(.talent-page) .flyers-price{background:#4a5661!important;color:#f0e7d7!important;border:1px solid #78838e}
+body:not(.talent-page) .classified-category-nav button{background:#424c56!important;color:#e3e7ea!important}
+body:not(.talent-page) .classified-category-nav button.active{background:var(--holiday-accent,#8d6b3d)!important}
+@media(max-width:600px){body:not(.talent-page) .brand::after{font-size:7px;letter-spacing:1.7px}}
