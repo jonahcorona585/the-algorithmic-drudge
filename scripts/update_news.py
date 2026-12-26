@@ -20,7 +20,7 @@ UA="TheGrudgeReportResearch/2.0 (research inputs; original forecast publication)
 def now(): return datetime.now(timezone.utc)
 def parse_date(s):
     try: return parsedate_to_datetime(s).astimezone(timezone.utc).isoformat()
-    except Exception: return now().isoformat()
+    except Exception: return ""
 def text_of(node,names):
     for name in names:
         found=node.find(name)
