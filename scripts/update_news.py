@@ -575,17 +575,65 @@ def fetch_commons_images(forecasts):
     }
     # Prefer verified editorial photos over misleading search hits such as Capitol-riot
     # photos for general politics or blank maps for world diplomacy.
-    force_static={"Politics","World","Business","Technology","Entertainment","Science","Sports","New York","Rochester NY"}
+    # Keep real Commons search results; the old forced-static override replaced
+    # every article in a category with the same single photograph.
     for category,items in static_fallbacks.items():
-        if category in force_static or not images.get(category): images[category]=items
-    for idx,item in enumerate(forecasts):
+        if not images.get(category):
+            images[category]=items
+    # Preserve distinct source-supplied images first (notably team-specific assets).
+    used_urls=set()
+    for item in forecasts:
+        url=item.get("image_url","")
+        if url and url not in used_urls:
+            used_urls.add(url)
+        elif url:
+            item["image_url"]=""
+    # Assign each article a different Commons image. Never cycle a short list.
+    category_offsets={}
+    unresolved=[]
+    for item in forecasts:
         category=item.get("category","news")
+        if item.get("image_url"):
+            continue
         choices=images.get(category,[])
-        if choices:
-            chosen=choices[idx%len(choices)]
+        offset=category_offsets.get(category,0)
+        chosen=next((candidate for candidate in choices[offset:] if candidate.get("url") not in used_urls),None)
+        if chosen:
+            category_offsets[category]=choices.index(chosen)+1
             item["image_url"]=chosen["url"]; item["image_alt"]=chosen["alt"]
             item["image_credit"]=chosen["credit"]; item["image_license"]=chosen["license"]
             item["image_source_url"]=chosen["source_url"]
+            used_urls.add(chosen["url"])
+        else:
+            unresolved.append(item)
+    # Search with each remaining article's own subject when its category pool runs out.
+    for item in unresolved:
+        category=item.get("category","news")
+        topic=(item.get("research_theme") or item.get("headline") or category).strip()
+        try:
+            params={"action":"query","format":"json","generator":"search","gsrnamespace":6,
+                    "gsrsearch":"filetype:bitmap "+topic,"gsrlimit":50,"prop":"imageinfo",
+                    "iiprop":"url|extmetadata","iiurlwidth":1200}
+            url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
+            data=fetch_json_url(url,timeout=12)
+            for page in (data.get("query",{}).get("pages",{}) or {}).values():
+                info=(page.get("imageinfo") or [{}])[0]
+                meta=info.get("extmetadata",{})
+                lic=re.sub("<[^>]+>","",meta.get("LicenseShortName",{}).get("value","")).strip()
+                if not any(term in lic.lower() for term in allowed): continue
+                img=info.get("thumburl") or info.get("url")
+                if not img or not img.startswith("https://") or img in used_urls: continue
+                title=page.get("title","").replace("File:","").replace("_"," ")
+                artist=re.sub("<[^>]+>","",meta.get("Artist",{}).get("value","")).strip()
+                item["image_url"]=img;item["image_alt"]=title
+                item["image_credit"]=artist or "Wikimedia Commons contributor"
+                item["image_license"]=lic or "License details"
+                item["image_source_url"]=info.get("descriptionurl","")
+                used_urls.add(img)
+                break
+        except Exception as e:
+            print("Per-article Commons image lookup failed",topic,str(e)[:120])
+        time.sleep(0.15)
     return {k:len(v) for k,v in images.items()}
 
 
