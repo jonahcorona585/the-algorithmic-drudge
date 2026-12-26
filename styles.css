@@ -1492,3 +1492,13 @@ body.talent-page img, body.talent-page video, body.talent-page iframe { max-widt
   body.talent-page .community-nav { padding-top:4px; padding-bottom:4px; }
   body.talent-page .subway-car.photo-subway-car { height:calc(100dvh - 125px); min-height:260px; }
 }
+
+
+/* Main-page story photos: preserve the existing image frames, but show more of each photo. */
+body.home-page .news-grid .news-card .article-thumbnail img {
+  width:100%;
+  height:100%;
+  object-fit:contain!important;
+  object-position:center;
+  background:rgba(12,20,29,.92);
+}
