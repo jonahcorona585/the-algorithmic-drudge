@@ -6,8 +6,11 @@ The public event-flyer page is hosted on GitHub Pages. The 585-news-flyers Worke
 - The flyer submission endpoint fixes the listing fee at **$5.00 USD**.
 - After submission, the page links to the publisher's Cash App account: **$TheJonahCorona**.
 - The buyer must include the flyer reference shown on screen in the Cash App payment note.
-- Cash App personal-account payments do not provide an automatic website payment webhook. A publisher must manually confirm the payment in Cash App and then change that flyer record's D1 status from `pending` to `paid`.
-- The public calendar returns only `paid` listings. Never mark a flyer paid based only on a screenshot or the buyer returning to the website; confirm the transaction in Cash App first.
+- Cash App personal-account payments do not provide an automatic website payment webhook. A publisher must manually confirm the matching $5 transaction in Cash App before approving a flyer.
+- The private approval page is `https://585rocknews.com/flyer-admin.html` (or the GitHub Pages equivalent). It lists pending flyers and provides Approve & Publish / Reject actions.
+- Protect the approval API with a Worker secret. From `workers/flyers`, run `npx wrangler secret put FLYER_ADMIN_TOKEN` and enter a long, unique secret in the terminal. Never put this token in website source code, GitHub, or chat. The admin page keeps the token only in page memory; locking or closing the page clears it.
+- To approve: compare the exact flyer reference on the dashboard with the note/reference on the completed $5 Cash App transaction in your own Cash App account. Only then press **PAYMENT VERIFIED — APPROVE & PUBLISH**. A successful approval changes `pending` to `paid`, and the public calendar can display it. Reject changes `pending` to `rejected`.
+- The public calendar returns only `paid` listings. Never mark a flyer paid based only on a screenshot, payment-link click, or the buyer returning to the website; confirm the completed transaction in Cash App first.
 - Listings automatically disappear after the event end time.
 - Perch Ads advertising placement remains separate and unchanged.
 
