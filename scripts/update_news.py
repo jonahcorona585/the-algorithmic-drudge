@@ -492,16 +492,16 @@ def fetch_commons_images(forecasts):
         category_terms=words(" ".join(fallback.get(category,["news photography editorial"])))
         queries=[]
         if terms:
-            queries.extend([" ".join(terms[:4])," ".join(terms[:3])])
+            queries.append(" ".join(terms[:4]))
         if category_terms:
-            queries.extend([" ".join(category_terms[:6])," ".join(category_terms[:4])])
+            queries.append(" ".join(category_terms[:6]))
         queries=list(dict.fromkeys(q for q in queries if q.strip()))
         candidates={}
         for query in queries:
             query_terms=words(query)
             try:
                 params={"action":"query","format":"json","generator":"search","gsrnamespace":6,
-                        "gsrlimit":100,"gsrsearch":query,"prop":"imageinfo",
+                        "gsrlimit":50,"gsrsearch":query,"prop":"imageinfo",
                         "iiprop":"url|extmetadata|size|sha1","iiurlwidth":1400}
                 url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
                 data=fetch_json_url(url,timeout=22)
