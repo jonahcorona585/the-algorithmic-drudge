@@ -236,7 +236,7 @@ def local_forecast(stories):
             story,theme=angles[idx % len(angles)]
             seed=int(hashlib.sha256((category+theme+hour+str(idx)).encode()).hexdigest()[:8],16)
             topic=theme[:1].upper()+theme[1:]
-            research_title=re.sub(r"\\s+"," ",story.get("title","")).strip()[:220]
+            research_title=re.sub(r"\s+"," ",story.get("title","")).strip()[:220]
             # Lead with the actual reported development, not a vague category label.
             source_headline=research_title.rstrip(" .:;—-")
             suffixes=[
