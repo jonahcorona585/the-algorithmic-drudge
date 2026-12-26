@@ -14,7 +14,7 @@ This Worker adds a private publisher control plane and a direct-charge advertisi
 
 ## Infrastructure
 
-The static site remains on GitHub Pages. The API runs as a Cloudflare Worker and stores its publisher account, orders, sessions and webhook idempotency records in Cloudflare D1.
+The static site remains on GitHub Pages. The API runs as a Cloudflare Worker and stores its publisher account, orders, sessions, webhook queue and idempotency records in Cloudflare D1. Stripe webhook signatures are verified before a durable queue insert; the endpoint acknowledges quickly and a Worker cron retries queued processing.
 
 1. Create a Cloudflare D1 database named `grudge-report-db`.
 2. Replace `database_id` in `wrangler.toml` with the ID Cloudflare returns.
@@ -35,6 +35,8 @@ The static site remains on GitHub Pages. The API runs as a Cloudflare Worker and
 - `POST /api/publisher/login` — publisher-only password login; creates an HttpOnly, Secure, SameSite=Strict session.
 - `POST /api/publisher/onboard` — creates the single publisher Accounts v2 connected account if needed, then generates a fresh hosted onboarding link.
 - `GET /api/publisher/status` — refreshes and reports the v2 card-payments capability.
+- `GET /api/publisher/orders` — lists recent advertising orders for the authenticated publisher.
+- `GET /api/publisher/payouts` — lists recent payouts from the connected account.
 - `POST /api/publisher/logout` — ends the publisher session.
 - `POST /api/orders` — creates an advertising order and a direct-charge PaymentIntent. The client supplies only email and number of hours; price, total and application fee are calculated server-side.
 - `POST /webhook` — verifies Stripe signatures for snapshot and v2 thin notifications before processing.
@@ -45,7 +47,7 @@ Snapshot: `payment_intent.succeeded`, `payment_intent.payment_failed`, `charge.d
 
 Thin: `v2.core.account.updated`, `v2.core.account[requirements].updated`, `v2.core.account[configuration.merchant].capability_status_updated` (and the configuration wildcard form).
 
-Handlers update local state idempotently. No fulfillment or payment success is inferred from a browser redirect.
+Handlers update local state idempotently from a durable D1 queue. The Worker cron retries events that fail after acknowledgement. No fulfillment or payment success is inferred from a browser redirect.
 
 ## Important setup gates
 
