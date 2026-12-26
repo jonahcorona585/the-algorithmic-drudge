@@ -7,6 +7,12 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "talent.html"
+      - "index.html"
+      - "flyers.html"
+      - "classifieds.html"
+      - "rochester-now.html"
+      - "report-news.html"
       - ".github/workflows/hourly-news.yml"
 permissions:
   contents: write
