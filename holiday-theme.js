@@ -91,7 +91,7 @@
    countdown.setAttribute("aria-live","off");
    const heading=document.createElement("strong");
    heading.className="times-square-countdown-title";
-   heading.textContent="TIMES SQUARE BALL DROP";
+   heading.textContent="BALL DROPS IN";
    const digits=document.createElement("div");
    digits.className="times-square-countdown-digits";
    const targetLabel=document.createElement("small");
