@@ -44,6 +44,7 @@
  document.body.classList.add("holiday-theme","holiday-"+holiday.key);
  const scene=document.querySelector("#article-holiday-scene");
  if(scene){
+  scene.replaceChildren();
   const motifs={
    "christmas":["🎁","❄️","🔔","🕯️","🌟"],
    "new-year":["✨","🎆","🥂","🎇","⭐"],
