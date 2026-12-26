@@ -2447,3 +2447,18 @@ body:not(.talent-page) .news-grid .news-card h3 a:hover {
   color:#153b9d!important;
   -webkit-text-fill-color:#153b9d!important;
 }
+
+
+/* Article preview copy: orange text, while the existing blue headlines remain unchanged. */
+body:not(.talent-page) #forecasts .news-card p,
+body:not(.talent-page) #forecasts .forecast-card p,
+body:not(.talent-page) #forecasts .forecast-card .forecast-dek,
+body:not(.talent-page) #forecasts .forecast-card .forecast-body,
+body:not(.talent-page) .news-grid .news-card p,
+body:not(.talent-page) .forecast-grid .forecast-card p,
+body:not(.talent-page) .forecast-grid .forecast-card .forecast-dek,
+body:not(.talent-page) .forecast-grid .forecast-card .forecast-body,
+body:not(.talent-page) .generated-story p {
+  color:#e87524!important;
+  -webkit-text-fill-color:#e87524!important;
+}
