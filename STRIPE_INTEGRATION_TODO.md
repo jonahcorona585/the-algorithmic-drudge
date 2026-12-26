@@ -1,33 +1,37 @@
-# Stripe Embedded Checkout — The Grudge Report
+# Stripe Hosted Checkout — 585 ROC NEWS
 
-This is the single source of truth for remaining Stripe setup.
+This file is the single source of truth for remaining Stripe setup.
 
 ## Integration status
 
-The repository already contained a server-side Checkout Session creation call in `worker/src/index.js` (Scenario A). The embedded Checkout integration now accepts a customer-entered payment amount instead of a fixed $5/hour product.
+**Scenario A applies:** the repository already had a server-side Stripe Checkout Session creation call in `worker/src/index.js` using Stripe's REST API. Only the Checkout Session parameter block was changed; the surrounding Worker logic, request handling, validation, and response handling were left untouched.
 
-- Server: Cloudflare Worker creates a Checkout Session through Stripe's REST API and returns JSON containing `client_secret`.
-- API version: `2026-03-25.dahlia`.
-- Client: `advertise.html` loads Stripe.js from `https://js.stripe.com/dahlia/stripe.js`, initializes the Checkout Form SDK, mounts the form, and handles its `confirm` event.
-- Payment type: one-time payment (`mode: payment`).
-- Pricing: customer-entered amount; no hourly rate, fixed package, or publisher-set booking minimum.
-- Stripe's own minimum for US card charges is $0.50 and its general maximum for USD card charges is $999,999.99. These are processor limits, not site pricing. See [Stripe's charge limits](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts).
+- Checkout mode: hosted Stripe Checkout (`ui_mode: hosted_page`).
+- Payment type: one-time payment (`mode: payment`), retained from the existing implementation.
+- Pricing: the existing customer-entered amount is retained as inline `price_data`; no Price ID placeholder was introduced.
+- Server: existing Cloudflare Worker at `worker/src/index.js`.
+- No Stripe SDK is installed or used; the Worker calls Stripe's REST API directly. The existing Stripe API version header was left unchanged rather than guessing a version.
+
+**Important implementation limitation:** hosted Checkout returns a hosted Session URL, but the existing Worker response code still expects `session.client_secret` and returns a client secret. The current `advertise.html` page does not call this Worker; it directs ad buyers to Perch Ads. Under the requested Scenario A restriction (change only parameters inside the existing Session call), this task did not change the response contract or the page. Therefore the parameter update is committed, but an end-to-end hosted Checkout flow is **not yet operational**. The Worker response must later return `session.url`, and a browser page must redirect the customer to that URL, before this can be tested end to end. Perch Ads remains the existing homepage ad-booking flow.
 
 ## Values to Replace
 
-The following deployment placeholders or secrets must be supplied before live checkout can run.
+The following values are placeholders and must be updated before hosted Checkout can go live.
 
-**Files containing placeholders or configuration references:**
-- [advertise.html](advertise.html)
-- [worker/src/index.js](worker/src/index.js) (reads the server-side secret; do not put secret values in this file)
+**Files containing placeholders:**
+- [worker/src/index.js](worker/src/index.js)
 
 | Field | Current Value | What to Set |
 |-------|--------------|-------------|
-| Stripe publishable key | `pk_live_REPLACE_WITH_YOUR_PUBLISHABLE_KEY` in `advertise.html` | Your live `pk_live_...` publishable key from [Stripe API keys](https://dashboard.stripe.com/apikeys). |
-| Worker URL | `https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev` in `advertise.html` | The actual deployed Cloudflare Worker URL. |
-| `STRIPE_SECRET_KEY` | Worker secret not yet supplied | Set your live `sk_live_...` as a Cloudflare Worker secret. Never commit it or expose it in browser code. |
+| `success_url` | `https://example.com/success?session_id={CHECKOUT_SESSION_ID}` | Your actual post-payment success page URL. Keep the `{CHECKOUT_SESSION_ID}` template. |
+| `cancel_url` | `https://example.com/cancel` | Your actual cancel/return page URL. |
 
-There is no longer a `STRIPE_PRICE_ID` requirement. The Worker creates an inline `price_data` line item using the amount entered by the customer. No fixed $5/hour product or Price ID is needed.
+Other required deployment configuration:
+- Set the server-only Cloudflare Worker secret `STRIPE_SECRET_KEY` to the appropriate Stripe test key for testing, then the live secret after successful tests. Do not commit it or expose it in browser code.
+- Record the actual deployed Worker URL in the client page when the client-side hosted redirect is implemented.
+- Use separate test and live credentials/deployments.
+
+The existing `mode` value is `payment` and is a real, intentional one-time-payment setting, not a placeholder. Existing `line_items` use the customer-entered amount in inline `price_data`, so no Stripe Price ID needs replacing.
 
 ## Configured Parameters
 
@@ -36,75 +40,93 @@ There is no longer a `STRIPE_PRICE_ID` requirement. The Worker creates an inline
 
 | Parameter | Value |
 |-----------|-------|
-| `ui_mode` | `form` |
+| `ui_mode` | `hosted_page` |
+| `mode` | `payment` |
 | `billing_address_collection` | `auto` |
-| `phone_number_collection` | `{ enabled: false }` |
+| `phone_number_collection` | `{ enabled: true }` |
 | `automatic_tax` | `{ enabled: false }` |
-| `payment_method_collection` | Omitted because `mode` is `payment`; only include for subscription mode. |
+| `allow_promotion_codes` | `false` |
 | `submit_type` | `auto` |
-| `tax_id_collection` | `{ enabled: true, required: "if_supported" }` |
-| `name_collection` | Individual and business names enabled; both optional. |
 | `saved_payment_method_options` | `{ payment_method_save: "enabled" }` |
-| `integration_identifier` | `custom_embedded_web_0001` |
-| `mode` | `payment` (one-time payment) |
-| `return_url` | `https://jonahcorona585.github.io/the-algorithmic-drudge/advertise.html?session_id={CHECKOUT_SESSION_ID}` |
-| `line_items` | One item with inline `price_data`: USD currency, product name `The Grudge Report advertising payment`, and `unit_amount` set from the customer-entered amount in cents. |
+| `integration_identifier` | `hosted_web_0001` |
+| `origin_context` | `web` |
+| `success_url` | Placeholder; replace as listed above. |
+| `cancel_url` | Placeholder; replace as listed above. |
+| `line_items` | Existing dynamic inline price data: USD, quantity 1, product name `The Grudge Report advertising payment`, and the validated customer-entered amount in cents. Preserved. |
 
-The Worker validates the amount as integer cents. It enforces Stripe's $0.50 minimum and $999,999.99 USD maximum; no additional publisher-set minimum or hourly calculation remains.
+`payment_method_collection` is intentionally omitted because this is a one-time `payment` Session; the supplied instructions allow it only for subscription mode.
+
+### Parameters removed or changed from the previous embedded configuration
+
+| Parameter | Previous value | Change |
+|-----------|----------------|--------|
+| `ui_mode` | `form` | Changed to `hosted_page`. |
+| `phone_number_collection[enabled]` | `false` | Changed to `true`. |
+| `integration_identifier` | `custom_embedded_web_0001` | Changed to `hosted_web_0001`. |
+| `tax_id_collection[enabled]` | `true` | Removed; Checkout Studio-controlled collection setting. |
+| `tax_id_collection[required]` | `if_supported` | Removed with tax ID collection. |
+| `name_collection[individual][enabled]` | `true` | Removed; Checkout Studio-controlled name collection setting. |
+| `name_collection[individual][optional]` | `true` | Removed with individual name collection. |
+| `name_collection[business][enabled]` | `true` | Removed with business name collection. |
+| `name_collection[business][optional]` | `true` | Removed with business name collection. |
+| `return_url` | `https://jonahcorona585.github.io/the-algorithmic-drudge/advertise.html?session_id={CHECKOUT_SESSION_ID}` | Removed because `return_url` belongs to the previous embedded UI mode; hosted Checkout uses `success_url` and `cancel_url`. |
+
+No other existing Checkout Session parameters were removed. The existing inline `line_items` and `mode` were preserved.
 
 ## Setup and next steps
 
-### 1. Configure and deploy the Cloudflare Worker
+### 1. Configure the Cloudflare Worker
 
 1. Install Wrangler and authenticate with `npx wrangler login`.
 2. From the repository root, deploy with `npx wrangler deploy --config worker/wrangler.toml`.
-3. Set the live secret: `npx wrangler secret put STRIPE_SECRET_KEY --config worker/wrangler.toml`.
-4. Copy the deployed `workers.dev` URL.
+3. Set the Stripe secret with `npx wrangler secret put STRIPE_SECRET_KEY --config worker/wrangler.toml`.
+4. Use a Stripe test-mode secret for initial testing. Never put the secret in HTML or JavaScript served to browsers.
 
-### 2. Configure the browser page
+### 2. Complete the hosted redirect before accepting payments
 
-1. In [advertise.html](advertise.html), replace the publishable-key placeholder with your live `pk_live_...` key.
-2. Replace the Worker URL placeholder with the deployed Worker URL.
-3. Commit and publish the GitHub Pages site.
-
-This is a static HTML site and Cloudflare Worker, not Vite. The publishable key is public; `STRIPE_SECRET_KEY` stays in Worker secrets. No repository `.env` file is needed.
+The current Worker still checks for and returns `session.client_secret`. Hosted Checkout requires the client to redirect to `session.url`. The current `advertise.html` uses Perch Ads and does not invoke this Worker. A later, separately authorized client/response update is required to connect the hosted Checkout flow. Do not treat this parameter-only update as a working payment flow.
 
 ### 3. Existing project structure
 
-No new files or routes were added:
-- `advertise.html` — amount entry and embedded Checkout client.
-- `worker/src/index.js` — Checkout Session endpoint.
-- `worker/wrangler.toml` — Worker configuration.
-- `STRIPE_INTEGRATION_TODO.md` — this setup checklist.
+- [advertise.html](advertise.html) — current advertising information page; currently directs ad bookings to Perch Ads.
+- [worker/src/index.js](worker/src/index.js) — existing Stripe Checkout Session endpoint; parameter block updated.
+- [worker/wrangler.toml](worker/wrangler.toml) — existing Cloudflare Worker configuration.
+- [STRIPE_INTEGRATION_TODO.md](STRIPE_INTEGRATION_TODO.md) — this setup checklist.
+- [backups/worker-index.js.before-hosted-checkout-2026-12-26](backups/worker-index.js.before-hosted-checkout-2026-12-26) — pre-change Worker backup.
+- [backups/STRIPE_INTEGRATION_TODO.md.before-hosted-checkout-2026-12-26](backups/STRIPE_INTEGRATION_TODO.md.before-hosted-checkout-2026-12-26) — pre-change checklist backup.
 
-### 4. How checkout works
+No new server route or server framework was added; the existing Cloudflare Worker endpoint was reused.
 
-1. Customer enters an amount in USD.
-2. Browser sends the amount in cents to the Worker.
-3. Worker validates it and creates a one-time Checkout Session using inline `price_data`; no pre-created Price ID is required.
-4. Worker returns `{ "client_secret": "..." }` as JSON.
-5. Browser initializes and mounts Stripe's embedded form and invokes the Checkout confirmation action.
-6. Stripe returns the browser to the advertising page with the Checkout Session ID. Verify payment status in Stripe before confirming an advertising booking.
+### 4. How the intended hosted flow works
+
+1. Customer chooses an advertising payment amount.
+2. Browser sends the amount in cents to the existing Worker endpoint.
+3. Worker validates the amount and creates a one-time hosted Checkout Session with inline `price_data`.
+4. Worker returns the hosted Session URL.
+5. Browser redirects the customer to Stripe Checkout.
+6. Stripe returns the customer to the configured success or cancel URL.
+7. Verify the payment status in Stripe before confirming or publishing an advertisement.
+
+Steps 4–5 are not yet wired in the current response/client code; see the limitation above.
 
 ### 5. Testing
 
-- First use Stripe test-mode keys and a separate test Worker deployment. Never mix test and live keys.
-- Stripe test card: `4242 4242 4242 4242`, any future expiry date, any three-digit CVC, and any valid postal code.
-- Test the $0.50 Stripe minimum and larger customer-entered amounts; verify the exact total in the matching Stripe mode.
-- Switch to live credentials only after successful test-mode checks.
+- Test first with Stripe test-mode keys and a separate test Worker deployment.
+- Test card: `4242 4242 4242 4242`; use any future expiry date, any three-digit CVC, and any valid postal code.
+- Test declined and incomplete payment paths as well as successful payment.
+- Confirm the final amount and currency in the matching Stripe test Dashboard.
+- Switch to live credentials only after the end-to-end hosted redirect and payment verification work.
 
-### 6. Fulfillment and operations
+### 6. Fulfillment and order tracking
 
-- Payment does not automatically publish an advertisement. Review the creative, dates, destination URL, and policy compliance before placement.
-- Verify payment status in Stripe Dashboard before confirming an advertising booking.
-- A signed Stripe webhook and durable booking/order record are still needed before automating fulfillment, ad scheduling, or refunds; these are outside this minimal checkout change.
-- Keep test and live keys and Worker deployments separate.
+- A successful redirect alone is not proof of payment. Verify the Checkout Session/payment status in Stripe.
+- Payment does not automatically approve or publish an advertisement. Review creative, dates, destination URL, and policy compliance before placement.
+- A signed Stripe webhook and durable booking/order record are still needed before automating ad scheduling, fulfillment, or refunds.
 
 ## Resources
 
 - [Stripe Support](https://support.stripe.com)
 - [Stripe MCP documentation](https://docs.stripe.com/mcp)
 - [Stripe Checkout Sessions API](https://docs.stripe.com/api/checkout/sessions)
-- [Stripe embedded Checkout documentation](https://docs.stripe.com/checkout/embedded/quickstart)
-- [Stripe minimum and maximum charge amounts](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts)
+- [Stripe hosted Checkout documentation](https://docs.stripe.com/checkout/quickstart)
 - [Cloudflare Workers documentation](https://developers.cloudflare.com/workers/)
