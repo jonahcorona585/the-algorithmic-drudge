@@ -19,7 +19,7 @@
   "thanksgiving":{file:"President_Bill_Clinton_pardons_the_Thanksgiving_Turkey.gif",page:"https://commons.wikimedia.org/wiki/File:President_Bill_Clinton_pardons_the_Thanksgiving_Turkey.gif",credit:"U.S. National Archives · public domain"}
  };
  let holiday=null;
- if((m===12&&d>=31)||(m===1&&d<=2))holiday={key:"new-year",label:"HAPPY NEW YEAR"};
+ if((m===12&&d>=26)||(m===1&&d<=2))holiday={key:"new-year",label:"NEW YEAR’S EVE COUNTDOWN"};
  else if(m===2&&d>=12&&d<=15)holiday={key:"valentines",label:"HAPPY VALENTINE’S DAY"};
  else if(m===3&&d>=15&&d<=18)holiday={key:"st-patricks",label:"HAPPY ST. PATRICK’S DAY"};
  else if(Math.abs(easterDiff)<=1)holiday={key:"easter",label:"HAPPY EASTER"};
