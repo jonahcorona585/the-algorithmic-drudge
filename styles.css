@@ -1774,3 +1774,12 @@ body.home-page .video-feature.watch-live-feature{
 @media(max-width:600px){
  body.home-page .video-feature-wrap{padding:10px!important}
 }
+
+
+/* Homepage Rochester news headings and their supporting text: white for contrast. */
+body.home-page .forecast-head h1,
+body.home-page .forecast-head p,
+body.home-page .section-bar h2,
+body.home-page .section-bar>span{
+  color:#fff!important;
+}
