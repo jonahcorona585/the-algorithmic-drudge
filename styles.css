@@ -936,3 +936,8 @@ body.home-page .video-feature-wrap,body.home-page main,body.home-page .ad-bottom
 .classified-category-nav button.active,.classified-category-nav button:hover{background:#173f68;color:#fff;border-color:#173f68}
 .classifieds-toolbar{margin-top:12px}
 @media(max-width:600px){.classified-browse{padding:12px}.classified-browse-heading{align-items:flex-start;flex-direction:column;gap:4px}.classified-category-nav{gap:7px}.classified-category-nav button{padding:9px 12px;font-size:11px}}
+
+.classified-form input[type=file]{display:block;width:100%;max-width:100%;padding:10px;background:rgba(255,255,255,.85);border:1px solid #7894ad;border-radius:6px;font-weight:600}
+.classified-form label small{display:block;margin-top:5px;color:#38536c;font-size:12px;line-height:1.4}
+.classified-attachment{margin:12px 0!important;padding:10px;background:rgba(220,237,252,.9);border:1px solid rgba(24,67,105,.25);border-radius:6px;overflow-wrap:anywhere}
+.classified-attachment a{font-weight:900;color:#123e68;text-decoration:underline}
