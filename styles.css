@@ -2845,3 +2845,12 @@ body.deals-page .desk-section-heading span{min-width:0;max-width:100%;overflow-w
  body.deals-page .desk-section-heading{align-items:flex-start}
  body.deals-page .desk-section-heading span{font-size:10px}
 }
+
+/* Homepage: one large nearby Upper Falls live camera */
+.rochester-live-single .rochester-live-card{max-width:none;padding:clamp(10px,1.5vw,18px)}
+.rochester-live-single .rochester-live-player{aspect-ratio:16/9;min-height:420px;max-height:72vh}
+.rochester-live-single .rochester-live-player iframe{width:100%;height:100%}
+.rochester-live-single .rochester-live-heading>b{display:flex;align-items:center;gap:8px}
+.rochester-live-single .rochester-live-heading>b i{width:9px;height:9px;border-radius:50%;background:#ff405e;box-shadow:0 0 10px #ff405e;display:inline-block;animation:upper-falls-live-pulse 1.5s infinite}
+@keyframes upper-falls-live-pulse{50%{opacity:.35}}
+@media(max-width:700px){.rochester-live-single .rochester-live-player{min-height:250px;max-height:none;aspect-ratio:4/3}}
