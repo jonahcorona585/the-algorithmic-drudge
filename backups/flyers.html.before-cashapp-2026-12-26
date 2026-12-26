@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find Rochester NY events and advertise your local event on the 585 News Flyers calendar for $5.">
+<title>Rochester Event Flyers | 585 News</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css?v=20261226-stream-player-repair-2-centered-cams-no-nav-stream"></head>
+<body class="flyers-page"><style>
+/* 585 Flyers: clear, compact event-board layout */
+body.flyers-page{background:#edf1f4!important;color:#1b2936!important}body.flyers-page .community-page{max-width:1320px;margin:22px auto 42px;padding:0 clamp(14px,2.5vw,30px)}body.flyers-page .flyers-hero{align-items:center;background:#fff;border:1px solid #d5dde4;border-left:6px solid #c91e35;padding:22px 24px;margin:18px 0 20px;box-shadow:0 4px 14px #172b3b0b}body.flyers-page .flyers-hero h1{font:900 clamp(30px,4vw,46px)/1.05 Arial,sans-serif;color:#152d43}body.flyers-page .flyers-hero p{font:15px/1.55 Arial,sans-serif;color:#536477;max-width:68ch}body.flyers-page .flyers-price{background:#c91e35;color:white;padding:12px 15px;font:900 12px Arial,sans-serif;letter-spacing:.6px;border-radius:4px}body.flyers-page .flyers-layout{grid-template-columns:minmax(0,1.5fr) minmax(300px,.82fr);gap:18px}body.flyers-page .flyers-calendar,body.flyers-page .flyers-form-panel{background:#fff!important;border:1px solid #d5dde4!important;border-radius:8px;padding:18px;box-shadow:0 4px 16px #172b3b0a}body.flyers-page .flyers-calendar-head h2,body.flyers-page .flyers-form-panel h2{font:900 21px Arial,sans-serif;color:#172f46}body.flyers-page .flyers-calendar-head button{width:38px;height:38px;border:1px solid #cbd4dd;border-radius:5px;background:#f5f7f9;color:#18334c;font-size:20px}body.flyers-page .flyers-weekday{font-size:10px;color:#607386;padding:10px 0}body.flyers-page .flyers-day{min-height:78px;border:1px solid #e0e5e9;border-radius:4px;background:#fbfcfd}body.flyers-page .flyers-day-number{font:800 12px Arial,sans-serif;color:#263c50}body.flyers-page .flyers-day.today{border:2px solid #c91e35}body.flyers-page .flyers-day.selected{background:#fff0f1;border-color:#c91e35}body.flyers-page .flyers-day-event{background:#e8eef4;color:#25445e;font-size:9px;border-radius:3px;padding:4px}body.flyers-page .browse-events-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px;padding-bottom:10px;border-bottom:2px solid #cbd5de}body.flyers-page .browse-events-heading h2{font:900 18px Arial,sans-serif;color:#1a3349;margin:0}body.flyers-page .browse-events-heading span{font:800 10px Arial,sans-serif;color:#66788a}body.flyers-page .flyer-gallery{background:#f7f9fb;border:1px solid #d8e0e7;border-radius:7px;max-height:680px}body.flyers-page .flyer-gallery .flyer-card{grid-template-columns:112px minmax(0,1fr);padding:14px;border-bottom:1px solid #dce3e9}body.flyers-page .flyer-gallery .flyer-card .flyer-poster{width:112px;height:142px;max-height:142px;border-radius:4px}body.flyers-page .flyer-gallery .flyer-card h3{font:800 18px/1.25 Georgia,serif;color:#182f44}body.flyers-page .flyer-gallery .flyer-card p{font:13px/1.5 Arial,sans-serif;color:#536477}body.flyers-page .flyer-card-meta{color:#a51e30!important;font:800 10px Arial,sans-serif}body.flyers-page .flyer-gallery .flyer-card a{color:#a51e30;font-size:11px}body.flyers-page .flyers-form-panel{position:sticky;top:16px}body.flyers-page .flyers-form-panel>p{font:13px/1.5 Arial,sans-serif;color:#607184}body.flyers-page .flyer-form{gap:12px}body.flyers-page .flyer-form label{font:700 12px Arial,sans-serif;letter-spacing:0;color:#34495d}body.flyers-page .flyer-form input,body.flyers-page .flyer-form textarea,body.flyers-page .flyer-form select{border:1px solid #cbd5de;border-radius:5px;background:#fbfcfd;color:#172b3e;padding:11px;font:14px Arial,sans-serif}body.flyers-page .flyer-form textarea{min-height:78px}body.flyers-page .flyer-art-choice{border:1px solid #d4dde5;border-radius:6px;background:#f7f9fb;padding:14px}body.flyers-page .flyer-art-choice legend{font:800 13px Arial,sans-serif;color:#20384e}body.flyers-page .flyer-choice{font-size:12px!important}body.flyers-page .flyer-form button{border-radius:5px;background:#c91e35;color:#fff;font:900 12px Arial,sans-serif;min-height:46px}body.flyers-page .flyer-disclosure{color:#68798a;font:11px/1.5 Arial,sans-serif}body.flyers-page .flyer-status{background:#edf3f7;color:#34495d;border-radius:4px;padding:12px}body.flyers-page .flyer-empty{background:#fff;border:1px dashed #bdc9d3;border-radius:6px;color:#627488}body.flyers-page .flyer-gallery .flyer-card .flyer-poster{object-fit:cover}
+@media(max-width:760px){body.flyers-page .flyers-layout{grid-template-columns:1fr}body.flyers-page .flyers-form-panel{position:static;grid-row:1}body.flyers-page .flyers-day{min-height:58px}body.flyers-page .flyers-calendar{padding:12px}}
+@media(max-width:430px){body.flyers-page .flyers-hero{padding:16px;align-items:flex-start}body.flyers-page .flyers-price{white-space:normal}body.flyers-page .flyers-day-event{display:none}body.flyers-page .flyer-gallery .flyer-card{grid-template-columns:82px minmax(0,1fr)}body.flyers-page .flyer-gallery .flyer-card .flyer-poster{width:82px;height:110px;max-height:110px}}
+
+/* NIGHTLIFE EVENT BOARD — high-contrast club/bar palette */
+body.flyers-page{
+  --flyer-bg:#090b12;--flyer-panel:#141923;--flyer-panel2:#1b2230;
+  --flyer-line:#30394a;--flyer-text:#f5f2ec;--flyer-muted:#b8bfcc;
+  --flyer-gold:#ffc857;--flyer-hot:#ff4f79;
+  background:
+    radial-gradient(ellipse at 12% 5%,rgba(255,79,121,.16),transparent 34rem),
+    radial-gradient(ellipse at 88% 14%,rgba(255,200,87,.12),transparent 30rem),
+    linear-gradient(180deg,#090b12 0%,#101522 48%,#080a10 100%)!important;
+  color:var(--flyer-text)!important;
+}
+body.flyers-page .masthead{background:transparent;color:var(--flyer-text);padding-top:12px}
+body.flyers-page .topline{border-color:#394253;color:#b8bfcc}
+body.flyers-page .brand-black{color:#fff}
+body.flyers-page .brand-red{color:var(--flyer-gold)}
+body.flyers-page .tagline{color:#c2c8d2}
+body.flyers-page .community-nav{border-color:#394253;background:#0c1019}
+body.flyers-page .community-nav a{color:#e6e9ef}
+body.flyers-page .community-nav a.active,body.flyers-page .community-nav a:hover{background:#ffc857;color:#111}
+body.flyers-page .community-page{max-width:1400px;margin:20px auto 48px}
+body.flyers-page .flyers-hero{
+ background:linear-gradient(115deg,rgba(28,35,50,.98),rgba(16,21,32,.96));
+ border:1px solid #465064;border-left:5px solid var(--flyer-gold);
+ border-radius:12px;padding:clamp(18px,3vw,30px);margin:18px 0 22px;
+ box-shadow:0 16px 44px #0007;position:relative;overflow:hidden
+}
+body.flyers-page .flyers-hero:after{content:"";position:absolute;width:250px;height:250px;right:-70px;top:-125px;border-radius:50%;background:radial-gradient(circle,#ffc85735,transparent 68%);pointer-events:none}
+body.flyers-page .flyers-hero .video-kicker{color:var(--flyer-gold);font-weight:900;letter-spacing:2px}
+body.flyers-page .flyers-hero h1{color:#fff;font:900 clamp(30px,5vw,52px)/1.03 Arial,sans-serif;letter-spacing:-1.5px;margin:9px 0}
+body.flyers-page .flyers-hero p{color:#c4cad5;font:15px/1.6 Arial,sans-serif;max-width:70ch}
+body.flyers-page .flyers-price{background:var(--flyer-gold);color:#111;border-radius:6px;font-size:12px;box-shadow:0 5px 18px #ffc85730}
+body.flyers-page .flyers-layout{grid-template-columns:minmax(0,1.65fr) minmax(290px,.8fr);gap:20px;align-items:start}
+body.flyers-page .flyers-calendar,body.flyers-page .flyers-form-panel{
+ background:linear-gradient(160deg,#171e2b,#111722)!important;border:1px solid #394456!important;
+ border-radius:10px;padding:clamp(13px,2vw,20px);box-shadow:0 12px 34px #0005;color:#f5f2ec
+}
+body.flyers-page .flyers-calendar-head h2,body.flyers-page .flyers-form-panel h2{color:#fff;font:900 21px Arial,sans-serif}
+body.flyers-page .flyers-calendar-head button{background:#242d3d;border:1px solid #4b586e;color:#fff;border-radius:7px}
+body.flyers-page .flyers-calendar-head button:hover{background:var(--flyer-gold);color:#111}
+body.flyers-page .flyers-weekday{color:#aeb8c8;font-weight:900;letter-spacing:1px}
+body.flyers-page .flyers-day{background:#101621;border:1px solid #303b4e;border-radius:6px;min-height:84px}
+body.flyers-page .flyers-day-number{color:#f4f2ed}
+body.flyers-page .flyers-day.today{border:2px solid var(--flyer-gold)}
+body.flyers-page .flyers-day.selected{background:#3b2d22;border-color:var(--flyer-gold)}
+body.flyers-page .flyers-day-event{background:#293448;color:#f5d88f;font-size:10px;line-height:1.25}
+body.flyers-page .browse-events-heading{border-color:#596477;margin:22px 0 12px}
+body.flyers-page .browse-events-heading h2{color:#fff;font-size:20px;letter-spacing:.5px}
+body.flyers-page .browse-events-heading span{color:#c0c7d2;line-height:1.5}
+body.flyers-page .browse-events-heading a{color:var(--flyer-gold)}
+body.flyers-page .flyer-gallery{background:transparent;border:0;border-radius:0;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body.flyers-page .flyer-gallery .flyer-card{
+ display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px;
+ background:linear-gradient(155deg,#1b2433,#111722);border:1px solid #354258;border-radius:10px;
+ box-shadow:0 8px 22px #0005;transition:transform .18s ease,border-color .18s ease
+}
+body.flyers-page .flyer-gallery .flyer-card:hover{transform:translateY(-3px);border-color:#ffc857}
+body.flyers-page .flyer-gallery .flyer-card .flyer-poster{width:100%;height:auto;max-height:340px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:#0a0d14}
+body.flyers-page .flyer-gallery .flyer-card h3{color:#fff;font:800 19px/1.2 Georgia,serif;margin:0}
+body.flyers-page .flyer-gallery .flyer-card p{color:#c0c8d4;font:13px/1.5 Arial,sans-serif;margin:0}
+body.flyers-page .flyer-card-meta{color:var(--flyer-gold)!important;font:900 10px/1.4 Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase}
+body.flyers-page .flyer-gallery .flyer-card a{color:#ffd77c;font-weight:900}
+body.flyers-page .flyer-gallery .flyer-card a:hover{color:#fff}
+body.flyers-page .flyer-no-image{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#202a3b,#202a3b 12px,#182130 12px,#182130 24px);color:#ffc857;font-weight:900;letter-spacing:2px}
+body.flyers-page .flyers-form-panel{position:sticky;top:12px}
+body.flyers-page .flyers-form-panel>p,body.flyers-page .community-note{color:#b9c2d0;font:13px/1.55 Arial,sans-serif}
+body.flyers-page .flyer-form{gap:13px}
+body.flyers-page .flyer-form label{color:#e8ebf1;font:700 12px/1.4 Arial,sans-serif}
+body.flyers-page .flyer-form input,body.flyers-page .flyer-form textarea,body.flyers-page .flyer-form select{
+ background:#0c121d;border:1px solid #46536a;border-radius:6px;color:#fff;padding:12px;font:14px Arial,sans-serif;width:100%
+}
+body.flyers-page .flyer-form input:focus,body.flyers-page .flyer-form textarea:focus,body.flyers-page .flyer-form select:focus{outline:2px solid #ffc857;outline-offset:1px;border-color:#ffc857}
+body.flyers-page .flyer-form input::placeholder,body.flyers-page .flyer-form textarea::placeholder{color:#8d99aa}
+body.flyers-page .flyer-art-choice{background:#101722;border:1px solid #46536a;border-radius:8px;padding:14px}
+body.flyers-page .flyer-art-choice legend{color:#ffd77c;font-weight:900}
+body.flyers-page .flyer-choice{display:flex;align-items:center;gap:8px;color:#e6eaf0!important}
+body.flyers-page .flyer-choice input{width:auto;accent-color:#ffc857}
+body.flyers-page .flyer-form button{background:linear-gradient(90deg,#ffc857,#ff9f43);color:#111;border:0;border-radius:6px;min-height:48px;font-weight:900;letter-spacing:.4px}
+body.flyers-page .flyer-form button:hover{filter:brightness(1.08)}
+body.flyers-page .flyer-disclosure{color:#aeb8c7;font:11px/1.55 Arial,sans-serif}
+body.flyers-page .flyer-status{background:#202a3b;color:#f4f2ec;border:1px solid #43516a;border-radius:7px;padding:12px}
+body.flyers-page .flyer-empty{background:#151d2a;border:1px dashed #526078;border-radius:9px;color:#d0d6df;padding:24px;text-align:center}
+body.flyers-page #flyer-preview{max-width:100%;border:1px solid #56637a;border-radius:6px}
+body.flyers-page #flyer-download{display:inline-block;margin:8px 0;color:#ffd77c}
+body.flyers-page footer{background:#070a10;color:#fff;border-top:1px solid #394456}
+body.flyers-page footer span{color:#b7c0ce}
+body.flyers-page footer a{color:#fff}
+@media(max-width:900px){
+ body.flyers-page .flyers-layout{grid-template-columns:minmax(0,1fr) minmax(270px,.82fr);gap:13px}
+ body.flyers-page .flyer-gallery{gap:10px}
+ body.flyers-page .flyer-gallery .flyer-card{padding:9px}
+}
+@media(max-width:760px){
+ body.flyers-page .flyers-layout{grid-template-columns:1fr}
+ body.flyers-page .flyers-layout>section{order:1}
+ body.flyers-page .flyers-form-panel{position:static;order:2}
+ body.flyers-page .flyer-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.flyers-page .flyers-day{min-height:64px}
+}
+@media(max-width:460px){
+ body.flyers-page .flyers-hero{display:block;padding:17px}
+ body.flyers-page .flyers-price{display:inline-block;margin-top:10px}
+ body.flyers-page .flyers-calendar{padding:10px}
+ body.flyers-page .flyers-day{min-height:55px}
+ body.flyers-page .flyers-day-event{display:none}
+ body.flyers-page .flyer-gallery{grid-template-columns:1fr;gap:12px}
+ body.flyers-page .flyer-gallery .flyer-card{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:start;gap:7px}
+ body.flyers-page .flyer-gallery .flyer-card .flyer-poster{grid-row:1/6;width:112px;height:142px;aspect-ratio:auto}
+ body.flyers-page .flyer-gallery .flyer-card h3{font-size:17px}
+ body.flyers-page .flyer-gallery .flyer-card p{font-size:12px}
+ body.flyers-page .browse-events-heading{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){body.flyers-page .flyer-card{transition:none!important}}
+
+
+/* FULL-PAGE BAR & CLUB PHOTO WALLPAPER WITH SLOW CASCADING LASERS */
+body.flyers-page{
+  position:relative;
+  isolation:isolate;
+  background:#000!important;
+  background-color:#000!important;
+  color:#f5f2ec!important;
+}
+body.flyers-page::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:#000!important;
+  background-color:#000;
+}
+body.flyers-page::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.58;
+  background-image:url("liquor-bottles.svg?v=neon-realistic-black-20261226-2-centered-cams-no-nav-stream");
+  background-repeat:repeat;
+  background-size:520px 620px;
+  background-position:0 0;
+  filter:saturate(2.15) contrast(1.2) brightness(1.08);
+  mix-blend-mode:screen;
+  animation:flyer-bottle-cascade 48s linear infinite;
+}
+@keyframes flyer-bottle-cascade{
+  from{background-position:0 0;opacity:.32}
+  to{background-position:0 620px;opacity:.48}
+}
+body.flyers-page .flyers-hero,
+body.flyers-page .flyers-calendar,
+body.flyers-page .flyers-form-panel,
+body.flyers-page .flyer-gallery .flyer-card{
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+body.flyers-page .flyers-hero{background:linear-gradient(115deg,rgba(28,35,50,.86),rgba(16,21,32,.82))}
+body.flyers-page .flyers-calendar,
+body.flyers-page .flyers-form-panel{background:linear-gradient(160deg,rgba(23,30,43,.9),rgba(17,23,34,.88))!important}
+body.flyers-page .flyer-gallery .flyer-card{background:linear-gradient(155deg,rgba(27,36,51,.9),rgba(17,23,34,.88))}
+@media(prefers-reduced-motion:reduce){
+  body.flyers-page::after{animation:none!important;opacity:.24}
+}
+
+body.flyers-page{background:#000!important;background-color:#000!important;background-image:none!important}body.flyers-page .community-page{background:transparent!important}body.flyers-page .event-stream-field{padding:12px;border:1px solid #ffc857;border-left:4px solid #ffc857;border-radius:7px;background:#080b11;color:#ffd77c!important}body.flyers-page .event-stream-field input{border-color:#ffc857}body.flyers-page .event-stream-field .stream-field-note{color:#e2d7bd}
+</style><header class="masthead"><div class="topline"><span>INDEPENDENT LOCAL NEWS · ROCHESTER, NEW YORK</span><span>LOCAL EVENTS CALENDAR</span></div><a class="brand" href="./"><span class="brand-red">585</span> <span class="brand-black">NEWS</span></a><div class="tagline">ROCHESTER FIRST. COMMUNITY ALWAYS.</div></header>
+<nav class="nav community-nav" aria-label="585 News sections">
+  <a href="./">ROCHESTER NEWS</a>
+  <a href="report-news.html">REPORT NEWS</a>
+  <a class="active" aria-current="page" href="flyers.html">EVENT FLYERS</a>
+  <a href="classifieds.html">CLASSIFIEDS</a>
+  <a href="talent.html">585 TALENT</a>
+  <a href="deals.html">585 DEALS</a>
+  
+</nav>
+<div id="ad-top" class="ad-slot ad-bottom" aria-label="Advertisement"></div>
+<main class="community-page"><section class="flyers-hero"><div><div class="video-kicker">WHAT'S HAPPENING IN THE 585</div><h1>585 Event Flyers</h1><p class="community-lead">Discover local events, live music, fundraisers, markets, community gatherings, and more around Rochester. Local businesses can list an event for a flat $5.</p></div><div class="flyers-price">$5 PER EVENT LISTING</div></section>
+<div id="flyer-payment-status" class="flyer-status" hidden></div>
+<div class="flyers-layout"><section><div class="flyers-calendar"><div class="flyers-calendar-head"><button type="button" id="month-prev" aria-label="Previous month">←</button><h2 id="month-label">Loading calendar…</h2><button type="button" id="month-next" aria-label="Next month">→</button></div><div class="flyers-grid" id="calendar-grid"></div></div><div class="flyers-list" id="flyer-list"><div class="flyer-empty">Loading upcoming Rochester events…</div></div></section>
+<aside class="flyers-form-panel"><h2>Advertise a local event</h2><p class="community-note">One event listing costs $5. Choose your event's dates; it remains on the calendar until the event's end date and time has passed.</p>
+<form class="flyer-form" id="flyer-form"><label>Business / organizer name<input name="business_name" maxlength="100" required></label><label>Contact email<input name="email" type="email" maxlength="160" required></label><label>Event title<input name="title" maxlength="120" required></label><label>Event description<textarea name="description" maxlength="1000" required placeholder="Tell Rochester what is happening."></textarea></label><label>Venue / address<input name="venue" maxlength="180" required></label><label>Event starts<input name="start_at" type="datetime-local" required></label><label>Event ends<input name="end_at" type="datetime-local" required></label><label>Event website or ticket information (optional)<input name="event_url" type="url" maxlength="500" placeholder="https://"></label><label class="event-stream-field">LIVE VIDEO STREAM LINK (OPTIONAL)<input name="stream_url" type="url" maxlength="500" placeholder="Paste your YouTube, Twitch, Vimeo or Kick live link"><small class="stream-field-note">Adding a stream link is free. The event flyer listing still has its separate $5 publishing fee. </small></label>
+<fieldset class="flyer-art-choice"><legend>Event flyer (required)</legend>
+<label class="flyer-choice"><input type="radio" name="flyer_method" value="upload" checked> Upload your event flyer</label>
+<label class="flyer-choice"><input type="radio" name="flyer_method" value="generate"> Have 585 News generate a flyer</label>
+<div id="flyer-upload-fields"><label>Upload flyer image (PNG, JPG or WebP; max 1 MB)<input id="flyer-file" type="file" accept="image/png,image/jpeg,image/webp" required></label></div>
+<div id="flyer-generate-fields" hidden>
+<p class="community-note">Tell us how the poster should look. We’ll create a downloadable graphic from your event details—no extra charge.</p>
+<label>Flyer headline / short slogan<input name="flyer_headline" maxlength="90" placeholder="e.g. A night of live local music"></label>
+<label>Visual theme<select name="flyer_theme"><option value="bold">Bold & energetic</option><option value="elegant">Elegant & minimal</option><option value="community">Warm community</option><option value="retro">Retro concert poster</option><option value="family">Family friendly</option></select></label>
+<label>Preferred main colors<input name="flyer_colors" maxlength="80" placeholder="e.g. navy and gold"></label>
+<label>What should the artwork feature?<textarea name="flyer_visual" maxlength="300" placeholder="e.g. microphone and stage lights, spring flowers, food trucks…"></textarea></label>
+<label>Contact details to print on the flyer (optional)<input name="flyer_contact" maxlength="120" placeholder="Phone, email or social handle"></label>
+<label>Call to action<input name="flyer_cta" maxlength="60" placeholder="e.g. Reserve your spot"></label>
+<button type="button" id="generate-flyer">GENERATE MY EVENT FLYER</button>
+</div>
+<div id="flyer-preview-wrap" hidden><p><strong>Flyer preview</strong></p><img id="flyer-preview" alt="Your event flyer preview"><a id="flyer-download" download="585-event-flyer.png">Download flyer</a></div>
+</fieldset>
+<button type="submit" id="flyer-submit">CONTINUE TO SECURE $5 CHECKOUT</button><p class="flyer-disclosure">Your event is not published when you submit this form. It appears after Stripe confirms the $5 payment. Listings automatically disappear after the event end time. No card details are entered on this website.</p><div id="flyer-form-status" class="flyer-status" aria-live="polite">Secure checkout will be enabled once the payment service is connected.</div></form></aside></div>
+</main><div id="ad-bottom" class="ad-slot ad-bottom" aria-label="Advertisement"></div>
+<footer><strong>585 NEWS</strong><span><a href="./">ROCHESTER NEWS</a> · <a href="report-news.html">REPORT NEWS</a> · <a href="flyers.html">EVENT FLYERS</a> · <a href="classifieds.html">CLASSIFIEDS</a> · <a href="talent.html">585 TALENT</a> · <a href="deals.html">585 DEALS</a> · <a href="privacy.html">PRIVACY</a> · ROCHESTER, NEW YORK</span></footer>
+<script src="flyer-config.js"></script><script>
+(()=>{const cfg=window.FLYER_CONFIG||{},api=(cfg.apiBase||"").replace(/\/$/,"");const grid=document.getElementById("calendar-grid"),list=document.getElementById("flyer-list"),label=document.getElementById("month-label");let events=[],month=new Date(new Date().getFullYear(),new Date().getMonth(),1),selectedDay=null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(v,opt={})=>new Date(v).toLocaleString([],{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",...opt});
+const localISO=v=>new Date(v).toISOString();
+function drawCalendar(){label.textContent=month.toLocaleDateString([],{month:"long",year:"numeric"});const y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1),offset=first.getDay(),count=new Date(y,m+1,0).getDate(),today=new Date();const heads=["SUN","MON","TUE","WED","THU","FRI","SAT"];let html=heads.map(x=>'<div class="flyers-weekday">'+x+'</div>').join("");for(let i=0;i<offset;i++)html+='<div class="flyers-day muted"></div>';for(let d=1;d<=count;d++){const day=new Date(y,m,d),key=day.toDateString(),same=day.toDateString()===today.toDateString(),sel=selectedDay===key,dayEvents=events.filter(e=>new Date(e.start_at).toDateString()===key);html+='<div class="flyers-day '+(same?"today ":"")+(sel?"selected ":"")+(dayEvents.length?"has-events":"")+'"><button type="button" data-day="'+key+'"><span class="flyers-day-number">'+d+'</span>'+dayEvents.slice(0,2).map(e=>'<span class="flyers-day-event">'+esc(e.title)+'</span>').join("")+(dayEvents.length>2?'<span class="flyers-day-event">+'+(dayEvents.length-2)+' more</span>':"")+'</button></div>';}grid.innerHTML=html;grid.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{selectedDay=b.dataset.day;drawCalendar();renderList();}));}
+function eventStreamUrl(e){if(e.stream_url)return String(e.stream_url);const marker="[585ROCKLIVE:STREAM_URL=",source=String(e.description||""),start=source.indexOf(marker),end=start<0?-1:source.indexOf("]",start);return end>start?source.slice(start+marker.length,end):"";}
+function eventDescription(e){return String(e.description||"").replace(/\s*\[585ROCKLIVE:STREAM_URL=https:\/\/[^\]\s]+\]/g,"").trim();}
+function streamEmbed(raw){try{const u=new URL(raw),h=u.hostname.toLowerCase(),p=u.pathname.split("/").filter(Boolean);let id="";if(h==="youtu.be")id=p[0]||"";else if(h.includes("youtube.com")||h.includes("youtube-nocookie.com"))id=u.searchParams.get("v")||((p[0]==="live"||p[0]==="embed"||p[0]==="shorts")?p[1]:"");if(id&&/^[a-zA-Z0-9_-]{6,20}$/.test(id))return "https://www.youtube.com/embed/"+encodeURIComponent(id)+"?autoplay=0&playsinline=1&rel=0&origin="+encodeURIComponent(location.origin);if(["twitch.tv","www.twitch.tv","player.twitch.tv"].includes(h)){const channel=h==="player.twitch.tv"?(u.searchParams.get("channel")||""):p[0];if(channel&&/^[a-zA-Z0-9_]{2,30}$/.test(channel))return "https://player.twitch.tv/?channel="+encodeURIComponent(channel)+"&parent=585rocknews.com&parent=www.585rocknews.com&parent=jonahcorona585.github.io&muted=true";}if(["vimeo.com","www.vimeo.com","player.vimeo.com"].includes(h)){const video=p.find(x=>/^\d{6,}$/.test(x));if(video)return "https://player.vimeo.com/video/"+video+"?autoplay=0&playsinline=1";}if(h==="kick.com"||h==="www.kick.com"){const channel=p[0];if(channel&&/^[a-zA-Z0-9_]{2,30}$/.test(channel))return "https://player.kick.com/"+encodeURIComponent(channel)+"?parent=585rocknews.com&parent=www.585rocknews.com&parent=jonahcorona585.github.io";}return "";}catch(e){return "";}}
+function renderList(){const now=Date.now(),items=events.filter(e=>new Date(e.end_at).getTime()>now&&(selectedDay?new Date(e.start_at).toDateString()===selectedDay:true)).sort((a,b)=>new Date(a.start_at)-new Date(b.start_at));const liveItems=items.filter(e=>eventStreamUrl(e));const liveHtml=liveItems.length?'<section class="live-event-section"><div class="live-event-heading"><h2>LIVE FROM ROCHESTER EVENTS</h2><span>'+liveItems.length+' STREAM'+(liveItems.length===1?"":"S")+'</span></div><div class="live-event-grid">'+liveItems.map(e=>{const streamUrl=eventStreamUrl(e),embed=streamEmbed(streamUrl);return '<article class="live-event-card"><div class="live-event-card-meta">'+esc(fmt(e.start_at))+' · '+esc(e.venue)+'</div><h3>'+esc(e.title)+'</h3>'+(embed?'<div class="live-event-player"><iframe src="'+esc(embed)+'" title="'+esc(e.title)+' live stream" loading="eager" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="live-event-open"><a href="'+esc(streamUrl)+'" target="_blank" rel="noopener noreferrer">OPEN STREAM IN NEW TAB ↗</a></p>':'<div class="live-event-unavailable">This stream link could not be embedded. <a href="'+esc(streamUrl)+'" target="_blank" rel="noopener noreferrer">OPEN LIVE STREAM ↗</a></div>')+'<p>Presented by '+esc(e.business_name)+'</p></article>';}).join("")+'</div></section>':"";list.innerHTML=liveHtml+'<div class="browse-events-heading"><h2>BROWSE EVENTS</h2><span>'+(selectedDay?'EVENTS ON '+new Date(selectedDay).toLocaleDateString([],{month:"long",day:"numeric",year:"numeric"}):'UPCOMING · SOONEST TO FURTHEST')+(selectedDay?' · <a href="#" id="clear-day">SHOW ALL UPCOMING</a>':'')+'</span></div>'+(items.length?'<div class="flyer-gallery" aria-label="Upcoming event flyers">'+items.map(e=>'<article class="flyer-card">'+(e.image_data?'<img class="flyer-poster" src="'+esc(e.image_data)+'" alt="'+esc(e.title)+' event flyer" loading="lazy">':'<div class="flyer-poster flyer-no-image">585 FLYERS</div>')+'<div class="flyer-card-meta">'+esc(fmt(e.start_at))+' · '+esc(e.venue)+'</div><h3>'+esc(e.title)+'</h3><p>'+esc(eventDescription(e))+'</p><p><strong>Presented by '+esc(e.business_name)+'</strong></p>'+(e.event_url?'<a href="'+esc(e.event_url)+'" target="_blank" rel="noopener noreferrer">EVENT DETAILS / TICKETS ↗</a>':"")+'</article>').join("")+'</div>':'<div class="flyer-empty">No upcoming events listed for this date.</div>');const clear=document.getElementById("clear-day");if(clear)clear.addEventListener("click",e=>{e.preventDefault();selectedDay=null;drawCalendar();renderList();});}
+async function load(){if(!api){list.innerHTML='<div class="flyer-empty">The event calendar is ready, but its secure publishing service has not been connected yet.</div>';drawCalendar();return;}try{const r=await fetch(api+"/api/events",{cache:"no-store"});if(!r.ok)throw new Error("Calendar unavailable");events=(await r.json()).events||[];drawCalendar();renderList();}catch(e){list.innerHTML='<div class="flyer-empty">Could not load the event calendar. Please try again shortly.</div>';drawCalendar();}}
+document.getElementById("month-prev").addEventListener("click",()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);drawCalendar();});
+document.getElementById("month-next").addEventListener("click",()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);drawCalendar();});
+const form=document.getElementById("flyer-form"),methodInputs=[...form.querySelectorAll('input[name="flyer_method"]')],uploadFields=document.getElementById("flyer-upload-fields"),generateFields=document.getElementById("flyer-generate-fields"),fileInput=document.getElementById("flyer-file"),previewWrap=document.getElementById("flyer-preview-wrap"),preview=document.getElementById("flyer-preview"),download=document.getElementById("flyer-download");let flyerData="";
+function selectedMethod(){return methodInputs.find(x=>x.checked)?.value||"upload";}
+function updateFlyerMode(){const gen=selectedMethod()==="generate";uploadFields.hidden=gen;generateFields.hidden=!gen;fileInput.required=!gen;if(!gen){flyerData="";previewWrap.hidden=true;}}
+methodInputs.forEach(x=>x.addEventListener("change",updateFlyerMode));updateFlyerMode();
+fileInput.addEventListener("change",()=>{const f=fileInput.files?.[0];flyerData="";previewWrap.hidden=true;if(!f)return;if(!["image/png","image/jpeg","image/webp"].includes(f.type)||f.size>1024*1024){fileInput.value="";document.getElementById("flyer-form-status").textContent="Please upload a PNG, JPG or WebP image no larger than 1 MB.";return;}const reader=new FileReader();reader.onload=()=>{flyerData=String(reader.result||"");preview.src=flyerData;download.href=flyerData;previewWrap.hidden=false;};reader.readAsDataURL(f);});
+function generateFlyer(){const v=new FormData(form),title=String(v.get("title")||"").trim(),date=v.get("start_at"),venue=String(v.get("venue")||"").trim();if(!title||!date||!venue){document.getElementById("flyer-form-status").textContent="Enter the event title, start date and venue before generating your flyer.";return;}const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;const x=canvas.getContext("2d"),theme=v.get("flyer_theme")||"bold",palettes={bold:["#101b35","#ffb52e","#ffffff"],elegant:["#17212b","#d8c49a","#fffaf0"],community:["#244c43","#f0b66b","#fff7e9"],retro:["#612b25","#efb85e","#fff0d4"],family:["#275b82","#ffd166","#ffffff"]},p=(palettes[theme]||palettes.bold).slice();const requestedColors=String(v.get("flyer_colors")||"").match(/#[0-9a-f]{6}/gi)||[];if(requestedColors[0])p[0]=requestedColors[0];if(requestedColors[1])p[1]=requestedColors[1];
+const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,p[0]);g.addColorStop(1,"#10131d");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+x.globalAlpha=.15;for(let i=0;i<18;i++){x.beginPath();x.arc((i*197)%1080,(i*281)%1350,70+(i%4)*28,0,Math.PI*2);x.fillStyle=p[1];x.fill();}x.globalAlpha=1;
+x.strokeStyle=p[1];x.lineWidth=8;x.strokeRect(48,48,984,1254);
+x.fillStyle=p[1];x.font="bold 28px Arial";x.textAlign="center";x.fillText("585 NEWS PRESENTS",540,132);
+x.fillStyle=p[2];x.font="bold 82px Arial";const wrap=(txt,max,yy,lh,font)=>{x.font=font;let line="",y=yy;for(const word of String(txt).split(/\s+/)){const test=line?line+" "+word:word;if(x.measureText(test).width>max&&line){x.fillText(line,540,y);line=word;y+=lh;}else line=test;}if(line)x.fillText(line,540,y);return y;};
+let y=wrap(String(v.get("flyer_headline")||"YOU'RE INVITED").toUpperCase(),850,250,94,"bold 70px Arial")+48;y=wrap(title,880,y,105,"bold 88px Arial")+50;
+x.fillStyle=p[1];x.font="bold 48px Arial";x.fillText(new Date(date).toLocaleString([],{weekday:"long",month:"long",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}),540,y);y+=88;
+x.fillStyle=p[2];y=wrap(venue,850,y,62,"bold 48px Arial")+56;
+const desc=String(v.get("description")||"");x.font="34px Arial";x.fillStyle=p[2];let line="",dy=y;for(const word of desc.split(/\s+/)){const test=line?line+" "+word:word;if(x.measureText(test).width>830&&line){x.fillText(line,540,dy);line=word;dy+=49;}else line=test;}if(line)x.fillText(line,540,dy);
+const visual=String(v.get("flyer_visual")||"").trim();if(visual){x.fillStyle=p[1];x.font="italic 29px Arial";wrap("ARTWORK THEME: "+visual,850,Math.min(dy+75,1120),42,"italic 29px Arial");}
+const contact=String(v.get("flyer_contact")||"").trim(),cta=String(v.get("flyer_cta")||"").trim();x.fillStyle=p[1];x.font="bold 40px Arial";x.fillText(cta.toUpperCase()||"JOIN US",540,1190);x.fillStyle=p[2];x.font="26px Arial";x.fillText(contact||"ROCHESTER, NEW YORK",540,1250);
+flyerData=canvas.toDataURL("image/png");preview.src=flyerData;download.href=flyerData;previewWrap.hidden=false;};
+document.getElementById("generate-flyer").addEventListener("click",generateFlyer);
+form.addEventListener("submit",async e=>{e.preventDefault();const status=document.getElementById("flyer-form-status"),button=document.getElementById("flyer-submit");if(!api){status.textContent="Secure checkout is not configured yet. No payment has been taken and your event has not been submitted.";return;}const f=e.currentTarget,d=new FormData(f),start=new Date(d.get("start_at")),end=new Date(d.get("end_at"));if(!(start.getTime()>Date.now())||!(end>start)){status.textContent="Choose a future start date and an end date/time later than the start.";return;}if(!flyerData){status.textContent=selectedMethod()==="upload"?"Upload your event flyer before continuing.":"Generate your flyer before continuing.";return;}const payload=Object.fromEntries(d.entries());if(payload.stream_url)payload.description=String(payload.description||"").trim()+"\n\n[585ROCKLIVE:STREAM_URL="+String(payload.stream_url).trim()+"]";payload.start_at=localISO(start);payload.end_at=localISO(end);payload.image_data=flyerData;delete payload.flyer_method;delete payload.flyer_headline;delete payload.flyer_theme;delete payload.flyer_colors;delete payload.flyer_visual;delete payload.flyer_contact;delete payload.flyer_cta;button.disabled=true;button.textContent="CONNECTING TO STRIPE…";status.textContent="Creating secure checkout…";try{const r=await fetch(api+"/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),data=await r.json();if(!r.ok)throw new Error(data.error||"Could not start checkout");location.href=data.url;}catch(err){status.textContent=err.message;button.disabled=false;button.textContent="CONTINUE TO SECURE $5 CHECKOUT";}});
+const qs=new URLSearchParams(location.search);if(qs.get("checkout")==="success"){const box=document.getElementById("flyer-payment-status");box.hidden=false;box.textContent="Thanks — Stripe has returned you to 585 Flyers. Your event will appear once payment confirmation is received.";setTimeout(load,2500);}else if(qs.get("checkout")==="cancelled"){const box=document.getElementById("flyer-payment-status");box.hidden=false;box.textContent="Checkout was cancelled. Your event has not been published and no payment is confirmed.";}
+load();setInterval(load,30000);
+})();
+</script><script src="ads-config.js"></script><script src="ads.js?v=20261226-14-centered-cams-no-nav-stream"></script>
+<script src="holiday-theme.js?v=20261226-stream-player-repair-1-centered-cams-no-nav-stream"></script></body></html>
