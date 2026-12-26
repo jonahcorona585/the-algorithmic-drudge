@@ -1,0 +1,25 @@
+name: Daily Rochester deals refresh
+on:
+  schedule:
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-deals-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh Rochester deal data
+        run: python scripts/update_deals.py
+      - name: Commit daily deal-board refresh
+        run: |
+          git config user.name "585-deals-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/deals.json
+          git diff --cached --quiet || git commit -m "Daily Rochester deals and gas price refresh"
+          git push
