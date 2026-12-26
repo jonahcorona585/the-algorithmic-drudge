@@ -14,7 +14,7 @@ This Worker adds a private publisher control plane and a direct-charge advertisi
 
 ## Infrastructure
 
-The static site remains on GitHub Pages. The API runs as a Cloudflare Worker and stores its publisher account, orders, sessions, webhook queue and idempotency records in Cloudflare D1. Stripe webhook signatures are verified before a durable queue insert; the endpoint acknowledges quickly and a Worker cron retries queued processing.
+The static site remains on GitHub Pages. The API runs as a Cloudflare Worker and stores its publisher account, orders, sessions, short-lived onboarding refresh tokens, webhook queue and idempotency records in Cloudflare D1. Stripe webhook signatures are verified before a durable queue insert; the endpoint acknowledges quickly and a Worker cron retries queued processing.
 
 1. Create a Cloudflare D1 database named `grudge-report-db`.
 2. Replace `database_id` in `wrangler.toml` with the ID Cloudflare returns.
@@ -32,8 +32,8 @@ The static site remains on GitHub Pages. The API runs as a Cloudflare Worker and
 
 ## Routes
 
-- `POST /api/publisher/login` — publisher-only password login; creates an HttpOnly, Secure, SameSite=Strict session.
-- `POST /api/publisher/onboard` — creates the single publisher Accounts v2 connected account if needed, then generates a fresh hosted onboarding link.
+- `POST /api/publisher/login` — publisher-only password login; returns a 12-hour opaque bearer token whose hash is stored in D1. The browser keeps the token in tab-scoped session storage and sends it only to the configured API.
+- `POST /api/publisher/onboard` — creates the single publisher Accounts v2 connected account if needed, then generates a fresh hosted onboarding link. Stripe's `refresh_url` is a single-use, 30-minute tokenized Worker endpoint that creates a new link and redirects back to Stripe; account-link URLs themselves are never stored.
 - `GET /api/publisher/status` — refreshes and reports the v2 card-payments capability.
 - `GET /api/publisher/orders` — lists recent advertising orders for the authenticated publisher.
 - `GET /api/publisher/payouts` — lists recent payouts from the connected account.
