@@ -155,6 +155,12 @@ let Engine = null, checkBrowser = null;
    button.textContent = "▶ PLAY AI NEWS AGENT";
    status.textContent = "Photorealistic presenter video is ready. Press play to watch the Rochester edition.";
    try {
+    // The visitor may already be listening to the narration while the AI video renders.
+    // Resume the generated MP4 at the matching point instead of making the broadcast appear stalled.
+    if (Number.isFinite(audio.currentTime) && audio.currentTime > 0 && audio.currentTime < video.duration) {
+     video.currentTime = audio.currentTime;
+    }
+    audio.pause();
     await video.play();
     button.textContent = "Ⅱ PAUSE AI NEWS AGENT";
     status.textContent = "585 ROC News AI broadcast is playing.";
@@ -189,6 +195,17 @@ let Engine = null, checkBrowser = null;
    return;
   }
   broadcastOptIn = true;
+  // Start the narration immediately from the user's click. AI lip-sync rendering can
+  // take several minutes on a first visit, so never leave the anchor silent while it loads.
+  try {
+   if (audio.paused || audio.ended) {
+    if (audio.ended) audio.currentTime = 0;
+    await audio.play();
+    status.textContent = "585 ROC News narration is playing while the AI presenter video prepares…";
+   }
+  } catch (error) {
+   status.textContent = "Audio playback was blocked: " + (error?.message || error) + ". Use the audio player's play control.";
+  }
   renderCurrentEdition();
  });
 
