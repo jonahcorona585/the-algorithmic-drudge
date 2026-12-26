@@ -9,7 +9,7 @@ cd workers/flyers
 npx wrangler d1 migrations apply 585-news-flyers --remote
 ```
 
-The new `0002_add_flyer_image.sql` migration adds the required flyer artwork column. Apply all pending migrations after deploying the updated Worker.
+The `0002_add_flyer_image.sql` migration adds the required flyer artwork column. The `0003_create_classified_ads.sql` migration creates the free classifieds board. Apply all pending migrations after deploying the updated Worker.
 ``
 
 ## 2. Configure Worker secrets
@@ -24,7 +24,7 @@ Use the live secret key for the connected Stripe account **News website**. The w
 ```sh
 npx wrangler deploy
 ``
-The Worker exposes `/api/events`, `/api/checkout`, and `/api/webhook`. Set the Worker URL in the site's `flyer-config.js` as `apiBase`, then push the updated file to GitHub.
+The Worker exposes `/api/events`, `/api/checkout`, and `/api/webhook` for paid event flyers, plus `/api/classifieds` (GET and POST) for free public classifieds. Classified ads are published immediately, require a contact email or phone, and expire after 14, 30 or 60 days. Set the Worker URL in the site's `flyer-config.js` as `apiBase`, then push the updated file to GitHub.
 
 ## 4. Register Stripe webhook
 In Stripe Dashboard → Developers / Workbench → Webhooks, add:
@@ -40,3 +40,4 @@ Subscribe to `checkout.session.completed` and `checkout.session.async_payment_su
 - Event data is stored in D1; customer email is not included in public API responses.
 - The existing Perch Ads placement remains separate and unchanged.
 - Virtual ticket behavior is intentionally not included until its pricing/claim model is confirmed.
+- Classifieds do not use Stripe and have no posting fee. Categories include jobs, for-sale, lost-and-found, services, housing and community.
