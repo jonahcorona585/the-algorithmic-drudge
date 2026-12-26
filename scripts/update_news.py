@@ -529,7 +529,7 @@ def fetch_commons_images(forecasts):
     for category in categories:
         try:
             query=search_queries.get(category,category+" photography")
-            params={"action":"query","format":"json","generator":"search","gsrnamespace":6,"gsrsearch":"filetype:bitmap "+query,"gsrlimit":50,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200}
+            params={"action":"query","format":"json","generator":"search","gsrnamespace":6,"gsrsearch":query,"gsrlimit":50,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1200}
             url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
             data=fetch_json_url(url,timeout=12)
             pages=(data.get("query",{}).get("pages",{}) or {}).values()
@@ -542,7 +542,7 @@ def fetch_commons_images(forecasts):
                 if not any(term in liclow for term in allowed): continue
                 title=page.get("title","").replace("File:","").replace("_"," ")
                 titlelow=title.lower()
-                if not any(term in titlelow for term in relevant_terms.get(category,())): continue
+                # Keep licensed Commons search matches even when filenames use different synonyms.
                 img=info.get("thumburl") or info.get("url")
                 if not img or not img.startswith("https://"): continue
                 artist=re.sub("<[^>]+>","",meta.get("Artist",{}).get("value","")).strip()
@@ -612,7 +612,7 @@ def fetch_commons_images(forecasts):
         topic=(item.get("research_theme") or item.get("headline") or category).strip()
         try:
             params={"action":"query","format":"json","generator":"search","gsrnamespace":6,
-                    "gsrsearch":"filetype:bitmap "+topic,"gsrlimit":50,"prop":"imageinfo",
+                    "gsrsearch":topic,"gsrlimit":50,"prop":"imageinfo",
                     "iiprop":"url|extmetadata","iiurlwidth":1200}
             url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
             data=fetch_json_url(url,timeout=12)
