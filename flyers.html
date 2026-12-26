@@ -121,6 +121,62 @@ body.flyers-page footer a{color:#fff}
 }
 @media(prefers-reduced-motion:reduce){body.flyers-page .flyer-card{transition:none!important}}
 
+
+/* FULL-PAGE BAR & CLUB PHOTO WALLPAPER WITH SLOW CASCADING LASERS */
+body.flyers-page{
+  position:relative;
+  isolation:isolate;
+  background:transparent!important;
+}
+body.flyers-page::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(5,7,13,.72),rgba(5,7,13,.82) 48%,rgba(5,7,13,.9)),
+    url("https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2000&q=85") center 38%/cover no-repeat,
+    url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+  background-color:#080a12;
+}
+body.flyers-page::after{
+  content:"";
+  position:fixed;
+  inset:-25%;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.48;
+  background:
+    linear-gradient(112deg,transparent 0 37%,rgba(0,220,255,0) 39%,rgba(0,220,255,.28) 39.3%,rgba(0,220,255,.72) 39.55%,rgba(0,220,255,.08) 39.8%,transparent 40.2% 100%),
+    linear-gradient(68deg,transparent 0 49%,rgba(255,0,128,0) 50%,rgba(255,0,128,.2) 50.3%,rgba(255,0,128,.68) 50.55%,rgba(255,0,128,.08) 50.8%,transparent 51.2% 100%),
+    linear-gradient(128deg,transparent 0 61%,rgba(255,190,40,0) 62%,rgba(255,190,40,.22) 62.3%,rgba(255,190,40,.62) 62.55%,rgba(255,190,40,.06) 62.8%,transparent 63.2% 100%),
+    linear-gradient(82deg,transparent 0 22%,rgba(134,70,255,0) 23%,rgba(134,70,255,.18) 23.3%,rgba(134,70,255,.55) 23.55%,rgba(134,70,255,.05) 23.8%,transparent 24.2% 100%);
+  filter:blur(1.5px) saturate(1.35);
+  mix-blend-mode:screen;
+  transform:translate3d(-2%,0,0) rotate(-2deg);
+  animation:flyer-laser-cascade 34s ease-in-out infinite alternate;
+}
+@keyframes flyer-laser-cascade{
+  0%{transform:translate3d(-5%,-2%,0) rotate(-3deg);background-position:0 0,0 0,0 0,0 0;opacity:.3}
+  50%{transform:translate3d(3%,2%,0) rotate(2deg);background-position:180px 80px,-130px 110px,90px -70px,-170px 60px;opacity:.55}
+  100%{transform:translate3d(7%,-1%,0) rotate(4deg);background-position:360px 160px,-260px 220px,180px -140px,-340px 120px;opacity:.38}
+}
+body.flyers-page .flyers-hero,
+body.flyers-page .flyers-calendar,
+body.flyers-page .flyers-form-panel,
+body.flyers-page .flyer-gallery .flyer-card{
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+body.flyers-page .flyers-hero{background:linear-gradient(115deg,rgba(28,35,50,.86),rgba(16,21,32,.82))}
+body.flyers-page .flyers-calendar,
+body.flyers-page .flyers-form-panel{background:linear-gradient(160deg,rgba(23,30,43,.9),rgba(17,23,34,.88))!important}
+body.flyers-page .flyer-gallery .flyer-card{background:linear-gradient(155deg,rgba(27,36,51,.9),rgba(17,23,34,.88))}
+@media(prefers-reduced-motion:reduce){
+  body.flyers-page::after{animation:none!important;opacity:.24}
+}
+
 </style><header class="masthead"><div class="topline"><span>INDEPENDENT LOCAL NEWS · ROCHESTER, NEW YORK</span><span>LOCAL EVENTS CALENDAR</span></div><a class="brand" href="./"><span class="brand-red">585</span> <span class="brand-black">NEWS</span></a><div class="tagline">ROCHESTER FIRST. COMMUNITY ALWAYS.</div></header>
 <nav class="nav community-nav" aria-label="585 News sections">
   <a href="./">ROCHESTER NEWS</a>
