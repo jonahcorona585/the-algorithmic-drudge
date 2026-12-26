@@ -338,7 +338,10 @@ def local_forecast(stories):
             seed=int(hashlib.sha256((category+story.get("url","")).encode()).hexdigest()[:8],16)
             rules=topic_rules.get(category,[])
             match=next((rule for rule in rules if any(term in evidence for term in rule[0])),None)
-            focus,scenarios=match[1],match[2] if match else (default_rules[category][0],[default_rules[category][1]])
+            if match:
+                focus,scenarios=match[1],match[2]
+            else:
+                focus,scenarios=default_rules[category][0],[default_rules[category][1]]
             scenario=scenarios[seed % len(scenarios)]
             if category=="Crime":
                 headline=f"{focus.title()} shifted toward accountability"
