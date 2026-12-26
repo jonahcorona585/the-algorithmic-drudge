@@ -14,14 +14,14 @@
   const status=d.status==="verified"?"PUBLISHED PRICE / OFFER":d.status==="estimate"?"ESTIMATE — NOT A LIVE QUOTE":"COMPARISON / CONFIRMATION NEEDED";
   return `<article class="desk-entry">
    <div class="desk-entry-meta"><span>${esc(categoryName(d.category))}</span><b>${esc(status)}</b></div>
-   <div class="desk-entry-main"><div><h3>${esc(d.title)}</h3><p class="desk-business">${esc(d.business||"Rochester source")}${d.location?" · "+esc(d.location):""}</p><p class="desk-description">${esc(d.description)}</p>${d.detail?`<p class="desk-fineprint">${esc(d.detail)}</p>`:""}</div>
+   <div class="desk-entry-main"><div><h3>${esc(d.title)}</h3><p class="desk-business">${esc(d.business||"Rochester source")}${d.location?" · "+esc(d.location):""}</p><p class="desk-description">${esc(d.description)}</p>${d.detail?`<p class="desk-fineprint">${esc(d.detail)}</p>`:""}${d.offerPeriod?`<p class="desk-fineprint"><strong>WHEN:</strong> ${esc(d.offerPeriod)}</p>`:""}${d.restrictions?`<p class="desk-fineprint"><strong>TERMS:</strong> ${esc(d.restrictions)}</p>`:""}${d.phone?`<p class="desk-fineprint"><strong>PHONE:</strong> ${esc(d.phone)}</p>`:""}</div>
    <div class="desk-price">${d.price?`<strong>${esc(d.price)}</strong>`:"<strong>NO COMPARABLE PRICE</strong>"}${d.priceLabel?`<small>${esc(d.priceLabel)}</small>`:""}</div></div>
    ${sourceLine(d)}
   </article>`;
  }
  function render(){
   const all=data.deals||[];
-  const list=all.filter(d=>(active==="all"||d.category===active)&&[d.title,d.business,d.description,d.location,d.category,d.price,d.detail,d.sourceName].join(" ").toLowerCase().includes(query));
+  const list=all.filter(d=>(active==="all"||d.category===active)&&[d.title,d.business,d.description,d.location,d.category,d.price,d.detail,d.offerPeriod,d.restrictions,d.phone,d.sourceName].join(" ").toLowerCase().includes(query));
   const highlights=all.filter(d=>d.highlight&& (active==="all"||d.category===active)&&[d.title,d.business,d.description,d.location,d.category].join(" ").toLowerCase().includes(query)).slice(0,3);
   $("deals-highlights").innerHTML=highlights.map(d=>`<div class="desk-highlight"><span>${esc(categoryName(d.category))} / QUICK READ</span><b>${esc(d.price||"Price check")}</b><strong>${esc(d.title)}</strong><small>Source: ${esc(d.sourceName||"See report")}</small></div>`).join("");
   $("deals-results-title").textContent=active==="all"?"Rochester price & promotion briefing":categoryName(active);
