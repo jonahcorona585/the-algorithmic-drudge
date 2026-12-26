@@ -42,6 +42,33 @@
  };
  if(!holiday)return;
  document.body.classList.add("holiday-theme","holiday-"+holiday.key);
+ const scene=document.querySelector("#article-holiday-scene");
+ if(scene){
+  const motifs={
+   "christmas":["🎁","❄️","🔔","🕯️","🌟"],
+   "new-year":["✨","🎆","🥂","🎇","⭐"],
+   "valentines":["💗","🌹","💞","💝","💕"],
+   "st-patricks":["☘️","🍀","🌈","✨","☘️"],
+   "easter":["🐣","🌷","🥚","🦋","🌼"],
+   "memorial":["🇺🇸","⭐","🕊️","🌟","🇺🇸"],
+   "independence":["🎆","🇺🇸","✨","🎇","⭐"],
+   "labor":["🇺🇸","⭐","🛠️","✨","🇺🇸"],
+   "halloween":["🎃","🦇","👻","🕸️","🕯️"],
+   "thanksgiving":["🍂","🦃","🌾","🍁","🥧"]
+  };
+  const sceneItems=motifs[holiday.key]||["✨","🌟","🎉","🌟","✨"];
+  const glow=document.createElement("span");glow.className="scene-glow";scene.appendChild(glow);
+  sceneItems.forEach((symbol,index)=>{
+   const motif=document.createElement("span");motif.className="scene-motif";motif.textContent=symbol;
+   motif.style.setProperty("--float-time",(3.2+(index%3)*.8)+"s");
+   motif.style.setProperty("--float-delay",(-index*.55)+"s");
+   scene.appendChild(motif);
+  });
+  const caption=document.createElement("span");caption.className="scene-caption";
+  caption.append(document.createTextNode(holiday.label));
+  const sub=document.createElement("small");sub.textContent="585 NEWS · SEASONAL EDITION";caption.appendChild(sub);
+  scene.appendChild(caption);scene.classList.add("active");
+ }
  const decor=document.querySelector("#holiday-decor");
  if(decor){
   decor.classList.add("active");
