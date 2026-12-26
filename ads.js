@@ -4,14 +4,10 @@
  const validClient=/^ca-pub-\d{10,20}$/.test(cfg.adsenseClient||"");
  let adsenseLoaded=false;
  function houseAd(){
-  const a=document.createElement("div");a.className="ad-unit ad-house";
-  const copy=document.createElement("div");copy.className="ad-copy";
+  const a=document.createElement("div");a.className="ad-available";
   const label=document.createElement("span");label.className="ad-label";label.textContent="ADVERTISEMENT";
-  const title=document.createElement("strong");title.textContent="Reach Rochester readers with your local business.";
-  const desc=document.createElement("p");desc.textContent="Sponsor an independent Rochester news publication.";
-  copy.append(label,title,desc);
-  const link=document.createElement("a");link.className="ad-cta";link.href="advertise.html";link.textContent="ADVERTISE WITH US";
-  a.append(copy,link);return a;
+  const link=document.createElement("a");link.href="advertise.html";link.textContent="Local advertising space";
+  a.append(label,link);return a;
  }
  function availableAd(){
   const a=document.createElement("div");a.className="ad-available";
