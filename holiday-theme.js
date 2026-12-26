@@ -132,18 +132,18 @@
    cameraHeading.textContent="LIVE AROUND ROCHESTER";
    cameraWall.appendChild(cameraHeading);
    const cameras=[
-    {name:"PARK AVENUE · EAST",url:"https://c.streamhoster.com/embed/media/Wbs3hx/nZRWpX7scAS/iHDB2ys0BtS_5"},
-    {name:"JINES · PARK AVENUE",url:"https://c.streamhoster.com/embed/media/Wbs3hx/nZRWpX7scAS/iHDbdks0BtE_5"},
-    {name:"MAIN ST · GOODMAN ST",url:"https://nyc-cams.com/c/main-st-goodman-st-rochester-ny-r4-234.html"},
-    {name:"MAIN ST · CLINTON AVE",url:"https://nyc-cams.com/c/main-st-clinton-ave-rochester-ny-r4-273.html"}
+    {name:"MAIN ST · UNIVERSITY / INNER LOOP",embed:"https://livetrafficcam.com/embed/cam/6352429-main-st-at-university-inner-loop/",source:"https://livetrafficcam.com/cam/6352429-main-st-at-university-inner-loop/"},
+    {name:"ST. PAUL ST · INNER LOOP",embed:"https://livetrafficcam.com/embed/cam/6351248-st-paul-st-at-inner-loop/",source:"https://livetrafficcam.com/cam/6351248-st-paul-st-at-inner-loop/"},
+    {name:"WEST MAIN ST · SOUTH PLYMOUTH",embed:"https://livetrafficcam.com/embed/cam/6352433-west-main-st-at-south-plymouth-ave/",source:"https://livetrafficcam.com/cam/6352433-west-main-st-at-south-plymouth-ave/"},
+    {name:"SOUTH AVE · BROAD ST",embed:"https://livetrafficcam.com/embed/cam/6352444-south-ave-at-broad-st/",source:"https://livetrafficcam.com/cam/6352444-south-ave-at-broad-st/"}
    ];
    cameras.forEach(camera=>{
     const tile=document.createElement("article");tile.className="nye-camera-tile";
     const title=document.createElement("div");title.className="nye-camera-label";title.textContent=camera.name;
     const frameBox=document.createElement("div");frameBox.className="nye-camera-frame";
-    const iframe=document.createElement("iframe");iframe.src=camera.url;iframe.title=camera.name+" live camera";iframe.loading="eager";iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";iframe.setAttribute("allowfullscreen","");
+    const iframe=document.createElement("iframe");iframe.src=camera.embed;iframe.title=camera.name+" live camera";iframe.loading="eager";iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";iframe.setAttribute("allowfullscreen","");
     frameBox.appendChild(iframe);
-    const link=document.createElement("a");link.href=camera.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN LIVE CAMERA ↗";
+    const link=document.createElement("a");link.href=camera.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN LIVE CAMERA ↗";
     tile.append(title,frameBox,link);cameraWall.appendChild(tile);
    });
    frame.append(bannerEyebrow,bannerTitle,bannerYear,cameraWall,countdown,credit);
