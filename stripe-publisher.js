@@ -11,10 +11,11 @@
     node.classList.toggle("error", bad);
   };
   const request = async (path, options = {}) => {
+    const sessionToken = sessionStorage.getItem("grudgePublisherSession") || "";
     const response = await fetch(apiBase + path, {
-      credentials: "include",
+      credentials: "omit",
       ...options,
-      headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+      headers: { "Content-Type": "application/json", ...(sessionToken ? { Authorization: "Bearer " + sessionToken } : {}), ...(options.headers || {}) },
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
@@ -38,7 +39,9 @@
     if (!ready()) return;
     const password = byId("publisher-password").value;
     try {
-      await request("/api/publisher/login", { method: "POST", body: JSON.stringify({ password }) });
+      const login = await request("/api/publisher/login", { method: "POST", body: JSON.stringify({ password }) });
+      if (!login.token) throw new Error("Publisher login did not return a session.");
+      sessionStorage.setItem("grudgePublisherSession", login.token);
       byId("publisher-password").value = "";
       message("publisher-message", "Signed in. Checking your Stripe account…");
       await refreshPublisherStatus();
@@ -130,6 +133,7 @@
   byId("publisher-logout")?.addEventListener("click", async () => {
     try {
       await request("/api/publisher/logout", { method: "POST", body: "{}" });
+      sessionStorage.removeItem("grudgePublisherSession");
       byId("publisher-status").hidden = true;
       message("publisher-message", "Signed out.");
     } catch (error) {
