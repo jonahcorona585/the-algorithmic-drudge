@@ -1,6 +1,4 @@
 const API_VERSION = "2026-03-25.dahlia";
-const MIN_HOURS = 1;
-const MAX_HOURS = 168;
 
 function corsHeaders(origin, allowedOrigin) {
   const permitted = origin === allowedOrigin;
@@ -36,8 +34,8 @@ export default {
       return json({ error: "Not found" }, 404, cors);
     }
     if (origin !== allowedOrigin) return json({ error: "Origin not allowed" }, 403, cors);
-    if (!env.STRIPE_SECRET_KEY || !env.STRIPE_PRICE_ID) {
-      return json({ error: "Stripe is not configured. The publisher must add the required Worker secrets." }, 503, cors);
+    if (!env.STRIPE_SECRET_KEY) {
+      return json({ error: "Stripe is not configured. The publisher must add the STRIPE_SECRET_KEY Worker secret." }, 503, cors);
     }
 
     let body;
@@ -47,9 +45,9 @@ export default {
       return json({ error: "A valid JSON request is required." }, 400, cors);
     }
 
-    const hours = Number(body.hours);
-    if (!Number.isInteger(hours) || hours < MIN_HOURS || hours > MAX_HOURS) {
-      return json({ error: `Choose between ${MIN_HOURS} and ${MAX_HOURS} advertising hours.` }, 400, cors);
+    const amountCents = Number(body.amountCents);
+    if (!Number.isSafeInteger(amountCents) || amountCents < 50 || amountCents > 99999999) {
+      return json({ error: "Enter an amount between $0.50 and $999,999.99 USD. Stripe requires a minimum card charge of $0.50." }, 400, cors);
     }
 
     const params = new URLSearchParams();
@@ -68,11 +66,10 @@ export default {
     params.set("saved_payment_method_options[payment_method_save]", "enabled");
     params.set("integration_identifier", "custom_embedded_web_0001");
     params.set("return_url", "https://jonahcorona585.github.io/the-algorithmic-drudge/advertise.html?session_id={CHECKOUT_SESSION_ID}");
-    params.set("line_items[0][price]", env.STRIPE_PRICE_ID);
-    params.set("line_items[0][quantity]", String(hours));
-    params.set("line_items[0][adjustable_quantity][enabled]", "true");
-    params.set("line_items[0][adjustable_quantity][minimum]", String(MIN_HOURS));
-    params.set("line_items[0][adjustable_quantity][maximum]", String(MAX_HOURS));
+    params.set("line_items[0][price_data][currency]", "usd");
+    params.set("line_items[0][price_data][product_data][name]", "The Grudge Report advertising payment");
+    params.set("line_items[0][price_data][unit_amount]", String(amountCents));
+    params.set("line_items[0][quantity]", "1");
 
     const stripeResponse = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",
