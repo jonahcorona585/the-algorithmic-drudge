@@ -1,5 +1,6 @@
-const SITE="https://jonahcorona585.github.io/the-algorithmic-drudge";
-const cors={"Access-Control-Allow-Origin":SITE,"Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type,Stripe-Signature","Vary":"Origin"};
+const SITE_ORIGIN="https://jonahcorona585.github.io";
+/* Browser Origin headers contain only scheme + host; GitHub Pages project paths are not part of Origin. */
+const cors={"Access-Control-Allow-Origin":SITE_ORIGIN,"Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type,Stripe-Signature","Access-Control-Max-Age":"86400","Vary":"Origin"};
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{...cors,"Content-Type":"application/json","Cache-Control":"no-store"}});
 const clean=(v,n)=>String(v??"").trim().slice(0,n);
 const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
