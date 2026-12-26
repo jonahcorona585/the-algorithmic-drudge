@@ -49,3 +49,27 @@ Research list only. No business has been contacted, no ad creative has been supp
 - [Nerdvana](https://nerdvanaroc.com/)
 - [Boulder Coffee](https://www.bouldercoffeeroaster.com/)
 - [Equal Grounds Community Cafe](https://www.equalgroundscafe.com/)
+
+
+## Ready-to-personalize first-contact message
+
+**Subject:** A local advertising opportunity with The Grudge Report
+
+Hi [Business Name] team,
+
+I'm reaching out because [specific, genuine reason this business is relevant to Rochester readers]. The Grudge Report is building a Rochester-aware news and forecast publication, with separate coverage for local, New York, business, sports and other topics.
+
+We're opening a small number of clearly labeled founding-sponsor placements. Introductory budgets are flexible while the publication grows, and we can discuss a short test placement before considering a longer campaign. We will agree on the creative, destination link, duration and price before anything runs.
+
+Would you be open to seeing the available placement options?
+
+Thanks,
+The Grudge Report
+
+**Before sending:** replace the bracketed sentence with a real detail about that business; include the live site link; do not imply audience size, traffic, impressions or campaign results that have not been measured. Send individually to a published business contact channel and honor any opt-out.
+
+## Payment and inventory readiness
+
+- The masthead has one Perch Ads space ID embedded in the live site's ad script. Perch states that publishers keep 75% of each paid booking, with a $65 payout threshold; the publisher must connect a Stripe account before paid bookings can pay out.
+- The other reserved ad positions are not yet connected to separate Perch booking spaces or direct checkout. Do not promise instant booking or accept payment for those positions until payment collection and fulfillment are configured.
+- No outreach has been sent and no advertiser is confirmed. This document is a research and outreach aid, not a record of sales.
