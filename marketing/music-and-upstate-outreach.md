@@ -15,7 +15,8 @@ Advertising information: https://585rocknews.com/advertise.html
 | WDKX 103.9 | Rochester hip-hop and urban radio; accepts music submissions | music@wdkx.com; https://wdkx.com/contact/ | Submit standout Rochester tracks for programming consideration; separately introduce the 585 Talent platform. |
 | Get Your Gig On | Rochester live-music listings and musician directory | https://www.getyourgigon.org/ and https://www.getyourgigon.org/advertise | Request an appropriate free community/band directory listing or calendar partnership; avoid paid ads unless approved. |
 | 518 Scene | Capital Region underground, indie and alternative music | Editorial: editorial@518scene.com; calendar: calendar@518scene.com; https://518scene.com/contact/ | Share Upstate NY artist/event coverage and propose a reciprocal calendar/resource link if editorially useful. |
-| Rochester City Newspaper | Rochester news, arts and music | https://www.roccitymag.com/ | Submit a concise local-interest story idea about independent Rochester hip-hop discovery. |
+| Rochester City Newspaper / CITY Magazine | Rochester news, arts and music | Story ideas: hello@roccitymag.com; Editor-in-chief: leah@roccitymag.com; https://www.roccitymag.com/rochester-aboutus-page/ | Submit a concise local-interest story idea about independent Rochester hip-hop discovery. |
+| Get Your Gig On | Rochester live-music listings and musician directory | Free band/venue listings: https://www.getyourgigon.org/advertise | Request the free band or venue listing route where appropriate; do not purchase enhanced listings. |
 
 ## Priority 2 — New York and global independent / underground hip-hop
 | Outlet | Fit | Contact / submission route | Suggested pitch |
