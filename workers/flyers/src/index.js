@@ -8,7 +8,8 @@ const fileUrl=(key,request)=>new URL("/files/"+key,request.url).toString();
 const UPLOAD_MAX_BYTES=8*1024*1024*1024;
 const UPLOAD_MAX_WRITES=700000;
 const UPLOAD_COOLDOWN_MS=30*24*60*60*1000;
-async function ensureFlyerStreamSchema(env){try{await env.DB.prepare("ALTER TABLE flyers ADD COLUMN stream_url TEXT").run();}catch(e){}}\nasync function ensureTalentSchema(env){
+async function ensureFlyerStreamSchema(env){try{await env.DB.prepare("ALTER TABLE flyers ADD COLUMN stream_url TEXT").run();}catch(e){}}
+async function ensureTalentSchema(env){
  if(!env.DB)throw Object.assign(new Error("The Worker database binding (DB) is not connected."),{status:503});
  if(!env.UPLOADS)throw Object.assign(new Error("The audio storage binding (UPLOADS) is not connected."),{status:503});
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS upload_quota (id INTEGER PRIMARY KEY CHECK(id=1), stored_bytes INTEGER NOT NULL DEFAULT 0, write_count INTEGER NOT NULL DEFAULT 0, blocked_until TEXT, limit_reached_at TEXT)").run();
