@@ -99,7 +99,7 @@
    countdown.append(heading,digits,targetLabel);
    const renderCountdown=()=>{
     const current=Date.now();
-    const currentYear=new Date(current).getUTCFullYear();
+    const currentYear=Number(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric"}).format(new Date(current)));
     let targetYear=currentYear;
     let target=Date.UTC(targetYear,0,1,5,0,0);
     if(current>=target){targetYear+=1;target=Date.UTC(targetYear,0,1,5,0,0);}
