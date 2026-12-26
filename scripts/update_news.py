@@ -230,7 +230,7 @@ def local_forecast(stories):
         eligible.sort(key=lambda pair:pair[0],reverse=True)
         unique=[]; seen_titles=set()
         for published,story in eligible:
-            title=re.sub(r"\\s+"," ",story.get("title","")).strip()
+            title=re.sub(r"\s+"," ",story.get("title","")).strip()
             norm=re.sub(r"[^a-z0-9]+"," ",title.lower()).strip()
             url=story.get("url","")
             if not title or not url.startswith("http") or norm in seen_titles or url in used_global:
@@ -241,10 +241,10 @@ def local_forecast(stories):
             print("SKIPPING",category,"— no distinct headline published in the last 72 hours")
             continue
         for published,story in unique[:10]:
-            title=re.sub(r"\\s+"," ",story.get("title","")).strip(" .:;—-")[:190]
+            title=re.sub(r"\s+"," ",story.get("title","")).strip(" .:;—-")[:190]
             summary=html.unescape(re.sub(r"<[^>]+>"," ",story.get("summary","")))
-            summary=re.sub(r"\\s+"," ",summary).strip()
-            summary=re.split(r"(?i)\\b(?:continue reading|read more|sign up to our newsletter|you can unsubscribe)\\b",summary)[0].strip()
+            summary=re.sub(r"\s+"," ",summary).strip()
+            summary=re.split(r"(?i)\b(?:continue reading|read more|sign up to our newsletter|you can unsubscribe)\\b",summary)[0].strip()
             if len(summary)>900:
                 cut=summary.rfind(". ",0,900)
                 summary=summary[:cut+1] if cut>300 else summary[:897].rsplit(" ",1)[0]+"…"
@@ -253,7 +253,7 @@ def local_forecast(stories):
             publisher=story.get("source") or "Source publication"
             seed=int(hashlib.sha256((category+story.get("url","")).encode()).hexdigest()[:8],16)
             scenario=profiles[category][seed % len(profiles[category])]
-            first_sentence=re.split(r"(?<=[.!?])\\s+",summary)[0][:360]
+            first_sentence=re.split(r"(?<=[.!?])\s+",summary)[0][:360]
             # The article itself reads as a newspaper account: no preview framing, prediction labels,
             # repeated disclaimers, fabricated quotations, or invented named crime allegations.
             if category=="Crime":
