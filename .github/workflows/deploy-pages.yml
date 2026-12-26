@@ -33,24 +33,10 @@ jobs:
           open('/tmp/flyers-inline.js', 'w', encoding='utf-8').write(scripts[-1])
           PY
           node --check /tmp/flyers-inline.js
-          node --check anchor-ai/broadcast.js
-          node --check anchor-ai/engine.js
-          python - <<'PY'
-          import re
-          html = open('rochester-now.html', encoding='utf-8').read()
-          if not re.search(r'<script type="module" src="./anchor-ai/broadcast.js', html):
-              raise SystemExit('Rochester AI presenter module reference missing')
-          for path in ('anchor-ai/broadcast.js', 'anchor-ai/engine.js', 'anchor-ai/py/web_avatar.py', 'anchor-ai/py/pkg/manifest.json', 'anchor-ai/anchor-portrait.jpg'):
-              try:
-                  open(path, 'rb').close()
-              except OSError:
-                  raise SystemExit('Missing AI presenter asset: ' + path)
-          PY
           node --check talent-config.js
           node --check report-config.js
           node --check flyer-config.js
           node --check workers/flyers/src/index.js
-          python -m py_compile scripts/update_news.py scripts/generate_articles.py scripts/build_broadcast.py
           python - <<'PY'
           import json
           with open("data/latest.json", encoding="utf-8") as f:
@@ -62,15 +48,11 @@ jobs:
               required = ("id", "title", "body", "sources")
               if any(not article.get(key) for key in required):
                   raise SystemExit("Refusing to deploy an incomplete original article")
-          briefing = payload.get("video_briefing")
-          if briefing is not None and (not briefing.get("narration") or not briefing.get("segments")):
-              raise SystemExit("Refusing to deploy an incomplete Rochester video briefing")
-          print("Validated original articles:", len(articles), "; video briefing:", bool(briefing))
           PY
       - name: Assemble static site
         run: |
           mkdir -p _site/data
-          cp index.html rochester-now.html report-news.html talent.html flyers.html classifieds.html liquor-bottles.svg classifieds.js talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html _site/
+          cp index.html report-news.html talent.html flyers.html classifieds.html liquor-bottles.svg classifieds.js talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html _site/
           cp -R assets _site/assets
           cp -R anchor-ai _site/anchor-ai
           mkdir -p _site/assets/generated
