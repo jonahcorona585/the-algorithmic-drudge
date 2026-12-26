@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="585 ROC NEWS is Rochester, New York’s local news and community platform. Read local reporting, submit news tips, and discover independent Rochester music on 585 Talent.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://585rocknews.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="585 ROC NEWS">
+<meta property="og:title" content="585 News | Rochester NY News">
+<meta property="og:description" content="Rochester local news, community reports, and music from local creators.">
+<meta property="og:url" content="https://585rocknews.com/">
+<meta name="twitter:card" content="summary_large_image">
+<title>Rochester NY News | 585 ROC NEWS — Local Headlines & Community</title>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"NewsMediaOrganization",
+  "name":"585 ROC NEWS",
+  "url":"https://585rocknews.com/",
+  "description":"An independent Rochester, New York news aggregation publication linking readers to reporting from established publishers.",
+  "areaServed":{"@type":"City","name":"Rochester","containedInPlace":{"@type":"State","name":"New York"}},
+  "publishingPrinciples":"https://585rocknews.com/"
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261226-585-centered-cams-no-nav-stream">
+<link rel="stylesheet" href="styles.css?v=20261226-rochester-video-autoplay-1">
+<!-- 585 ROC NEWS testing deployment: live Rochester cameras remain homepage-only. -->
+</head>
+<body class="home-page">
+<header class="masthead">
+  <div class="topline"><span>INDEPENDENT LOCAL NEWS · ROCHESTER, NEW YORK</span><span id="updated">CHECKING SOURCES…</span></div>
+  <a class="brand" href="./" aria-label="585 News home"><span class="brand-red">585</span> <span class="brand-black">NEWS</span></a>
+  <div class="tagline">ROCHESTER FIRST. COMMUNITY ALWAYS.</div>
+  <div id="holiday-decor" class="holiday-decor" aria-label="Seasonal holiday theme"></div>
+  <div id="ad-top" class="ad-slot ad-leaderboard" aria-label="Advertisement"></div>
+</header>
+<nav class="nav community-nav" aria-label="585 News sections">
+  <a class="active" aria-current="page" href="./">ROCHESTER NEWS</a>
+  <a href="report-news.html">REPORT NEWS</a>
+  <a href="flyers.html">EVENT FLYERS</a>
+  <a href="classifieds.html">CLASSIFIEDS</a>
+  <a href="talent.html">585 TALENT</a>
+  <a href="deals.html">585 DEALS</a>
+  
+</nav>
+<a class="talent-home-hero" href="talent.html"><span class="talent-home-icon" aria-hidden="true">♫</span><span class="talent-home-copy"><strong>585 TALENT</strong><small>ROCHESTER’S LOCAL ARTISTS. ONE STATION. YOUR SOUND.</small></span><span class="talent-home-cta">LISTEN & UPLOAD <b>↗</b></span></a>
+<main id="page-home">
+  <div class="forecast-head">
+    <div><span class="eyebrow red">THE LATEST FROM THE 585</span><h1 id="section-title">Rochester, NY News</h1><p id="section-description">Current Rochester-area reporting and source-grounded 585 News articles.</p></div>
+    <div class="forecast-clock"><span class="pulse"></span>ROCHESTER NEWS DESK<small>UPDATED HOURLY</small></div>
+  </div>
+  <div id="article-holiday-scene" class="active" role="img" aria-label="Animated Rochester New York seasonal skyline">
+    <span class="scene-glow"></span>
+    <span class="scene-motif" aria-hidden="true">🏙️</span>
+    <span class="scene-motif" aria-hidden="true">✨</span>
+    <span class="scene-motif" aria-hidden="true">🌨️</span>
+    <span class="scene-motif" aria-hidden="true">🚋</span>
+    <span class="scene-motif" aria-hidden="true">❄️</span>
+    <span class="scene-caption">ROCHESTER, NEW YORK<small>585 NEWS · YOUR CITY, YOUR STORIES</small></span>
+  </div>
+  <section id="nye-main-feature" class="nye-main-feature" aria-label="New Year’s Eve 2027 countdown" hidden></section>
+  <section class="rochester-live-section rochester-live-single" aria-labelledby="rochester-live-title">
+    <div class="rochester-live-heading"><div><span>585 ROC NEWS · LIVE</span><h2 id="rochester-live-title">ROCHESTER LIVE CAMERA</h2><p>Live view from the Charlotte–Genesee Lighthouse overlooking Lake Ontario and Rochester’s harbor. The player starts muted automatically where browser settings allow.</p></div><b><i aria-hidden="true"></i> LIVE VIDEO</b></div>
+    <article class="rochester-live-card">
+      <div class="rochester-live-current"><h3>Charlotte–Genesee Lighthouse · Lake Ontario</h3><span>ROCHESTER, NY</span></div>
+      <div class="rochester-live-player"><iframe id="rochester-camera-frame" src="https://www.youtube-nocookie.com/embed/ks4UCppqLyI?autoplay=1&amp;mute=1&amp;playsinline=1" title="Live News 8 WROC camera overlooking Lake Ontario from Charlotte–Genesee Lighthouse in Rochester, New York" loading="eager" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <a id="rochester-camera-source" href="https://www.youtube.com/watch?v=ks4UCppqLyI" target="_blank" rel="noopener noreferrer">OPEN LIVE CAMERA ↗</a>
+    </article>
+    <p class="rochester-live-disclosure">Live video provided by News 8 WROC through its official YouTube channel. Playback is muted on start where supported; visitors can turn sound on using the player controls. Some mobile browsers may still require a tap to begin playback.</p>
+  </section>
+  <div class="section-bar"><h2>Latest Rochester Headlines</h2><span>LOCAL REPORTING · 585 NEWS</span></div>
+  <section id="forecasts" class="news-grid" aria-live="polite"><div class="loading">Loading Rochester headlines…</div></section>
+  <div id="ad-mid" class="ad-slot ad-mid" aria-label="Advertisement"></div>
+  <section class="community-invite"><a href="report-news.html"><span class="community-invite-kicker">HAVE A STORY?</span><strong>Help us cover Rochester.</strong><span>Send a news tip, photo, or community update →</span></a><a href="talent.html"><span class="community-invite-kicker">LOCAL CREATORS</span><strong>585 Talent</strong><span>Share your original music with Rochester →</span></a></section>
+  <section class="method"><h2>OUR EDITORIAL STANDARD</h2><p>585 News publishes Rochester-focused reporting and source-grounded summaries based on current reports from established publishers. Each article identifies its source publisher and links to the original report. We distinguish reported facts from uncertainty and do not invent quotes or events.</p><p>Automated source digests are clearly labeled and are not independent eyewitness reporting. Publisher-owned reporting remains the property of its publisher.</p></section>
+<div class="visitor-counter-wrap" aria-label="Website traffic"><div class="visitor-counter"><span class="visitor-counter-label">585 NEWS · TOTAL PAGE VISITS</span><div class="counterapi" ns="jonahcorona585.github.io" key="grudge-report-homepage" action="view" label="page visits" startNumber="0" noIcon="true" noCss="true" noLink="true" aria-live="polite">Counting visits…</div></div></div>
+</main>
+<div id="ad-bottom" class="ad-slot ad-bottom" aria-label="Advertisement"></div>
+<footer><strong>585 NEWS</strong><span><a href="./">ROCHESTER NEWS</a> · <a href="report-news.html">REPORT NEWS</a> · <a href="flyers.html">EVENT FLYERS</a> · <a href="classifieds.html">CLASSIFIEDS</a> · <a href="talent.html">585 TALENT</a> · <a href="deals.html">585 DEALS</a> · <a href="privacy.html">PRIVACY</a> · ROCHESTER, NEW YORK</span></footer>
+<script src="https://counterapi.com/c.js?ns=jonahcorona585.github.io" async></script>
+<script src="ads-config.js"></script><script src="ads.js?v=20261226-16-centered-cams-no-nav-stream"></script>
+<script src="app.js?v=20261226-cache-refresh-2-centered-cams-no-nav-stream"></script>
+<script src="holiday-theme.js?v=20261226-cams-moved-home-1-centered-cams-no-nav-stream"></script>
+
+</body></html>
