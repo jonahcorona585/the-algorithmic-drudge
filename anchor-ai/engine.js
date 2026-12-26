@@ -23,8 +23,11 @@ const GPU_OUT = {appearance: ["f_s"], warp: ["feat"]};
 export function checkBrowser() {
   const missing = [];
   if (!("gpu" in navigator)) missing.push("WebGPU");
-  if (typeof VideoEncoder === "undefined") missing.push("WebCodecs");
+  if (typeof VideoEncoder === "undefined" || typeof VideoFrame === "undefined") missing.push("WebCodecs video");
+  if (typeof AudioEncoder === "undefined" || typeof AudioData === "undefined") missing.push("WebCodecs audio");
+  if (typeof AudioContext === "undefined") missing.push("Web Audio");
   if (typeof WebAssembly.Suspending === "undefined") missing.push("JSPI (WebAssembly stack switching)");
+  if (typeof createImageBitmap === "undefined") missing.push("image decoding support");
   return missing;
 }
 
