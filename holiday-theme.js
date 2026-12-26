@@ -124,7 +124,29 @@
    const bannerYear=document.createElement("span");
    bannerYear.className="new-year-banner-year";
    bannerYear.textContent="2027";
-   frame.append(bannerEyebrow,bannerTitle,bannerYear,countdown,credit);
+   const cameraWall=document.createElement("section");
+   cameraWall.className="nye-camera-wall";
+   cameraWall.setAttribute("aria-label","Live Rochester camera feeds");
+   const cameraHeading=document.createElement("div");
+   cameraHeading.className="nye-camera-heading";
+   cameraHeading.textContent="LIVE AROUND ROCHESTER";
+   cameraWall.appendChild(cameraHeading);
+   const cameras=[
+    {name:"PARK AVENUE · EAST",url:"https://rochesterwebcam.com/live-webcams/rochester-new-york-park-avenue-cam"},
+    {name:"JINES · PARK AVENUE",url:"https://rochesterwebcam.com/live-webcams/rochester-new-york-jines-restaurant-cam"},
+    {name:"MAIN ST · GOODMAN ST",url:"https://nyc-cams.com/c/main-st-goodman-st-rochester-ny-r4-234.html"},
+    {name:"MAIN ST · CLINTON AVE",url:"https://nyc-cams.com/c/main-st-clinton-ave-rochester-ny-r4-273.html"}
+   ];
+   cameras.forEach(camera=>{
+    const tile=document.createElement("article");tile.className="nye-camera-tile";
+    const title=document.createElement("div");title.className="nye-camera-label";title.textContent=camera.name;
+    const frameBox=document.createElement("div");frameBox.className="nye-camera-frame";
+    const iframe=document.createElement("iframe");iframe.src=camera.url;iframe.title=camera.name+" live camera";iframe.loading="lazy";iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allow="autoplay; fullscreen; picture-in-picture";iframe.setAttribute("allowfullscreen","");
+    frameBox.appendChild(iframe);
+    const link=document.createElement("a");link.href=camera.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN LIVE CAMERA ↗";
+    tile.append(title,frameBox,link);cameraWall.appendChild(tile);
+   });
+   frame.append(bannerEyebrow,bannerTitle,bannerYear,cameraWall,countdown,credit);
   }else{
    frame.append(img,greeting,credit);
   }
