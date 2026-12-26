@@ -18,6 +18,11 @@ Advertising information: https://585rocknews.com/advertise.html
 | Rochester City Newspaper / CITY Magazine | Rochester news, arts and music | Story ideas: hello@roccitymag.com; Editor-in-chief: leah@roccitymag.com; https://www.roccitymag.com/rochester-aboutus-page/ | Submit a concise local-interest story idea about independent Rochester hip-hop discovery. |
 | Get Your Gig On | Rochester live-music listings and musician directory | Free band/venue listings: https://www.getyourgigon.org/advertise | Request the free band or venue listing route where appropriate; do not purchase enhanced listings. |
 
+| buffaBLOG | Buffalo / Western NY music blog with Rochester hip-hop coverage | Music submission form: https://buffablog.com/suggest-a-band/; collaborations: info@buffaBLOG.com; https://buffablog.com/about-us/ | Pitch a Rochester scene story or submit a specific artist release through its form; its form says review does not guarantee coverage. |
+| Media Movement Network | Rochester hip-hop, music video and independent film network | info@mediamovement.net; https://mediamovement.net/rochester/ | Propose a local media/resource collaboration; artists can use its separate 16th Bar submission form. |
+| SFTU585 Radio / Straight From The Underground | Western Upstate NY underground hip-hop radio and DJ platform | https://www.straightfromtheunderground.net/ | Explore its contact/submission routes on the site and introduce the 585 Talent discovery page; no verified direct email was found. |
+| BTPM The Bridge | Western NY and Southern Ontario local music radio | Music submission form: https://www.btpm.org/the-bridge-submit-your-music | Artists submit original music directly; airplay is selective and not guaranteed. This is an artist submission, not a general website-ad placement. |
+
 ## Priority 2 — New York and global independent / underground hip-hop
 | Outlet | Fit | Contact / submission route | Suggested pitch |
 |---|---|---|---|
@@ -34,6 +39,7 @@ Advertising information: https://585rocknews.com/advertise.html
 1. Start with CITY, WDKX, Get Your Gig On and 518 Scene because they have direct Rochester/Upstate relevance.
 2. Send a separate, tailored pitch to each hip-hop outlet. Include the Talent page and a small number of quality artist examples only after checking that the links work and artists consent to promotion.
 3. Track responses and follow each outlet's stated submission rules. Do not send repeated follow-ups or bulk unsolicited messages.
+4. For actual artist airplay/editorial consideration, use each outlet's artist-specific music form and obtain the artist's permission before submitting tracks. 585 ROC NEWS is a discovery platform, not the rights holder for artists' recordings.
 4. Ask for editorial coverage or a legitimate directory/calendar listing; never imply a paid placement has been purchased.
 5. Keep a record of published links and referral traffic to see which outreach works.
 
