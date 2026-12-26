@@ -51,11 +51,11 @@ class HttpError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 function getStripe(env: Env) {
-  if (!env.STRIPE_SECRET_KEY || !/^sk_test_|^rk_test_/.test(env.STRIPE_SECRET_KEY)) {
+  if (!env.STRIPE_SECRET_KEY || !/^(sk_test_|rk_test_)/.test(env.STRIPE_SECRET_KEY)) {
     throw new HttpError(503, "Stripe sandbox credentials are not configured.");
   }
   const stripe = new Stripe(env.STRIPE_SECRET_KEY, {
-    apiVersion: (env.STRIPE_API_VERSION || API_VERSION) as Stripe.LatestApiVersion,
+    apiVersion: API_VERSION,
     httpClient: Stripe.createFetchHttpClient(),
     appInfo: { name: "The Grudge Report Connect", version: "1.0.0" },
   });
@@ -115,7 +115,7 @@ function feeBps(env: Env) {
   const raw = env.PLATFORM_FEE_BPS;
   if (raw === undefined || !/^\d+$/.test(raw)) throw new HttpError(503, "Set PLATFORM_FEE_BPS before enabling checkout; the platform fee has not been configured.");
   const bps = Number(raw);
-  if (!Number.isSafeInteger(bps) || bps < 0 || bps > 3000) throw new HttpError(503, "PLATFORM_FEE_BPS must be between 0 and 3000.");
+  if (!Number.isSafeInteger(bps) || bps < 0 || bps > 10000) throw new HttpError(503, "PLATFORM_FEE_BPS must be between 0 and 10000.");
   return bps;
 }
 async function readJson(request: Request) {
@@ -227,8 +227,8 @@ async function handleWebhook(request: Request, env: Env) {
         await env.DB.prepare("UPDATE orders SET status = 'disputed', updated_at = CURRENT_TIMESTAMP WHERE payment_intent_id = ?")
           .bind(obj.payment_intent || "").run();
       } else if (eventType === "charge.refunded") {
-        await env.DB.prepare("UPDATE orders SET status = 'refunded', updated_at = CURRENT_TIMESTAMP WHERE payment_intent_id = ?")
-          .bind(obj.payment_intent || "").run();
+        await env.DB.prepare("UPDATE orders SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE payment_intent_id = ?")
+          .bind(obj.refunded ? "refunded" : "partially_refunded", obj.payment_intent || "").run();
       } else if (eventType === "payout.failed") {
         await env.DB.prepare("INSERT OR IGNORE INTO payout_events (event_id, payout_id, connected_account_id, failure_code) VALUES (?, ?, ?, ?)")
           .bind(eventId, obj.id || null, connectedAccount, obj.failure_code || null).run();
@@ -250,9 +250,19 @@ async function route(request: Request, env: Env): Promise<Response> {
   if (url.pathname === "/api/publisher/login" && request.method === "POST") {
     assertOrigin(request, env);
     if (!env.PUBLISHER_ADMIN_PASSWORD) return json({ error: "Publisher login is not configured." }, 503);
+    const ipHash = await sha256(request.headers.get("CF-Connecting-IP") || "unknown-client");
+    const now = Math.floor(Date.now() / 1000);
+    const attempt = await env.DB.prepare("SELECT window_started_at, attempts FROM login_attempts WHERE ip_hash = ?").bind(ipHash).first<{window_started_at:number;attempts:number}>();
+    if (attempt && now - attempt.window_started_at < 900 && attempt.attempts >= 8) return json({ error: "Too many sign-in attempts. Try again in 15 minutes." }, 429);
+    if (attempt && now - attempt.window_started_at >= 900) await env.DB.prepare("DELETE FROM login_attempts WHERE ip_hash = ?").bind(ipHash).run();
     const body = await readJson(request);
     const supplied = typeof body.password === "string" ? body.password : "";
-    if (!constantTimeEqual(supplied, env.PUBLISHER_ADMIN_PASSWORD)) return json({ error: "Incorrect password." }, 401);
+    if (!constantTimeEqual(supplied, env.PUBLISHER_ADMIN_PASSWORD)) {
+      await env.DB.prepare("INSERT INTO login_attempts (ip_hash, window_started_at, attempts) VALUES (?, ?, 1) ON CONFLICT(ip_hash) DO UPDATE SET attempts = CASE WHEN ? - window_started_at >= 900 THEN 1 ELSE attempts + 1 END, window_started_at = CASE WHEN ? - window_started_at >= 900 THEN ? ELSE window_started_at END")
+        .bind(ipHash, now, now, now, now).run();
+      return json({ error: "Incorrect password." }, 401);
+    }
+    await env.DB.prepare("DELETE FROM login_attempts WHERE ip_hash = ?").bind(ipHash).run();
     const token = randomToken();
     const hash = await sha256(token);
     const expires = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
@@ -290,6 +300,7 @@ async function route(request: Request, env: Env): Promise<Response> {
     const price = Number(env.AD_HOURLY_PRICE_CENTS);
     if (!Number.isSafeInteger(price) || price < 100) throw new HttpError(503, "Advertising price is not configured.");
     const bps = feeBps(env);
+    if (!env.STRIPE_PUBLISHABLE_KEY || !/^pk_test_/.test(env.STRIPE_PUBLISHABLE_KEY)) throw new HttpError(503, "A Stripe sandbox publishable key is not configured.");
     const amount = price * hours;
     const fee = Math.round(amount * bps / 10000);
     if (!Number.isSafeInteger(amount) || !Number.isSafeInteger(fee) || fee >= amount) throw new HttpError(400, "The configured platform fee is invalid for this order.");
