@@ -38,10 +38,26 @@ def fetch_context(source):
   print("Source page unavailable; using publisher feed excerpt:",source["url"],str(exc)[:120])
   return ""
 
+def fallback_articles(sources):
+ """Create clearly labeled, source-grounded internal digests when no AI key is configured."""
+ made=[]
+ now=datetime.now(timezone.utc).isoformat()
+ for source in sources:
+  summary=re.sub(r"\\s+"," ",str(source.get("summary","")).strip())
+  title=str(source.get("title","")).strip()
+  publisher=str(source.get("publisher","the original publisher")).strip()
+  if not title or len(summary)<35:continue
+  body=("A current Rochester-area report from "+publisher+" is drawing attention to: "+title+". The publisher's available report summary says: "+summary+"\n\n"
+        +"This 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\n"
+        +"Readers should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.")
+  identity=source.get("url","")
+  made.append({"id":hashlib.sha256(identity.encode()).hexdigest()[:16],"category":"Rochester NY","title":title[:180],"dek":summary[:400],"body":body,"sources":[{k:source.get(k,"") for k in ("publisher","title","url","published_at")}],"publisher_feed_date":source.get("published_at",""),"published_at":now,"created_at":now,"image_url":source.get("image_url",""),"writer_mode":"automated-source-digest"})
+ return made
+
 def call_gemini(sources):
  if not API_KEY:
-  print("GEMINI_API_KEY is not configured. Kept existing articles; no AI calls made.")
-  return [],None
+  print("GEMINI_API_KEY is not configured. Creating labeled source-grounded digests; no AI calls made.")
+  return fallback_articles(sources),None
  prepared=[]
  for i,s in enumerate(sources):
   page=fetch_context(s)
@@ -115,9 +131,9 @@ def main():
  archive=archive[:MAX_ARCHIVE]
  payload["articles"]=archive
  payload["sources"]=sources
- payload["ai_generated_content"]=bool(archive)
+ payload["ai_generated_content"]=any(a.get("writer_mode")!="automated-source-digest" for a in archive)
  payload["article_count"]=len(archive)
- payload["article_generation"]={"provider":"Google Gemini API","model":MODEL,"last_attempt_at":datetime.now(timezone.utc).isoformat(),"new_articles_this_run":len(generated),"free_tier_only":True}
+ payload["article_generation"]={"provider":"Google Gemini API","model":MODEL,"last_attempt_at":datetime.now(timezone.utc).isoformat(),"new_articles_this_run":len(generated),"free_tier_only":True,"source_digest_fallback":not bool(API_KEY),"writer_mode":"gemini" if API_KEY else "automated-source-digest"}
  with open(path,"w",encoding="utf-8") as f:json.dump(payload,f,ensure_ascii=False,indent=2)
  print("585 News article archive:",len(archive),"; newly generated:",len(generated),"; video briefing generated:",bool(video_briefing),"; current source reports:",len(sources))
 if __name__=="__main__":main()
