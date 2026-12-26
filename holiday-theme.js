@@ -70,7 +70,8 @@
   const sub=document.createElement("small");sub.textContent="585 NEWS · SEASONAL EDITION";caption.appendChild(sub);
   scene.appendChild(caption);scene.classList.add("active");
  }
- const decor=document.querySelector("#holiday-decor");
+ let decor=document.querySelector("#holiday-decor");
+ if(!decor){const tagline=document.querySelector(".masthead .tagline");if(tagline){decor=document.createElement("div");decor.id="holiday-decor";decor.className="holiday-decor";decor.setAttribute("aria-label","Seasonal holiday theme");tagline.after(decor);}}
  if(decor){
   decor.classList.add("active");
   const frame=document.createElement("div");frame.className="holiday-art-frame";
