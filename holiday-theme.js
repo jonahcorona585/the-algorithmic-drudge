@@ -148,7 +148,7 @@
    });
    frame.append(bannerEyebrow,bannerTitle,bannerYear);
    if(cameraWall)frame.appendChild(cameraWall);
-   frame.append(countdown,credit);
+   frame.append(countdown);
   }else{
    frame.append(img,greeting,credit);
   }
