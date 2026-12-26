@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jonahcorona585.github.io/the-algorithmic-drudge/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://jonahcorona585.github.io/the-algorithmic-drudge/rochester-now.html</loc><changefreq>hourly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://jonahcorona585.github.io/the-algorithmic-drudge/report-news.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://jonahcorona585.github.io/the-algorithmic-drudge/talent.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jonahcorona585.github.io/the-algorithmic-drudge/advertise.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://jonahcorona585.github.io/the-algorithmic-drudge/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>
