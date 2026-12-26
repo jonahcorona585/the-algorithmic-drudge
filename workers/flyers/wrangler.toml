@@ -13,4 +13,4 @@ binding = "UPLOADS"
 bucket_name = "585-news-uploads"
 
 [triggers]
-crons = ["17 9 * * *"]
+crons = ["*/5 * * * *"]
