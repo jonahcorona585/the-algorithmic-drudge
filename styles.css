@@ -1036,3 +1036,16 @@ body.talent-page .boombox-deck{display:flex;justify-content:space-between;gap:8p
 .flyer-gallery .flyer-card p{font-size:12px;line-height:1.45;margin-top:4px;margin-bottom:4px}
 .flyer-gallery .flyer-card a{font-size:10px}
 @media(max-width:430px){.browse-events-heading{align-items:flex-start;flex-direction:column;gap:4px}.flyer-gallery{max-height:560px}.flyer-gallery .flyer-card{grid-template-columns:82px minmax(0,1fr);column-gap:10px;padding:10px}.flyer-gallery .flyer-card .flyer-poster{width:82px;height:110px;max-height:110px}.flyer-gallery .flyer-card h3{font-size:16px}}
+
+/* 585 Talent subway environment: platform train, graffiti corridor and purchasable ad panels. */
+body.talent-page .talent-platform-ad{position:relative;max-width:1000px;min-height:112px;margin:24px auto;background:linear-gradient(180deg,#b7bec0 0 8%,#29343a 9% 82%,#10171c 83%);border:5px solid #10171c;border-radius:12px 12px 4px 4px;box-shadow:0 16px 25px #000b;display:flex;align-items:center;padding:14px 7%;overflow:hidden}
+body.talent-page .talent-platform-ad:before{content:"";position:absolute;left:0;right:0;top:14px;height:8px;background:#b52d36;box-shadow:0 0 10px #e85a4f}
+body.talent-page .talent-platform-ad:after{content:"";position:absolute;left:7%;right:7%;bottom:9px;height:5px;background:repeating-linear-gradient(90deg,#a9b1b1 0 34px,#28343a 34px 42px)}
+body.talent-page .talent-platform-ad .ad-available,body.talent-page .talent-platform-ad .ad-unit{position:relative;z-index:1;width:100%;min-height:72px;background:#f3e8cf!important;border:3px solid #92784d!important;color:#171717!important;box-shadow:0 2px 9px #0009}
+body.talent-page .talent-graffiti-walk{position:relative;margin:34px -18px 18px;padding:30px 24px 20px;background:linear-gradient(115deg,#151e24,#29343a 55%,#131b20);border-top:9px solid #697176;border-bottom:10px solid #11191e;box-shadow:inset 0 0 0 3px #0b1115}
+body.talent-page .talent-graffiti-walk:before{content:"585 · ROC · FLOWER CITY · UNDERGROUND";display:block;margin:0 0 22px;color:#e3b84f;font:900 clamp(20px,5vw,48px)/1.1 Impact,"Arial Black",sans-serif;letter-spacing:3px;text-shadow:3px 3px #a22b36,-2px -2px #1e8d8b;transform:rotate(-2deg)}
+body.talent-page .graffiti-wall-ad{position:relative;max-width:760px;margin:0 auto;padding:13px;background:#202a30;border:7px solid #a58a5b;box-shadow:0 7px 20px #000b}
+body.talent-page .graffiti-wall-ad .ad-available,body.talent-page .graffiti-wall-ad .ad-unit{min-height:76px;background:#f3e8cf!important;color:#171717!important;border:2px solid #493a2a!important}
+body.talent-page .talent-graffiti-walk>p{text-align:center;color:#e8d8b8;font-size:10px;letter-spacing:2px;margin:18px 0 0}
+body.talent-page .talent-ad-frame .ad-available a,body.talent-page .talent-platform-ad .ad-available a,body.talent-page .graffiti-wall-ad .ad-available a{font-weight:900;color:#8d1820}
+@media(max-width:600px){body.talent-page .talent-platform-ad{min-height:92px;padding:12px 5%;margin:18px -4px}body.talent-page .talent-graffiti-walk{margin:26px -12px 14px;padding:24px 12px 16px}body.talent-page .talent-platform-ad .ad-available{min-height:60px}}
