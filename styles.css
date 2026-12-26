@@ -553,3 +553,32 @@ main#page-home,.news-grid,.news-card,.full-article{background:transparent!import
 #article-holiday-scene{min-height:112px;margin:14px 0 8px}
 .community-invite a,.method{background:#f1e9df!important}
 @media(max-width:520px){#article-holiday-scene{min-height:82px}}
+
+/* 585 Talent community engagement */
+.talent-player,.community-panel{margin:18px 0;padding:18px;background:#f1e9df;border:1px solid #c9bbae;border-top:3px solid #a20d20}
+.talent-player h2,.community-panel h2{font:700 23px Georgia,serif;margin:0 0 8px}
+.talent-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.talent-controls button,.community-form button,.talent-track button,.talent-comment-form button{border:0;background:#171411;color:#fff;padding:10px 13px;font-size:10px;font-weight:900;letter-spacing:.5px;cursor:pointer}
+.talent-controls button:hover,.community-form button:hover,.talent-track button:hover,.talent-comment-form button:hover{background:#a20d20}
+.talent-now{font:700 17px Georgia,serif;margin:8px 0 12px}
+.talent-list{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+.talent-track{padding:14px;background:#f5eee5;border:1px solid #cfc3b5}
+.talent-track-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.talent-track-head>div{min-width:0}
+.talent-track-head strong{font:700 19px Georgia,serif;overflow-wrap:anywhere}
+.talent-play-count{display:block;margin-top:5px;color:#6c6259;font-size:10px;font-weight:700}
+.talent-social{display:flex;align-items:center;gap:12px;border-top:1px solid #d8cfc5;margin-top:12px;padding-top:10px}
+.talent-social button{background:transparent;color:#8e1723;border:1px solid #c8b8aa;padding:7px 10px}
+.talent-social button:hover{background:#a20d20;color:#fff}
+.talent-anon-label,.talent-comment-form .community-note{font-size:10px;color:#756b61}
+.talent-comments{margin-top:12px}
+.talent-comments h3{font:700 16px Georgia,serif;margin:0 0 8px}
+.talent-comment{padding:9px 0;border-top:1px solid #ddd0c3}
+.talent-comment p{font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 5px}
+.talent-comment a{color:#8d1420;text-decoration:underline;overflow-wrap:anywhere}
+.talent-comment small{font-size:9px;color:#786e64}
+.talent-comment-form{display:grid;gap:8px;margin-top:10px}
+.talent-comment-form label{display:grid;gap:5px;font-size:11px;font-weight:700}
+.talent-comment-form textarea{width:100%;min-height:68px;padding:9px;border:1px solid #b9aa9b;background:#fffaf5;font:13px Arial,sans-serif;resize:vertical}
+.talent-comment-form button{justify-self:start}
+@media(max-width:470px){.talent-track-head{align-items:flex-start;flex-direction:column}.talent-track-head button{align-self:flex-start}.talent-player,.community-panel{padding:14px}}
