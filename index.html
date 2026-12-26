@@ -24,7 +24,7 @@
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261226-585-centered-cams-no-nav-stream">
-<link rel="stylesheet" href="styles.css?v=20261226-rochester-camera-rotation-1">
+<link rel="stylesheet" href="styles.css?v=20261226-rochester-video-autoplay-1">
 <!-- 585 Rock News testing deployment: live Rochester cameras remain homepage-only. -->
 </head>
 <body class="home-page">
@@ -61,21 +61,13 @@
   </div>
   <section id="nye-main-feature" class="nye-main-feature" aria-label="New Year’s Eve 2027 countdown" hidden></section>
   <section class="rochester-live-section rochester-live-single" aria-labelledby="rochester-live-title">
-    <div class="rochester-live-heading"><div><span>585 ROCK NEWS · LIVE</span><h2 id="rochester-live-title">ROCHESTER LIVE CAMERA TOUR</h2><p>One large Rochester-area live camera at a time. The view changes automatically every five minutes, or use the controls to choose a camera.</p></div><b><i aria-hidden="true"></i> LIVE FEED</b></div>
+    <div class="rochester-live-heading"><div><span>585 ROCK NEWS · LIVE</span><h2 id="rochester-live-title">ROCHESTER LIVE CAMERA</h2><p>Live video from Jine's Restaurant on Park Avenue. The player starts muted automatically where browser settings allow.</p></div><b><i aria-hidden="true"></i> LIVE VIDEO</b></div>
     <article class="rochester-live-card">
-      <div class="rochester-live-current"><h3 id="rochester-camera-name">St. Paul St at Upper Falls St · Near High Falls</h3><span id="rochester-camera-position">CAMERA 1 OF 6</span></div>
-      <div class="rochester-live-player"><iframe id="rochester-camera-frame" src="https://livetrafficcam.com/embed/cam/6351374-st-paul-st-at-upper-falls-st/" title="Live NYSDOT traffic camera at St. Paul Street and Upper Falls Street in Rochester, near High Falls" loading="eager" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-      <div class="rochester-camera-controls" aria-label="Camera controls">
-        <button type="button" id="rochester-camera-prev" aria-label="Previous camera">← PREVIOUS</button>
-        <label class="rochester-camera-picker"><span class="visually-hidden">Choose a Rochester live camera</span><select id="rochester-camera-select" aria-label="Choose a Rochester live camera">
-          <option value="0">St. Paul St · Upper Falls</option><option value="1">West Main St · S Plymouth</option><option value="2">South Ave · Court St</option><option value="3">South Ave · Broad St</option><option value="4">Broad St · Allen St</option><option value="5">Monroe Ave · Chestnut/Howell</option>
-        </select></label>
-        <button type="button" id="rochester-camera-next" aria-label="Next camera">NEXT →</button>
-        <span id="rochester-camera-countdown" aria-live="off">AUTO SWITCH IN 05:00</span>
-      </div>
-      <a id="rochester-camera-source" href="https://livetrafficcam.com/cam/6351374-st-paul-st-at-upper-falls-st/" target="_blank" rel="noopener noreferrer">OPEN LIVE CAMERA ↗</a>
+      <div class="rochester-live-current"><h3>Jine's Restaurant · Park Avenue</h3><span>ROCHESTER, NY</span></div>
+      <div class="rochester-live-player"><iframe id="rochester-camera-frame" src="https://c.streamhoster.com/embed/media/Wbs3hx/nZRWpX7scAS/iHDbdks0BtE_5?autoplay=on&amp;muted=on" title="Live video webcam overlooking Jine's Restaurant and Park Avenue in Rochester, New York" loading="eager" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <a id="rochester-camera-source" href="https://rochesterwebcam.com/live-webcams/rochester-new-york-jines-restaurant-cam" target="_blank" rel="noopener noreferrer">OPEN LIVE CAMERA ↗</a>
     </article>
-    <p class="rochester-live-disclosure">Feeds are NYSDOT traffic cameras provided through LiveTrafficCam. The Upper Falls camera is near High Falls but does not show the waterfall itself. Camera availability and playback are controlled by the feed operator.</p>
+    <p class="rochester-live-disclosure">Live video provided by RochesterWebcam / Streamhoster. Playback is muted on start where supported; visitors can turn sound on using the player controls. Some mobile browsers may still require a tap to begin playback.</p>
   </section>
   <div class="section-bar"><h2>Latest Rochester Headlines</h2><span>LOCAL REPORTING · 585 NEWS</span></div>
   <section id="forecasts" class="news-grid" aria-live="polite"><div class="loading">Loading Rochester headlines…</div></section>
@@ -90,40 +82,5 @@
 <script src="ads-config.js"></script><script src="ads.js?v=20261226-16-centered-cams-no-nav-stream"></script>
 <script src="app.js?v=20261226-cache-refresh-2-centered-cams-no-nav-stream"></script>
 <script src="holiday-theme.js?v=20261226-cams-moved-home-1-centered-cams-no-nav-stream"></script>
-<script>
-(()=> {
-  const cameras=[
-    {name:"St. Paul St at Upper Falls St · Near High Falls",short:"St. Paul St · Upper Falls",slug:"6351374-st-paul-st-at-upper-falls-st"},
-    {name:"West Main St at South Plymouth Ave",short:"West Main St · S Plymouth",slug:"6352433-west-main-st-at-south-plymouth-ave"},
-    {name:"South Ave at Court St",short:"South Ave · Court St",slug:"6352855-south-ave-at-court-st"},
-    {name:"South Ave at Broad St",short:"South Ave · Broad St",slug:"6352444-south-ave-at-broad-st"},
-    {name:"Broad St at Allen St",short:"Broad St · Allen St",slug:"6352827-broad-st-at-allen-st"},
-    {name:"Monroe Ave / Chestnut at Howell",short:"Monroe Ave · Chestnut/Howell",slug:"6351419-monroe-ave-chestnut-at-howell"}
-  ];
-  const frame=document.getElementById("rochester-camera-frame");
-  const name=document.getElementById("rochester-camera-name");
-  const position=document.getElementById("rochester-camera-position");
-  const select=document.getElementById("rochester-camera-select");
-  const countdown=document.getElementById("rochester-camera-countdown");
-  const source=document.getElementById("rochester-camera-source");
-  const previous=document.getElementById("rochester-camera-prev");
-  const next=document.getElementById("rochester-camera-next");
-  if(!frame||!name||!position||!select||!countdown||!source||!previous||!next)return;
-  let active=0,remaining=300;
-  const show=(index)=>{
-    active=(index+cameras.length)%cameras.length;
-    const camera=cameras[active],url="https://livetrafficcam.com/embed/cam/"+camera.slug+"/";
-    frame.src=url;frame.title="Live NYSDOT traffic camera: "+camera.name+" in Rochester, New York";
-    name.textContent=camera.name;position.textContent="CAMERA "+(active+1)+" OF "+cameras.length;
-    select.value=String(active);source.href="https://livetrafficcam.com/cam/"+camera.slug+"/";
-    remaining=300;updateClock();
-  };
-  const updateClock=()=>{const m=String(Math.floor(remaining/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");countdown.textContent="AUTO SWITCH IN "+m+":"+s;};
-  previous.addEventListener("click",()=>show(active-1));
-  next.addEventListener("click",()=>show(active+1));
-  select.addEventListener("change",()=>show(Number(select.value)));
-  window.setInterval(()=>{remaining--;if(remaining<=0)show(active+1);else updateClock();},1000);
-  show(0);
-})();
-</script>
+
 </body></html>
