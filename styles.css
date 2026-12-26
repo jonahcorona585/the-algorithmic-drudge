@@ -1436,3 +1436,59 @@ body.home-page .masthead .tagline{display:table;margin:5px auto 11px;padding:5px
 .holiday-art-frame:has(.times-square-countdown){display:flex;flex-direction:column;align-items:center;overflow:visible}
 .holiday-art-frame:has(.times-square-countdown) .holiday-art{width:100%;flex:0 0 auto}
 .holiday-art-frame:has(.times-square-countdown) .times-square-countdown{position:relative;inset:auto;left:auto;top:auto;transform:none;width:min(94%,560px);margin:10px auto 8px}
+
+
+/* 585 Talent responsive viewport fit: fill device width and use available screen height. */
+html:has(body.talent-page) { width:100%; min-height:100%; min-height:100dvh; }
+body.talent-page { width:100%; min-width:320px; min-height:100vh; min-height:100dvh; margin:0; }
+body.talent-page .masthead,
+body.talent-page .community-nav,
+body.talent-page .talent-station,
+body.talent-page footer { width:100%; max-width:none; box-sizing:border-box; }
+body.talent-page .masthead { padding-left:clamp(8px,2vw,28px); padding-right:clamp(8px,2vw,28px); }
+body.talent-page .community-nav { width:100%; max-width:none; justify-content:center; flex-wrap:wrap; }
+body.talent-page .talent-station { padding-left:0; padding-right:0; padding-bottom:clamp(18px,3vh,36px); }
+body.talent-page .talent-station > :not(.subway-car):not(.subway-ad-concourse):not(.car-sign) { width:min(100% - 2 * clamp(10px,2vw,28px), 1500px); margin-left:auto; margin-right:auto; }
+body.talent-page .car-sign { width:100%; }
+body.talent-page .community-lead { padding-left:clamp(12px,3vw,40px); padding-right:clamp(12px,3vw,40px); }
+body.talent-page .subway-car.photo-subway-car {
+  width:100%; max-width:none; margin-left:0; margin-right:0;
+  height:clamp(440px, calc(100svh - 190px), 920px);
+  height:clamp(440px, calc(100dvh - 190px), 920px);
+  min-height:min(62svh,560px); max-height:none;
+  border-radius:0; background-size:cover; background-position:center center;
+}
+body.talent-page .talent-player,
+body.talent-page .community-panel { width:min(100% - 2 * clamp(10px,2vw,28px), 1180px); }
+body.talent-page .subway-ad-concourse { width:100%; margin-left:0; margin-right:0; padding-left:clamp(10px,2vw,28px); padding-right:clamp(10px,2vw,28px); }
+body.talent-page .subway-ad-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+body.talent-page .subway-ad-panel { min-width:0; }
+body.talent-page .talent-track { min-width:0; }
+body.talent-page img, body.talent-page video, body.talent-page iframe { max-width:100%; }
+@media (max-width:900px) {
+  body.talent-page .subway-car.photo-subway-car { height:clamp(420px,72svh,760px); height:clamp(420px,72dvh,760px); }
+  body.talent-page .subway-ad-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) {
+  body.talent-page .masthead .topline { gap:8px; flex-wrap:wrap; justify-content:center; }
+  body.talent-page .community-nav { position:relative; top:auto; overflow:visible; gap:4px; }
+  body.talent-page .community-nav a { flex:1 1 auto; text-align:center; }
+  body.talent-page .talent-station > :not(.subway-car):not(.subway-ad-concourse):not(.car-sign) { width:calc(100% - 20px); }
+  body.talent-page .subway-car.photo-subway-car { height:clamp(390px,68svh,680px); height:clamp(390px,68dvh,680px); min-height:390px; background-position:52% center; }
+  body.talent-page .subway-ad-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  body.talent-page .subway-ad-panel { min-height:120px; }
+  body.talent-page .talent-player, body.talent-page .community-panel { width:calc(100% - 20px); }
+  body.talent-page footer { flex-wrap:wrap; }
+}
+@media (max-width:380px) {
+  body.talent-page .subway-ad-grid { grid-template-columns:minmax(0,1fr); }
+  body.talent-page .subway-ad-panel.subway-ad-wide { grid-column:auto; }
+  body.talent-page .community-nav a { font-size:8px; padding:7px 5px; }
+}
+@media (orientation:landscape) and (max-height:560px) {
+  body.talent-page .masthead { padding-top:3px; padding-bottom:2px; }
+  body.talent-page .masthead .brand { font-size:clamp(28px,5vh,42px); margin:3px 0 0; }
+  body.talent-page .masthead .tagline { margin:2px 0; }
+  body.talent-page .community-nav { padding-top:4px; padding-bottom:4px; }
+  body.talent-page .subway-car.photo-subway-car { height:calc(100dvh - 125px); min-height:260px; }
+}
