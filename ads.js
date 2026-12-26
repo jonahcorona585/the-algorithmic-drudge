@@ -3,17 +3,17 @@
  const cfg=window.AD_CONFIG||{};
  const validClient=/^ca-pub-\d{10,20}$/.test(cfg.adsenseClient||"");
  let adsenseLoaded=false;
- const noonansExpiresAt=Date.parse("2027-01-02T10:00:33-05:00");
+ /* Noonan’s is the single permanent house sponsor placement; all other inventory is reserved for paid advertisers. */
  function noonansAd(){
   const a=document.createElement("div");a.className="noonans-house-ad";
-  const eyebrow=document.createElement("span");eyebrow.className="noonans-eyebrow";eyebrow.textContent="LOCAL BUSINESS · FEATURED FOR 7 DAYS";
+  const eyebrow=document.createElement("span");eyebrow.className="noonans-eyebrow";eyebrow.textContent="585 COMMUNITY SPOTLIGHT";
   const name=document.createElement("strong");name.className="noonans-name";name.textContent="NOONAN’S BAR & GRILL";
   const address=document.createElement("span");address.className="noonans-address";address.textContent="3170 Lake Ave · Rochester, NY";
   const link=document.createElement("a");link.href="https://www.google.com/maps/search/?api=1&query=Noonans+Bar+and+Grill+3170+Lake+Ave+Rochester+NY";link.target="_blank";link.rel="noopener noreferrer";link.textContent="FIND NOONAN’S";
   a.append(eyebrow,name,address,link);return a;
  }
  function unsoldAd(){
-  return Date.now()<noonansExpiresAt?noonansAd():houseAd();
+  return availableAd();
  }
  function houseAd(){
   const a=document.createElement("div");a.className="ad-available";
@@ -38,7 +38,7 @@
   host.replaceChildren();
   const script=document.createElement("script");script.async=true;
   script.src="https://www.perchads.com/embed.js";script.setAttribute("data-space","ef3dyym9m8");
-  const fallback=()=>{if(host.childElementCount<=1&&host.contains(script)){host.replaceChildren(unsoldAd());}};
+  const fallback=()=>{if(host.childElementCount<=1&&host.contains(script)){host.replaceChildren(noonansAd());}};
   script.onerror=fallback;
   host.appendChild(script);
   window.setTimeout(fallback,5000);
@@ -57,7 +57,7 @@
    try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}
    catch(e){host.replaceChildren(unsoldAd());}
   }else if(slot==="topBanner"||slot==="forecastBreak"||slot==="footer"){
-   host.appendChild(unsoldAd());
+   host.appendChild(availableAd());
   }else{
    /* Keep unsold inventory visible as a clearly labeled house ad instead of
       silently hiding it. This is promotional space, not paid advertiser fill. */
@@ -85,7 +85,5 @@
  document.addEventListener("DOMContentLoaded",function(){
   renderPerch();render("ad-mid","forecastBreak");render("ad-bottom","footer");render("ad-train-side","feed01",true);render("ad-graffiti-walk","feed02",true);render("ad-wall-poster","feed03",true);
   if(window.renderNewsAds)window.renderNewsAds();
-  const untilExpiry=noonansExpiresAt-Date.now();
-  if(untilExpiry>0)window.setTimeout(()=>document.querySelectorAll(".noonans-house-ad").forEach(ad=>ad.replaceWith(houseAd())),untilExpiry);
  });
 })();
