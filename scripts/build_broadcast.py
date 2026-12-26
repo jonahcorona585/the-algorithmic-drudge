@@ -42,7 +42,7 @@ def main():
     if not candidates:
         raise SystemExit("No sufficiently current Rochester articles with source links; refusing to voice stale or unsupported headlines.")
 
-    lines = ["Good day. This is 585 News Now, with the latest verified headlines from Rochester, New York. Here is what local publishers are reporting."]
+    lines = ["Good day. This is 585 News Now, with the latest headlines from Rochester, New York. Here is what local publishers are reporting."]
     segments = []
     for number, (article, sources, title, summary) in enumerate(candidates, 1):
         publisher = clean(sources[0].get("publisher")) or "the original publisher"
