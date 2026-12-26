@@ -304,3 +304,12 @@ footer{margin-top:28px;background:#171717;padding-top:20px;padding-bottom:20px}
 .visitor-counter .counterapi{font-size:15px;font-weight:800;color:#a80f1b;min-height:18px}
 .visitor-counter small{font-size:10px;color:#827971}
 @media(max-width:520px){.visitor-counter-wrap{padding:6px 10px 14px}.visitor-counter{gap:5px 9px;padding:9px 11px}.visitor-counter-label{width:100%;text-align:center}}
+
+
+/* Compact article cards; reveal the full story only when requested. */
+.article-expand{margin:8px 0 3px;border-top:1px solid #ddd;border-bottom:1px solid #ddd}
+.article-expand>summary{display:inline-block;cursor:pointer;list-style:none;padding:8px 0;color:var(--red);font-size:10px;font-weight:900;letter-spacing:.7px}
+.article-expand>summary::-webkit-details-marker{display:none}
+.article-expand>summary:after{content:" +";font-size:13px}
+.article-expand[open]>summary:after{content:" −"}
+.article-expand .forecast-body{margin:5px 0 12px}
