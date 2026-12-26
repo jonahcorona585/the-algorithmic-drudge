@@ -39,6 +39,32 @@ def node_text(node,names):
   found=node.find(name)
   if found is not None and found.text:return found.text.strip()
  return ""
+def image_url(node):
+ # Prefer publisher-supplied RSS media/enclosure images; never fabricate an image.
+ candidates=[]
+ for tag in ("{http://search.yahoo.com/mrss/}thumbnail","{http://search.yahoo.com/mrss/}content"):
+  for element in node.findall(tag):
+   url=element.attrib.get("url","")
+   kind=element.attrib.get("type","").lower()
+   if url and (not kind or kind.startswith("image/")):candidates.append(url)
+ for element in node.findall("enclosure"):
+  url=element.attrib.get("url","")
+  if url and element.attrib.get("type","").lower().startswith("image/"):candidates.append(url)
+ for element in node.findall("{http://www.w3.org/2005/Atom}link"):
+  url=element.attrib.get("href","")
+  if element.attrib.get("rel","").lower()=="enclosure" and element.attrib.get("type","").lower().startswith("image/"):candidates.append(url)
+ # Some publishers put their lead image directly in RSS description/content HTML.
+ for field in ("description","{http://purl.org/rss/1.0/modules/content/}encoded","{http://www.w3.org/2005/Atom}summary","{http://www.w3.org/2005/Atom}content"):
+  element=node.find(field)
+  if element is not None:
+   raw="".join(element.itertext()) if len(element) else (element.text or "")
+   match=re.search("<img[^>]+src=[\\\"']([^\\\"']+)",raw,re.I)
+   if match:candidates.append(html.unescape(match.group(1)))
+ for candidate in candidates:
+  candidate=html.unescape(candidate.strip())
+  if candidate.startswith("//"):candidate="https:"+candidate
+  if candidate.startswith("https://") and not any(x in candidate.lower() for x in ("pixel","spacer","tracking")):return candidate
+ return ""
 def publisher(url):
  host=urllib.parse.urlparse(url).netloc.lower().removeprefix("www.")
  known={"rochesterfirst.com":"RochesterFirst","13wham.com":"13WHAM","whec.com":"News10NBC","democratandchronicle.com":"Democrat and Chronicle","npr.org":"NPR","theguardian.com":"The Guardian"}
@@ -61,7 +87,10 @@ def fetch(url,category):
   summary=clean(desc)
   # Keep only a short publisher-supplied feed excerpt; link readers to the complete original report.
   summary=summary[:280].rsplit(" ",1)[0] if len(summary)>280 else summary
-  found.append({"category":category,"title":clean(title)[:240],"url":link,"publisher":publisher(link),"published_at":date_value(published),"summary":summary})
+  item={"category":category,"title":clean(title)[:240],"url":link,"publisher":publisher(link),"published_at":date_value(published),"summary":summary}
+  photo=image_url(node)
+  if photo:item["image_url"]=photo
+  found.append(item)
  return found
 def main():
  articles=[];errors=[]
