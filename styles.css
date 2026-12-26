@@ -656,8 +656,8 @@ body.holiday-thanksgiving #article-holiday-scene{background:linear-gradient(110d
 body.home-page{
  --paper:#dcecff;--ink:#102744;--red:#b21d35;
  min-height:100vh;color:#102744!important;
- background-color:#0756a4!important;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg transform='translate(90 90)' fill='%23d8ecff' fill-opacity='.20' stroke='%23e8f4ff' stroke-opacity='.16' stroke-width='1.5'%3E%3Cellipse cy='-22' rx='10' ry='19'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(45)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(90)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(135)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(180)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(225)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(270)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(315)'/%3E%3Ccircle r='9' fill='%23f4d889' fill-opacity='.7' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#0b63b5 0%,#064783 52%,#073b70 100%)!important;
+ background-color:#83abd2!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg transform='translate(90 90)' fill='%23d8ecff' fill-opacity='.13' stroke='%23e8f4ff' stroke-opacity='.12' stroke-width='1.5'%3E%3Cellipse cy='-22' rx='10' ry='19'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(45)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(90)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(135)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(180)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(225)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(270)'/%3E%3Cellipse cy='-22' rx='10' ry='19' transform='rotate(315)'/%3E%3Ccircle r='9' fill='%23f4d889' fill-opacity='.7' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#85b1da 0%,#83a3c1 52%,#83a0b8 100%)!important;
  background-attachment:fixed!important;background-size:180px 180px,cover!important;
 }
 body.home-page .masthead,body.home-page .nav,body.home-page .feature-nav,
@@ -772,3 +772,41 @@ body.home-page .talent-social button{color:#8d1420!important}
 .classified-ad-slot{margin:10px 0;min-height:20px}
 .classified-ad-slot:empty{display:none}
 @media(max-width:760px){.classifieds-layout{grid-template-columns:1fr}.classified-form-panel{position:static;grid-row:1}.classified-list{grid-template-columns:1fr}.classifieds-hero{display:block}}
+
+
+/* Site-wide readability pass: larger type and stronger weight. */
+body{font-size:18px;font-weight:600}
+p,li{font-size:1.08em;font-weight:600;line-height:1.55}
+small,.source,.ad-label,.classified-meta{font-size:inherit;font-weight:700}
+h1,h2,h3,h4,strong,b,label,legend,button,.nav a,.feature-nav button,.eyebrow,.meta,.tagline,.topline{
+ font-weight:900!important
+}
+.brand{font-size:clamp(46px,8vw,82px);font-weight:900}
+.tagline{font-size:12px;letter-spacing:2.5px}
+.topline{font-size:11px;letter-spacing:1px}
+.nav a,.nav button{font-size:12px;font-weight:900;padding:10px 12px}
+.feature-nav button{font-size:12px;padding:11px 13px}
+.forecast-head h1{font-size:clamp(27px,3.5vw,39px);font-weight:900}
+.forecast-head p{font-size:14px;font-weight:700}
+.forecast-clock{font-size:11px;font-weight:900}
+.eyebrow,.forecast-card .meta,.news-card .meta{font-size:11px;font-weight:900}
+.forecast-card h3,.news-card h3{font-size:clamp(19px,2vw,23px);font-weight:900;line-height:1.2}
+.forecast-card p,.news-card p,.news-preview,.news-summary{font-size:14px!important;font-weight:600;line-height:1.55!important}
+.forecast-body{font-size:16px;font-weight:600;line-height:1.65}
+.section-bar h2{font-size:24px;font-weight:900}
+.section-bar span,.confidence,.evidence,.source{font-size:11px;font-weight:800}
+.method h2,.feature-card h2,.zodiac-card h2{font-size:18px;font-weight:900}
+.method p,.feature-heading p,.feature-card p,.zodiac-card p{font-size:14px;font-weight:600;line-height:1.6}
+.advertise-main p,.classifieds-hero p,.classified-card p{font-size:15px;font-weight:600;line-height:1.6}
+.classified-card h2{font-size:21px;font-weight:900}
+.classified-form label{font-size:13px;font-weight:900}
+.classified-form input,.classified-form select,.classified-form textarea,.classifieds-toolbar input,.classifieds-toolbar select{font-size:16px;font-weight:600}
+button,input,select,textarea{font-weight:700}
+footer{font-size:11px;font-weight:800}
+@media(max-width:470px){
+ body{font-size:17px}
+ .topline{font-size:9px}
+ .nav a,.nav button{font-size:11px;padding:10px}
+ .forecast-card h3,.news-card h3{font-size:20px}
+ .forecast-card p,.news-card p,.news-preview,.news-summary{font-size:14px!important}
+}
