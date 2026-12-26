@@ -2200,3 +2200,43 @@ body.briefing-page .studio-photo-credit{
 @media(prefers-reduced-motion:reduce){
   body.briefing-page .anchor-portrait-wrap{animation:none}
 }
+
+
+/* Use individually cropped landmark photos so the Rochester studio wall stays crisp. */
+body.briefing-page .studio-window{
+  background:#0a1724;
+  overflow:hidden;
+}
+body.briefing-page .studio-landmark-montage{
+  position:absolute;
+  z-index:0;
+  inset:0;
+  display:grid;
+  grid-template-columns:1.02fr 1fr 1fr;
+  gap:3px;
+  overflow:hidden;
+}
+body.briefing-page .studio-landmark-montage img{
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  object-fit:cover;
+  filter:brightness(.82) contrast(1.08) saturate(.92);
+}
+body.briefing-page .studio-landmark-montage img:first-child{object-position:48% center}
+body.briefing-page .studio-landmark-montage img:nth-child(2){object-position:70% center}
+body.briefing-page .studio-landmark-montage img:nth-child(3){object-position:center 65%}
+body.briefing-page .studio-window:after{
+  z-index:2;
+  background:
+    linear-gradient(180deg,#06132135 0%,transparent 34%,#06132185 100%),
+    linear-gradient(90deg,transparent 0 33.1%,#d8eaffaa 33.25%,transparent 33.5% 66.2%,#d8eaffaa 66.35%,transparent 66.6%);
+  box-shadow:inset 0 0 48px #020812bb;
+}
+body.briefing-page .studio-window-glow{z-index:3}
+body.briefing-page .studio-screen-label{z-index:4}
+@media(max-width:680px){
+  body.briefing-page .studio-landmark-montage{grid-template-columns:1fr 1fr 1fr}
+  body.briefing-page .studio-landmark-montage img{object-position:center}
+}
