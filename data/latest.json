@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T21:02:10.178814+00:00",
+  "generated_at": "2026-12-26T21:03:03.861177+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
@@ -391,8 +391,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:46:53+00:00",
-      "published_at": "2026-12-26T21:02:10.276415+00:00",
-      "created_at": "2026-12-26T21:02:10.276415+00:00",
+      "published_at": "2026-12-26T21:03:03.933407+00:00",
+      "created_at": "2026-12-26T21:03:03.933407+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2020/12/kwanzaa-6.jpg?w=796",
       "writer_mode": "automated-source-digest"
     },
@@ -411,8 +411,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:37:58+00:00",
-      "published_at": "2026-12-26T21:02:10.276415+00:00",
-      "created_at": "2026-12-26T21:02:10.276415+00:00",
+      "published_at": "2026-12-26T21:03:03.933407+00:00",
+      "created_at": "2026-12-26T21:03:03.933407+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/bills-dolphins.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -431,8 +431,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:20:37+00:00",
-      "published_at": "2026-12-26T21:02:10.276415+00:00",
-      "created_at": "2026-12-26T21:02:10.276415+00:00",
+      "published_at": "2026-12-26T21:03:03.933407+00:00",
+      "created_at": "2026-12-26T21:03:03.933407+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/12/Winter-break-rec-centers-recreational-sports-camps-1.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -451,8 +451,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T12:18:40+00:00",
-      "published_at": "2026-12-26T21:02:10.276415+00:00",
-      "created_at": "2026-12-26T21:02:10.276415+00:00",
+      "published_at": "2026-12-26T21:03:03.933407+00:00",
+      "created_at": "2026-12-26T21:03:03.933407+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-3-Part-20.png",
       "writer_mode": "automated-source-digest"
     },
@@ -471,8 +471,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T04:10:08+00:00",
-      "published_at": "2026-12-26T21:02:10.276415+00:00",
-      "created_at": "2026-12-26T21:02:10.276415+00:00",
+      "published_at": "2026-12-26T21:03:03.933407+00:00",
+      "created_at": "2026-12-26T21:03:03.933407+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/3de93f1c-c976-4305-b543-02c70c8a715b-WEATHER1.png",
       "writer_mode": "automated-source-digest"
     },
@@ -491,8 +491,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T04:09:10+00:00",
-      "published_at": "2026-12-26T21:02:10.276415+00:00",
-      "created_at": "2026-12-26T21:02:10.276415+00:00",
+      "published_at": "2026-12-26T21:03:03.933407+00:00",
+      "created_at": "2026-12-26T21:03:03.933407+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-25-225457.png?w=553",
       "writer_mode": "automated-source-digest"
     },
@@ -628,80 +628,10 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-26T21:02:10.277211+00:00",
+    "last_attempt_at": "2026-12-26T21:03:03.934325+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
     "writer_mode": "automated-source-digest"
-  },
-  "video_briefing": {
-    "headline": "The latest Rochester ROC News",
-    "narration": "Good day. This is five, eight, five, rock news now, with the latest headlines from Rochester, New York. Here is what local publishers are reporting. Story 1. Rochester home struck by gunfire Christmas morning, according to police. According to 13WHAM, Rochester home struck by gunfire Christmas morning, according to police Story 2. Driver hits two parked vehicles after intersection crash on Meigs Street. According to RochesterFirst, ROCHESTER, N.Y. (WROC) – Officers with the Rochester Police Department responded to a motor vehicle crash on Saturday morning on Meigs Street. According to the RPD, a vehicle was headed eastbound on Meigs Street when it struck a northbound car at the intersection with Broadway. Story 3. One person displaced after fire destroys Wayne County home on Christmas Day. According to 13WHAM, One person displaced after fire destroys Wayne County home on Christmas Day Story 4. A list of Kwanzaa celebrations in Rochester, taking place Dec. 26-31. According to News10NBC, The Rochester Kwanzaa Coalition is celebrating 60 years of the holiday season as it gears up to host a series of celebrations; the first event is Saturday (Dec 26), at Rochester City Hall. The post A list of Kwanzaa celebrations in Rochester, taking place Dec. 26-31 appeared Story 5. Crash involving multiple cars on Meigs Street near Broadway Saturday morning. According to News10NBC, We're working to learn more about a crash on Meigs Street, near Broadway, that involved multiple cars on Saturday morning. The post Crash involving multiple cars on Meigs Street near Broadway Saturday morning appeared first on WHEC.com . Those are the latest Rochester headlines available from our local publisher sources. Visit five, eight, five, rock news for the original reports and continuing updates. I'm your five, eight, five, rock news anchor. Thanks for watching.",
-    "segments": [
-      {
-        "title": "Rochester home struck by gunfire Christmas morning, according to police",
-        "summary": "Rochester home struck by gunfire Christmas morning, according to police",
-        "sources": [
-          {
-            "publisher": "13WHAM",
-            "title": "Rochester home struck by gunfire Christmas morning, according to police",
-            "url": "https://13wham.com/news/local/rochester-home-struck-by-gunfire-christmas-morning-according-to-police",
-            "published_at": "2026-12-26T19:37:52+00:00"
-          }
-        ]
-      },
-      {
-        "title": "Driver hits two parked vehicles after intersection crash on Meigs Street",
-        "summary": "ROCHESTER, N.Y. (WROC) – Officers with the Rochester Police Department responded to a motor vehicle crash on Saturday morning on Meigs Street. According to the RPD, a vehicle was headed eastbound on Meigs Street when it struck a northbound car at the intersection with Broadway.",
-        "sources": [
-          {
-            "publisher": "RochesterFirst",
-            "title": "Driver hits two parked vehicles after intersection crash on Meigs Street",
-            "url": "https://www.rochesterfirst.com/news/local-news/driver-hits-two-parked-vehicles-after-intersection-crash-on-meigs-street/",
-            "published_at": "2026-12-26T18:48:52+00:00"
-          }
-        ]
-      },
-      {
-        "title": "One person displaced after fire destroys Wayne County home on Christmas Day",
-        "summary": "One person displaced after fire destroys Wayne County home on Christmas Day",
-        "sources": [
-          {
-            "publisher": "13WHAM",
-            "title": "One person displaced after fire destroys Wayne County home on Christmas Day",
-            "url": "https://13wham.com/news/local/one-person-displaced-after-fire-destroys-wayne-county-home-on-christmas-day",
-            "published_at": "2026-12-26T18:15:10+00:00"
-          }
-        ]
-      },
-      {
-        "title": "A list of Kwanzaa celebrations in Rochester, taking place Dec. 26-31",
-        "summary": "The Rochester Kwanzaa Coalition is celebrating 60 years of the holiday season as it gears up to host a series of celebrations; the first event is Saturday (Dec 26), at Rochester City Hall. The post A list of Kwanzaa celebrations in Rochester, taking place Dec. 26-31 appeared",
-        "sources": [
-          {
-            "publisher": "News10NBC",
-            "title": "A list of Kwanzaa celebrations in Rochester, taking place Dec. 26-31",
-            "url": "https://www.whec.com/top-news/a-list-of-kwanzaa-celebrations-in-rochester-taking-place-dec-26-31/",
-            "published_at": "2026-12-26T17:23:33+00:00"
-          }
-        ]
-      },
-      {
-        "title": "Crash involving multiple cars on Meigs Street near Broadway Saturday morning",
-        "summary": "We're working to learn more about a crash on Meigs Street, near Broadway, that involved multiple cars on Saturday morning. The post Crash involving multiple cars on Meigs Street near Broadway Saturday morning appeared first on WHEC.com .",
-        "sources": [
-          {
-            "publisher": "News10NBC",
-            "title": "Crash involving multiple cars on Meigs Street near Broadway Saturday morning",
-            "url": "https://www.whec.com/top-news/crash-involving-multiple-cars-on-meigs-street-near-broadway-saturday-morning/",
-            "published_at": "2026-12-26T15:58:22+00:00"
-          }
-        ]
-      }
-    ],
-    "generated_at": "2026-12-26T21:02:14.565930+00:00",
-    "provider": "Automated source-grounded script",
-    "voice": "Piper en_US-ljspeech-medium",
-    "source_count": 5
   }
 }
