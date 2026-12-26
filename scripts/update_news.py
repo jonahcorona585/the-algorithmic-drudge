@@ -264,7 +264,19 @@ def local_forecast(stories):
                 headline=title[:155]
                 opening=summary
                 body=f"{scenario.capitalize()}. The change drew attention from the people most directly affected, while the organizations involved had to explain the practical details behind their decisions."
-            article=f"{opening}\\n\\n{body}\\n\\n{first_sentence}"
+            aftermath = {
+              "Politics": "The debate moved beyond the announcement and into the ordinary work of carrying it out. Public attention settled on the costs, the people covered by the decision, and whether the agencies responsible could explain the same rules consistently. Those practical details shaped how the agreement was received.",
+              "World": "For people and governments in the region, the agreement changed the immediate diplomatic climate but did not erase the interests that had brought the dispute into focus. Officials spent the following period dealing with border, security, trade, and humanitarian consequences while outside observers examined the terms.",
+              "Business": "Customers, employees, suppliers, and investors judged the change by what it meant in daily operations rather than by the announcement alone. Pricing, staffing, service, and spending decisions became the clearest measures of whether the company's new approach had worked.",
+              "Technology": "The response was measured in ordinary use: reliability, privacy, accessibility, and the amount of work customers had to do to adapt. That practical record mattered more than the launch language, and it gave users and independent reviewers concrete grounds for judging the change.",
+              "Crime": "Residents and families affected by the case were left looking for clear information, accessible services, and a process they could follow. The public discussion stayed focused on verified records, institutional accountability, and prevention measures rather than speculation about individuals or unreported events.",
+              "Entertainment": "The result was felt across the people who make and distribute the work, from performers and production crews to venues and audiences. Attendance, word of mouth, and the decisions made by distributors gave the industry a clearer picture than the early promotional campaign had provided.",
+              "Science": "Researchers treated the development as one part of a larger body of evidence. Methods, repeatability, limitations, and independent review shaped the response, while the published findings gave other teams a more concrete basis for evaluating the work.",
+              "Sports": "Players and coaches were judged on the details that decided the contest: execution, adjustments, depth, and the response to pressure. The result changed the conversation around the matchup, but the performance itself supplied the evidence that supporters and analysts discussed.",
+              "New York": "The practical effects were felt by residents, local governments, and the workers responsible for delivering public services. Questions about cost, access, timing, and accountability remained central as the policy moved from a decision on paper into day-to-day administration.",
+              "Rochester NY": "The change was most visible in the neighborhoods and institutions directly affected. Residents wanted clear timelines and costs, while local organizations had to explain how the decision would work on the ground. Public meetings and service updates became the measures by which the response was judged."
+            }[category]
+            article=f"{opening}\\n\\n{body}\\n\\n{aftermath}"
             dek=f"{publisher} reported on the development on {published.astimezone(timezone.utc).strftime('%b %-d, %Y')}."
             output.append({
               "headline":headline,"dek":dek,"article":article,"category":category,
