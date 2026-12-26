@@ -1305,3 +1305,44 @@ body.home-page .full-article{
   border-radius:10px;
   padding:clamp(16px,3vw,30px)!important;
 }
+
+/* Prominent homepage 585 Talent destination */
+.talent-home-hero{max-width:1092px;margin:12px auto 16px;padding:clamp(13px,2.2vw,21px) clamp(15px,3vw,28px);display:flex;align-items:center;gap:clamp(12px,2.5vw,24px);position:relative;overflow:hidden;color:#fff;text-decoration:none;background:radial-gradient(ellipse at 82% 0%,#ff433755,transparent 43%),linear-gradient(115deg,#071322,#102b43 48%,#07111d);border:1px solid #b7c8d8;border-left:7px solid #d21f2b;border-radius:7px;box-shadow:0 7px 22px #07132245,inset 0 1px 0 #ffffff25}
+.talent-home-hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(115deg,transparent 0 17px,#d9e6ef 18px,transparent 19px 37px)}
+.talent-home-icon{position:relative;display:grid;place-items:center;flex:0 0 clamp(44px,7vw,64px);height:clamp(44px,7vw,64px);border-radius:50%;background:linear-gradient(145deg,#f3f5f7,#8e9aa7 55%,#303b47);color:#0b1b2b;font-size:clamp(27px,4vw,40px);font-weight:900;box-shadow:0 3px 9px #0008,inset 0 2px 3px #fff}
+.talent-home-copy{position:relative;display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.talent-home-copy strong{font:900 clamp(21px,3.4vw,34px)/1 Georgia,serif;letter-spacing:1.4px}.talent-home-copy small{font-size:clamp(8px,1.25vw,11px);font-weight:900;letter-spacing:1.1px;color:#d6e6f4}
+.talent-home-cta{position:relative;white-space:nowrap;padding:11px 15px;background:#d32230;color:#fff;border:1px solid #ff9da4;border-radius:3px;font-size:10px;font-weight:900;letter-spacing:.8px;box-shadow:0 3px 10px #0005}.talent-home-cta b{font-size:15px;margin-left:7px}.talent-home-hero:hover{transform:translateY(-1px);box-shadow:0 10px 25px #07132265}
+@media(max-width:470px){.talent-home-hero{margin:10px 10px 14px;padding:12px;gap:10px}.talent-home-icon{flex-basis:43px;height:43px}.talent-home-copy strong{font-size:22px}.talent-home-copy small{font-size:7px;letter-spacing:.55px}.talent-home-cta{padding:9px 8px;font-size:8px}.talent-home-cta b{margin-left:3px}}
+/* Photographic subway-material pass: steel, fluorescent reflections, smoked glass, rubber and moulded seats */
+body.talent-page{background:radial-gradient(ellipse at 50% 0%,#283440,#101820 42%,#080d12);color:#edf3f8}
+body.talent-page .masthead{background:linear-gradient(180deg,#e8edf1,#c6cdd2);box-shadow:0 5px 22px #0008}
+body.talent-page .community-nav{background:linear-gradient(#29323b,#111820);border-color:#7e8c98}body.talent-page .community-nav a{color:#e8edf1}body.talent-page .community-nav a.active{background:#bd202c;color:#fff}
+body.talent-page .talent-station{max-width:1120px;color:#eef4f9}
+body.talent-page .car-sign{background:linear-gradient(110deg,#202a34,#56616b 48%,#151d25);border:1px solid #9ba8b3;box-shadow:0 8px 22px #0008;color:#f4f7fa}
+body.talent-page .subway-car{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 5%,#f6f7f2 0%,#cbd0cc 4%,transparent 28%),linear-gradient(180deg,#aab2b7,#e4e5df 5%,#929da3 10%,#3c474e 16%,#182129 100%);border:9px solid #9aa5ab;border-top-color:#dce1e1;border-radius:36px 36px 10px 10px;box-shadow:0 22px 48px #000b,inset 0 0 0 2px #f7fbff66,inset 0 -18px 30px #000b}
+body.talent-page .car-ceiling{background:linear-gradient(180deg,#f5f4e9,#b9c0bd 25%,#6b767c 75%,#252f36);border-bottom:5px solid #202a31;box-shadow:inset 0 10px 18px #fff9,inset 0 -8px 12px #0008}body.talent-page .car-ceiling>i{background:linear-gradient(90deg,#f9f6df,#fff 45%,#d4d6c9);box-shadow:0 0 18px 7px #f7f2d477,0 3px 8px #0009}
+body.talent-page .car-interior{background:linear-gradient(90deg,#18232b,#5d6870 8%,#c2c6c2 20%,#69747a 50%,#c0c5c2 80%,#4a555e 94%,#141e26);box-shadow:inset 0 0 55px #000b}
+body.talent-page .car-side-wall{background:linear-gradient(180deg,#d5d8d2,#899399 13%,#c2c7c3 38%,#747f85);border:5px solid #69747a;box-shadow:inset 0 2px 8px #fff9,inset 0 -14px 18px #1118,0 3px 12px #0008}
+body.talent-page .car-route-strip{background:linear-gradient(#202b34,#090f15);color:#f4f7f9;border:1px solid #89949b;box-shadow:0 3px 7px #0008}
+body.talent-page .car-window{position:relative;overflow:hidden;background:linear-gradient(180deg,#182d42,#617a8c 36%,#c6bca9 65%,#37424a);border:8px solid #222d35;border-radius:5px;box-shadow:inset 0 0 0 2px #e6edf0a8,inset 0 0 24px #000b,0 3px 10px #000a}
+body.talent-page .car-window:before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#ffffff85,#ffffff1a 17%,transparent 38%,#d8e9f733 72%,transparent);z-index:2;pointer-events:none}
+body.talent-page .window-city{filter:saturate(.65) contrast(1.15);opacity:.9}body.talent-page .window-city i{background:linear-gradient(90deg,#27323b,#59636b 45%,#252f38)!important;box-shadow:2px 0 3px #0008,inset 0 0 4px #ffffff38}
+body.talent-page .car-window-label{color:#f2f4f4;text-shadow:0 2px 4px #000}
+body.talent-page .car-poster,body.talent-page .seat-ad,body.talent-page .floor-ad{background:linear-gradient(145deg,#e4e5df,#8b9498 55%,#343e46);border:4px solid #28343d;box-shadow:0 4px 13px #0009,inset 0 1px 2px #fff}
+body.talent-page .car-door-zone{background:linear-gradient(180deg,#333e46,#121a20);border:5px solid #111a21;box-shadow:inset 0 6px 15px #000b}
+body.talent-page .car-door{background:linear-gradient(90deg,#77838a,#d3d7d3 15%,#8a969c 50%,#d6dad5 85%,#68757d);border:5px solid #26323a;box-shadow:inset 0 0 12px #0007}
+body.talent-page .car-door>div{background:linear-gradient(90deg,#233a4c,#8397a4 45%,#273b4b);border:4px solid #29353c;box-shadow:inset 0 0 24px #000b}
+body.talent-page .door-center{background:linear-gradient(#dce0da,#89959a);box-shadow:0 0 12px #0009;color:#17232c}
+body.talent-page .car-seat-row{background:linear-gradient(180deg,#242e35,#10171d);filter:drop-shadow(0 5px 5px #0009)}
+body.talent-page .seat-unit>i,body.talent-page .seat-unit>b{background:repeating-linear-gradient(100deg,#172d3c 0 5px,#244357 6px 8px,#152a38 9px 13px);border:4px solid #111a20;box-shadow:inset 0 4px 9px #ffffff20,inset 0 -8px 10px #0008,0 4px 8px #0008}
+body.talent-page .car-floor{background:repeating-linear-gradient(90deg,#252d32 0 3px,#30393e 4px 7px,#1c2429 8px 11px);color:#e1e6e9;border-top:5px solid #161d22}body.talent-page .floor-grip{background:repeating-linear-gradient(90deg,#899398 0 2px,#29343b 3px 5px);opacity:.8}
+body.talent-page .car-safety-strip{background:linear-gradient(#e2e4df,#9da7a8);color:#1b252c;border-top:2px solid #fff}
+body.talent-page .talent-player{background:linear-gradient(145deg,#c4cbd0,#5b6670 12%,#171f27 32%,#39434b 70%,#111920);border:6px solid #090f14;border-radius:13px;box-shadow:0 18px 38px #000a,inset 0 2px 2px #fff8}
+body.talent-page .talent-player h2{color:#f7f9fa;text-shadow:0 2px 4px #000}body.talent-page .boombox-face{background:linear-gradient(145deg,#10171d,#3e4a54 48%,#10171d);border:3px solid #9ca7ae;box-shadow:inset 0 0 20px #000c,0 4px 10px #0009}
+body.talent-page .boombox-speaker{background:radial-gradient(circle,#1b252d 0%,#0b1116 65%,#4a555d 67%,#151c22 78%);border:7px solid #77828a;box-shadow:inset 0 0 0 2px #c3cbd055,0 0 8px #000}
+body.talent-page .boombox-center{background:linear-gradient(#242e36,#0a1015);padding:8px;border-radius:4px}body.talent-page .radio-display{background:linear-gradient(#162a2c,#071414);border:2px solid #77878a;box-shadow:inset 0 0 14px #000;color:#9fffc7}
+body.talent-page .car-bottom-ad{background:linear-gradient(120deg,#202b34,#0c131a);border:1px solid #697782;color:#e8eef2}
+body.talent-page .community-panel{background:linear-gradient(145deg,#25323c,#111920);border:1px solid #667783;color:#f4f7fa;box-shadow:0 12px 28px #0008}body.talent-page .community-panel h2,body.talent-page .community-panel label{color:#f4f7fa}
+body.talent-page .community-panel input,body.talent-page .community-panel select{background:#f4f6f8;color:#17212a;border:1px solid #8a969e}
+body.talent-page .talent-track{background:linear-gradient(110deg,#202c35,#10171d);border:1px solid #63727d;color:#f4f7fa;box-shadow:0 4px 12px #0006}body.talent-page .talent-track strong{color:#fff}body.talent-page .talent-track .community-note,body.talent-page .talent-track small{color:#c7d5df}
+body.talent-page footer{background:#070c11;border-top:1px solid #667783}
