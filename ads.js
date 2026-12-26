@@ -73,7 +73,7 @@
   const active=document.querySelector(".page-panel.active");if(!active)return;
   let n=1;
   if(active.id==="page-home"){
-   n=addPositions("#forecasts",".forecast-card",[2,4,6],n);
+   n=addPositions("#forecasts",".news-card",[2,4,6],n);
    const method=active.querySelector(".method");
    if(method){[1,2].forEach(i=>{const p=method.querySelectorAll("p")[i-1];if(!p)return;const idNumber=n++,id="ad-feed-"+String(idNumber).padStart(2,"0");const wrap=document.createElement("div");wrap.id=id;wrap.className="ad-slot ad-feed";p.after(wrap);render(id,"feed"+String(idNumber).padStart(2,"0"),true);});}
   }else if(active.id==="page-lottery"){
@@ -81,7 +81,7 @@
   }else if(active.id==="page-horoscope"){
    n=addPositions("#horoscope-grid",".zodiac-card",[4,8,12],n);
   }else if(active.id==="page-rochester"){
-   n=addPositions("#rochester-forecasts",".forecast-card",[1,2,3,4,5,6],n);
+   n=addPositions("#forecasts",".news-card",[1,2,3,4,5,6],n);
   }
  };
  document.addEventListener("DOMContentLoaded",function(){
