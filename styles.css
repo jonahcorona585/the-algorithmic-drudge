@@ -2660,7 +2660,7 @@ body.deals-page .community-nav a.active{background:#e7a13a;color:#111}
 /* 585 Deals — Events-tab night palette with a Rochester garbage-plate wallpaper. */
 body.deals-page{position:relative;isolation:isolate;min-height:100vh;background:#080b12!important;color:#f5f2ec!important}
 body.deals-page::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:url("https://www.rit.edu/studentlife/sites/rit.edu.studentlife/files/top-100/13_garbage_Plate.jpg");background-size:cover;background-position:center 42%;background-repeat:no-repeat;transform:scale(1.015)}
-body.deals-page::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,13,.82),rgba(5,7,13,.88) 38%,rgba(5,7,13,.94)),radial-gradient(ellipse at 12% 5%,rgba(255,79,121,.17),transparent 34rem),radial-gradient(ellipse at 88% 14%,rgba(255,200,87,.15),transparent 30rem)}
+body.deals-page::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,13,.56),rgba(5,7,13,.66) 38%,rgba(5,7,13,.76)),radial-gradient(ellipse at 12% 5%,rgba(255,79,121,.17),transparent 34rem),radial-gradient(ellipse at 88% 14%,rgba(255,200,87,.15),transparent 30rem)}
 body.deals-page .masthead{position:relative;z-index:1;background:rgba(8,11,18,.88)!important;color:#f5f2ec;border-bottom:1px solid #394253}
 body.deals-page .topline{border-color:#394253;color:#b8bfcc}
 body.deals-page .brand-black{color:#fff}body.deals-page .brand-red{color:#ffc857}body.deals-page .tagline{color:#c2c8d2}
