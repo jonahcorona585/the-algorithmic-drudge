@@ -244,7 +244,7 @@ def local_forecast(stories):
             title=re.sub(r"\s+"," ",story.get("title","")).strip(" .:;—-")[:190]
             summary=html.unescape(re.sub(r"<[^>]+>"," ",story.get("summary","")))
             summary=re.sub(r"\s+"," ",summary).strip()
-            summary=re.split(r"(?i)\b(?:continue reading|read more|sign up to our newsletter|you can unsubscribe)\\b",summary)[0].strip()
+            summary=re.split(r"(?i)\b(?:continue reading|read more|sign up to our newsletter|you can unsubscribe)",summary)[0].strip()
             if len(summary)>900:
                 cut=summary.rfind(". ",0,900)
                 summary=summary[:cut+1] if cut>300 else summary[:897].rsplit(" ",1)[0]+"…"
