@@ -1166,3 +1166,94 @@ body:not(.talent-page) .flyers-price{background:#4a5661!important;color:#f0e7d7!
 body:not(.talent-page) .classified-category-nav button{background:#424c56!important;color:#e3e7ea!important}
 body:not(.talent-page) .classified-category-nav button.active{background:var(--holiday-accent,#8d6b3d)!important}
 @media(max-width:600px){body:not(.talent-page) .brand::after{font-size:7px;letter-spacing:1.7px}}
+
+/* 585 Talent: immersive subway-car interior and detailed portable stereo. */
+body.talent-page{background:#111a20!important;background-image:radial-gradient(ellipse at 50% 0%,#45545b,#1b272e 48%,#0d1419)!important;background-attachment:fixed!important}
+body.talent-page .masthead{background:linear-gradient(#10191f,#1a252c)!important;border-bottom:1px solid #8c7654!important}
+body.talent-page .community-nav{background:#111b21!important;border-bottom:4px solid #b58c4d!important}
+body.talent-page .talent-station{max-width:1240px;padding:26px clamp(10px,3vw,38px) 48px;background:linear-gradient(180deg,#0c141966,#080e12c7);border:0;box-shadow:none}
+body.talent-page .car-sign{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto 22px;padding:10px 16px;background:linear-gradient(#d5d7d1,#929b9b 55%,#606c70);border:3px solid #313d42;border-radius:5px;box-shadow:0 5px 16px #0009,inset 0 1px #fff;color:#14232a}
+body.talent-page .car-route{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#b32732;border:3px solid #f2dfb7;color:#fff;font:900 20px Arial}
+body.talent-page .car-sign>div{display:grid;gap:4px;flex:1}.car-sign strong{font:900 15px Arial;letter-spacing:2px}.car-sign small{font:900 8px Arial;letter-spacing:1px;color:#35464d}
+body.talent-page .car-sign>span:last-child{text-align:right;font:900 8px Arial;color:#35444a}.car-sign>span:last-child b{display:block;margin-top:4px;color:#9c2029;font-size:14px}
+body.talent-page .talent-station>h1{text-align:center}body.talent-page .talent-station>.community-lead{margin:0 auto 18px;text-align:center}
+body.talent-page .subway-car{position:relative;isolation:isolate;max-width:1080px;margin:24px auto 38px;overflow:hidden;border:8px solid #111a20;border-radius:28px 28px 12px 12px;background:#8c9695;box-shadow:0 28px 55px #000d,inset 0 0 0 2px #d6d0bb}
+body.talent-page .car-ceiling{height:84px;display:grid;grid-template-columns:1fr minmax(220px,42%) 1fr;align-items:center;gap:18px;padding:10px 24px;background:linear-gradient(#e1e0d7,#aeb5b2 48%,#687579);border-bottom:8px solid #303c42}
+body.talent-page .car-ceiling>i{height:13px;border-radius:12px;background:linear-gradient(#fff,#e7eddb 50%,#8b9a98);box-shadow:0 0 15px #f5f5df,0 0 28px #dfe6d5}
+body.talent-page .overhead-ad{padding:5px 8px;background:#202a2d;border:4px solid #6b7777;border-radius:3px;box-shadow:0 3px 9px #0009}
+body.talent-page .overhead-ad>small,.car-poster>small,.seat-ad>small,.floor-ad>small{display:block;text-align:center;margin-bottom:4px;color:#e5d7b9;font:900 7px Arial;letter-spacing:1px}
+body.talent-page .overhead-ad .ad-available,body.talent-page .overhead-ad .ad-unit{min-height:45px!important;padding:4px 8px!important;background:#f2e6cc!important;border:1px solid #7c6849!important}
+body.talent-page .car-interior{min-height:470px;padding:18px 20px 0;background:linear-gradient(#c3c8c0,#879393 10%,#47565a 60%,#29383e)}
+body.talent-page .car-side-wall{position:relative;min-height:240px;padding:15px 18px;background:linear-gradient(#c8cbc2,#a4adaa 48%,#788786);border:5px solid #59676a;border-radius:7px;box-shadow:inset 0 0 0 2px #e1dfd1,0 7px 14px #0006}
+body.talent-page .car-route-strip{display:flex;align-items:center;gap:10px;position:relative;z-index:2;width:max-content;max-width:100%;padding:6px 12px;background:#173b4b;border:2px solid #d3b875;color:#f8edcf;font:900 10px Arial;letter-spacing:1px;box-shadow:0 2px 6px #0006}
+body.talent-page .car-route-strip b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#ad2631;border:2px solid #f2dfb8;font-size:12px}
+body.talent-page .car-route-strip small{font-size:7px;color:#d7c99f}
+body.talent-page .car-window-row{position:absolute;left:18px;right:18px;top:62px;height:132px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+body.talent-page .car-window{position:relative;overflow:hidden;border:8px solid #424f53;border-radius:8px 8px 3px 3px;background:linear-gradient(#9bc2d0,#d6d6c3 55%,#748b7c 56%,#384c4b);box-shadow:inset 0 0 0 2px #d8d5c8,0 3px 8px #0007}
+body.talent-page .car-window:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff5 48%,transparent 57%)}
+body.talent-page .window-city{position:absolute;left:0;right:0;bottom:0;height:75%;display:flex;align-items:end;justify-content:space-around;background:linear-gradient(transparent,#536d68)}
+body.talent-page .window-city i{display:block;width:13%;height:70%;background:repeating-linear-gradient(0deg,#354b50 0 5px,#80918b 6px 8px);border:1px solid #40545a}
+body.talent-page .window-city i:nth-child(2){height:90%;width:18%}body.talent-page .window-city i:nth-child(3){height:56%;width:15%}body.talent-page .window-city i:nth-child(4){height:78%;width:12%}body.talent-page .window-city i:nth-child(5){height:62%;width:17%}
+body.talent-page .car-window-label{position:absolute;left:20px;bottom:9px;color:#283b41;font:900 7px Arial;letter-spacing:1.5px}
+body.talent-page .car-poster{position:absolute;right:28px;top:16px;z-index:3;width:190px;padding:6px;background:#dfd4b9;border:5px solid #5e503b;box-shadow:0 5px 14px #0009}
+body.talent-page .car-poster>small,body.talent-page .seat-ad>small,body.talent-page .floor-ad>small{color:#50432f}
+body.talent-page .car-poster .ad-available{min-height:70px!important;display:flex;flex-direction:column;gap:3px;padding:5px;background:#f8efd9!important;border:1px dashed #8e7752!important}
+body.talent-page .car-door-zone{height:145px;display:grid;grid-template-columns:1fr 84px 1fr;gap:8px;margin-top:14px;padding:8px 18px 0;background:linear-gradient(#b8bfba,#7d8a88);border:4px solid #536064;border-bottom:0;border-radius:10px 10px 0 0}
+body.talent-page .car-door{display:flex;flex-direction:column;justify-content:space-between;padding:6px 8px;background:linear-gradient(90deg,#536268,#a8b1ac 18%,#c5c9be 50%,#899592 85%,#3d4a4f);border:5px solid #4c595d;border-bottom:0;border-radius:7px 7px 0 0}
+body.talent-page .car-door>div{height:85px;border:4px solid #697678;border-radius:4px;background:linear-gradient(145deg,#243d4b,#78929a 55%,#24343b);box-shadow:inset 0 0 12px #0008}
+body.talent-page .car-door>small{text-align:center;color:#28363b;font:900 7px Arial;letter-spacing:1px}
+body.talent-page .door-center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#293940;border:3px solid #687474;color:#eee2c5;text-align:center;font:900 8px Arial}
+body.talent-page .door-center>b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ad2732;border:2px solid #f1dcae;color:#fff;font-size:15px}
+body.talent-page .door-center>i{width:65%;height:2px;background:#d1b675}
+body.talent-page .car-seat-row{display:flex;align-items:end;justify-content:space-around;gap:10px;min-height:118px;padding:0 10px;background:linear-gradient(#687679,#3e4b50)}
+body.talent-page .seat-unit{position:relative;width:18%;height:96px}.seat-unit>i{display:block;height:67px;border:4px solid #243238;border-radius:12px 12px 4px 4px;background:repeating-linear-gradient(90deg,#8b2731 0 8px,#a83a42 9px 14px,#6f252e 15px 17px);box-shadow:inset 0 3px 6px #fff4}.seat-unit>b{display:block;height:18px;margin-top:-1px;border:4px solid #29363b;border-radius:5px;background:linear-gradient(#a94149,#6e222b);box-shadow:0 4px 5px #0007}
+body.talent-page .seat-ad{align-self:center;width:24%;padding:6px;background:#d8ccb0;border:4px solid #6e5d43;box-shadow:0 4px 9px #0008}
+body.talent-page .seat-ad .ad-available{min-height:50px!important;display:flex;flex-direction:column;gap:3px;padding:4px;background:#fff2d7!important;border:1px dashed #8d7957!important}
+body.talent-page .car-floor{position:relative;min-height:84px;padding:13px 20px;background:repeating-linear-gradient(90deg,#343d40 0 24px,#394448 25px 27px);border-top:5px solid #9b9d91;color:#b8c3c0;font:900 8px Arial;letter-spacing:1.5px}
+body.talent-page .floor-grip{height:5px;margin:-13px -20px 13px;background:repeating-linear-gradient(90deg,#e0bd62 0 26px,#30383a 27px 35px)}
+body.talent-page .floor-ad{position:absolute;right:18px;top:10px;width:190px;padding:5px;background:#d7c9a8;border:3px solid #7b6848;box-shadow:0 3px 8px #0008}
+body.talent-page .floor-ad .ad-available{min-height:40px!important;display:flex;flex-direction:column;gap:2px;padding:3px;background:#fff1d3!important}
+body.talent-page .car-safety-strip{display:flex;justify-content:space-between;gap:8px;padding:9px 15px;background:#a52630;color:#fff0d4;font:900 8px Arial;letter-spacing:1px}
+body.talent-page .talent-player{max-width:900px;padding:18px 24px 16px;background:linear-gradient(145deg,#e1dfd5,#8d9898 14%,#475458 46%,#202a2e);border:6px solid #111719;border-radius:15px;box-shadow:0 22px 42px #000d,inset 0 2px 2px #fff}
+body.talent-page .boombox-topline{display:flex;justify-content:space-between;gap:8px;padding:0 5px 8px;color:#172126;font:900 8px Arial;letter-spacing:1.5px}
+body.talent-page .boombox-topline>b{font-size:15px;letter-spacing:2px}body.talent-page .boombox-topline i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#54c76c;box-shadow:0 0 7px #54c76c}
+body.talent-page .boombox-handle{height:13px;width:48%;margin:0 auto -3px;border:5px solid #1b2428;border-bottom:0;border-radius:12px 12px 0 0}
+body.talent-page .talent-player h2{margin:6px 0 12px;color:#f5e6c6}
+body.talent-page .boombox-face{grid-template-columns:minmax(90px,1fr) minmax(190px,1.3fr) minmax(90px,1fr);gap:16px}
+body.talent-page .boombox-speaker{aspect-ratio:1;border:8px solid #b7b9b0;background:repeating-radial-gradient(circle,#111 0 2px,#343b3d 3px 5px,#171d20 6px 8px);box-shadow:inset 0 0 0 3px #242d30,0 3px 8px #000a}
+body.talent-page .boombox-speaker span{width:34%;height:34%;margin:33% auto;background:radial-gradient(circle,#c8b78f 0 12%,#647174 17% 54%,#171d20 60%);border:4px solid #aeb0a7}
+body.talent-page .radio-display{padding:8px 10px 6px;background:#14231c;border:5px inset #a6aaa0;border-radius:4px;box-shadow:inset 0 0 15px #000;color:#a9ed8c}
+body.talent-page .radio-display>small{font:900 7px Arial;letter-spacing:1.2px;color:#9cc58b}
+body.talent-page .talent-now{margin:4px auto 5px;padding:7px 4px;min-height:34px;border:0;background:transparent;color:#b5f69a;font:700 13px/1.25 'Courier New',monospace;text-shadow:0 0 8px #7af26b}
+body.talent-page .display-meter{display:flex;justify-content:center;gap:3px;height:9px}.display-meter i{width:6px;background:#81d36a;box-shadow:0 0 4px #81d36a}.display-meter i:nth-child(3n){height:5px;align-self:end}.display-meter i:nth-child(2n){height:7px;align-self:end}
+body.talent-page .boombox-dials{display:flex;justify-content:center;gap:clamp(14px,4vw,42px);margin:12px 0 0;color:#20282b;font:900 7px Arial;letter-spacing:1px}
+body.talent-page .boombox-dials span{display:flex;align-items:center;gap:5px}.boombox-dials i{display:inline-block;width:16px;height:16px;border-radius:50%;background:repeating-conic-gradient(#d7d4c8 0 8deg,#454d4f 9deg 14deg);border:2px solid #30393b;box-shadow:0 2px 3px #0008}
+body.talent-page .boombox-deck{margin-top:12px;background:linear-gradient(#20282b,#090e11);border:2px solid #89918d}.cassette-window{padding:4px 18px;background:#111a1d;border:2px inset #707977;color:#b8c5b4}
+body.talent-page .boombox-buttons{display:flex;justify-content:center;gap:5px;margin-top:8px}.boombox-buttons span{padding:5px 9px;background:linear-gradient(#dddcd3,#777e7c);border:1px solid #303a3d;border-radius:3px;color:#20292c;font:900 7px Arial;box-shadow:0 2px 0 #111}
+body.talent-page .playlist-heading{margin:30px 0 10px;padding:12px 0;border-block:3px solid #a58b59;text-align:center;color:#f4e8d2}
+body.talent-page .playlist-heading span,body.talent-page .playlist-heading small{display:block;color:#d6bb83;font:900 8px Arial;letter-spacing:2px}
+body.talent-page .playlist-heading h2{margin:5px 0;color:#fff;font:900 27px Georgia}
+body.talent-page .car-bottom-ad{max-width:780px;margin:28px auto 0;padding:10px;background:#28343a;border:5px solid #9b8153;box-shadow:0 8px 18px #0009;text-align:center}
+body.talent-page .car-bottom-ad>span{color:#e2c993;font:900 8px Arial;letter-spacing:1.5px}
+body.talent-page .car-bottom-ad .talent-ad-frame{width:100%;min-height:78px;margin:7px 0 0;padding:5px;border:3px solid #8e7750;background:#e7dcc2;box-shadow:none}
+body.talent-page .community-panel{max-width:900px;margin:30px auto;background:linear-gradient(145deg,#27343a,#121c22)!important;border:2px solid #a88b57!important;border-top:6px solid #ad2933!important}
+body.talent-page .talent-list{max-width:900px;margin:auto;padding:12px;background:#111b20a8;border:1px solid #796747}
+body.talent-page .talent-ad-frame .ad-available a,body.talent-page .overhead-ad a,body.talent-page .car-poster a,body.talent-page .seat-ad a,body.talent-page .floor-ad a{color:#8d1820!important;font-weight:900}
+@media(max-width:650px){
+ body.talent-page .talent-station{padding:18px 9px 34px}.car-sign{padding:8px;gap:7px}.car-route{width:40px;height:40px;flex-basis:40px;font-size:17px}
+ body.talent-page .car-sign strong{font-size:11px}body.talent-page .car-sign small{font-size:7px}body.talent-page .car-sign>span:last-child{font-size:7px}body.talent-page .car-sign>span:last-child b{font-size:11px}
+ body.talent-page .subway-car{border-width:5px;border-radius:20px 20px 8px 8px;margin:18px -3px 28px}
+ body.talent-page .car-ceiling{height:68px;grid-template-columns:1fr minmax(150px,55%) 1fr;gap:7px;padding:8px}.car-ceiling>i{height:8px}
+ body.talent-page .overhead-ad{padding:3px;border-width:3px}.overhead-ad>small{font-size:6px}.overhead-ad .ad-available{min-height:36px!important}
+ body.talent-page .car-interior{min-height:360px;padding:10px 7px 0}.car-side-wall{min-height:205px;padding:8px;border-width:3px}
+ body.talent-page .car-route-strip{gap:5px;padding:4px 6px;font-size:7px}.car-route-strip b{width:22px;height:22px;font-size:10px}.car-route-strip small{display:none}
+ body.talent-page .car-window-row{left:8px;right:8px;top:53px;height:104px;gap:5px}.car-window{border-width:5px}
+ body.talent-page .car-window-label{left:10px;bottom:7px;font-size:5px;letter-spacing:.7px}.car-poster{right:12px;top:9px;width:30%;padding:3px;border-width:3px}.car-poster>small,.seat-ad>small,.floor-ad>small{font-size:5px}.car-poster .ad-available{min-height:57px!important;padding:3px}
+ body.talent-page .car-door-zone{height:112px;grid-template-columns:1fr 54px 1fr;gap:4px;margin-top:8px;padding:5px 7px 0;border-width:3px}.car-door{padding:3px;border-width:3px}.car-door>div{height:65px;border-width:2px}.car-door>small{font-size:5px}.door-center{font-size:6px;gap:3px}.door-center>b{width:26px;height:26px;font-size:11px}
+ body.talent-page .car-seat-row{min-height:88px;gap:5px;padding:0 3px}.seat-unit{height:74px;width:17%}.seat-unit>i{height:50px;border-width:3px}.seat-unit>b{height:15px;border-width:3px}.seat-ad{width:27%;padding:3px;border-width:3px}.seat-ad .ad-available{min-height:42px!important;padding:2px}
+ body.talent-page .car-floor{min-height:65px;padding:10px 8px;font-size:6px}.floor-grip{margin:-10px -8px 10px}.floor-ad{right:7px;top:7px;width:30%;padding:3px;border-width:2px}.floor-ad .ad-available{min-height:32px!important;padding:2px}
+ body.talent-page .car-safety-strip{padding:7px 6px;font-size:6px;letter-spacing:.4px}.talent-player{padding:13px 9px 12px;border-width:4px}.boombox-topline{font-size:6px;letter-spacing:.6px}.boombox-topline>b{font-size:12px}
+ body.talent-page .boombox-face{grid-template-columns:62px minmax(0,1fr) 62px;gap:6px}.boombox-speaker{padding:4px;border-width:5px}.talent-now{font-size:11px}.boombox-dials{gap:9px;font-size:6px}.boombox-dials i{width:13px;height:13px}.boombox-deck{font-size:6px;letter-spacing:.3px;padding:7px 4px}.cassette-window{padding:3px 8px}.boombox-buttons span{padding:4px 5px;font-size:6px}
+ body.talent-page .car-bottom-ad{padding:6px}
+}
+@media(max-width:370px){body.talent-page .car-poster{width:27%}body.talent-page .boombox-face{grid-template-columns:50px minmax(0,1fr) 50px}.boombox-speaker{border-width:4px}}
