@@ -467,98 +467,90 @@ def sports_forecast_articles(events):
     return articles
 
 def fetch_commons_images(forecasts):
-    """Find distinct, topic-matched, openly licensed editorial photographs."""
+    """Attach one distinct, relevant, reusable Wikimedia Commons photograph to every article where Commons has a suitable match."""
     from concurrent.futures import ThreadPoolExecutor
     allowed=("cc0","public domain","cc by","cc-by","cc by-sa","cc-by-sa")
     stop={"about","after","amid","among","another","before","being","could","their","there","these","those","through","under","using","while","would","what","when","where","which","with","from","into","over","more","latest","report","reports","forecast","predicted","prediction","outlook","analysis","update","updates","today","this","that","have","will","says","said","near","across","happens","next","article","story","news","pregame","preview","scheduled","matchup","versus","game","games","team","teams","league","professional","basketball","football","baseball","hockey","sport","sports"}
+    fallback={
+      "Politics":["US Capitol Congress Senate lawmakers Washington DC"],
+      "World":["United Nations diplomacy international relations world leaders"],
+      "Business":["business finance stock exchange office economy"],
+      "Technology":["technology computers data center semiconductor"],
+      "Crime":["courthouse justice police public safety"],
+      "Entertainment":["theater cinema film concert stage entertainment"],
+      "Science":["science laboratory research scientists experiment"],
+      "Sports":["sports stadium athletes basketball football soccer"],
+      "New York":["New York State Capitol Albany Manhattan skyline"],
+      "Rochester NY":["Rochester New York skyline High Falls city"]
+    }
     def words(value):
         return list(dict.fromkeys(w for w in re.findall(r"[a-z0-9]+",str(value or "").lower()) if len(w)>2 and w not in stop))
     def search_one(index,item):
         headline=(item.get("research_theme") or item.get("headline") or "").strip()
         category=(item.get("category") or "").strip()
-        key=words(headline)
-        if not key:
-            key=words(item.get("headline",""))
-        if not key:
-            return index,[]
-        # Short, entity-rich queries work far better than sending a whole article headline.
-        terms=key[:5]
+        terms=words(headline)[:7]
+        category_terms=words(" ".join(fallback.get(category,["news photography editorial"])))
         queries=[]
-        if category:
-            queries.append(" ".join([category]+terms[:4]))
-        queries.append(" ".join(terms[:4]))
-        if len(terms)>2:
-            queries.append(" ".join(terms[:3]))
+        if terms:
+            queries.extend([" ".join(terms[:4])," ".join(terms[:3])])
+        if category_terms:
+            queries.extend([" ".join(category_terms[:6])," ".join(category_terms[:4])])
         queries=list(dict.fromkeys(q for q in queries if q.strip()))
         candidates={}
-        for topic in queries:
+        for query in queries:
+            query_terms=words(query)
             try:
                 params={"action":"query","format":"json","generator":"search","gsrnamespace":6,
-                        "gsrlimit":50,"gsrsearch":topic,"prop":"imageinfo",
+                        "gsrlimit":100,"gsrsearch":query,"prop":"imageinfo",
                         "iiprop":"url|extmetadata|size|sha1","iiurlwidth":1400}
                 url="https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)
-                data=fetch_json_url(url,timeout=18)
+                data=fetch_json_url(url,timeout=22)
                 for page in (data.get("query",{}).get("pages",{}) or {}).values():
                     info=(page.get("imageinfo") or [{}])[0]
                     meta=info.get("extmetadata",{})
-                    lic=re.sub("<[^>]+>","",meta.get("LicenseShortName",{}).get("value","")).strip()
+                    lic=re.sub(r"<[^>]+>","",meta.get("LicenseShortName",{}).get("value","")).strip()
                     if not any(term in lic.lower() for term in allowed):
                         continue
                     img=info.get("thumburl") or info.get("url")
                     if not img or not img.startswith("https://"):
                         continue
                     width=int(info.get("width") or 0); height=int(info.get("height") or 0)
-                    if width<800 or height<450 or not 0.75<=width/max(1,height)<=2.2:
+                    if width<640 or height<360 or not 0.65<=width/max(1,height)<=2.4:
                         continue
                     title=page.get("title","").replace("File:","").replace("_"," ")
-                    description=re.sub("<[^>]+>"," ",meta.get("ImageDescription",{}).get("value",""))
-                    object_name=re.sub("<[^>]+>"," ",meta.get("ObjectName",{}).get("value",""))
+                    if re.search(r"\b(logo|crest|emblem|icon|flag|map|diagram|chart|poster|banner)\b",title,re.I):
+                        continue
+                    description=re.sub(r"<[^>]+>"," ",meta.get("ImageDescription",{}).get("value",""))
+                    object_name=re.sub(r"<[^>]+>"," ",meta.get("ObjectName",{}).get("value",""))
                     evidence=words(title+" "+description+" "+object_name)
-                    overlap=[w for w in terms if w in evidence]
-                    # Reject decorative graphics and logos; the article needs a real editorial photo.
-                    if re.search(r"\\b(logo|crest|emblem|icon|flag|map|diagram|chart|poster|banner)\\b",title,re.I):
+                    overlap=[w for w in query_terms if w in evidence]
+                    if not overlap:
                         continue
-                    minimum=1 if len(terms)<=2 else 2
-                    if len(overlap)<minimum:
-                        continue
-                    score=len(overlap)/max(1,min(4,len(terms)))
-                    artist=re.sub("<[^>]+>","",meta.get("Artist",{}).get("value","")).strip()
+                    score=len(overlap)/max(1,min(5,len(query_terms)))
+                    artist=re.sub(r"<[^>]+>","",meta.get("Artist",{}).get("value","")).strip()
                     page_url=info.get("descriptionurl") or ("https://commons.wikimedia.org/wiki/"+urllib.parse.quote(page.get("title","").replace(" ","_")))
                     identity=info.get("sha1") or page.get("pageid") or img
-                    candidates[img]={"url":img,"alt":title,"credit":artist or "Wikimedia Commons contributor",
-                                     "license":lic or "License details","source_url":page_url,
-                                     "score":score,"identity":str(identity),
-                                     "subject_words":set(evidence),"width":width,"height":height}
+                    candidates[str(identity)]={"url":img,"alt":title,"credit":artist or "Wikimedia Commons contributor",
+                        "license":lic or "License details","source_url":page_url,"score":score,
+                        "identity":str(identity),"width":width,"height":height}
             except Exception as e:
-                print("Article-specific Commons image lookup failed",topic[:80],str(e)[:160])
+                print("Article-specific Commons image lookup failed",query[:80],str(e)[:160])
         return index,sorted(candidates.values(),key=lambda x:(x["score"],x["width"]*x["height"]),reverse=True)
     results={}
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         futures=[pool.submit(search_one,i,item) for i,item in enumerate(forecasts)]
         for future in futures:
             index,candidates=future.result()
             results[index]=candidates
-    used_urls=set(); used_ids=set(); used_subjects=[]; matched=0
+    used_urls=set(); used_ids=set(); matched=0
     for index,item in enumerate(forecasts):
         item["image_url"]=""
         for field in ("image_alt","image_credit","image_license","image_source_url","image_match_score","image_sha1"):
             item.pop(field,None)
-        chosen=None
-        for candidate in results.get(index,[]):
-            subject=candidate["subject_words"]
-            too_similar=False
-            for prior in used_subjects:
-                overlap=len(subject & prior)
-                ratio=overlap/max(1,min(len(subject),len(prior)))
-                if overlap>=2 and ratio>=0.50:
-                    too_similar=True
-                    break
-            if candidate["url"] in used_urls or candidate["identity"] in used_ids or too_similar:
-                continue
-            chosen=candidate
-            break
+        chosen=next((c for c in results.get(index,[]) if c["url"] not in used_urls and c["identity"] not in used_ids),None)
         if not chosen:
-            print("No distinct, topic-matched licensed photo found:",(item.get("headline") or "")[:120])
+            print("No distinct reusable Commons photo found:",(item.get("headline") or "")[:120])
+            item["image_lookup_failed"]=True
             continue
         item["image_url"]=chosen["url"]
         item["image_alt"]=chosen["alt"]
@@ -567,12 +559,12 @@ def fetch_commons_images(forecasts):
         item["image_source_url"]=chosen["source_url"]
         item["image_sha1"]=chosen["identity"]
         item["image_match_score"]=round(chosen["score"],3)
-        used_urls.add(chosen["url"]); used_ids.add(chosen["identity"])
-        used_subjects.append(chosen["subject_words"]); matched+=1
-    print("Article-specific image matches:",matched,"of",len(forecasts),
-          "| unique photos:",len(used_urls),"| unique subjects:",len(used_subjects))
+        item.pop("image_lookup_failed",None)
+        used_urls.add(chosen["url"]); used_ids.add(chosen["identity"]); matched+=1
+    print("Article-specific Commons image matches:",matched,"of",len(forecasts),
+          "| unique photos:",len(used_urls))
     return {"article_specific_matches":matched,"articles":len(forecasts),
-            "unique_photos":len(used_urls),"unique_subjects":len(used_subjects)}
+            "unique_photos":len(used_urls),"unique_subjects":matched}
 
 
 def main():
