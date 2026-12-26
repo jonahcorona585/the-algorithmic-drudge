@@ -2462,3 +2462,8 @@ body:not(.talent-page) .generated-story p {
   color:#e87524!important;
   -webkit-text-fill-color:#e87524!important;
 }
+
+/* Galleria Filth ad: override generic beige subway-panel styling. */
+body.talent-page .subway-ad-panel #ad-top.galleria-filth-ad{display:block!important;width:100%;height:auto!important;min-height:178px!important;padding:0!important;box-sizing:border-box;background:linear-gradient(110deg,#090909 0%,#171717 48%,#850d16 48%,#bd101c 100%)!important;border:1px solid #e5d4d4!important;align-items:stretch;justify-content:stretch}
+body.talent-page .subway-ad-panel #ad-top .galleria-filth-ad-link{display:flex!important;width:100%;box-sizing:border-box}
+@media(max-width:520px){body.talent-page .subway-ad-panel #ad-top.galleria-filth-ad{min-height:165px!important}}
