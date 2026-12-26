@@ -157,5 +157,16 @@
   for(let j=0;j<30;j++){const flake=document.createElement("span");flake.className="snowflake";flake.textContent=j%4===0?"❄":"·";flake.style.setProperty("--x",((j*37)%100)+"%");flake.style.setProperty("--size",(8+(j%5)*3)+"px");flake.style.setProperty("--opacity",String(.25+(j%5)*.12));flake.style.setProperty("--duration",(10+(j%9)*2)+"s");flake.style.setProperty("--delay",(-j%13)+"s");flake.style.setProperty("--drift",((j%2?1:-1)*(10+(j%6)*9))+"px");layer.appendChild(flake);}
   document.body.appendChild(layer);
  }
+ if(holiday.key==="new-year"){
+  const target=document.querySelector("#nye-main-feature");
+  const banner=decor&&decor.querySelector(".holiday-art-frame");
+  if(target&&banner){
+   target.hidden=false;
+   target.appendChild(banner);
+   target.classList.add("active");
+   decor.classList.remove("active");
+   decor.replaceChildren();
+  }
+ }
  document.documentElement.dataset.holiday=holiday.key;
 })();
