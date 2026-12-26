@@ -36,7 +36,10 @@ jobs:
           python -m pip install --disable-pip-version-check "piper-tts==1.2.0"
           python -m piper.download_voices en_US-ljspeech-medium
       - name: Build synchronized Rochester anchor broadcast
-        run: python scripts/build_broadcast.py
+        run: |
+          python scripts/build_broadcast.py
+          ffmpeg -y -i data/rochester-anchor.wav -ac 1 -codec:a libmp3lame -b:a 64k data/rochester-anchor.mp3
+          test -s data/rochester-anchor.mp3
       - name: Commit latest sources and original articles
         run: |
           cp data/latest.json /tmp/latest.json
@@ -45,7 +48,7 @@ jobs:
           cp /tmp/latest.json data/latest.json
           git config user.name "585-news-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/latest.json data/rochester-anchor.wav
+          git add data/latest.json data/rochester-anchor.mp3
           git diff --cached --quiet || git commit -m "Hourly original 585 News articles"
           git push
 
@@ -67,7 +70,7 @@ jobs:
           cp index.html rochester-now.html report-news.html talent.html flyers.html talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html _site/
           cp -R assets _site/assets
           cp data/latest.json _site/data/latest.json
-          cp data/rochester-anchor.wav _site/data/rochester-anchor.wav
+          cp data/rochester-anchor.mp3 _site/data/rochester-anchor.mp3
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
