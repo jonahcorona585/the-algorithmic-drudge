@@ -2130,3 +2130,73 @@ body.home-page .news-grid .news-card .article-thumbnail img{
 .new-year-countdown-banner .holiday-art-credit{position:relative;z-index:1;color:#cbd7e8;margin-top:4px}
 .new-year-countdown-banner .times-square-countdown:before{content:"";position:absolute;inset:0;pointer-events:none}
 @media(max-width:520px){.new-year-countdown-banner{min-height:145px;padding:17px 7px 14px}.new-year-banner-title{letter-spacing:2px}.new-year-countdown-banner:before,.new-year-countdown-banner:after{letter-spacing:10px}}
+
+
+/* Rochester landmark wall: real photographs replace the generic skyline blocks. */
+body.briefing-page .studio-window{
+  background-image:
+    linear-gradient(180deg,#07152230 0%,#07152212 48%,#07152266 100%),
+    url("https://upload.wikimedia.org/wikipedia/commons/e/e4/Highfallsrochester.jpg"),
+    url("https://upload.wikimedia.org/wikipedia/commons/1/1d/Kodak_Tower_and_High_Falls.JPG"),
+    url("https://upload.wikimedia.org/wikipedia/commons/6/6a/Frederick_Douglass_Susan_B_Anthony_Bridge_from_Broad_Street_Bridge%2C_Rochester%2C_NY_%2854420635196%29.jpg");
+  background-position:center,left center,center center,right center;
+  background-size:100% 100%,34% 100%,33% 100%,33% 100%;
+  background-repeat:no-repeat;
+  background-color:#10263a;
+}
+body.briefing-page .studio-window:after{
+  background:
+    linear-gradient(90deg,transparent 0 33.1%,#d8eaffaa 33.25%,transparent 33.5% 66.2%,#d8eaffaa 66.35%,transparent 66.6%),
+    linear-gradient(180deg,#06132122 0%,transparent 42%,#06132166 100%);
+  box-shadow:inset 0 0 48px #020812bb;
+}
+body.briefing-page .studio-side-screen{
+  background:
+    linear-gradient(180deg,#07152266,#071522d9),
+    url("https://upload.wikimedia.org/wikipedia/commons/d/d9/Rochester_NY_Skyline.jpg") center 48%/cover no-repeat;
+  border:1px solid #9db7ca55;
+  box-shadow:0 12px 28px #000a,inset 0 0 28px #020812aa;
+}
+body.briefing-page .studio-side-screen span,
+body.briefing-page .studio-side-screen strong,
+body.briefing-page .studio-side-screen small{position:relative;z-index:1}
+body.briefing-page .anchor-portrait-wrap{
+  right:12%;
+  top:2%;
+  bottom:11%;
+  width:46%;
+  animation:roch-anchor-presence 7s ease-in-out infinite;
+}
+body.briefing-page #anchor-avatar{
+  transform:scale(1.12);
+  transform-origin:center 56%;
+}
+body.briefing-page #anchor-avatar canvas{
+  filter:contrast(1.13) saturate(1.1) brightness(1.04);
+}
+body.briefing-page .studio-photo-credit{
+  max-width:100%;
+  font-size:10px;
+  line-height:1.55;
+  color:#d7e2eb;
+}
+@keyframes roch-anchor-presence{
+  0%,100%{translate:0 0}
+  50%{translate:0 -4px}
+}
+@media(max-width:680px){
+  body.briefing-page .studio-window{
+    background-position:center,left center,center center,right center;
+    background-size:100% 100%,34% 100%,33% 100%,33% 100%;
+  }
+  body.briefing-page .anchor-portrait-wrap{
+    right:1%;
+    top:10%;
+    bottom:17%;
+    width:65%;
+  }
+  body.briefing-page #anchor-avatar{transform:scale(1.1)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.briefing-page .anchor-portrait-wrap{animation:none}
+}
