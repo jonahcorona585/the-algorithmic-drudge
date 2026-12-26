@@ -301,10 +301,9 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
     const refreshToken = url.searchParams.get("token") || "";
     if (!refreshToken) return json({ error: "Missing onboarding refresh token." }, 400);
     const tokenHash = await sha256(refreshToken);
-    const valid = await env.DB.prepare("SELECT token_hash FROM onboarding_refresh_tokens WHERE token_hash = ? AND expires_at > ?")
+    const valid = await env.DB.prepare("DELETE FROM onboarding_refresh_tokens WHERE token_hash = ? AND expires_at > ? RETURNING token_hash")
       .bind(tokenHash, Math.floor(Date.now() / 1000)).first();
     if (!valid) return json({ error: "This onboarding refresh link is invalid or expired. Sign in to the publisher page to start again." }, 410);
-    await env.DB.prepare("DELETE FROM onboarding_refresh_tokens WHERE token_hash = ?").bind(tokenHash).run();
     const publisher = await getPublisher(env);
     if (!publisher?.stripe_account_id) return json({ error: "Publisher Stripe account has not been created." }, 404);
     const stripe = getStripe(env);
