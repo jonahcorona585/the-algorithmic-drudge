@@ -3,17 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Advertising and sponsorship opportunities on The Grudge Report.">
-<title>Advertise — The Grudge Report</title><link rel="stylesheet" href="styles.css?v=20261226-2">
-<script src="https://js.stripe.com/dahlia/stripe.js"></script>
-<style>
-.checkout-panel{margin:2rem 0;padding:1.5rem;border:1px solid #dedede;border-radius:12px;background:#fff}
-.checkout-panel label{display:block;font-weight:700;margin:.75rem 0 .35rem}
-.checkout-panel input{max-width:12rem;padding:.7rem;border:1px solid #aaa;border-radius:6px;font:inherit}
-.checkout-panel button{margin-top:1rem;padding:.8rem 1.2rem;border:0;border-radius:6px;background:#b21e2b;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-.checkout-panel button:disabled{opacity:.55;cursor:wait}
-#checkout-form{margin-top:1.25rem}
-#checkout-status{margin-top:.75rem}
-</style>
+<title>Advertise — The Grudge Report</title><link rel="stylesheet" href="styles.css?v=20261226-3">
 </head>
 <body>
 <header class="masthead"><div class="topline"><span>INDEPENDENT PREDICTIVE NEWS · NO SPIN, JUST THE SIGNAL</span><a href="./">BACK TO THE REPORT</a></div><a class="brand" href="./"><span class="brand-red">THE GRUDGE</span> <span class="brand-black">REPORT</span></a><div class="tagline">PUT YOUR MESSAGE IN THE NEXT NEWS CYCLE.</div></header>
@@ -21,118 +11,19 @@
 <div class="eyebrow red">ADVERTISING & SPONSORSHIPS</div>
 <h1>Get your business in the forecast.</h1>
 <p>Reach readers across politics, world news, business, technology, crime, entertainment, science, sports, New York and Rochester. Every paid placement is clearly labeled and kept separate from editorial forecasts.</p>
-<p>Already purchased or saved a payment method? <a href="https://billing.stripe.com/p/login/00wcMX7eRdHz6Xo0rRbZe00">Manage your billing and payment details securely through Stripe</a>.</p>
 <section class="ad-product">
-<div class="eyebrow red">DIRECT ADVERTISING · STRIPE CHECKOUT</div><h2>Choose your advertising payment</h2>
-<p>Enter the amount you want to pay toward an advertising request. There is no hourly rate, fixed package, or publisher-set booking minimum. Requests remain subject to creative review and availability. Payment does not automatically publish an advertisement.</p>
-<div class="checkout-panel">
-<label for="ad-amount">Your payment amount (USD)</label>
-<input id="ad-amount" type="number" min="0.50" max="999999.99" step="0.01" inputmode="decimal" placeholder="Enter amount">
-<p>Stripe requires card payments to be at least $0.50 USD. This is Stripe’s processing limit, not a Grudge Report package minimum.</p>
-<p id="ad-total" aria-live="polite">Payment amount: Not selected</p>
-<button id="start-checkout" type="button">Continue to secure checkout</button>
-<p id="checkout-status" role="status" aria-live="polite"></p>
-<div id="checkout-form"></div>
-</div>
+<div class="eyebrow red">BOOK THROUGH PERCH ADS</div><h2>Reserve the masthead advertising space</h2>
+<p>Use the Perch Ads placement on our homepage to view the available advertising option and continue through Perch's own booking and secure checkout process. Perch manages the ad booking, payment processing and publisher payout terms.</p>
+<p><a href="./">GO TO THE GRUDGE REPORT HOMEPAGE & BOOK AN AD</a></p>
 </section>
-<section class="ad-product">
-<div class="eyebrow red">SEPARATE THIRD-PARTY OPTION</div><h2>Masthead banner via Perch Ads</h2>
-<p>The homepage masthead also has a Perch Ads booking integration. Perch handles its own hosted checkout, publisher split and payout rules. This is separate from the direct Stripe checkout above.</p>
-<a href="./">VIEW THE HOMEPAGE AD SPACE</a>
-</section>
-<h2>More ways to sponsor the publication</h2>
+<h2>Additional sponsorship opportunities</h2>
 <div class="ad-products">
-<article class="ad-product"><h2>Forecast breaks</h2><p>Clearly labeled sponsor placements between original forecast articles.</p></article>
-<article class="ad-product"><h2>Section placements</h2><p>Visibility alongside a relevant section such as Sports, Business, Rochester or Technology.</p></article>
+<article class="ad-product"><h2>Forecast breaks</h2><p>Clearly labeled sponsor placements between original forecast articles. Contact us to discuss availability.</p></article>
+<article class="ad-product"><h2>Section placements</h2><p>Visibility alongside a relevant section such as Sports, Business, Rochester or Technology. Contact us to discuss availability.</p></article>
 <article class="ad-product"><h2>Sponsored features</h2><p>Custom campaigns can be discussed directly. Sponsored content is disclosed and never presented as independent reporting.</p></article>
 </div>
-<p><strong>Inventory:</strong> The site reserves up to 20 display positions across its pages. The masthead is connected to Perch; other positions are promotional placeholders until their own paid-ad setup is completed.</p>
-<p class="disclaimer">Advertising is labeled and kept separate from editorial forecasts. No audience size, impressions, clicks, leads or sales are guaranteed. Advertisements are subject to approval and applicable platform policies. Hosting an ad does not mean The Grudge Report endorses an advertiser's claims.</p>
+<p><strong>Inventory:</strong> The masthead booking space is connected to Perch Ads. Other positions are promotional placeholders unless separately confirmed.</p>
+<p class="disclaimer">Advertising is labeled and kept separate from editorial forecasts. No audience size, impressions, clicks, leads or sales are guaranteed. Advertisements are subject to approval and applicable platform policies. Hosting an ad does not mean The Grudge Report endorses an advertiser's claims. Perch's fees, payout thresholds and payout timing are governed by Perch's current publisher terms.</p>
 </main>
 <footer><strong>THE GRUDGE REPORT</strong><span><a href="./">HOME</a> · <a href="privacy.html">PRIVACY</a> · INDEPENDENT BY DESIGN.</span></footer>
-<script>
-(() => {
-  const PUBLISHABLE_KEY = "pk_live_51UqYUk0MrmhPMzHKjR2ULKyg2Zk7cctDL8XIM6PodazrHdeh7fX7OG8PM3RJoTw5xYzWznBvnskNcOLppaSh17Tu00rPLeKnpa";
-  const WORKER_URL = "https://the-algorithmic-drudge.jonahsanchez83.workers.dev";
-  const amountInput = document.getElementById("ad-amount");
-  const total = document.getElementById("ad-total");
-  const button = document.getElementById("start-checkout");
-  const status = document.getElementById("checkout-status");
-  const formHost = document.getElementById("checkout-form");
-  let checkoutStarted = false;
-
-  function updateTotal() {
-    const amount = Number(amountInput.value);
-    total.textContent = Number.isFinite(amount) && amount > 0 ? "Payment amount: $" + amount.toFixed(2) + " USD" : "Payment amount: Not selected";
-  }
-  amountInput.addEventListener("input", updateTotal);
-  updateTotal();
-
-  button.addEventListener("click", async () => {
-    if (checkoutStarted) return;
-    const amount = Number(amountInput.value);
-    const amountCents = Math.round(amount * 100);
-    if (!Number.isFinite(amount) || !Number.isInteger(amountCents) || amountCents < 50 || amountCents > 99999999 || Math.abs(amount * 100 - amountCents) > 0.000001) {
-      status.textContent = "Enter a payment amount from $0.50 to $999,999.99 USD, with no more than two decimal places.";
-      return;
-    }
-    if (PUBLISHABLE_KEY.includes("REPLACE_")) {
-      status.textContent = "Checkout setup is not finished yet. The publisher must configure the live Stripe publishable key.";
-      return;
-    }
-    checkoutStarted = true;
-    button.disabled = true;
-    status.textContent = "Preparing secure checkout…";
-    try {
-      const response = await fetch(WORKER_URL + "/api/create-checkout-session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amountCents })
-      });
-      const result = await response.json();
-      if (!response.ok || !result.client_secret) throw new Error(result.error || "Unable to start checkout.");
-      const stripe = Stripe(PUBLISHABLE_KEY);
-      const appearance = {
-        theme: "stripe",
-        labels: "auto",
-        inputs: "spaced",
-        variables: {
-          borderRadius: "4px",
-          colorBackground: "#ffffff",
-          colorDanger: "#df1b41",
-          colorPrimary: "#0570de",
-          colorSuccess: "#00c853",
-          colorText: "#30313d",
-          fontFamily: "default",
-          fontSizeBase: "16px",
-          spacingUnit: "4px"
-        }
-      };
-      const checkout = stripe.initCheckoutFormSdk({ clientSecret: Promise.resolve(result.client_secret), appearance });
-      const form = checkout.createForm({ layout: "expanded" });
-      form.mount("#checkout-form");
-      const actionsResult = await checkout.loadActions();
-      if (actionsResult.type !== "success") throw new Error(actionsResult.error?.message || "Checkout form could not be initialized.");
-      form.on("confirm", async (event) => {
-        try {
-          status.textContent = "Confirming payment…";
-          await actionsResult.actions.confirm({ formConfirmEvent: event });
-        } catch (error) {
-          status.textContent = error.message || "Payment confirmation failed. Please try again.";
-        }
-      });
-      status.textContent = "Secure checkout is ready. Complete the form below.";
-      button.hidden = true;
-    } catch (error) {
-      status.textContent = error.message || "Checkout could not be started.";
-      checkoutStarted = false;
-      button.disabled = false;
-    }
-  });
-  const params = new URLSearchParams(window.location.search);
-  if (params.has("session_id")) {
-    status.textContent = "Stripe returned you from checkout. Verify the payment status in Stripe before confirming the advertising booking.";
-  }
-})();
-</script>
 </body></html>
