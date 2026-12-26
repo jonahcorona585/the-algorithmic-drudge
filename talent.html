@@ -44,6 +44,7 @@ body.talent-page .subway-ad-panel.subway-ad-wide>span{display:block;color:#b8b8b
   <a href="flyers.html">EVENT FLYERS</a>
   <a href="classifieds.html">CLASSIFIEDS</a>
   <a class="active" aria-current="page" href="talent.html">585 TALENT</a>
+  <a href="deals.html">585 DEALS</a>
 </nav>
 <main class="community-page talent-station">
 <section class="car-sign"><b class="car-route">585</b><div><strong>ROCHESTER LOCAL</strong><small>UNDERGROUND HIP-HOP · ROCHESTER</small></div><span>TUNED IN <b>THE 585</b></span></section>
@@ -93,7 +94,7 @@ body.talent-page .subway-ad-panel.subway-ad-wide>span{display:block;color:#b8b8b
 <p class="community-note" id="upload-status">Tracks stay available until listener votes trigger removal. Every listener may vote UP or DOWN on each song once every 24 hours. A song is automatically deleted when DOWN votes exceed 20% of UP votes. Uploading means you accept this community moderation rule.</p><div id="upload-toast" class="upload-toast" role="status" aria-live="polite" aria-atomic="true"></div></form></section>
 <div class="playlist-heading"><span>585 FM · TRACK ROTATION</span><h2>Community playlist</h2><small>UNDERGROUND ARTISTS · SHUFFLED ROTATION</small></div><div id="talent-list" class="talent-list"><p class="community-note">The public playlist will appear here when music storage is connected.</p></div>
 <p class="community-note">Tracks are shuffled and played one after another. Playback may require one tap because of browser autoplay restrictions.</p></main>
-<footer><strong>585 NEWS</strong><span><a href="./">ROCHESTER NEWS</a> · <a href="report-news.html">REPORT NEWS</a> · <a href="flyers.html">EVENT FLYERS</a> · <a href="classifieds.html">CLASSIFIEDS</a> · <a href="talent.html">585 TALENT</a> · <a href="privacy.html">PRIVACY</a> · ROCHESTER, NEW YORK</span></footer><script src="talent-config.js"></script><script>
+<footer><strong>585 NEWS</strong><span><a href="./">ROCHESTER NEWS</a> · <a href="report-news.html">REPORT NEWS</a> · <a href="flyers.html">EVENT FLYERS</a> · <a href="classifieds.html">CLASSIFIEDS</a> · <a href="talent.html">585 TALENT</a> · <a href="deals.html">585 DEALS</a> · <a href="privacy.html">PRIVACY</a> · ROCHESTER, NEW YORK</span></footer><script src="talent-config.js"></script><script>
 (()=> {
 const cfg=window.TALENT_CONFIG||{},audio=document.getElementById("talent-audio"),status=document.getElementById("player-status"),list=document.getElementById("talent-list"),uploadStatus=document.getElementById("upload-status"),uploadToast=document.getElementById("upload-toast");
 const apiBase=(cfg.apiBase||"").replace(/\/$/,"");let tracks=[],queue=[],idx=0,activeId=null;let voterId="";try{voterId=localStorage.getItem("585talent-voter-id")||"";if(!voterId){voterId=crypto.randomUUID();localStorage.setItem("585talent-voter-id",voterId);}}catch(e){voterId=crypto.randomUUID();}
