@@ -134,11 +134,8 @@ body.flyers-page::before{
   inset:0;
   z-index:-2;
   pointer-events:none;
-  background:
-    linear-gradient(180deg,rgba(5,7,13,.72),rgba(5,7,13,.82) 48%,rgba(5,7,13,.9)),
-    url("https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2000&q=85") center 38%/cover no-repeat,
-    url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
-  background-color:#080a12;
+  background:#030308!important;
+  background-color:#030308;
 }
 body.flyers-page::after{
   content:"";
@@ -149,9 +146,9 @@ body.flyers-page::after{
   opacity:.42;
   background-image:url("liquor-bottles.svg");
   background-repeat:repeat;
-  background-size:520px 620px;
+  background-size:440px 540px;
   background-position:0 0;
-  filter:saturate(.9) contrast(1.08);
+  filter:saturate(1.7) contrast(1.12);
   mix-blend-mode:screen;
   animation:flyer-bottle-cascade 48s linear infinite;
 }
