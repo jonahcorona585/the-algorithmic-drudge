@@ -135,7 +135,7 @@ const prefixLength=DJ_VISITOR_PREFIX.length,replyIdOffset=prefixLength+1;
 // Bot IDs encode the human reply target; public visitor IDs cannot contain
 // the prefix punctuation, so ordinary users cannot forge a DJ role.
 const insertDjSql="INSERT INTO radio_chat_messages (nickname,message,visitor_id,ip_hash,created_at) SELECT ?,?,?,NULL,? WHERE NOT EXISTS (SELECT 1 FROM radio_chat_messages WHERE substr(visitor_id,1,?)=? AND CAST(substr(visitor_id,?) AS INTEGER)=?) AND NOT EXISTS (SELECT 1 FROM radio_chat_messages WHERE substr(visitor_id,1,?)=? AND created_at>=?) AND NOT EXISTS (SELECT 1 FROM radio_chat_messages AS bot JOIN radio_chat_messages AS parent ON parent.id=CAST(substr(bot.visitor_id,?) AS INTEGER) WHERE substr(bot.visitor_id,1,?)=? AND bot.created_at>=? AND parent.visitor_id=?) RETURNING id,nickname,message,visitor_id,created_at";
-export async function maybeReplyDj(db,{nickname,message,visitorId,userMessageId,playingTrackId=null,now=Date.now()}){
+export async function maybeReplyDj(db,{nickname,message,visitorId,userMessageId,playingTrackId=null,askAI=null,now=Date.now()}){
   const prompt=parseDjPrompt(message);
   if(!prompt||isReservedDjIdentity(nickname,visitorId))return {dj_status:"not_requested",dj_reply:null};
   if(!Number.isSafeInteger(userMessageId)||userMessageId<1)return {dj_status:"unavailable",dj_reply:null};
@@ -149,6 +149,9 @@ export async function maybeReplyDj(db,{nickname,message,visitorId,userMessageId,
     const tracks=await loadTracks(db,prompt,playingTrackId);
     const reply=generateDjReply(prompt,{tracks,seed:userMessageId});
     if(!reply?.message)return {dj_status:"unavailable",dj_reply:null};
+    if(askAI&&["hello","station","help"].includes(prompt.intent)){
+      try{const answer=await askAI(prompt.text,reply.message);if(answer)reply.message=answer;}catch{}
+    }
     const botId=DJ_VISITOR_PREFIX+userMessageId+(reply.suggested_track_id?":"+reply.suggested_track_id:"");
     const created=new Date(now).toISOString();
     const inserted=await db.prepare(insertDjSql).bind(DJ_NAME,reply.message,botId,created,
