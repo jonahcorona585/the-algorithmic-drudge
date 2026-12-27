@@ -91,10 +91,18 @@ jobs:
         run: |
           set -euo pipefail
           response="$(mktemp)"
-          code="$(curl -sS -o "$response" -w '%{http_code}' --retry 5 --retry-delay 3 --retry-all-errors \
-            "https://585-radio-api.jonahsanchez83.workers.dev/")"
-          node -e 'const fs=require("fs");const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(Number(process.argv[2])!==200||d.ok!==true||d.service!=="585 Radio API"){console.error("Live Worker smoke test failed:",JSON.stringify({httpStatus:Number(process.argv[2]),body:d}));process.exit(1)}console.log("Live Worker API responds successfully.");console.log("D1 binding:",d.database===true?"connected":"missing");console.log("R2 binding:",d.storage===true?"connected":"missing");if(!d.database||!d.storage||d.capabilities?.radioDj!=="shared-v1"||d.capabilities?.uploadQuota!=="monthly-v1"||d.capabilities?.artistUploadQuota!=="normalized-name-v1")process.exit(1)' "$response" "$code"
-          rm -f "$response"
+          trap 'rm -f "$response"' EXIT
+          for attempt in $(seq 1 10); do
+            code="$(curl -sS -H 'Cache-Control: no-cache' -o "$response" -w '%{http_code}' "https://585-radio-api.jonahsanchez83.workers.dev/" || true)"
+            if node -e 'const fs=require("fs");try{const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));console.log("Worker capabilities:",JSON.stringify({httpStatus:Number(process.argv[2]),database:d.database===true,storage:d.storage===true,capabilities:d.capabilities}));if(Number(process.argv[2])===200&&d.ok===true&&d.service==="585 Radio API"&&d.database&&d.storage&&d.capabilities?.radioDj==="shared-v1"&&d.capabilities?.uploadQuota==="monthly-v1"&&d.capabilities?.artistUploadQuota==="normalized-name-v1")process.exit(0)}catch{}process.exit(1)' "$response" "$code"; then
+              echo "Live Worker API responds with all required capabilities."
+              exit 0
+            fi
+            echo "Waiting for the deployed Worker version (attempt $attempt/10)."
+            sleep 4
+          done
+          echo "The new Worker capabilities could not be verified."
+          exit 1
       - name: Verify monthly upload quota endpoint
         run: |
           set -euo pipefail
