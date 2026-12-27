@@ -1,9 +1,27 @@
 {
-  "generated_at": "2026-12-27T21:08:29.543280+00:00",
+  "generated_at": "2026-12-27T22:05:04.652250+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "A list of tree recycling drop-off locations in the Rochester area",
+      "url": "https://www.whec.com/top-news/a-list-of-tree-recycling-drop-off-locations-in-rochester/",
+      "publisher": "News10NBC",
+      "published_at": "2026-12-27T21:49:17+00:00",
+      "summary": "This article includes the full list of Rochester tree drop-offs. The post A list of tree recycling drop-off locations in the Rochester area appeared first on WHEC.com .",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-27T162257.270.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Concerts 2027: Singers and bands coming to the Rochester area",
+      "url": "https://www.rochesterfirst.com/around-town/concerts-2027-singers-and-bands-coming-to-the-rochester-area/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-27T21:20:27+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — A new year means new live music! News 8 started reporting on bands and musicians coming to the Rochester area next week, as well as the first concerts happening at the new Highmark Stadium in Buffalo. Below is a list of upcoming concerts coming to the",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/04/thumbnail_CMAC-entrance.png?w=650"
+    },
     {
       "category": "Rochester NY",
       "title": "Empower+ to offer relief amid rising fuel costs",
@@ -255,27 +273,49 @@
       "published_at": "2026-12-24T22:19:33+00:00",
       "summary": "ROCHESTER, N.Y. (WROC) — The report of a stolen car with two children still inside led to a police chase in Rochester, according to RPD. Police say the car was stolen on E. Ridge Road when, around 3:11 p.m., police were made aware that two children, a 9-year-old and a",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-24-171055.png?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Children safe after car stolen with them inside; pursuit ends on Rochester train tracks",
-      "url": "https://13wham.com/news/local/children-safe-after-car-stolen-with-them-inside-pursuit-ends-on-rochester-train-tracks-pool-street-police-chase-stolen-vehicle-theft",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-24T22:07:16+00:00",
-      "summary": "Two children are safe after police said a man stole a vehicle with them inside Thursday afternoon, prompting a pursuit that ended on railroad tracks.",
-      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/ee2309cc-bb3d-4f61-b78d-84ce54f5a126-videoframe_6668.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Mt. Morris restaurant owner released from ICE custody returns to family",
-      "url": "https://www.rochesterfirst.com/news/mt-morris-restaurant-owner-released-from-ice-custody/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-24T21:56:13+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — The Mt. Morris restaurant owner, Dian Zhao Lin, also known as Mr. Lin, has been released after months in ICE custody, his family confirmed to News 8. For months, the village of Mt. Morris, Mr. Lin's family, and even the governor have been calling for his",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-24-220931.png?w=900"
     }
   ],
   "articles": [
+    {
+      "id": "20a5d86d0e6bb99d",
+      "category": "Rochester NY",
+      "title": "A list of tree recycling drop-off locations in the Rochester area",
+      "dek": "This article includes the full list of Rochester tree drop-offs. The post A list of tree recycling drop-off locations in the Rochester area appeared first on WHEC.com .",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: A list of tree recycling drop-off locations in the Rochester area. The publisher's available report summary says: This article includes the full list of Rochester tree drop-offs. The post A list of tree recycling drop-off locations in the Rochester area appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "A list of tree recycling drop-off locations in the Rochester area",
+          "url": "https://www.whec.com/top-news/a-list-of-tree-recycling-drop-off-locations-in-rochester/",
+          "published_at": "2026-12-27T21:49:17+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-27T21:49:17+00:00",
+      "published_at": "2026-12-27T22:05:04.742342+00:00",
+      "created_at": "2026-12-27T22:05:04.742342+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-27T162257.270.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "a014dc93ef2be1e1",
+      "category": "Rochester NY",
+      "title": "Concerts 2027: Singers and bands coming to the Rochester area",
+      "dek": "ROCHESTER, N.Y. (WROC) — A new year means new live music! News 8 started reporting on bands and musicians coming to the Rochester area next week, as well as the first concerts happening at the new Highmark Stadium in Buffalo. Below is a list of upcoming concerts coming to the",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Concerts 2027: Singers and bands coming to the Rochester area. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — A new year means new live music! News 8 started reporting on bands and musicians coming to the Rochester area next week, as well as the first concerts happening at the new Highmark Stadium in Buffalo. Below is a list of upcoming concerts coming to the\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Concerts 2027: Singers and bands coming to the Rochester area",
+          "url": "https://www.rochesterfirst.com/around-town/concerts-2027-singers-and-bands-coming-to-the-rochester-area/",
+          "published_at": "2026-12-27T21:20:27+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-27T21:20:27+00:00",
+      "published_at": "2026-12-27T22:05:04.742342+00:00",
+      "created_at": "2026-12-27T22:05:04.742342+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/04/thumbnail_CMAC-entrance.png?w=650",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "42a554b18be5aef3",
       "category": "Rochester NY",
@@ -291,8 +331,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-27T14:02:40+00:00",
-      "published_at": "2026-12-27T21:08:29.610974+00:00",
-      "created_at": "2026-12-27T21:08:29.610974+00:00",
+      "published_at": "2026-12-27T22:05:04.742342+00:00",
+      "created_at": "2026-12-27T22:05:04.742342+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/02/Auxiliary-Heat-Thermostat-Setting-GettyImages-e1705521068916.jpg?w=800",
       "writer_mode": "automated-source-digest"
     },
@@ -311,8 +351,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-27T13:21:00+00:00",
-      "published_at": "2026-12-27T21:08:29.610974+00:00",
-      "created_at": "2026-12-27T21:08:29.610974+00:00",
+      "published_at": "2026-12-27T22:05:04.742342+00:00",
+      "created_at": "2026-12-27T22:05:04.742342+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/TH_Headlines2-5.png",
       "writer_mode": "automated-source-digest"
     },
@@ -391,8 +431,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-27T00:09:11+00:00",
-      "published_at": "2026-12-27T21:08:29.610974+00:00",
-      "created_at": "2026-12-27T21:08:29.610974+00:00",
+      "published_at": "2026-12-27T22:05:04.742342+00:00",
+      "created_at": "2026-12-27T22:05:04.742342+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-3-Part-21.png",
       "writer_mode": "automated-source-digest"
     },
@@ -551,49 +591,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:46:53+00:00",
-      "published_at": "2026-12-27T21:08:29.610974+00:00",
-      "created_at": "2026-12-27T21:08:29.610974+00:00",
+      "published_at": "2026-12-27T22:05:04.742342+00:00",
+      "created_at": "2026-12-27T22:05:04.742342+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Rochester-Kwanzaa-Coalition-image.jpg?w=900",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "cd8a509e73bcfb74",
-      "category": "Rochester NY",
-      "title": "Bills vs Dolphins: When and how to watch",
-      "dek": "ROCHESTER, N.Y. (WROC) — After another wild, last-minute win over a tough opponent, your heart will be able to catch a break with an extra day before the next Bills game. Next up, a good ol' fashioned Sunday 1 p.m. matchup against the struggling Dolphins (1-13). That game will",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Bills vs Dolphins: When and how to watch. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — After another wild, last-minute win over a tough opponent, your heart will be able to catch a break with an extra day before the next Bills game. Next up, a good ol' fashioned Sunday 1 p.m. matchup against the struggling Dolphins (1-13). That game will\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "Bills vs Dolphins: When and how to watch",
-          "url": "https://www.rochesterfirst.com/sports/buffalo-bills/bills-vs-dolphins-when-and-how-to-watch/",
-          "published_at": "2026-12-26T14:37:58+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-26T14:37:58+00:00",
-      "published_at": "2026-12-27T21:08:29.610974+00:00",
-      "created_at": "2026-12-27T21:08:29.610974+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/bills-dolphins.png?w=900",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "c46b225e9c1c8b29",
-      "category": "Rochester NY",
-      "title": "R-Centers extending hours during December break",
-      "dek": "ROCHESTER, N.Y. (WROC) – Rochester Mayor Malik Evans said select Rec Centers in Rochester have extended their hours during December break this coming week. The following R-Centers will have extended hours December 28-30 from 9 a.m. to 6 p.m. and on December 31 from 9 a.m. to 3",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: R-Centers extending hours during December break. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) – Rochester Mayor Malik Evans said select Rec Centers in Rochester have extended their hours during December break this coming week. The following R-Centers will have extended hours December 28-30 from 9 a.m. to 6 p.m. and on December 31 from 9 a.m. to 3\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "R-Centers extending hours during December break",
-          "url": "https://www.rochesterfirst.com/news/local-news/r-centers-extending-hours-during-december-break/",
-          "published_at": "2026-12-26T14:20:37+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-26T14:20:37+00:00",
-      "published_at": "2026-12-27T21:08:29.610974+00:00",
-      "created_at": "2026-12-27T21:08:29.610974+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/12/Winter-break-rec-centers-recreational-sports-camps-1.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -728,7 +728,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-27T21:08:29.611116+00:00",
+    "last_attempt_at": "2026-12-27T22:05:04.742558+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
