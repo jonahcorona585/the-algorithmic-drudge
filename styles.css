@@ -2889,3 +2889,5 @@ body.deals-page .desk-section-heading span{min-width:0;max-width:100%;overflow-w
 .citizen-note{border-left:4px solid #bd101c;background:#f8eeee;padding:12px 14px;margin:14px 0;color:#4a2525;font-size:12px;line-height:1.6}
 .citizen-steps{padding-left:20px}
 @media(max-width:520px){.citizen-actions{flex-direction:column}.citizen-action{text-align:center}}
+
+/* 585 HipHop homepage intentionally has no live-camera embed. */
