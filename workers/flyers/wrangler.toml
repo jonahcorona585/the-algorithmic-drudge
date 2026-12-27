@@ -12,9 +12,5 @@ migrations_dir = "migrations"
 binding = "UPLOADS"
 bucket_name = "585-radio-uploads"
 
-[[r2_buckets]]
-binding = "LEGACY"
-bucket_name = "585-news-uploads"
-
 [triggers]
 crons = ["*/5 * * * *"]
