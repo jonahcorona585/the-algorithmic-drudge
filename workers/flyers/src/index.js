@@ -1,3 +1,4 @@
+import { ARTIST_MONTH_LIMIT, ARTIST_QUOTA_CAPABILITY, artistDisplay, reserveArtistUpload, releaseArtistReservation, markArtistUploaded, parseTalentPublicUrl, publishArtistTrack } from "./artist-quota.mjs";
 import { reserveUpload, releaseUploadReservation, getUploadQuota } from "./upload-quota.mjs";
 import { DJ_VISITOR_PREFIX, isReservedDjIdentity, publicChatRow, maybeReplyDj, radioDjCapabilities } from "./radio-dj.mjs";
 /* Public community endpoints are used by GitHub Pages and the custom news domain. */
@@ -85,13 +86,56 @@ async function radioIntro(env,id){
  return new Response(bytes,{headers});
 }
 
-export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveTalentTracks(env));},async fetch(request,env){const url=new URL(request.url);if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});if(url.pathname==="/"&&request.method==="GET")return json({ok:true,service:"585 Radio API",database:!!env.DB,storage:!!env.UPLOADS,capabilities:{...radioDjCapabilities(),uploadQuota:"monthly-v1"},endpoints:["POST /api/upload","GET /api/radio/upload-quota","GET /api/radio/chat","POST /api/radio/chat","GET /api/talent/tracks","POST /api/talent/tracks","GET /files/:key"]});try{
+export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveTalentTracks(env));},async fetch(request,env){const url=new URL(request.url);if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});if(url.pathname==="/"&&request.method==="GET")return json({ok:true,service:"585 Radio API",database:!!env.DB,storage:!!env.UPLOADS,capabilities:{...radioDjCapabilities(),uploadQuota:"monthly-v1",artistUploadQuota:ARTIST_QUOTA_CAPABILITY},endpoints:["POST /api/upload","GET /api/radio/upload-quota","GET /api/radio/chat","POST /api/radio/chat","GET /api/talent/tracks","POST /api/talent/tracks","GET /files/:key"]});try{
  if(url.pathname.startsWith("/files/")&&request.method==="GET"){const key=decodeURIComponent(url.pathname.slice(7));if(!/^(flyers|talent|reports\/[a-z0-9-]+|classifieds\/(jobs|for-sale|lost-found|services|housing|community))\/[a-zA-Z0-9._-]+$/.test(key))return json({error:"Not found"},404);const object=await env.UPLOADS.get(key);if(!object)return json({error:"Not found"},404);const headers=new Headers(cors);object.writeHttpMetadata(headers);headers.set("Cache-Control","public, max-age=86400");headers.set("ETag",object.httpEtag);return new Response(object.body,{headers});}
- if(url.pathname==="/api/upload"&&request.method==="POST"){await ensureTalentSchema(env);const form=await request.formData(),file=form.get("file"),category=clean(form.get("category"),20),reportCategory=clean(form.get("report_category"),50);const limits={talent:50*1024*1024,reports:20*1024*1024};const audioTypes={"audio/mpeg":1,"audio/mp3":1,"audio/mp4":1,"audio/aac":1,"audio/wav":1,"audio/x-wav":1,"audio/ogg":1,"audio/webm":1,"audio/flac":1,"audio/x-flac":1,"audio/aiff":1,"audio/x-aiff":1};const reportTypes={"image/jpeg":1,"image/png":1,"image/webp":1,"image/gif":1,"video/mp4":1,"video/quicktime":1,"video/webm":1,"application/pdf":1};const valid=category==="talent"?!!(audioTypes[file?.type]||/\.(mp3|m4a|aac|wav|ogg|oga|opus|webm|flac|aiff|aif)$/i.test(file?.name||"")):category==="reports"?!!reportTypes[file?.type]:false;if(!limits[category]||!file||typeof file.arrayBuffer!=="function"||file.size<1||file.size>limits[category]||!valid)return json({error:category==="reports"?"News evidence must be a JPG, PNG, WebP, GIF, MP4, MOV, WebM or PDF no larger than 20 MB.":"Choose a supported audio file no larger than 50 MB."},400);const ext=(clean(file.name,120).match(/\.([a-z0-9]{2,5})$/i)||[])[1]?.toLowerCase()||"bin",reportSlugs={"Breaking news":"breaking-news","Community":"community","Public safety":"public-safety","Local business":"local-business","Events":"events","Correction":"correction","Other Rochester news":"other-rochester-news"},folder=category==="reports"?"reports/"+(reportSlugs[reportCategory]||""):category;if(category==="reports"&&!reportSlugs[reportCategory])return json({error:"Choose a valid news report category before uploading evidence."},400);const key=folder+"/"+crypto.randomUUID()+"."+ext;const bytes=await file.arrayBuffer();const mime=file.type||({mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/aac",wav:"audio/wav",ogg:"audio/ogg",oga:"audio/ogg",opus:"audio/ogg",webm:"audio/webm",flac:"audio/flac",aiff:"audio/aiff",aif:"audio/aiff"}[ext]||"application/octet-stream");await reserveUpload(env,bytes.byteLength);try{await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:mime},customMetadata:{category:folder,originalName:clean(file.name,120),uploadedAt:new Date().toISOString()}});}catch(err){await releaseUploadReservation(env,bytes.byteLength);throw err;}return json({url:fileUrl(key,request),key,name:clean(file.name,120),size:file.size},201);}
+ if(url.pathname==="/api/upload"&&request.method==="POST"){
+  await ensureTalentSchema(env);
+  const form=await request.formData(),file=form.get("file"),category=clean(form.get("category"),20),reportCategory=clean(form.get("report_category"),50);
+  const limits={talent:50*1024*1024,reports:20*1024*1024};
+  const audioTypes={"audio/mpeg":1,"audio/mp3":1,"audio/mp4":1,"audio/aac":1,"audio/wav":1,"audio/x-wav":1,"audio/ogg":1,"audio/webm":1,"audio/flac":1,"audio/x-flac":1,"audio/aiff":1,"audio/x-aiff":1};
+  const reportTypes={"image/jpeg":1,"image/png":1,"image/webp":1,"image/gif":1,"video/mp4":1,"video/quicktime":1,"video/webm":1,"application/pdf":1};
+  const valid=category==="talent"?!!(audioTypes[file?.type]||/\.(mp3|m4a|aac|wav|ogg|oga|opus|webm|flac|aiff|aif)$/i.test(file?.name||"")):category==="reports"?!!reportTypes[file?.type]:false;
+  if(!limits[category]||!file||typeof file.arrayBuffer!=="function"||file.size<1||file.size>limits[category]||!valid)return json({error:category==="reports"?"News evidence must be a JPG, PNG, WebP, GIF, MP4, MOV, WebM or PDF no larger than 20 MB.":"Choose a supported audio file no larger than 50 MB."},400);
+  const artist=category==="talent"?artistDisplay(form.get("artist")):"";
+  if(category==="talent"&&!artist)return json({error:"Enter your artist name (1–100 characters) before uploading. Maximum 5 audio uploads per artist name per UTC month."},400);
+  const ext=(clean(file.name,120).match(/\.([a-z0-9]{2,5})$/i)||[])[1]?.toLowerCase()||"bin";
+  const reportSlugs={"Breaking news":"breaking-news","Community":"community","Public safety":"public-safety","Local business":"local-business","Events":"events","Correction":"correction","Other Rochester news":"other-rochester-news"};
+  const folder=category==="reports"?"reports/"+(reportSlugs[reportCategory]||""):category;
+  if(category==="reports"&&!reportSlugs[reportCategory])return json({error:"Choose a valid news report category before uploading evidence."},400);
+  const key=folder+"/"+crypto.randomUUID()+"."+ext;
+  const mime=file.type||({mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/aac",wav:"audio/wav",ogg:"audio/ogg",oga:"audio/ogg",opus:"audio/ogg",webm:"audio/webm",flac:"audio/flac",aiff:"audio/aiff",aif:"audio/aiff"}[ext]||"application/octet-stream");
+  let artistReservation=null,bytes=null,storedReserved=false,attemptedPut=false,putSucceeded=false;
+  try{
+   // Named-artist cap is reserved before the station-wide cap or R2 write.
+   // A sixth same-name upload cannot consume global bytes or storage.
+   if(category==="talent")artistReservation=await reserveArtistUpload(env.DB,{key,artist,receiptId:crypto.randomUUID()});
+   bytes=await file.arrayBuffer();
+   await reserveUpload(env,bytes.byteLength);storedReserved=true;
+   attemptedPut=true;
+   await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:mime},customMetadata:{category:folder,originalName:clean(file.name,120),uploadedAt:new Date().toISOString()}});
+   putSucceeded=true;
+   if(artistReservation)await markArtistUploaded(env.DB,artistReservation);
+   return json({url:fileUrl(key,request),key,name:clean(file.name,120),size:file.size,...(artistReservation?{upload_receipt:artistReservation.receiptId,artist_month:artistReservation.month,artist_upload_limit:ARTIST_MONTH_LIMIT}:{})},201);
+  }catch(error){
+   // Before any put, this exact artist reservation can safely be released.
+   // After an ambiguous put failure, only a confirmed absent key can
+   // release an artist slot. A successful or uncertain put stays counted.
+   let release=!attemptedPut;
+   if(attemptedPut&&!putSucceeded){
+    if(artistReservation){try{release=(await env.UPLOADS.head(key))===null;}catch{release=false;}}
+    else release=true; // Preserve the existing non-talent upload behavior.
+   }
+   if(release){
+    if(storedReserved&&bytes)try{await releaseUploadReservation(env,bytes.byteLength);}catch{console.warn("Could not release physical upload reservation");}
+    if(artistReservation)try{await releaseArtistReservation(env.DB,artistReservation);}catch{console.warn("Could not release artist upload reservation");}
+   }
+   throw error;
+  }
+ }
 
  if(url.pathname==="/api/radio/upload-quota"&&request.method==="GET"){
   await ensureTalentSchema(env);
-  return json(await getUploadQuota(env));
+  return json({...await getUploadQuota(env),artist_upload_limit_per_month:ARTIST_MONTH_LIMIT,artist_identity:"normalized-display-name",artist_identity_verified:false});
  }
  if(url.pathname.startsWith("/api/radio/intro/")&&request.method==="GET"){
   try{return await radioIntro(env,url.pathname.split("/").pop())}catch{return json({error:"Voice unavailable"},503)}
@@ -134,7 +178,15 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveT
  if(url.pathname==="/api/talent/streams"&&request.method==="GET"){await ensureTalentSchema(env);const {results}=await env.DB.prepare("SELECT id,title,streamer,stream_url,created_at FROM talent_streams WHERE active=1 ORDER BY created_at DESC LIMIT 100").all();return json({streams:results||[]});}
  if(url.pathname==="/api/talent/streams"&&request.method==="POST"){await ensureTalentSchema(env);const d=await request.json(),title=clean(d.title,120),streamer=clean(d.streamer,100),streamUrl=clean(d.stream_url,500);let host="";try{host=new URL(streamUrl).hostname.toLowerCase();}catch(e){}const allowed=["youtube.com","www.youtube.com","youtu.be","www.youtube-nocookie.com","twitch.tv","www.twitch.tv","player.twitch.tv","vimeo.com","www.vimeo.com","player.vimeo.com","kick.com","www.kick.com"];if(!title||!streamer||!/^https:\/\//i.test(streamUrl)||!allowed.includes(host))return json({error:"Enter a title, streamer name and public YouTube, Twitch, Vimeo or Kick URL."},400);const id=crypto.randomUUID(),created=new Date().toISOString();await env.DB.prepare("INSERT INTO talent_streams (id,title,streamer,stream_url,created_at,active) VALUES (?,?,?,?,?,1)").bind(id,title,streamer,streamUrl,created).run();return json({ok:true,id},201);}
  if(url.pathname==="/api/talent/tracks"&&request.method==="GET"){await ensureTalentSchema(env);const {results}=await env.DB.prepare("SELECT id,artist,title,genre,public_url,play_count,created_at,up_votes,down_votes FROM talent_tracks ORDER BY created_at DESC LIMIT 500").all();return json({tracks:results||[]});}
- if(url.pathname==="/api/talent/tracks"&&request.method==="POST"){await ensureTalentSchema(env);const d=await request.json(),artist=clean(d.artist,100),title=clean(d.title,140),genre=clean(d.genre,60),publicUrl=clean(d.public_url,1000);if(!artist||!title||!/^https:\/\//.test(publicUrl)||!publicUrl.includes("/files/talent/")||new URL(publicUrl).origin!==url.origin)return json({error:"Track details or uploaded audio URL are invalid."},400);const id=crypto.randomUUID(),created=new Date().toISOString();await env.DB.prepare("INSERT INTO talent_tracks (id,artist,title,genre,public_url,play_count,created_at) VALUES (?,?,?,?,?,0,?)").bind(id,artist,title,genre||"Independent",publicUrl,created).run();return json({ok:true,id},201);}
+ if(url.pathname==="/api/talent/tracks"&&request.method==="POST"){
+  await ensureTalentSchema(env);
+  const d=await request.json(),artist=artistDisplay(d?.artist),title=clean(typeof d?.title==="string"?d.title:"",140),genre=clean(typeof d?.genre==="string"?d.genre:"",60),publicUrl=typeof d?.public_url==="string"?d.public_url.trim():"";
+  const key=publicUrl.length<=1000?parseTalentPublicUrl(publicUrl,url.origin):null;
+  if(!artist||!title||!key||typeof d?.upload_receipt!=="string")return json({error:"Enter artist and title and upload audio first. A matching unused audio upload receipt is required."},400);
+  const {id}=await publishArtistTrack(env.DB,{artist,title,genre,publicUrl,key,receiptId:d.upload_receipt,trackId:crypto.randomUUID()});
+  return json({ok:true,id},201);
+ }
+
  const voteMatch=url.pathname.match(/^\/api\/talent\/tracks\/([a-f0-9-]+)\/vote$/i);if(voteMatch&&request.method==="POST"){await ensureTalentSchema(env);const d=await request.json(),trackId=voteMatch[1],voterId=clean(d.voter_id,80),vote=clean(d.vote,8);if(!/^[a-zA-Z0-9-]{20,80}$/.test(voterId)||!["up","down"].includes(vote))return json({error:"Choose UP or DOWN to vote."},400);const track=await env.DB.prepare("SELECT id,public_url,up_votes,down_votes FROM talent_tracks WHERE id=?").bind(trackId).first();if(!track)return json({error:"This song is no longer available."},404);const previous=await env.DB.prepare("SELECT created_at FROM talent_votes WHERE track_id=? AND voter_id=? ORDER BY created_at DESC LIMIT 1").bind(trackId,voterId).first();if(previous&&Date.now()-Date.parse(previous.created_at)<86400000){const remaining=Math.ceil((86400000-(Date.now()-Date.parse(previous.created_at)))/60000);return json({error:"You already voted on this song. You can vote again in about "+remaining+" minutes."},429);}const now=new Date().toISOString();await env.DB.prepare("INSERT INTO talent_votes (id,track_id,voter_id,vote,created_at) VALUES (?,?,?,?,?)").bind(crypto.randomUUID(),trackId,voterId,vote,now).run();if(vote==="up")await env.DB.prepare("UPDATE talent_tracks SET up_votes=up_votes+1,last_vote_at=? WHERE id=?").bind(now,trackId).run();else await env.DB.prepare("UPDATE talent_tracks SET down_votes=down_votes+1,last_vote_at=? WHERE id=?").bind(now,trackId).run();const counts=await env.DB.prepare("SELECT up_votes,down_votes FROM talent_tracks WHERE id=?").bind(trackId).first();if(Number(counts.down_votes)*5>Number(counts.up_votes)){await removeTalentTrack(env,track);return json({ok:true,deleted:true,up_votes:counts.up_votes,down_votes:counts.down_votes,message:"Song removed: DOWN votes exceeded 20% of UP votes."});}return json({ok:true,deleted:false,up_votes:counts.up_votes,down_votes:counts.down_votes,message:"Vote recorded. You can vote on this song again in 24 hours."});}
  const playMatch=url.pathname.match(/^\/api\/talent\/tracks\/([a-f0-9-]+)\/play$/i);if(playMatch&&request.method==="POST"){await env.DB.prepare("UPDATE talent_tracks SET play_count=play_count+1 WHERE id=?").bind(playMatch[1]).run();return json({ok:true});}
  if(url.pathname==="/api/reports"&&request.method==="POST"){const d=await request.json(),name=clean(d.name,100),contact=clean(d.contact,160),category=clean(d.category,50),location=clean(d.location,180),details=clean(d.details,6000),evidence=clean(d.evidence_url,1000);const categories=["Breaking news","Community","Public safety","Local business","Events","Correction","Other Rochester news"];if(!categories.includes(category)||!location||!details||contact.length>160||evidence&&!evidence.startsWith("https://"))return json({error:"Complete the report details and use a valid uploaded news-evidence file."},400);const id=crypto.randomUUID(),created=new Date().toISOString();await env.DB.prepare("INSERT INTO news_reports (id,name,contact,category,location,details,evidence_url,status,created_at) VALUES (?,?,?,?,?,?,?,'pending',?)").bind(id,name||null,contact||null,category,location,details,evidence||null,created).run();return json({ok:true,id,message:"Your report was received for newsroom review."},201);}
