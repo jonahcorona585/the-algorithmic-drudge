@@ -418,6 +418,31 @@ function initRadioChat(){
 const el=id=>document.getElementById(id),seek=el("seek"),djStatus=el("dj-live-status"),djToggle=el("dj-toggle");let lastMediaTrack=null;
 let djVoiceInitially=true;try{djVoiceInitially=localStorage.getItem("585-radio-dj-voice")!=="off";}catch{}
 const djAudio=new Audio();
+// Broadcast-style processing for generated DJ clips (no paid API required).
+// Use a single media-element source: Web Audio permits only one per element.
+let djAudioContext=null;
+function enableDjBroadcastSound(){
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  if(!djAudioContext){
+   const ctx=new AudioContextClass();
+   const source=ctx.createMediaElementSource(djAudio);
+   const low=ctx.createBiquadFilter();low.type="highpass";low.frequency.value=85;
+   const warmth=ctx.createBiquadFilter();warmth.type="peaking";warmth.frequency.value=165;warmth.Q.value=.8;warmth.gain.value=2.2;
+   const clarity=ctx.createBiquadFilter();clarity.type="peaking";clarity.frequency.value=3200;clarity.Q.value=1;clarity.gain.value=1.4;
+   const compressor=ctx.createDynamicsCompressor();
+   compressor.threshold.value=-22;compressor.knee.value=16;
+   compressor.ratio.value=3;compressor.attack.value=.012;compressor.release.value=.22;
+   source.connect(low);low.connect(warmth);warmth.connect(clarity);
+   clarity.connect(compressor);compressor.connect(ctx.destination);
+   djAudioContext=ctx;
+  }
+  if(djAudioContext.state==="suspended")djAudioContext.resume().catch(()=>{});
+ }catch(e){console.warn("DJ audio processing unavailable; using normal playback.",e);}
+}
+document.addEventListener("pointerdown",enableDjBroadcastSound,{once:true,passive:true});
+document.addEventListener("keydown",enableDjBroadcastSound,{once:true});
 const player=createRadioPlayer({audio,djAudio,apiBase,voiceInitially:djVoiceInitially,canAnnounce:()=>!document.hidden,view:state=>{
  activeId=state.current?String(state.current.id):null;
  if(state.current)el("now-playing").textContent=state.current.artist+" — "+state.current.title;
