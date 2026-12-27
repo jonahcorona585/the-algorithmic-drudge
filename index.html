@@ -349,6 +349,25 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
   return {replaceTracks,setAds,play,pause,skip,select,followLive,ended,mediaError,onPlaying,onPaused,onWaiting,onProgress,toggleVoice,peek,getState:()=>({phase,wantPlay,current,voiceEnabled,live:!!live,tracks:[...library]})};
 }
 
+// A first trusted page click can unlock browser-restricted audio. Keep the
+// listener armed while the playlist loads, but never restart after Pause or
+// interfere with an explicit track/transport control.
+function createEntryAutoplay({getState,tracksReady,start,unlock=()=>{}}){
+ let armed=true,seen=false,pending=false;
+ function disarm(){armed=false;}
+ function gesture(event){
+  if(!armed||!event.isTrusted||event.target?.closest?.("#listen,#play-random,#pause-music,#next,[data-track],[data-top-track],[data-dj-play]"))return;
+  seen=true;unlock();
+  const state=getState();
+  if(state.phase==="playing"){disarm();return;}
+  if(state.wantPlay||!tracksReady()||pending)return;
+  pending=true;
+  try{Promise.resolve(start()).catch(()=>{}).finally(()=>{pending=false;});}
+  catch{pending=false;}
+ }
+ return {gesture,disarm,get armed(){return armed},get seen(){return seen}};
+}
+
 (()=> {
 const cfg=window.TALENT_CONFIG||{},audio=document.getElementById("talent-audio"),status=document.getElementById("player-status"),list=document.getElementById("talent-list"),uploadStatus=document.getElementById("upload-status"),uploadToast=document.getElementById("upload-toast");
 
@@ -537,9 +556,10 @@ const player=createRadioPlayer({audio,djAudio,apiBase,voiceInitially:djVoiceInit
  activeId=state.current?String(state.current.id):null;
  if(state.current)el("now-playing").textContent=state.current.artist+" — "+state.current.title;
  else el("now-playing").textContent=state.phase==="waiting"?"585 Radio · Standing by":"585 Radio · Rochester, NY";
- if(state.status!==undefined)status.textContent=state.status;
+ if(state.status!==undefined)status.textContent=state.phase==="blocked"&&entryAutoplay.armed?"Tap anywhere on the page or press Play to listen.":state.status;
  if(state.dj!==undefined&&djStatus){djStatus.textContent=state.dj;djStatus.title=state.dj+" · AI voice with device speech backup.";}
  document.body.classList.toggle("playing",state.phase==="playing");
+ if(state.phase==="playing"||state.phase==="paused")entryAutoplay.disarm();
  if(state.phase==="blocked"||state.phase==="paused")leaveLiveStation();
  if(seek){seek.disabled=state.live&&state.wantPlay;seek.title=seek.disabled?"Shared broadcast position follows the station clock":"Track position";}
  el("play-random").hidden=state.wantPlay;el("pause-music").hidden=!state.wantPlay;
@@ -552,7 +572,9 @@ const player=createRadioPlayer({audio,djAudio,apiBase,voiceInitially:djVoiceInit
    }
  }catch{}
 },onPlay:id=>request("/api/talent/tracks/"+encodeURIComponent(id)+"/play",{method:"POST"}).catch(()=>{}),onLiveBoundary:refreshLiveAt});
-function startTrack(track){if(track){leaveLiveStation();player.select(track);}}
+const entryAutoplay=createEntryAutoplay({getState:()=>player.getState(),tracksReady:()=>tracks.length>0,start:()=>beginStationPlayback(),unlock:enableDjBroadcastSound});
+function pauseStation(){entryAutoplay.disarm();leaveLiveStation();player.pause();}
+function startTrack(track){if(track){entryAutoplay.disarm();leaveLiveStation();player.select(track);}}
 async function refreshRadioAds(){try{const response=await fetch("radio-approved-ads.json",{cache:"no-store"});if(!response.ok)throw new Error("Ad list unavailable");player.setAds(await response.json());}catch{player.setAds([]);}}
 async function refreshUploadQuota(){
  const out=el("radio-upload-quota");if(!out||!ready())return;
@@ -569,7 +591,7 @@ function renderTopTracks(){const target=document.getElementById("top-voted-list"
 function render(){renderTopTracks();list.innerHTML=tracks.length?tracks.map((t,i)=>'<article class="talent-track"><div class="talent-track-head"><div><strong>'+esc(t.title)+'</strong><div class="community-note">'+esc(t.artist)+' · '+esc(t.genre||"Independent")+'</div><small class="talent-play-count">'+Number(t.play_count||0)+' plays · '+Number(t.up_votes||0)+' up · '+Number(t.down_votes||0)+' down</small><div class="talent-vote"><button type="button" data-vote="up" data-id="'+esc(t.id)+'" aria-label="Like this song">▲ UP</button><span class="vote-count">'+Number(t.up_votes||0)+'</span><button type="button" data-vote="down" data-id="'+esc(t.id)+'" aria-label="Dislike this song">▼ DOWN</button><span class="vote-count">'+Number(t.down_votes||0)+'</span><span class="vote-message" aria-live="polite">One vote per 24 hours per song</span></div></div><button type="button" data-track="'+i+'">▶ Play track</button></div></article>').join(""):'<p class="community-note">No active tracks yet. Upload a song to start the station.</p>';list.querySelectorAll("[data-track]").forEach(b=>b.addEventListener("click",()=>startTrack(tracks[Number(b.dataset.track)])));list.querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",async()=>{const group=b.closest(".talent-vote"),buttons=group.querySelectorAll("button"),message=group.querySelector(".vote-message");buttons.forEach(x=>x.disabled=true);message.textContent="Submitting vote…";try{const result=await request("/api/talent/tracks/"+encodeURIComponent(b.dataset.id)+"/vote",{method:"POST",body:JSON.stringify({vote:b.dataset.vote,voter_id:voterId})});if(result.deleted){tracks=player.replaceTracks(tracks.filter(x=>String(x.id)!==String(b.dataset.id)));render();message.textContent="This song was removed after crossing the community down-vote threshold.";return;}const current=tracks.find(x=>String(x.id)===String(b.dataset.id));if(current){current.up_votes=result.up_votes;current.down_votes=result.down_votes;}message.textContent=result.message||"Vote recorded. You can vote on this song again in 24 hours.";render();}catch(err){message.textContent=err.message;buttons.forEach(x=>x.disabled=false);}}));}
 
 let loadingPlaylist=null;
-async function load(autoplay=false,user=false){
+async function load(autoplay=false,user=false,entry=false){
  if(!ready()){status.textContent="Audio storage is not configured.";return;}
  if(!loadingPlaylist){
    const task=(async()=>{try{const data=await request("/api/talent/tracks");tracks=player.replaceTracks(data.tracks||[]);render();}
@@ -577,7 +599,8 @@ async function load(autoplay=false,user=false){
    loadingPlaylist=task;task.finally(()=>{if(loadingPlaylist===task)loadingPlaylist=null;});
  }
  await loadingPlaylist;
- if(autoplay&&tracks.length){if(!await joinLiveStation(user))player.play({user,initial:!user});}
+ if(entry&&!entryAutoplay.armed)return;
+ if(autoplay&&tracks.length){const activated=user||(entry&&entryAutoplay.seen);if(!await joinLiveStation(activated))player.play({user:activated,initial:!activated});}
 }
 
 const streamForm=document.getElementById("talent-stream-form");
@@ -602,7 +625,7 @@ if(streamForm){
  });
 }
 
-el("play-random").addEventListener("click",()=>{
+function beginStationPlayback(){
  const cached=lastLiveStation,now=Date.now(),row=tracks.find(t=>String(t.id)===cached?.trackId);
  // A cached authoritative segment allows play() to run inside the actual
  // click gesture, which is important for Safari's autoplay permission.
@@ -610,9 +633,11 @@ el("play-random").addEventListener("click",()=>{
   liveRequested=true;livePollVersion++;liveStation=cached;
   if(player.followLive(row,cached,{user:true})){refreshLiveAt(Math.min(cached.trackEnd,now+1000));return;}
  }
- if(tracks.length)joinLiveStation(true).then(ok=>{if(!ok&&!liveRequested)player.play({user:true});});else load(true,true);
-});
-el("pause-music").addEventListener("click",()=>{leaveLiveStation();player.pause();});
+ if(tracks.length)return joinLiveStation(true).then(ok=>{if(!ok&&!liveRequested)player.play({user:true});});return load(true,true);
+}
+el("play-random").addEventListener("click",()=>{entryAutoplay.disarm();beginStationPlayback();});
+el("pause-music").addEventListener("click",pauseStation);
+document.addEventListener("click",entryAutoplay.gesture,{capture:true,passive:true});
 audio.addEventListener("ended",player.ended);
 audio.addEventListener("error",player.mediaError);
 audio.addEventListener("playing",player.onPlaying);
@@ -678,13 +703,13 @@ form.addEventListener("submit",async e=>{
 document.querySelectorAll('main>details').forEach(d=>d.ontoggle=()=>{const f=d.querySelector('iframe');if(d.open&&!f.src)f.src=f.dataset.src});
 document.querySelectorAll('footer a').forEach(a=>a.onclick=()=>{let d=document.querySelector(a.hash);if(d?.tagName==="DETAILS")d.open=true});
 
-el("listen").onclick=()=>{if(player.getState().wantPlay){leaveLiveStation();player.pause();}else el("play-random").click();};
-el("next").onclick=()=>{leaveLiveStation();if(tracks.length)player.skip();else load(true,true);};
+el("listen").onclick=()=>{if(player.getState().wantPlay)pauseStation();else el("play-random").click();};
+el("next").onclick=()=>{entryAutoplay.disarm();leaveLiveStation();if(tracks.length)player.skip();else load(true,true);};
 if(djToggle)djToggle.onclick=()=>{const enabled=player.toggleVoice();try{localStorage.setItem("585-radio-dj-voice",enabled?"on":"off");}catch{}};
 el("volume").oninput=e=>djAudio.volume=audio.volume=+e.target.value;
 seek.oninput=()=>{if(Number.isFinite(audio.duration)){if(liveRequested){seek.value=1000*audio.currentTime/audio.duration;return;}audio.currentTime=audio.duration*seek.value/1000;}};
 audio.ontimeupdate=()=>seek.value=audio.duration?1000*audio.currentTime/audio.duration:0;
-try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>el("play-random").click());navigator.mediaSession.setActionHandler("pause",()=>{leaveLiveStation();player.pause();});navigator.mediaSession.setActionHandler("nexttrack",()=>{leaveLiveStation();player.skip();});}}catch{}
+try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>el("play-random").click());navigator.mediaSession.setActionHandler("pause",pauseStation);navigator.mediaSession.setActionHandler("nexttrack",()=>{entryAutoplay.disarm();leaveLiveStation();player.skip();});}}catch{}
 el("ask-dj").onsubmit=async event=>{
  event.preventDefault();
  const f=event.currentTarget,q=f.querySelector("input").value.trim(),button=f.querySelector("button"),out=el("dj-answer");
@@ -697,7 +722,7 @@ el("ask-dj").onsubmit=async event=>{
 loadTalentStreams();
 refreshRadioAds();
 refreshUploadQuota();
-load(true);
+load(true,false,true);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&liveRequested&&player.getState().wantPlay)joinLiveStation(false,true);});
 setInterval(()=>{load(player.getState().phase==="waiting"&&!tracks.length);refreshRadioAds();refreshUploadQuota();},5*60*1000);
 initRadioChat();

@@ -10,6 +10,24 @@ const chatStart=html.indexOf("function initRadioChat(){"),chatEnd=html.indexOf("
 if(playerStart<0||playerEnd<0||chatStart<0||chatEnd<0)throw new Error("Station DJ implementation or chat block missing");
 const factory=html.slice(playerStart,playerEnd),chatCode=html.slice(chatStart,chatEnd);
 const createRadioPlayer=new Function(factory+"\nreturn createRadioPlayer;")();
+// Verify a trusted ordinary click starts playback once ready, and a
+// successful start/manual pause disarms the entry hook permanently.
+const createEntryAutoplay=new Function(factory+"\nreturn createEntryAutoplay;")();
+{
+ let ready=false,state={phase:"idle",wantPlay:false},starts=0,unlocks=0;
+ const hook=createEntryAutoplay({getState:()=>state,tracksReady:()=>ready,start:()=>{starts++;},unlock:()=>{unlocks++;}});
+ const click={isTrusted:true,target:{closest:()=>null}};
+ hook.gesture({...click,isTrusted:false});if(starts!==0||hook.seen)throw Error("synthetic click must not start");
+ hook.gesture(click);if(!hook.seen||starts!==0)throw Error("early click records intent");
+ ready=true;hook.gesture({...click,target:{closest:()=>true}});if(starts!==0)throw Error("transport control handled separately");
+ hook.gesture(click);hook.gesture(click);if(starts!==1)throw Error("ordinary trusted click starts once while pending");
+ await Promise.resolve();await Promise.resolve();await Promise.resolve();
+ state={phase:"playing",wantPlay:true};hook.gesture(click);
+ state={phase:"paused",wantPlay:false};hook.gesture(click);if(starts!==1||hook.armed)throw Error("unrelated clicks never resume after listening");
+ const paused=createEntryAutoplay({getState:()=>state,tracksReady:()=>true,start:()=>{starts++;}});
+ paused.disarm();paused.gesture(click);if(starts!==1)throw Error("explicit pause disarms entry autoplay");
+ console.log("Entry click autoplay tests passed: early activation, ordinary click, synthetic/transport exclusions, once-only start and pause preservation.");
+}
 const playerResult=await (async()=>{
 
 const assert=(x,msg)=>{if(!x)throw Error(msg)};
