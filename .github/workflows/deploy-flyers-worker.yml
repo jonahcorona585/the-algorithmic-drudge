@@ -60,6 +60,14 @@ jobs:
           node -e 'const fs=require("fs");const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(d.success){console.log("Workers subdomain API access confirmed.");console.log("Account workers.dev subdomain:",d.result?.subdomain||"(not configured)");process.exit(0)}console.error("Workers subdomain API request failed:",JSON.stringify({errors:(d.errors||[]).map(e=>({code:e.code,message:e.message})),messages:(d.messages||[]).map(e=>e.message)}));process.exit(1)' "$response" || { echo "Workers subdomain API HTTP status: $code"; rm -f "$response"; exit 1; }
           rm -f "$response"
 
+      - name: Apply D1 database migrations
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: e9351a3821c1c96fda470a1611005a66
+          workingDirectory: workers/flyers
+          command: d1 migrations apply 585-radio-db --remote
+
       - name: Deploy Worker to Cloudflare
         uses: cloudflare/wrangler-action@v3
         with:
