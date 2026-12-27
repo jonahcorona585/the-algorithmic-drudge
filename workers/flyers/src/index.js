@@ -122,10 +122,10 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveT
   const adminId=adminParts[4]||"";
   const adminVerb=(adminParts[5]||"").toLowerCase();
   if(adminParts.length===6&&/^[a-f0-9-]+$/i.test(adminId)&&["approve","reject"].includes(adminVerb)&&request.method==="POST"){
-   const nextStatus=adminVerb==="approve"?"paid":"rejected";
+   const nextStatus=adminVerb==="approve"?"paid":"removed";
    const result=await env.DB.prepare("UPDATE flyers SET status=? WHERE id=? AND status='pending'").bind(nextStatus,adminId).run();
    if(!result.meta||Number(result.meta.changes)!==1)return json({error:"This flyer is no longer pending. Refresh the queue."},409);
-   return json({ok:true,status:nextStatus,flyer_id:adminId});
+   return json({ok:true,status:adminVerb==="approve"?"paid":"rejected",flyer_id:adminId});
   }
   return json({error:"Method not allowed."},405);
  }
