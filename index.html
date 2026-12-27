@@ -356,7 +356,10 @@ function initRadioChat(){
    if(!ready()){chatStatus.textContent="CHAT SERVICE IS NOT AVAILABLE";return;}
    busy=true;send.disabled=true;send.textContent="SENDING…";
    try{
-     const result=await request("/api/radio/chat",{method:"POST",body:JSON.stringify({nickname:nicknameValue,message:messageValue,visitor_id:voterId})});
+     const humanPost={nickname:nicknameValue,message:messageValue,visitor_id:voterId};
+     const current=player.getState();
+     if(asking&&current.phase==="playing"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(current.current?.id??"")))humanPost.playing_track_id=String(current.current.id);
+     const result=await request("/api/radio/chat",{method:"POST",body:JSON.stringify(humanPost)});
      if(result.capabilities?.radioDj==="shared-v1")sharedDj=true;
      else if(result.capabilities&&sharedDj!==true)sharedDj=false;
      try{localStorage.setItem("585-radio-chat-name",nicknameValue);}catch(e){}
