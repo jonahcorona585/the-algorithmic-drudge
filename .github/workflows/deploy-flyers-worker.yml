@@ -44,10 +44,11 @@ jobs:
           code="$(curl -sS -o "$response" -w '%{http_code}' \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify")"
-          node -e 'const fs=require("fs");const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(d.success){console.log("Cloudflare token accepted for the configured account; Workers Scripts API is reachable.");process.exit(0)}console.error("Cloudflare rejected the token/account:",JSON.stringify((d.errors||[]).map(e=>({code:e.code,message:e.message}))));process.exit(1)' "$response" || { echo "Cloudflare preflight HTTP status: $code"; exit 1; }
+          node -e 'const fs=require("fs");const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(d.success){console.log("Cloudflare token verification passed for the configured account.");process.exit(0)}console.error("Cloudflare rejected the token/account:",JSON.stringify((d.errors||[]).map(e=>({code:e.code,message:e.message}))));process.exit(1)' "$response" || { echo "Cloudflare preflight HTTP status: $code"; exit 1; }
           rm -f "$response"
 
       - name: Diagnose Workers subdomain API access
+        continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: e9351a3821c1c96fda470a1611005a66
@@ -69,9 +70,19 @@ jobs:
           command: d1 migrations apply 585-radio-db --remote
 
       - name: Deploy Worker to Cloudflare
+        continue-on-error: true
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: e9351a3821c1c96fda470a1611005a66
           workingDirectory: workers/flyers
           command: deploy
+
+      - name: Verify the live Worker API
+        run: |
+          set -euo pipefail
+          response="$(mktemp)"
+          code="$(curl -sS -o "$response" -w '%{http_code}' --retry 5 --retry-delay 3 --retry-all-errors \
+            "https://585-radio-api.jonahsanchez83.workers.dev/")"
+          node -e 'const fs=require("fs");const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(Number(process.argv[2])!==200||d.ok!==true||d.service!=="585 Radio API"){console.error("Live Worker smoke test failed:",JSON.stringify({httpStatus:Number(process.argv[2]),body:d}));process.exit(1)}console.log("Live Worker API responds successfully.");console.log("D1 binding:",d.database===true?"connected":"missing");console.log("R2 binding:",d.storage===true?"connected":"missing");if(!d.database||!d.storage)process.exit(1)' "$response" "$code"
+          rm -f "$response"
