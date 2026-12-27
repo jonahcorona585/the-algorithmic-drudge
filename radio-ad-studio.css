@@ -1,0 +1,40 @@
+.radio-platform{margin:24px 0 0;overflow:hidden;border:1px solid #48494a;border-radius:20px;background:#121416}
+.platform-wall{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(90deg,#090d15a1,#10171c33 48%,#070a10a1),url('talent-subway.svg') center 39%/cover;min-height:270px;padding:18px clamp(14px,3vw,44px) 30px;box-shadow:inset 0 0 55px #0009}
+.platform-wall:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 20%,#f5d79b17 38%,transparent 55%);transform:translateX(-100%);animation:platform-light 17s linear infinite}
+@keyframes platform-light{0%,38%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+.station-sign{display:inline-flex;gap:10px;align-items:center;background:#101214;color:#f4f0e9;padding:6px 15px 6px 7px;border:1px solid #757b7b;box-shadow:0 7px 18px #0009;border-radius:3px;line-height:1.1;letter-spacing:2px;font:800 13px/1.3 Arial}
+.station-sign b{background:#e35931;padding:7px 5px;border-radius:50%;font-size:15px;color:#111;letter-spacing:-1px}
+.station-sign small{font-size:8px;color:#c9cccb;letter-spacing:1px}
+.platform-lights{position:absolute;top:0;left:10%;right:10%;height:4px;background:#ffeecc;box-shadow:0 0 22px 5px #ffb86a85;opacity:.8}
+.poster-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,45px);max-width:850px;margin:18px auto 12px;align-items:center}
+.station-poster{border:7px solid #303537;outline:1px solid #a6a8a2;background:#111;box-shadow:0 15px 22px #000c,inset 0 0 12px #000;min-width:0;position:relative;aspect-ratio:1.45;overflow:hidden;border-radius:3px}
+.poster-disclosure{position:absolute;left:0;top:0;z-index:2;padding:3px 7px;background:#080a0be8;color:#f3f2ea;font:700 9px/1.2 'Courier New',monospace;letter-spacing:1px;pointer-events:none}
+.poster-house-link{width:100%;height:100%;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:15px;background:#db4925;color:#0d1113!important;font:1000 clamp(18px,3.8vw,52px)/.9 'Arial Black',Arial;letter-spacing:-.08em;transition:filter .2s}
+.poster-house-link:hover{filter:brightness(1.18)}.poster-house-link small{color:inherit!important;margin-top:8px;letter-spacing:.02em;text-transform:none;font-size:clamp(8px,1vw,12px);line-height:1.3}
+.poster-alt{background:#dedbd1;color:#171617!important}.poster-network{background:#2c4545;color:#eee7ce!important}
+#radio-poster-creative,#perch-platform-ad{position:absolute;inset:0;overflow:hidden}
+#radio-poster-creative img,#radio-poster-creative video{width:100%;height:100%;object-fit:contain;display:block;background:#0b0e0e}
+#radio-poster-creative a.poster-destination{position:absolute;right:4px;bottom:4px;background:#161616e8;color:#fff;padding:5px 9px;border-radius:4px;font:600 11px Arial}
+.platform-edge{position:absolute;height:12px;background:repeating-linear-gradient(90deg,#b19a4c 0 9px,#776632 9px 12px);left:0;right:0;bottom:0;opacity:.75;overflow:hidden;border-top:1px solid #e2c56a}
+.train-light{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffefa8 20%,#e7e2ce 38%,transparent 62%);width:40%;animation:passing-train 18s linear infinite;transform:translateX(-200%)}
+@keyframes passing-train{0%,55%{transform:translateX(-200%)}94%,100%{transform:translateX(400%)}}
+.ad-studio-disclosure{border-top:1px solid #56514b;background:#191b1c}
+.ad-studio-disclosure>summary{display:flex;justify-content:space-between;gap:8px;width:100%;margin:0;border-radius:0;padding:19px clamp(14px,3vw,34px);background:#212324;color:#f5f0e9;text-align:left;font-size:clamp(14px,2.3vw,22px);font-weight:900}
+.ad-studio-disclosure>summary:hover{transform:none;background:#302b28}.ad-summary-price{display:flex;align-items:center;gap:8px;color:#ff9b70;font-size:12px;white-space:nowrap}.ad-summary-price i{font-size:20px;font-style:normal}
+.ad-studio-inner{padding:clamp(17px,3vw,34px)}.studio-heading h2{font-size:clamp(27px,4vw,42px);margin:0 0 9px}.studio-heading p{max-width:630px;margin:0 0 22px;color:#bcb9b4}
+.ad-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ad-choice{border:1px solid #514b47;background:#232424;color:#f5eee6;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:16px;gap:7px;border-radius:12px;min-height:146px;white-space:normal}
+.ad-choice:hover,.ad-choice.selected{background:#3b2a21;color:#fff;transform:none;border-color:#ff754b}.ad-choice small{font:700 10px/1.3 'Courier New',monospace;color:#ff986e;letter-spacing:.04em}.ad-choice b{font-size:15px}.ad-choice strong{font-size:29px}.ad-choice strong span{font-size:11px;font-weight:normal;letter-spacing:0}.ad-choice>span{font-size:11px;color:#c6bdaf}
+.media-ad-form{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;border-top:1px solid #48484a;padding-top:16px;margin-top:24px}.ad-entry{display:grid;gap:10px}.ad-entry h3{margin:0 0 6px;font-size:19px}.ad-entry textarea{box-sizing:border-box;width:100%;margin-top:4px;padding:12px;border:1px solid #494949;background:#101012;color:#fff;border-radius:9px;font:16px Arial;resize:vertical}.ad-entry p{margin:0}.ad-checkbox{display:flex;align-items:flex-start;gap:8px}.ad-checkbox input{flex:none}
+.ad-preview-panel{background:#101214;border:1px solid #454547;border-radius:14px;display:flex;flex-direction:column;gap:10px;padding:16px}.ad-preview-creative{background:#262827;min-height:150px;aspect-ratio:1.55;display:grid;place-items:center;border:5px solid #474b49;box-shadow:0 3px 15px #0008;color:#a8a8a8;text-align:center;overflow:hidden}.ad-preview-creative img,.ad-preview-creative video{width:100%;height:100%;object-fit:contain;max-height:270px}.ad-preview-panel p{margin:0;overflow-wrap:anywhere}.ad-total{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-block:1px solid #444}.ad-total b{font-size:24px;color:#ff995f}.ad-preview-panel[hidden],.ad-entry [hidden],.ad-preview-panel [hidden]{display:none!important}.studio-fine{font-size:12px;color:#aaa;margin:15px 0 0}
+@media(max-width:720px){.poster-rail{gap:9px;grid-template-columns:1fr 1fr;margin:16px 0 6px}.network-poster{display:none}.platform-wall{min-height:0;padding:14px 14px 24px}.station-poster{border-width:5px}.poster-house-link{font-size:clamp(20px,6vw,33px);padding:13px}.ad-products{grid-template-columns:1fr 1fr}.media-ad-form{grid-template-columns:1fr}.ad-choice{padding:12px;min-height:132px}}
+@media(prefers-reduced-motion:reduce){.platform-wall:after,.train-light{animation:none}}
+/* Original photographic platform backdrop. Motion is a soft passing-train
+   reflection and overhead light sweep; it never steals playback focus. */
+body#top{background:linear-gradient(#090b0de3,#0b0d10f5),url("radio-platform.webp") center/cover fixed}
+.platform-wall{background:linear-gradient(90deg,#0b0d1370,#1116 50%,#0b0d1350),url("radio-platform.webp") center 57%/cover;min-height:clamp(270px,31vw,430px);padding-top:clamp(17px,3vw,40px);padding-bottom:clamp(25px,5vw,66px)}
+.poster-rail{margin-left:18%;margin-right:4%;max-width:none;margin-top:20px;gap:clamp(10px,2.7vw,37px)}
+.station-poster{aspect-ratio:1.6;max-height:221px;border-color:#383b39;outline-color:#64665d}
+.station-sign{margin-left:18%}
+.platform-edge{height:10px;background:#b8a15a63;opacity:.48}
+@media(max-width:720px){body#top{background-attachment:scroll}.platform-wall{min-height:0;background-position:53% 53%;padding:15px 12px 25px}.poster-rail{margin:16px 0 4px;gap:12px}.station-sign{margin:0}.station-poster{aspect-ratio:1.35}}

@@ -16,13 +16,52 @@
 @media(max-width:850px){nav{display:none}.grid{grid-template-columns:1fr;gap:34px;margin:32px 0}.hero{padding:26px;min-height:0}.hero a{display:none}.hero p{font-size:16px}.hero button{font-size:15px}.controls{gap:10px}.controls #volume{display:none}.controls button{width:42px;height:42px}}
 @media(max-width:620px){header{height:68px}.logo{font-size:24px}.cta{font-size:13px;padding:11px 15px}.hero{padding:24px 20px 30px}.hero h1{width:84%;margin:24px 0 14px}.disc{width:min(75%,288px);top:auto;bottom:-22%;right:max(-30%,-112px);transform:none}.hero p{max-width:55%;margin-bottom:30px}.tag{font-size:10px}.label{font-size:34px}.hero button{padding:14px 20px}.talent-track-head{align-items:start;flex-direction:column}.controls #seek{position:absolute;top:-12px;left:0;width:100%}.controls{height:76px}#now-playing{font-size:15px}.chatbar{flex-wrap:wrap;gap:4px}.top-voted-track{grid-template-columns:26px 1fr auto;gap:5px}strong{font-size:17px}footer{flex-wrap:wrap}.hero .tag{letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.dj-control{background:#211f20!important;color:#fff!important;border:1px solid #ffffff70!important;font-size:12px!important;padding:10px 13px!important;margin-left:9px;vertical-align:middle;white-space:nowrap}.dj-control[aria-pressed=false]{background:#f6f2e9!important;color:#151415!important}.dj-live-status{display:block;color:#ff966c;font:600 11px/1.2 Arial,sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:3px}.radio-chat-dj{border-left:2px solid #ff572c;padding-left:9px;background:#24201f}.radio-chat-local{border-left:2px dashed #a8a0a0;padding-left:9px}.radio-dj-badge{font:700 10px/1.2 'Courier New',monospace;color:#ff966c;letter-spacing:.05em}.radio-chat-play{background:#ff572c;color:#171316;border-radius:9px;padding:7px 10px;font-size:12px;margin:4px 0 8px}.radio-chat-help{margin:8px 0 0;font-size:12px!important;color:#b8b7b8}.upload-quota-live{margin:0;color:#b8b7b8;font-size:13px}.upload-quota-live:empty{display:none}@media(max-width:620px){.dj-control{margin:10px 0 0;display:flex}.dj-live-status{font-size:10px}.controls .info{flex:1 1 75px}}
-</style></head>
+</style><link rel="stylesheet" href="radio-ad-studio.css?v=1"></head>
 <body id="top"><header><a href="#top" class="logo">585 <b>RADIO</b></a><nav><a href="#rotation">Music</a><a href="#chart">Top 5</a><a href="#chat">Chat</a><a href="#live">Live streams</a></nav><a href="#upload" class="cta">↑ Upload music</a></header>
 <main><div class="hero"><div class="disc" aria-hidden="true"><div class="label">585<small>RADIO • NY</small></div></div>
 <div class="tag"><span class="dot"></span>Independent radio &nbsp; / &nbsp; Rochester, NY</div>
 <h1 aria-label="585 Radio"><svg viewBox="0 0 600 242" aria-hidden="true" fill="currentColor"><g font-family="Arial Black,Arial" font-size="137" font-weight="900" letter-spacing="-3"><text x="-5" y="115" textLength="336" lengthAdjust="spacingAndGlyphs">585</text><text x="-8" y="236" textLength="600" lengthAdjust="spacingAndGlyphs">RADIO</text></g><path d="M365 106V72m20 34V44m20 62V16m20 90V37m20 69V58m20 48V80m20 26V55m20 51V29m20 77V64m20 42V82" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg></h1>
 <p>Rochester hip-hop, in rotation.</p><button id="listen">▶ &nbsp; Listen now</button><button id="dj-toggle" class="dj-control" type="button" aria-pressed="true" title="Turn AI track introductions on or off">DJ voice on</button><a href="#rotation">Explore tracks ↓</a></div>
-<section id="dj-ad-request" class="panel" style="margin:22px 0 0;padding:18px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap" aria-labelledby="dj-ad-title"><div><span class="tag">SPONSORED ON-AIR MESSAGES</span><h2 id="dj-ad-title" style="font-size:clamp(20px,3vw,30px);margin:5px 0">Let the DJ shout out your business · $5</h2><p class="community-note" style="margin:0">Request a Rochester radio spot. Cash App payments are checked by the station before any sponsor message enters rotation.</p></div><a class="cta" href="./radio-ad-request.html">Request a DJ ad ↗</a></section>
+<section id="dj-ad-request" class="radio-platform" aria-label="Subway platform and advertising">
+  <div class="platform-wall">
+    <div class="station-sign"><b>585</b><span>ROCHESTER<br><small>UNDERGROUND RADIO</small></span></div>
+    <div class="platform-lights" aria-hidden="true"></div>
+    <div class="poster-rail">
+      <div class="station-poster poster-house">
+        <span class="poster-disclosure">ADVERTISEMENT</span>
+        <a href="#advertise" class="poster-house-link"><span>YOUR<br>NAME<br>HERE.</span><small>Promote your music / business ↗</small></a>
+      </div>
+      <div class="station-poster" id="radio-media-display" aria-label="Sponsored placement">
+        <span class="poster-disclosure">ADVERTISEMENT</span>
+        <div id="radio-poster-creative"><a href="#advertise" class="poster-house-link poster-alt"><span>BE<br>HEARD.</span><small>Image ads from $10 / month ↗</small></a></div>
+      </div>
+      <div class="station-poster network-poster"><span class="poster-disclosure">ADVERTISEMENT</span><div id="perch-platform-ad"><a href="#advertise" class="poster-house-link poster-network"><span>585<br>LOCAL.</span><small>Reserve a placement ↗</small></a></div></div>
+    </div>
+    <div class="platform-edge" aria-hidden="true"><div class="train-light"></div></div>
+  </div>
+  <details id="advertise" class="ad-studio-disclosure">
+    <summary><span>Promote your music/business</span><span class="ad-summary-price">From $5 <i aria-hidden="true">＋</i></span></summary>
+    <div class="ad-studio-inner">
+      <div class="studio-heading"><h2>Get on the platform.</h2><p>Reach Rochester listeners with a sponsored poster, short video or DJ shout-out. All ads are reviewed before they go live.</p></div>
+      <div class="ad-products" role="group" aria-label="Choose advertising format">
+        <a class="ad-choice" href="./radio-ad-request.html"><small>ON AIR</small><b>DJ shout-out</b><strong>$5</strong><span>One sponsored message ↗</span></a>
+        <button class="ad-choice selected" type="button" data-ad-kind="image" aria-pressed="true"><small>PLATFORM POSTER</small><b>Image ad</b><strong>$10<span>/30 days</span></strong><span>Early renewal $5</span></button>
+        <button class="ad-choice" type="button" data-ad-kind="video" aria-pressed="false"><small>PLATFORM SCREEN</small><b>Video ad</b><strong>$50<span>/30 days</span></strong><span>Up to 30 sec · early renewal $25</span></button>
+        <button class="ad-choice" type="button" data-ad-kind="design" aria-pressed="false"><small>CREATIVE SERVICE</small><b>Custom image</b><strong>$25</strong><span>Request a custom design</span></button>
+      </div>
+      <form id="media-ad-form" class="media-ad-form">
+        <div class="ad-entry"><h3 id="media-form-title">Book an image ad</h3><label>Business / artist name<input name="sponsor" maxlength="80" required autocomplete="organization"></label>
+        <label>Private contact email<input name="contact" type="email" maxlength="140" required autocomplete="email"></label>
+        <label id="media-caption-label">Ad caption / message<textarea name="caption" rows="3" maxlength="500" required placeholder="Tell listeners what you are promoting."></textarea></label>
+        <label>Website or social link (optional)<input name="target_url" type="url" maxlength="500" placeholder="https://"></label>
+        <label id="media-file-label">Upload your poster<input type="file" name="media" accept="image/jpeg,image/png,image/webp" required></label>
+        <p id="media-file-help" class="community-note">JPG, PNG or WebP · up to 4 MB.</p>
+        <label class="ad-checkbox"><input type="checkbox" name="rights" value="yes" required> I own or have permission to use this creative and agree to station review.</label></div>
+        <div class="ad-preview-panel"><span class="tag">PRIVATE PREVIEW</span><div id="ad-preview-creative" class="ad-preview-creative"><span>Your creative appears here</span></div><strong id="ad-preview-sponsor">Your business or artist</strong><p id="ad-preview-caption">Your message</p><div class="ad-total"><span id="ad-order-term">30-day placement</span><b id="ad-order-total">$10.00</b></div><p class="community-note">Save your private receipt, choose a payment method, then send the review request. Early renewal adds 30 days at half price; no automatic charge.</p><button type="submit" id="ad-submit">Create private ad request</button><p id="media-ad-status" role="status" aria-live="polite"></p><a id="ad-continue" class="cta" hidden rel="noreferrer">Continue to payment &amp; review ↗</a></div>
+      </form><p class="studio-fine">No guaranteed impressions. Placement begins only after payment and content approval. Uploaded media uses the station’s shared storage allowance.</p>
+    </div>
+  </details>
+</section>
 <div class="grid"><section id="rotation"><div class="tag">01 &nbsp; / &nbsp; Station playlist</div><h2>In rotation</h2><div id="talent-list">Loading playlist…</div></section>
 <section id="chart"><div class="tag">02 &nbsp; / &nbsp; Listener votes</div><h2>Top 5 tracks</h2><div id="top-voted-list">Loading chart…</div></section></div>
 <div class="grid"><section class="panel" id="chat"><div class="tag">03 &nbsp; / &nbsp; Community</div><h2>Listener chat</h2><div class="chatbar"><span id="radio-chat-status">Connecting…</span><span id="radio-chat-online"></span></div><div id="radio-chat-messages" role="log"></div><form class="radio-chat-form" id="radio-chat-form">
@@ -44,9 +83,9 @@
 <label>Audio file (MP3, M4A, AAC, WAV, OGG, FLAC or AIFF; max 50 MB per file)<input name="audio" type="file" accept=".mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.webm,.flac,.aiff,.aif,audio/mpeg,audio/mp4,audio/aac,audio/wav,audio/ogg,audio/webm,audio/flac" required></label>
 <label class="consent-line"><input type="checkbox" required> I created this recording or have permission to distribute it, and I grant 585 Radio permission to host and stream it on 585 Radio.</label><button type="submit">UPLOAD TRACK</button>
 <p class="community-note" id="artist-upload-policy">Each normalized artist name may upload up to 5 audio files per UTC calendar month. Capitalization and spacing do not give extra slots; deleting a track does not restore one. Artist names are self-reported, not verified identities, so different aliases are not linked.</p><p class="community-note" id="upload-status">Shared station upload allowance: 10 GB per UTC calendar month; an 8 GiB stored-audio safety cap also applies. Failed reservations count towards the monthly limit, and deleting a file does not reset it. Tracks can be removed after 30 days without a vote. Every listener may vote UP or DOWN on each song once every 24 hours. A song is automatically deleted when DOWN votes exceed 20% of UP votes. Uploading means you accept this community moderation rule.</p><p id="radio-upload-quota" class="upload-quota-live" role="status"></p><div id="upload-toast" class="upload-toast" role="status" aria-live="polite" aria-atomic="true"></div></form></section>
-<details id="advertise"><summary>Advertising</summary><iframe loading="lazy" title="Advertising" data-src="advertise.html" style="height:70vh"></iframe></details><details id="privacy"><summary>Privacy policy</summary><iframe loading="lazy" title="Privacy policy" data-src="privacy.html" style="height:60vh"></iframe></details></main><footer><a href="#top">585 Radio · Back to top ↑</a><a href="#advertise">Advertise</a><a href="#privacy">Privacy</a></footer>
+<details id="privacy"><summary>Privacy policy</summary><iframe loading="lazy" title="Privacy policy" data-src="privacy.html" style="height:60vh"></iframe></details></main><footer><a href="#top">585 Radio · Back to top ↑</a><a href="#advertise">Advertise</a><a href="#privacy">Privacy</a></footer>
 <div class="bar"><div class="controls"><audio id="talent-audio" preload="none"></audio><button class="hotbtn" id="play-random" aria-label="Play">▶</button><button class="hotbtn" id="pause-music" aria-label="Pause" hidden>Ⅱ</button><button id="next" aria-label="Next track">▶▏</button><div class="info"><strong id="now-playing">585 Radio</strong><span id="player-status" role="status">Connecting…</span><span id="dj-live-status" class="dj-live-status" title="AI introductions with device voice backup">AI DJ ready · Rochester, NY</span></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Track position"><input type="range" id="volume" min="0" max="1" step=".01" value="1" aria-label="Volume"></div></div>
-<script src="talent-config.js"></script><script>
+<script src="talent-config.js"></script><script src="radio-stripe-links.js" defer></script><script src="radio-media-ads.js?v=1" defer></script><script>
 
 // Local DJ and continuous rotation. Browser speech is optional; music must never wait indefinitely.
 function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Date.now(),random=Math.random,voiceInitially=true,canAnnounce=()=>true,speech=globalThis.speechSynthesis,Utterance=globalThis.SpeechSynthesisUtterance,setTimer=setTimeout,clearTimer=clearTimeout,onLiveBoundary=()=>{}}){

@@ -6,6 +6,7 @@ on:
     paths:
       - "workers/flyers/**"
       - "radio-approved-ads.json"
+      - "radio-media-decisions.json"
       - ".github/workflows/deploy-flyers-worker.yml"
   workflow_dispatch:
 
@@ -32,6 +33,8 @@ jobs:
           node --check src/index.js
           node --check src/radio-dj.mjs
           node --check src/radio-live.mjs
+          node --check src/radio-media-ads.mjs
+          node tests/radio-media-ads-test.mjs
           node tests/radio-live-test.mjs
           node --check src/upload-quota.mjs
           node --check src/artist-quota.mjs
@@ -97,7 +100,7 @@ jobs:
           trap 'rm -f "$response"' EXIT
           for attempt in $(seq 1 10); do
             code="$(curl -sS -H 'Cache-Control: no-cache' -o "$response" -w '%{http_code}' "https://585-radio-api.jonahsanchez83.workers.dev/" || true)"
-            if node -e 'const fs=require("fs");try{const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));console.log("Worker capabilities:",JSON.stringify({httpStatus:Number(process.argv[2]),database:d.database===true,storage:d.storage===true,capabilities:d.capabilities}));if(Number(process.argv[2])===200&&d.ok===true&&d.service==="585 Radio API"&&d.database&&d.storage&&d.capabilities?.radioDj==="shared-v1"&&d.capabilities?.uploadQuota==="monthly-v1"&&d.capabilities?.artistUploadQuota==="normalized-name-v1"&&d.capabilities?.liveStation==="timeline-v1")process.exit(0)}catch{}process.exit(1)' "$response" "$code"; then
+            if node -e 'const fs=require("fs");try{const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));console.log("Worker capabilities:",JSON.stringify({httpStatus:Number(process.argv[2]),database:d.database===true,storage:d.storage===true,capabilities:d.capabilities}));if(Number(process.argv[2])===200&&d.ok===true&&d.service==="585 Radio API"&&d.database&&d.storage&&d.capabilities?.radioDj==="shared-v1"&&d.capabilities?.uploadQuota==="monthly-v1"&&d.capabilities?.artistUploadQuota==="normalized-name-v1"&&d.capabilities?.liveStation==="timeline-v1"&&d.capabilities?.mediaAds==="media-approval-v1")process.exit(0)}catch{}process.exit(1)' "$response" "$code"; then
               echo "Live Worker API responds with all required capabilities."
               exit 0
             fi
