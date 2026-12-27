@@ -39,11 +39,11 @@
 <button type="submit">PUBLISH FREE LIVE STREAM</button><p id="talent-stream-status" class="community-note" role="status">Use a public live stream URL from YouTube, Twitch, Vimeo or Kick. By submitting, you confirm you have permission to share it.</p>
 </form></details><a href="https://galleriafilth.com/" class="partner"><span class="tag">Featured partner</span><img loading="lazy" src="https://galleriafilth.com/cdn/shop/files/8CC02AD0-034E-4601-BEF0-FBF0431556A1.jpg?v=1768745224&width=1200" alt="Galleria Filth"><strong>Galleria Filth ↗</strong></a></section></div>
 <section id="upload" class="panel"><div class="tag">05 &nbsp; / &nbsp; Artist submissions</div><h2>Upload your music</h2><form class="community-form" id="upload-form">
-<label>Artist / creator name<input name="artist" required maxlength="100"></label><label>Track title<input name="title" required maxlength="140"></label>
+<label>Artist / creator name (5 uploads per UTC month)<input name="artist" required maxlength="100" autocomplete="nickname"></label><label>Track title<input name="title" required maxlength="140"></label>
 <label>Genre<select name="genre"><option>Hip-hop / Rap</option><option>R&B / Soul</option><option>Rock</option><option>Pop</option><option>Electronic</option><option>Jazz</option><option>Country / Folk</option><option>Other</option></select></label>
 <label>Audio file (MP3, M4A, AAC, WAV, OGG, FLAC or AIFF; max 50 MB per file)<input name="audio" type="file" accept=".mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.webm,.flac,.aiff,.aif,audio/mpeg,audio/mp4,audio/aac,audio/wav,audio/ogg,audio/webm,audio/flac" required></label>
 <label class="consent-line"><input type="checkbox" required> I created this recording or have permission to distribute it, and I grant 585 Radio permission to host and stream it on 585 Radio.</label><button type="submit">UPLOAD TRACK</button>
-<p class="community-note" id="upload-status">Shared station upload allowance: 10 GB per UTC calendar month; an 8 GiB stored-audio safety cap also applies. Failed reservations count towards the monthly limit, and deleting a file does not reset it. Tracks can be removed after 30 days without a vote. Every listener may vote UP or DOWN on each song once every 24 hours. A song is automatically deleted when DOWN votes exceed 20% of UP votes. Uploading means you accept this community moderation rule.</p><p id="radio-upload-quota" class="upload-quota-live" role="status"></p><div id="upload-toast" class="upload-toast" role="status" aria-live="polite" aria-atomic="true"></div></form></section>
+<p class="community-note" id="artist-upload-policy">Each normalized artist name may upload up to 5 audio files per UTC calendar month. Capitalization and spacing do not give extra slots; deleting a track does not restore one. Artist names are self-reported, not verified identities, so different aliases are not linked.</p><p class="community-note" id="upload-status">Shared station upload allowance: 10 GB per UTC calendar month; an 8 GiB stored-audio safety cap also applies. Failed reservations count towards the monthly limit, and deleting a file does not reset it. Tracks can be removed after 30 days without a vote. Every listener may vote UP or DOWN on each song once every 24 hours. A song is automatically deleted when DOWN votes exceed 20% of UP votes. Uploading means you accept this community moderation rule.</p><p id="radio-upload-quota" class="upload-quota-live" role="status"></p><div id="upload-toast" class="upload-toast" role="status" aria-live="polite" aria-atomic="true"></div></form></section>
 <details id="advertise"><summary>Advertising</summary><iframe loading="lazy" title="Advertising" data-src="advertise.html" style="height:70vh"></iframe></details><details id="privacy"><summary>Privacy policy</summary><iframe loading="lazy" title="Privacy policy" data-src="privacy.html" style="height:60vh"></iframe></details></main><footer><a href="#top">585 Radio · Back to top ↑</a><a href="#advertise">Advertise</a><a href="#privacy">Privacy</a></footer>
 <div class="bar"><div class="controls"><audio id="talent-audio" preload="none"></audio><button class="hotbtn" id="play-random" aria-label="Play">▶</button><button class="hotbtn" id="pause-music" aria-label="Pause" hidden>Ⅱ</button><button id="next" aria-label="Next track">▶▏</button><div class="info"><strong id="now-playing">585 Radio</strong><span id="player-status" role="status">Connecting…</span><span id="dj-live-status" class="dj-live-status" title="AI introductions with device voice backup">AI DJ ready · Rochester, NY</span></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Track position"><input type="range" id="volume" min="0" max="1" step=".01" value="1" aria-label="Volume"></div></div>
 <script src="talent-config.js"></script><script>
@@ -327,7 +327,7 @@ function initRadioChat(){
      return {text:state.current?(state.phase==="playing"?"Now playing: ":state.phase==="announcing"?"DJ introducing: ":state.phase==="paused"?"Paused on: ":"Current selection: ")+trackName(state.current)+". You're tuned to five eight five Radio.":"Nothing is playing on your device yet. Tap Listen now to start the station."};
    }
    if(/\bnext\b/.test(p)){const next=player.peek();return {text:next?"Next in your local rotation: "+trackName(next)+".":"The station will reshuffle available community tracks when the current rotation finishes."};}
-   if(/upload|submit|submission/.test(p))return {text:"Artists can submit their own recordings, or recordings they have permission to distribute, in Upload your music. The file limit is 50 MB and station upload/storage limits apply."};
+   if(/upload|submit|submission/.test(p))return {text:"Artists can submit their own recordings, or recordings they have permission to distribute, in Upload your music. The file limit is 50 MB; each artist name may upload five per UTC calendar month, subject to station upload/storage limits."};
    if(/vote|chart|upvote|downvote/.test(p))return {text:"Use the UP or DOWN buttons on a submitted track. You can vote once per song per 24 hours. Songs crossing the community down-vote threshold can be removed."};
    if(/ad(?:s|vertis(?:e|ing|ement))?\b|sponsor/.test(p))return {text:"Use the $5 DJ ad request box on the station page for current information. Only owner-approved, scheduled sponsor messages play between songs; this local DJ cannot book ads or take payments."};
    if(/playlist|tracks|artists|music/.test(p)&&rows.length)return {text:"Here's a few submissions currently in rotation: "+rows.slice(0,5).map(trackName).join("; ")+". Try @DJ request followed by an exact artist or song title."};
@@ -483,7 +483,59 @@ audio.addEventListener("stalled",player.onWaiting);
 audio.addEventListener("timeupdate",player.onProgress);
 
 const form=document.getElementById("upload-form"),button=form.querySelector('button[type="submit"]');
-form.addEventListener("submit",async e=>{e.preventDefault();let stage="checking the selected file";const fd=new FormData(form),file=fd.get("audio");if(!ready()){uploadStatus.textContent="UPLOAD FAILED: Audio storage is not configured.";return;}if(!file||!file.size){uploadStatus.textContent="Choose an audio file.";return;}if(file.size>50*1024*1024){uploadStatus.textContent="UPLOAD FAILED: Maximum file size is 50 MB.";return;}button.disabled=true;button.textContent="UPLOADING…";uploadStatus.textContent="Uploading your track to the shared music library…";try{stage="uploading the audio file";const data=new FormData();data.append("category","talent");data.append("file",file,file.name);const up=await fetch(apiBase+"/api/upload",{method:"POST",body:data});const uploaded=await up.json().catch(()=>({}));if(!up.ok)throw new Error((uploaded.error||uploaded.message||"Audio storage rejected this file")+" (HTTP "+up.status+").");stage="checking the uploaded file response";const audioUrl=uploaded.url||uploaded.public_url||uploaded.file?.url||uploaded.result?.url||uploaded.data?.url;if(!audioUrl)throw new Error("Upload endpoint returned no public audio URL. Response fields: "+Object.keys(uploaded).join(", "));stage="saving the track to the public playlist";const saved=await request("/api/talent/tracks",{method:"POST",body:JSON.stringify({artist:fd.get("artist"),title:fd.get("title"),genre:fd.get("genre"),public_url:audioUrl})});uploadStatus.textContent="Upload complete. Your track is live and remains available until its listener votes cross the removal threshold.";showUploadComplete(fd.get("title"));form.reset();const before=player.getState();await load(!before.current&&(before.phase==="idle"||before.phase==="waiting"));refreshUploadQuota();}catch(err){const detail=err instanceof TypeError?"The browser could not reach the upload service (network or CORS failure). "+err.message:err.message;uploadStatus.textContent="UPLOAD FAILED while "+stage+": "+detail;}finally{button.disabled=false;button.textContent="UPLOAD TRACK";}});
+let pendingArtistUpload=null;
+const artistQuotaKey=value=>String(value??"").normalize("NFKC").replace(/\p{Cf}/gu,"").replace(/\p{Cc}/gu," ").replace(/\s+/gu," ").trim().toLowerCase();
+// Keep an unused successful-upload receipt in this open form if saving the
+// playlist entry temporarily fails. A retry of the same form will not write
+// the audio again or consume another artist slot.
+form.querySelector('input[name="audio"]').addEventListener("change",()=>{pendingArtistUpload=null;});
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ let stage="checking the selected file";
+ const fd=new FormData(form),file=fd.get("audio"),artist=String(fd.get("artist")??"").trim(),artistKey=artistQuotaKey(artist),title=String(fd.get("title")??"").trim();
+ if(!ready()){uploadStatus.textContent="UPLOAD FAILED: Audio storage is not configured.";return;}
+ if(!artistKey||!title){uploadStatus.textContent="Enter an artist name and track title before uploading.";return;}
+ if(!file||!file.size){uploadStatus.textContent="Choose an audio file.";return;}
+ if(file.size>50*1024*1024){uploadStatus.textContent="UPLOAD FAILED: Maximum file size is 50 MB.";return;}
+ if(pendingArtistUpload&&pendingArtistUpload.artistKey!==artistKey){
+   uploadStatus.textContent="This file already has an unused upload receipt for a different artist name. Restore that artist name to finish the submission, or select a new audio file.";
+   return;
+ }
+ const lockedFields=[...form.querySelectorAll("input,select")].map(node=>({node,disabled:node.disabled}));lockedFields.forEach(({node})=>{node.disabled=true;});
+ button.disabled=true;button.textContent="UPLOADING…";uploadStatus.textContent=pendingArtistUpload?"Finishing the saved audio upload…":"Uploading your track to the shared music library…";
+ try{
+   if(!pendingArtistUpload){
+     stage="uploading the audio file";
+     const data=new FormData();data.append("category","talent");data.append("artist",artist);data.append("file",file,file.name);
+     const up=await fetch(apiBase+"/api/upload",{method:"POST",body:data});const uploaded=await up.json().catch(()=>({}));
+     if(!up.ok)throw new Error((uploaded.error||uploaded.message||"Audio storage rejected this file")+" (HTTP "+up.status+").");
+     stage="checking the uploaded file receipt";
+     const audioUrl=uploaded.url,receipt=uploaded.upload_receipt;
+     if(!audioUrl||!receipt)throw new Error("The audio service returned no matching artist upload receipt. Refresh when the station API update is ready before trying again.");
+     pendingArtistUpload={artistKey,audioUrl,receipt};
+   }
+   stage="saving the track to the public playlist";
+   await request("/api/talent/tracks",{method:"POST",body:JSON.stringify({artist,title,genre:fd.get("genre"),public_url:pendingArtistUpload.audioUrl,upload_receipt:pendingArtistUpload.receipt})});
+   pendingArtistUpload=null;
+   uploadStatus.textContent="Upload complete. Your track is live and remains available until its listener votes cross the removal threshold.";
+   showUploadComplete(title);form.reset();
+   const before=player.getState();await load(!before.current&&(before.phase==="idle"||before.phase==="waiting"));refreshUploadQuota();
+ }catch(err){
+   // If the registration response was lost after a successful server write,
+   // verify the exact audio URL and artist/title against the public catalog.
+   if(stage==="saving the track to the public playlist"&&pendingArtistUpload){
+     try{
+       const catalog=await request("/api/talent/tracks");
+       if((catalog.tracks||[]).some(track=>track.public_url===pendingArtistUpload.audioUrl&&artistQuotaKey(track.artist)===artistKey&&String(track.title??"").trim()===title)){
+         pendingArtistUpload=null;uploadStatus.textContent="Upload confirmed in the public playlist.";showUploadComplete(title);form.reset();await load(false);refreshUploadQuota();return;
+       }
+     }catch{}
+   }
+   const detail=err instanceof TypeError?"The browser could not reach the upload service (network or CORS failure). "+err.message:err.message;
+   uploadStatus.textContent="UPLOAD FAILED while "+stage+": "+detail+(pendingArtistUpload?" Your audio receipt is saved in this open form. Retry without changing the artist or selecting a new file to avoid another upload.":"");
+   refreshUploadQuota();
+ }finally{lockedFields.forEach(({node,disabled})=>{node.disabled=disabled;});button.disabled=false;button.textContent="UPLOAD TRACK";}
+});
 document.querySelectorAll('main>details').forEach(d=>d.ontoggle=()=>{const f=d.querySelector('iframe');if(d.open&&!f.src)f.src=f.dataset.src});
 document.querySelectorAll('footer a').forEach(a=>a.onclick=()=>{let d=document.querySelector(a.hash);if(d?.tagName==="DETAILS")d.open=true});
 

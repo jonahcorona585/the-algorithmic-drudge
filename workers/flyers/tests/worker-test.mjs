@@ -2,21 +2,26 @@ import assert from "node:assert/strict";
 import worker from "../src/index.js";
 import { parseDjPrompt, generateDjReply, publicChatRow, isReservedDjIdentity, maybeReplyDj, DJ_VISITOR_PREFIX, DJ_NAME, DJ_GLOBAL_COOLDOWN_MS, DJ_LISTENER_COOLDOWN_MS } from "../src/radio-dj.mjs";
 import { reserveUpload, releaseUploadReservation, getUploadQuota, UPLOAD_MAX_BYTES, UPLOAD_MONTH_MAX_BYTES, UPLOAD_MAX_WRITES, utcMonth } from "../src/upload-quota.mjs";
+import { normalizeArtist, reserveArtistUpload, releaseArtistReservation, markArtistUploaded, publishArtistTrack, ARTIST_MONTH_LIMIT } from "../src/artist-quota.mjs";
 
 // Dependency-free D1 test double: the conditional INSERT/UPDATE executes
 // atomically in one synchronous state transition, matching the SQL contract.
 // Production D1/Wrangler is not contacted by these tests.
 class MemoryD1{
  constructor({quota=null,tracks=[],failDj=false}={}){
-   this.quota=quota;this.tracks=tracks;this.failDj=failDj;this.messages=[];this.nextId=1;this.sql=[];
+   this.quota=quota;this.tracks=tracks;this.failDj=failDj;this.messages=[];this.nextId=1;this.sql=[];this.artistReceipts=new Map();
  }
  prepare(sql){
    let args=[];const db=this;this.sql.push(sql);
-   const query={bind(...input){args=input;return query;},
+   const query={sql,get args(){return args;},bind(...input){args=input;return query;},
      async run(){return db.run(sql,args);},
      async first(){return db.first(sql,args);},
      async all(){return {results:db.all(sql,args)};}};
    return query;
+ }
+ async batch(statements){
+   const receipts=new Map([...this.artistReceipts].map(([k,v])=>[k,{...v}])),tracks=this.tracks.map(x=>({...x}));
+   try{return statements.map(statement=>this.run(statement.sql,statement.args));}catch(error){this.artistReceipts=receipts;this.tracks=tracks;throw error;}
  }
  addMessage(nickname,message,visitor_id,created_at,ip_hash=null){
    const row={id:this.nextId++,nickname,message,visitor_id,created_at,ip_hash};
@@ -24,6 +29,33 @@ class MemoryD1{
  }
  run(sql,a){
    if(sql.startsWith("CREATE ")||sql.startsWith("ALTER ")||sql.startsWith("UPDATE talent_tracks SET last_vote_at"))return {meta:{changes:0}};
+   if(sql.startsWith("INSERT OR IGNORE INTO talent_artist_uploads")){
+     const [month,begin,end]=a;
+     for(const row of this.tracks)if(row.created_at>=begin&&row.created_at<end&&![...this.artistReceipts.values()].some(p=>p.track_id===row.id)){
+       const key="legacy:"+row.id;this.artistReceipts.set(key,{upload_key:key,receipt_id:null,artist_name:row.artist,artist_key:null,month_key:month,state:"legacy",created_at:row.created_at,track_id:row.id});
+     }
+     return {meta:{changes:1}};
+   }
+   if(sql.startsWith("UPDATE talent_artist_uploads SET artist_key=")){
+     const row=this.artistReceipts.get(a[1]);if(row?.state==="legacy"&&row.artist_key===null){row.artist_key=a[0];return {meta:{changes:1}};}return {meta:{changes:0}};
+   }
+   if(sql.startsWith("DELETE FROM talent_artist_uploads")){
+     const [key,receipt,artist,month]=a,row=this.artistReceipts.get(key);
+     if(row?.receipt_id===receipt&&row.artist_key===artist&&row.month_key===month&&row.state==="reserved"){this.artistReceipts.delete(key);return {meta:{changes:1}};}return {meta:{changes:0}};
+   }
+   if(sql.startsWith("UPDATE talent_artist_uploads SET state='uploaded'")){
+     const [stamp,key,receipt,artist,month]=a,row=this.artistReceipts.get(key);
+     if(row?.receipt_id===receipt&&row.artist_key===artist&&row.month_key===month&&row.state==="reserved"){row.state="uploaded";row.uploaded_at=stamp;return {meta:{changes:1}};}return {meta:{changes:0}};
+   }
+   if(sql.startsWith("UPDATE talent_artist_uploads SET state='consumed'")){
+     const [trackId,stamp,key,receipt,artist]=a,row=this.artistReceipts.get(key);
+     if(row?.receipt_id===receipt&&row.artist_key===artist&&row.state==="uploaded"){row.state="consumed";row.track_id=trackId;row.consumed_at=stamp;return {meta:{changes:1}};}return {meta:{changes:0}};
+   }
+   if(sql.startsWith("INSERT INTO talent_tracks")){
+     assert.ok(sql.includes("WHERE EXISTS")&&sql.includes("state='consumed'"),"playlist insert must depend on the exact consumed receipt");
+     const [id,artist,title,genre,public_url,created_at,key,receipt,artistKey,trackId]=a,row=this.artistReceipts.get(key);
+     if(row?.receipt_id===receipt&&row.artist_key===artistKey&&row.state==="consumed"&&row.track_id===trackId){this.tracks.push({id,artist,title,genre,public_url,created_at});return {meta:{changes:1}};}return {meta:{changes:0}};
+   }
    if(sql.startsWith("INSERT OR IGNORE INTO upload_quota")){
      if(!this.quota)this.quota={stored_bytes:0,write_count:0,blocked_until:null,limit_reached_at:null,month_key:a[0],monthly_uploaded_bytes:0};return {meta:{changes:1}};
    }
@@ -48,6 +80,16 @@ class MemoryD1{
    throw Error("Unhandled mock run: "+sql);
  }
  first(sql,a){
+   if(sql.startsWith("INSERT INTO talent_artist_uploads")){
+     assert.ok(sql.includes("SELECT COUNT(*)")&&sql.includes("artist_key=? AND month_key=?")&&sql.includes("RETURNING"),"artist cap is one conditional atomic reservation");
+     const [key,receipt,name,artist,month,created,matchArtist,matchMonth,max]=a;
+     if([...this.artistReceipts.values()].filter(row=>row.artist_key===matchArtist&&row.month_key===matchMonth).length>=max)return null;
+     if(this.artistReceipts.has(key))throw Error("duplicate key");
+     const row={upload_key:key,receipt_id:receipt,artist_name:name,artist_key:artist,month_key:month,state:"reserved",created_at:created};this.artistReceipts.set(key,row);return {...row};
+   }
+   if(sql.startsWith("SELECT artist_key,state FROM talent_artist_uploads")){
+     const row=this.artistReceipts.get(a[0]);return row?.receipt_id===a[1]?{...row}:null;
+   }
    if(sql.startsWith("SELECT stored_bytes,write_count,blocked_until"))return this.quota?{...this.quota}:null;
    if(sql.startsWith("UPDATE upload_quota SET stored_bytes=stored_bytes+")){
      assert.ok(sql.includes("month_key=? AND monthly_uploaded_bytes+?<=? AND stored_bytes+?<=? AND write_count<?"),"all counters share one conditional update");
@@ -78,6 +120,7 @@ class MemoryD1{
    throw Error("Unhandled mock first: "+sql);
  }
  all(sql,a){
+   if(sql.startsWith("SELECT upload_key,artist_name FROM talent_artist_uploads"))return [...this.artistReceipts.values()].filter(row=>row.month_key===a[0]&&row.state==="legacy"&&row.artist_key===null).slice(0,100);
    if(sql.startsWith("SELECT id,nickname,message,visitor_id"))return [...this.messages].reverse().slice(0,70);
    if(sql.startsWith("SELECT id,artist,title,up_votes")){
      assert.ok(!sql.includes("DROP TABLE"));
@@ -200,11 +243,11 @@ assert.equal((await quotaResponse.json()).monthly_limit_bytes,UPLOAD_MONTH_MAX_B
 // The actual upload endpoint routes successful and failed reservations
 // through the same cumulative quota ledger. No R2 or D1 network calls.
 const upDb=new MemoryD1(),smallFile={name:"fixture.mp3",type:"audio/mpeg",size:4,arrayBuffer:async()=>new ArrayBuffer(4)};
-const uploadRequest={...request("/api/upload","POST"),formData:async()=>new Map([["file",smallFile],["category","talent"]])};
+const uploadRequest={...request("/api/upload","POST"),formData:async()=>new Map([["file",smallFile],["category","talent"],["artist","Fixture Artist"]])};
 const okUpload=await worker.fetch(uploadRequest,{DB:upDb,UPLOADS:{put:async()=>{}}});
 assert.equal(okUpload.status,201);
 assert.equal(upDb.quota.monthly_uploaded_bytes,4);assert.equal(upDb.quota.stored_bytes,4);
-const badUpload=await worker.fetch(uploadRequest,{DB:upDb,UPLOADS:{put:async()=>{throw Error("mock put failure");}}});
+const badUpload=await worker.fetch(uploadRequest,{DB:upDb,UPLOADS:{put:async()=>{throw Error("mock put failure");},head:async()=>null}});
 assert.equal(badUpload.status,500);
 assert.equal(upDb.quota.monthly_uploaded_bytes,8);assert.equal(upDb.quota.stored_bytes,4);
 const checkout={business_name:"Fixture Business",email:"fixture@example.test",title:"Fixture Event",description:"Fixture",venue:"Fixture Venue",image_data:"data:image/png;base64,AQID",start_at:new Date(Date.now()+3600000).toISOString(),end_at:new Date(Date.now()+7200000).toISOString()};
@@ -217,3 +260,71 @@ assert.equal(dataFailure.status,500);
 assert.equal(upDb.quota.monthly_uploaded_bytes,14);
 assert.equal(upDb.quota.stored_bytes,7);
 console.log("Worker DJ + quota tests passed: explicit shared replies, server identity, global/concurrent/per-listener rate limits, immutable monthly UTC cap, rollover, failure and actual Worker endpoint integration.");
+
+assert.equal(normalizeArtist("  FLOWER   City  "),"flower city");
+assert.equal(normalizeArtist("Ｆｌｏｗｅｒ\u200b City"),"flower city");
+const uuidFor=n=>"aaaaaaaa-aaaa-4aaa-8aaa-"+String(n).padStart(12,"0");
+const keyFor=n=>"talent/"+uuidFor(n)+".mp3";
+const artistDb=new MemoryD1();
+const artistReserve=(n,artist,when=date)=>reserveArtistUpload(artistDb,{key:keyFor(n),artist,receiptId:uuidFor(1000+n),now:when});
+for(let n=1;n<=4;n++)await artistReserve(n,n%2?"FLOWER City":"flower   city");
+const artistBoundary=await Promise.allSettled([artistReserve(5,"Flower City"),artistReserve(6," flower city ")]);
+assert.equal(artistBoundary.filter(x=>x.status==="fulfilled").length,1);
+assert.equal(artistBoundary.find(x=>x.status==="rejected").reason.status,429);
+await artistReserve(7,"Different Artist");
+const rolloverArtist=await artistReserve(8,"Flower City",january);
+assert.equal(rolloverArtist.month,"2027-01");
+assert.equal(await releaseArtistReservation(artistDb,rolloverArtist),true,"uncompleted exact reservation may be rolled back");
+const later=await artistReserve(9,"Flower City",january);
+await markArtistUploaded(artistDb,later,january);
+assert.equal(await releaseArtistReservation(artistDb,later),false,"successfully uploaded receipt cannot refund cap");
+const publish={artist:"  FLOWER City ",title:"One",genre:"Hip-hop",publicUrl:"https://radio.test/files/"+later.key,key:later.key,receiptId:later.receiptId,trackId:uuidFor(2000),now:january};
+assert.equal((await Promise.allSettled([publishArtistTrack(artistDb,{...publish,artist:"Alias"})]))[0].reason.status,409);
+const reused=await Promise.allSettled([publishArtistTrack(artistDb,publish),publishArtistTrack(artistDb,{...publish,trackId:uuidFor(2001)})]);
+assert.equal(reused.filter(x=>x.status==="fulfilled").length,1);
+assert.equal(reused.find(x=>x.status==="rejected").reason.status,409);
+assert.equal(artistDb.tracks.length,1);
+artistDb.tracks=[]; // simulate moderation deletion; the consumed receipt stays.
+assert.equal([...artistDb.artistReceipts.values()].filter(x=>x.artist_key==="flower city"&&x.month_key==="2027-01").length,1);
+
+const legacyTracks=Array.from({length:4},(_,i)=>({id:uuidFor(3000+i),artist:i%2?"Legacy Artist":" LEGACY   ARTIST ",created_at:new Date(date-1000-i).toISOString()}));
+const legacyDb=new MemoryD1({tracks:legacyTracks});
+const legacyReserve=await reserveArtistUpload(legacyDb,{key:keyFor(20),artist:"legacy artist",receiptId:uuidFor(1020),now:date});
+assert.equal([...legacyDb.artistReceipts.values()].filter(x=>x.artist_key==="legacy artist"&&x.month_key==="2026-12").length,5,"known pre-upgrade current-month tracks count");
+legacyDb.tracks=[];
+assert.equal((await Promise.allSettled([reserveArtistUpload(legacyDb,{key:keyFor(21),artist:"LEGACY Artist",receiptId:uuidFor(1021),now:date})]))[0].reason.status,429,"deleting known existing tracks after backfill does not refund cap");
+assert.equal([...legacyDb.artistReceipts.values()].filter(x=>x.state==="legacy").length,4);
+assert.equal(await releaseArtistReservation(legacyDb,legacyReserve),true);
+
+const artistEndpointDb=new MemoryD1(),objects=new Set();let puts=0;
+const endpointEnv={DB:artistEndpointDb,UPLOADS:{put:async key=>{puts++;objects.add(key);},head:async key=>objects.has(key)?{size:4}:null}};
+const uploadFor=artist=>({...request("/api/upload","POST"),formData:async()=>new Map([["file",smallFile],["category","talent"],["artist",artist]])});
+const noArtist=await worker.fetch(uploadFor(""),endpointEnv);
+assert.equal(noArtist.status,400);assert.equal(puts,0);
+const receipts=[];
+for(let i=0;i<5;i++){
+ const response=await worker.fetch(uploadFor(i%2?" Same Artist ":"SAME   ARTIST"),endpointEnv);
+ assert.equal(response.status,201);receipts.push(await response.json());
+}
+assert.equal(puts,5);
+const sixth=await worker.fetch(uploadFor("same artist"),endpointEnv);
+assert.equal(sixth.status,429);assert.equal(puts,5,"sixth upload rejected before R2");
+assert.equal(artistEndpointDb.quota.monthly_uploaded_bytes,20,"rejected artist cap cannot consume the shared monthly allowance");
+const another=await worker.fetch(uploadFor("Different Artist"),endpointEnv);
+assert.equal(another.status,201);assert.equal(puts,6);
+const registration={artist:"same artist",title:"Fixture Track",genre:"Hip-hop",public_url:receipts[0].url,upload_receipt:receipts[0].upload_receipt};
+assert.equal((await worker.fetch(request("/api/talent/tracks","POST",{...registration,artist:"Different Artist"}),endpointEnv)).status,409);
+assert.equal((await worker.fetch(request("/api/talent/tracks","POST",{...registration,upload_receipt:undefined}),endpointEnv)).status,400);
+assert.equal((await worker.fetch(request("/api/talent/tracks","POST",{...registration,public_url:receipts[1].url}),endpointEnv)).status,400,"receipt cannot be used on another key");
+assert.equal((await worker.fetch(request("/api/talent/tracks","POST",registration),endpointEnv)).status,201);
+assert.equal((await worker.fetch(request("/api/talent/tracks","POST",{...registration,title:"Second Track"}),endpointEnv)).status,409,"single uploaded key cannot publish two tracks");
+artistEndpointDb.tracks=[];
+assert.equal((await worker.fetch(uploadFor("same artist"),endpointEnv)).status,429);
+const failedArtistDb=new MemoryD1(),failedEnv={DB:failedArtistDb,UPLOADS:{put:async()=>{throw Error("confirmed absent");},head:async()=>null}};
+assert.equal((await worker.fetch(uploadFor("Failed Artist"),failedEnv)).status,500);
+assert.equal(failedArtistDb.artistReceipts.size,0,"confirmed absent object releases only its exact reserved artist slot");
+assert.equal(failedArtistDb.quota.monthly_uploaded_bytes,4,"global monthly cap remains conservative");
+const uncertainDb=new MemoryD1();
+assert.equal((await worker.fetch(uploadFor("Uncertain Artist"),{DB:uncertainDb,UPLOADS:{put:async()=>{throw Error("uncertain");},head:async()=>{throw Error("unknown");}}})).status,500);
+assert.equal(uncertainDb.artistReceipts.size,1,"ambiguous R2 failure retains conservative artist reservation");
+console.log("Artist quota tests passed: five atomic normalized-name uploads, distinct artist/month, migration backfill, no deletion refunds, single artist/key receipt, concurrent reuse, and Worker-level pre-storage enforcement.");
