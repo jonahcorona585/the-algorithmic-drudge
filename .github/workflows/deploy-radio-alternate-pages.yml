@@ -73,12 +73,12 @@ jobs:
       - name: Verify authorized Pages access and create the free project only if missing
         id: pages
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: e9351a3821c1c96fda470a1611005a66
         run: |
           set -euo pipefail
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo "Existing Cloudflare API token is missing; no project was created."
+            echo "Dedicated CLOUDFLARE_PAGES_API_TOKEN Actions secret is missing; no project was created."
             exit 1
           fi
           endpoint="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects"
@@ -92,7 +92,7 @@ jobs:
             created=true
           fi
           if [ "$code" != "200" ] && [ "$code" != "201" ]; then
-            echo "Pages API access or project creation was denied (HTTP $code). No existing site, DNS or API was changed."
+            echo "Dedicated Pages token access or project creation was denied (HTTP $code). No existing site, DNS or API was changed."
             node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(JSON.stringify((d.errors||[]).map(e=>({code:e.code,message:e.message}))))' "$body"
             exit 1
           fi
@@ -112,7 +112,7 @@ jobs:
       - name: Upload only the static radio mirror to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          apiToken: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
           accountId: e9351a3821c1c96fda470a1611005a66
           wranglerVersion: "4.177.0"
           command: pages deploy _radio_site --project-name=585radio --branch=main --commit-dirty=true
