@@ -143,7 +143,7 @@ function initRadioChat(){
  const paint=data=>{
   const rows=data.messages||[];online.textContent=(Number(data.online)||0)+" CHATTERS";
   status.textContent="● CONNECTED · LIVE COMMUNITY CHAT";
-  if(!rows.length){messages.innerHTML='<p class="radio-chat-system">You're on 585 Radio. Be the first to say what's up.</p>';return;}
+  if(!rows.length){messages.innerHTML="<p class=\"radio-chat-system\">You are on 585 Radio. Be the first to say what is up.</p>";return;}
   const nearBottom=messages.scrollHeight-messages.scrollTop-messages.clientHeight<55;
   messages.innerHTML=rows.map(m=>'<div class="radio-chat-line"><span class="radio-chat-time">'+esc(new Date(m.created_at).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}))+'</span><b>'+esc(m.nickname)+'</b><span class="radio-chat-colon">:</span> <span class="radio-chat-text">'+esc(m.message)+'</span></div>').join("");
   if(nearBottom)messages.scrollTop=messages.scrollHeight;
