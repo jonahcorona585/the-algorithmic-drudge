@@ -2889,3 +2889,17 @@ body.deals-page .desk-section-heading span{min-width:0;max-width:100%;overflow-w
 .citizen-note{border-left:4px solid #bd101c;background:#f8eeee;padding:12px 14px;margin:14px 0;color:#4a2525;font-size:12px;line-height:1.6}
 .citizen-steps{padding-left:20px}
 @media(max-width:520px){.citizen-actions{flex-direction:column}.citizen-action{text-align:center}}
+
+
+/* Live Rochester camera panel on the 585 HipHop homepage */
+.rochester-live-cam{max-width:980px;margin:24px auto 28px;padding:clamp(14px,2vw,20px);background:linear-gradient(145deg,#080b11f5,#171b22f5);border:1px solid #596270;border-top:3px solid #d71920;box-shadow:0 14px 34px #0009;color:#fff}
+.rochester-live-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:13px}
+.rochester-live-heading span{display:block;color:#ff5a61;font:900 9px Arial,sans-serif;letter-spacing:.18em}
+.rochester-live-heading h2{margin:5px 0;color:#fff;font:900 clamp(18px,2.6vw,27px)/1.1 Arial,sans-serif}
+.rochester-live-heading p{margin:5px 0 0;color:#c8cbd1;font:12px/1.4 Arial,sans-serif}
+.rochester-live-heading>b{color:#ffcf62;font:900 9px Arial,sans-serif;letter-spacing:.12em}
+.rochester-live-frame{width:100%;aspect-ratio:16/9;min-height:220px;overflow:hidden;background:#000;border:1px solid #6b7480;border-radius:5px}
+.rochester-live-frame iframe{display:block;width:100%;height:100%;min-height:220px;border:0}
+.rochester-live-source{margin:9px 0 0;color:#aeb6c2;font:10px/1.4 Arial,sans-serif}
+.rochester-live-source a{color:#ffcf62}
+@media(max-width:520px){.rochester-live-cam{margin:18px -2px 22px;padding:12px}.rochester-live-frame{min-height:210px}.rochester-live-frame iframe{min-height:210px}}
