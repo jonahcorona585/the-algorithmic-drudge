@@ -1,3 +1,4 @@
+import { getLive, LIVE_CAPABILITY } from "./radio-live.mjs";
 import { ARTIST_MONTH_LIMIT, ARTIST_QUOTA_CAPABILITY, artistDisplay, reserveArtistUpload, releaseArtistReservation, markArtistUploaded, parseTalentPublicUrl, publishArtistTrack } from "./artist-quota.mjs";
 import { reserveUpload, releaseUploadReservation, getUploadQuota } from "./upload-quota.mjs";
 import { DJ_VISITOR_PREFIX, isReservedDjIdentity, publicChatRow, maybeReplyDj, radioDjCapabilities } from "./radio-dj.mjs";
@@ -86,8 +87,19 @@ async function radioIntro(env,id){
  return new Response(bytes,{headers});
 }
 
-export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveTalentTracks(env));},async fetch(request,env){const url=new URL(request.url);if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});if(url.pathname==="/"&&request.method==="GET")return json({ok:true,service:"585 Radio API",database:!!env.DB,storage:!!env.UPLOADS,capabilities:{...radioDjCapabilities(),uploadQuota:"monthly-v1",artistUploadQuota:ARTIST_QUOTA_CAPABILITY},endpoints:["POST /api/upload","GET /api/radio/upload-quota","GET /api/radio/chat","POST /api/radio/chat","GET /api/talent/tracks","POST /api/talent/tracks","GET /files/:key"]});try{
- if(url.pathname.startsWith("/files/")&&request.method==="GET"){const key=decodeURIComponent(url.pathname.slice(7));if(!/^(flyers|talent|reports\/[a-z0-9-]+|classifieds\/(jobs|for-sale|lost-found|services|housing|community))\/[a-zA-Z0-9._-]+$/.test(key))return json({error:"Not found"},404);const object=await env.UPLOADS.get(key);if(!object)return json({error:"Not found"},404);const headers=new Headers(cors);object.writeHttpMetadata(headers);headers.set("Cache-Control","public, max-age=86400");headers.set("ETag",object.httpEtag);return new Response(object.body,{headers});}
+export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveTalentTracks(env));},async fetch(request,env){const url=new URL(request.url);if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});if(url.pathname==="/"&&request.method==="GET")return json({ok:true,service:"585 Radio API",database:!!env.DB,storage:!!env.UPLOADS,capabilities:{...radioDjCapabilities(),uploadQuota:"monthly-v1",artistUploadQuota:ARTIST_QUOTA_CAPABILITY,liveStation:LIVE_CAPABILITY},endpoints:["POST /api/upload","GET /api/radio/upload-quota","GET /api/radio/live","GET /api/radio/chat","POST /api/radio/chat","GET /api/talent/tracks","POST /api/talent/tracks","GET /files/:key"]});try{
+ if(url.pathname.startsWith("/files/")&&request.method==="GET"){const key=decodeURIComponent(url.pathname.slice(7));if(!/^(flyers|talent|reports\/[a-z0-9-]+|classifieds\/(jobs|for-sale|lost-found|services|housing|community))\/[a-zA-Z0-9._-]+$/.test(key))return json({error:"Not found"},404);const requestedRange=request.headers.get("Range");let range=null,total=null;
+   if(requestedRange){const match=/^bytes=(\d*)-(\d*)$/.exec(requestedRange);
+    const info=await env.UPLOADS.head(key);if(!info)return json({error:"Not found"},404);total=info.size;
+    if(!match||(!match[1]&&!match[2]))return new Response(null,{status:416,headers:{...cors,"Content-Range":"bytes */"+total}});
+    const start=match[1]?Number(match[1]):Math.max(0,total-Number(match[2])),end=match[1]?(match[2]?Math.min(total-1,Number(match[2])):total-1):total-1;
+    if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||start>=total||end<start)return new Response(null,{status:416,headers:{...cors,"Content-Range":"bytes */"+total}});
+    range={offset:start,length:end-start+1};
+   }
+   const object=await env.UPLOADS.get(key,range?{range}:undefined);if(!object)return json({error:"Not found"},404);
+   const headers=new Headers(cors);object.writeHttpMetadata(headers);headers.set("Cache-Control","public, max-age=86400");headers.set("ETag",object.httpEtag);headers.set("Accept-Ranges","bytes");
+   headers.set("Content-Length",String(range?range.length:object.size));if(range)headers.set("Content-Range","bytes "+range.offset+"-"+(range.offset+range.length-1)+"/"+total);
+   return new Response(object.body,{status:range?206:200,headers});}
  if(url.pathname==="/api/upload"&&request.method==="POST"){
   await ensureTalentSchema(env);
   const form=await request.formData(),file=form.get("file"),category=clean(form.get("category"),20),reportCategory=clean(form.get("report_category"),50);
@@ -133,6 +145,10 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveT
   }
  }
 
+ if(url.pathname==="/api/radio/live"&&request.method==="GET"){
+  if(!env.DB||!env.UPLOADS)return json({live:false,error:"Station storage unavailable"},503);
+  try{return json(await getLive(env,url.origin));}catch{return json({live:false,error:"Station timeline unavailable"},503);}
+ }
  if(url.pathname==="/api/radio/upload-quota"&&request.method==="GET"){
   await ensureTalentSchema(env);
   return json({...await getUploadQuota(env),artist_upload_limit_per_month:ARTIST_MONTH_LIMIT,artist_identity:"normalized-display-name",artist_identity_verified:false});
@@ -238,3 +254,4 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveT
  }
  return json({error:"Not found"},404);
  }catch(e){return json({error:e.message||"Unexpected server error"},e.status||500);}}};
+

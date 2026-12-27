@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "workers/flyers/**"
+      - "radio-approved-ads.json"
       - ".github/workflows/deploy-flyers-worker.yml"
   workflow_dispatch:
 
@@ -30,6 +31,8 @@ jobs:
         run: |
           node --check src/index.js
           node --check src/radio-dj.mjs
+          node --check src/radio-live.mjs
+          node tests/radio-live-test.mjs
           node --check src/upload-quota.mjs
           node --check src/artist-quota.mjs
           node --experimental-default-type=module tests/worker-test.mjs
@@ -94,7 +97,7 @@ jobs:
           trap 'rm -f "$response"' EXIT
           for attempt in $(seq 1 10); do
             code="$(curl -sS -H 'Cache-Control: no-cache' -o "$response" -w '%{http_code}' "https://585-radio-api.jonahsanchez83.workers.dev/" || true)"
-            if node -e 'const fs=require("fs");try{const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));console.log("Worker capabilities:",JSON.stringify({httpStatus:Number(process.argv[2]),database:d.database===true,storage:d.storage===true,capabilities:d.capabilities}));if(Number(process.argv[2])===200&&d.ok===true&&d.service==="585 Radio API"&&d.database&&d.storage&&d.capabilities?.radioDj==="shared-v1"&&d.capabilities?.uploadQuota==="monthly-v1"&&d.capabilities?.artistUploadQuota==="normalized-name-v1")process.exit(0)}catch{}process.exit(1)' "$response" "$code"; then
+            if node -e 'const fs=require("fs");try{const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));console.log("Worker capabilities:",JSON.stringify({httpStatus:Number(process.argv[2]),database:d.database===true,storage:d.storage===true,capabilities:d.capabilities}));if(Number(process.argv[2])===200&&d.ok===true&&d.service==="585 Radio API"&&d.database&&d.storage&&d.capabilities?.radioDj==="shared-v1"&&d.capabilities?.uploadQuota==="monthly-v1"&&d.capabilities?.artistUploadQuota==="normalized-name-v1"&&d.capabilities?.liveStation==="timeline-v1")process.exit(0)}catch{}process.exit(1)' "$response" "$code"; then
               echo "Live Worker API responds with all required capabilities."
               exit 0
             fi
@@ -110,3 +113,4 @@ jobs:
           curl -fsS --retry 5 --retry-delay 3 --retry-all-errors "https://585-radio-api.jonahsanchez83.workers.dev/api/radio/upload-quota" -o "$response"
           node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); if(d.monthly_limit_bytes!==10000000000||d.stored_limit_bytes!==8589934592||d.account_wide!==false||d.monthly_remaining_bytes<0||d.artist_upload_limit_per_month!==5||d.artist_identity!=="normalized-display-name"||d.artist_identity_verified!==false) process.exit(1); console.log("Radio upload quota verified:", JSON.stringify({utc_month:d.utc_month,monthly_uploaded_bytes:d.monthly_uploaded_bytes,monthly_remaining_bytes:d.monthly_remaining_bytes,stored_bytes:d.stored_bytes,artist_upload_limit_per_month:d.artist_upload_limit_per_month,artist_identity_verified:d.artist_identity_verified}));' "$response"
           rm -f "$response"
+

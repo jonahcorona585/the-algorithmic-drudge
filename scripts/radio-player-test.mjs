@@ -41,7 +41,20 @@ let z=harness();z.p.replaceTracks(tracks);z.p.setAds([{approved:false,id:"unappr
 let v=harness({voice:false});v.p.replaceTracks(tracks);v.p.play({initial:true});await flush();assert(v.state.phase==="playing"&&v.spoken.length===0,"speech unavailable never blocks music");
 let noStart=harness({holdSpeech:true});noStart.p.replaceTracks(tracks);noStart.p.play({initial:true});await flush();assert(noStart.fireTimer(2500),"blocked speech has 2.5 second startup timeout");await flush();assert(noStart.state.phase==="playing","no-start timeout continues music");
 let realStart=harness({holdSpeech:true});realStart.p.replaceTracks(tracks);realStart.p.play({user:true});await flush();realStart.startSpeech();assert(![...realStart.timers.values()].some(t=>t.ms===2500)&&[...realStart.timers.values()].some(t=>t.ms>2500),"onstart preserves full utterance deadline");realStart.finishSpeech();await flush();assert(realStart.state.phase==="playing","started utterance completes normally");
-return {fixtures:["allowed catalog only","male voice intro metadata","pause/resume counts","shuffle across refresh","no repeat at rotation boundary","removed active track","bounded all-track failures","autoplay blocked and retry","skip cancels stale speech","paid sponsor approval and frequency","rejected unapproved ad","speech unavailable fallback","2.5s no-start watchdog","onstart full utterance deadline"],passed:14};
+// Joined listeners share position without a repeated local intro. Test the
+// reserved introduction slot and pause/skip cancellation separately.
+let live=harness({voice:false});live.p.replaceTracks(tracks);
+Object.assign(live.audio,{duration:200,currentTime:0,readyState:1});
+const segment={segmentKey:"1:A",musicStart:clockBase-25000,trackEnd:clockBase+175000};
+assert(live.p.followLive(tracks[0],segment),"join current live music");await flush();
+assert(live.audio.currentTime===25&&live.state.live&&live.state.phase==="playing","late listener seeks to shared position");
+live.advance(10000);live.p.followLive(tracks[0],segment);await flush();
+assert(live.audio.currentTime===35&&live.counts.length===1,"refresh corrects drift without duplicate play");
+live.p.pause();live.advance(1000);live.p.followLive(tracks[1],{segmentKey:"2:B",musicStart:clockBase+16000,trackEnd:clockBase+216000});await flush();
+assert(live.state.phase==="announcing"&&live.fireTimer(5000),"shared intro slot waits for authoritative start");
+await flush();assert(live.state.phase==="playing"&&live.state.current.id==="B","music starts after scheduled introduction");
+live.p.skip();await flush();assert(!live.state.live,"manual skip switches to on-demand");
+return {fixtures:["allowed catalog only","male voice intro metadata","pause/resume counts","shuffle across refresh","no repeat at rotation boundary","removed active track","bounded all-track failures","autoplay blocked and retry","skip cancels stale speech","paid sponsor approval and frequency","rejected unapproved ad","speech unavailable fallback","2.5s no-start watchdog","onstart full utterance deadline","shared late join and drift correction","scheduled intro and manual exit"],passed:16};
 
 })();
 const chatResult=await (async()=>{
@@ -87,3 +100,4 @@ return {passed:7,checks:["requested empty copy","shared DJ uses human POST","ser
 
 })();
 console.log(JSON.stringify({inlineSyntaxValidated:inline.length,player:playerResult,chat:chatResult},null,2));
+

@@ -49,9 +49,9 @@
 <script src="talent-config.js"></script><script>
 
 // Local DJ and continuous rotation. Browser speech is optional; music must never wait indefinitely.
-function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Date.now(),random=Math.random,voiceInitially=true,canAnnounce=()=>true,speech=globalThis.speechSynthesis,Utterance=globalThis.SpeechSynthesisUtterance,setTimer=setTimeout,clearTimer=clearTimeout}){
+function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Date.now(),random=Math.random,voiceInitially=true,canAnnounce=()=>true,speech=globalThis.speechSynthesis,Utterance=globalThis.SpeechSynthesisUtterance,setTimer=setTimeout,clearTimer=clearTimeout,onLiveBoundary=()=>{}}){
   let library=[],queue=[],cyclePlayed=new Set(),current=null,phase="idle",wantPlay=false,voiceEnabled=Boolean(voiceInitially),epoch=0,failed=new Set(),counted=false,introPending=false,completed=0,lastAd=0,adIndex=0,ads=[],adsUpdated=0;
-  let speechFinish=null,playTimer=null,stallTimer=null,lastIntro=-1;
+  let speechFinish=null,playTimer=null,stallTimer=null,lastIntro=-1,live=null,liveTimer=null,liveIntroTimer=null;
   const clean=(value,limit)=>String(value??"").normalize("NFKC").replace(/[\u0000-\u001f\u007f]/g," ").replace(/https?:\/\/\S+/gi,"").replace(/\s+/g," ").trim().slice(0,limit);
   function allowedTrack(row){
     if(!row||!String(row.id??"").trim()||!clean(row.artist,75)||!clean(row.title,95))return false;
@@ -60,7 +60,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
   const shuffled=items=>{const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
   const id=row=>String(row?.id??"");
   function flushTimers(){if(playTimer!==null)clearTimer(playTimer);if(stallTimer!==null)clearTimer(stallTimer);playTimer=stallTimer=null;}
-  function update(status,dj){view({phase,wantPlay,current,voiceEnabled,status,dj});}
+  function update(status,dj){view({phase,wantPlay,current,voiceEnabled,status,dj,live:!!live});}
   let cancelClip=null;
   function announceClip(row,token){
     if(!djAudio||!voiceEnabled||!wantPlay||token!==epoch)return Promise.resolve(false);
@@ -88,7 +88,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
     });
   }
   function stopVoice(){cancelClip?.();const finish=speechFinish;speechFinish=null;if(finish)finish(false);try{speech?.cancel();}catch{}}
-  function invalidate(){epoch++;flushTimers();stopVoice();}
+  function invalidate(){epoch++;flushTimers();stopVoice();if(liveTimer!==null)clearTimer(liveTimer);if(liveIntroTimer!==null)clearTimer(liveIntroTimer);liveTimer=liveIntroTimer=null;live=null;}
   // Prefer natural, locally installed English voices over arbitrary first-match voices.
   // The browser does not expose gender or vocal texture reliably, so users can
   // override the choice by setting a voice name in localStorage.
@@ -177,14 +177,20 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
   }
   function fail(token,message){
     if(token!==epoch||!wantPlay||!current||phase==="error")return;
+    if(live){phase="waiting";flushTimers();try{audio.pause();}catch{}update("Shared broadcast buffering; waiting for the next segment.","Virtual DJ · reconnecting");onLiveBoundary(live.trackEnd);return;}
     failed.add(id(current));phase="error";flushTimers();update(message||"Track unavailable; moving to the next submission.","Virtual DJ moving rotation");
     const next=nextAvailable();
     if(!next){unavailable("No playable tracks right now. Tap Play to retry.");return;}
     start(next,{auto:true,announce:true,ad:false});
   }
+  function syncPosition(){
+    if(!live||!Number.isFinite(audio.duration)||audio.duration<=0||audio.readyState<1)return;
+    const target=Math.max(0,Math.min((clock()-live.musicStart)/1000,Math.max(0,audio.duration-.02)));
+    if(Math.abs(audio.currentTime-target)>1.5){try{audio.currentTime=target;}catch{}}
+  }
   function playMedia(token){
     if(token!==epoch||!wantPlay||!current)return;
-    phase="loading";update("Connecting to track…","Virtual DJ · on the air");
+    phase="loading";if(live)syncPosition();update(live?"Connecting to shared broadcast…":"Connecting to track…","Virtual DJ · on the air");
     const blocked=e=>{
       if(token!==epoch||!wantPlay||phase==="playing")return;
       flushTimers();
@@ -235,6 +241,46 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
     present(token,row,{announce,ad}).catch(()=>{if(token===epoch&&wantPlay)playMedia(token);});
     return true;
   }
+  // Join music already in progress without replaying its introduction.
+  function followLive(row,station,{user=false}={}){
+    if(!allowedTrack(row)||!station||!Number.isFinite(station.musicStart)||!Number.isFinite(station.trackEnd))return false;
+    if(live?.segmentKey===station.segmentKey&&id(row)===id(current)&&wantPlay&&phase!=="waiting"){
+      live.musicStart=station.musicStart;live.trackEnd=station.trackEnd;
+      if(phase==="playing"||phase==="loading")syncPosition();
+      return true;
+    }
+    if(live?.segmentKey===station.segmentKey&&phase==="blocked"&&!user)return false;
+    if(live?.segmentKey===station.segmentKey&&phase==="waiting"&&!user)return true;
+    invalidate();const token=epoch;live={...station};current=row;counted=false;introPending=false;wantPlay=true;phase="preparing";
+    try{audio.pause();audio.src=row.public_url;audio.load?.();}catch{fail(token,"Shared broadcast could not load.");return false;}
+    audio.addEventListener?.("loadedmetadata",()=>{if(token===epoch&&live&&clock()>=live.musicStart)syncPosition();},{once:true});
+    const begin=()=>{if(token!==epoch||!wantPlay||!live)return;stopVoice();liveTimer=null;playMedia(token);};
+    const wait=Math.max(0,station.musicStart-clock());
+    if(wait>0){
+      phase="announcing";
+      liveTimer=setTimer(begin,wait);
+      const announce=()=>{
+       if(token!==epoch||!live||!wantPlay||phase!=="announcing")return;
+       stopVoice();
+       update("Shared live broadcast · artist introduction","Virtual DJ introducing "+clean(row.artist,75));
+       if(voiceEnabled&&live.musicStart-clock()>3500){
+        (async()=>{const ok=djAudio?await announceClip(row,token):false;
+          if(!ok&&token===epoch&&live&&phase==="announcing"&&live.musicStart-clock()>3000)await speak(intro(row),token);
+        })().catch(()=>{});
+       }
+      };
+      const sponsorWait=Number.isFinite(station.introStart)?station.introStart-clock():0;
+      if(sponsorWait>0){
+       const ad=station.sponsor;
+       update("Shared live broadcast · sponsor break",ad?"Paid sponsor: "+clean(ad.sponsor,80):"Station break");
+       liveIntroTimer=setTimer(announce,sponsorWait);
+       if(ad&&voiceEnabled&&sponsorWait>6000&&Date.parse(ad.startsAt)<=clock()&&Date.parse(ad.endsAt)>clock()){
+        speak("Paid sponsor message from "+clean(ad.sponsor,80)+". "+clean(ad.script,280)+". End of sponsor message.",token).catch(()=>{});
+       }
+      }else announce();
+    }else begin();
+    return true;
+  }
   function replaceTracks(rows){
     const seen=new Set();
     library=(Array.isArray(rows)?rows:[]).filter(t=>allowedTrack(t)&&!seen.has(id(t))&&(seen.add(id(t)),true));
@@ -244,8 +290,8 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
     for(const next of shuffled(library.map(id).filter(i=>!known.has(i)&&!failed.has(i))))queue.push(next);
     for(const key of failed)if(!allowed.has(key))failed.delete(key);
     if(current&&!allowed.has(id(current))){
-      const resume=wantPlay;invalidate();phase="waiting";try{audio.pause();audio.removeAttribute?.("src");audio.load?.();}catch{}current=null;
-      if(resume)playNext({auto:true,announce:true});else update("This submission is no longer in rotation.","Virtual DJ standing by");
+      const resume=wantPlay,wasLive=!!live;invalidate();phase="waiting";try{audio.pause();audio.removeAttribute?.("src");audio.load?.();}catch{}current=null;
+      if(resume&&wasLive){wantPlay=true;onLiveBoundary(clock());}else if(resume)playNext({auto:true,announce:true});else update("This submission is no longer in rotation.","Virtual DJ standing by");
     }else if(!current&&library.length===0){phase="waiting";update("No active tracks yet. Submit a song to start the station.","Virtual DJ standing by");}
     else if(!current&&!wantPlay){phase="idle";update(library.length+" active tracks · Tap Listen to start","Virtual DJ ready");}
     return library;
@@ -272,17 +318,17 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
   function select(row){
     if(!allowedTrack(row)||!library.some(x=>id(x)===id(row)))return false;
     failed.delete(id(row));
-    if(id(row)===id(current)&&!audio.ended&&!audio.error){
+    if(!live&&id(row)===id(current)&&!audio.ended&&!audio.error){
       if(!wantPlay)play({user:true});return true;
     }
     return start(row,{auto:false,announce:true,ad:false});
   }
-  function ended(){if(!wantPlay||!current)return;completed++;playNext({auto:true,announce:true,ad:true});}
+  function ended(){if(!wantPlay||!current)return;if(live){phase="waiting";flushTimers();update("Shared broadcast · next track coming up","Virtual DJ · on the air");onLiveBoundary(live.trackEnd);return;}completed++;playNext({auto:true,announce:true,ad:true});}
   function mediaError(){if(wantPlay&&current&&(phase==="loading"||phase==="playing"))fail(epoch,"Track unavailable; moving to the next submission.");}
   function onPlaying(){
     if(!wantPlay||!current){try{audio.pause();}catch{}return;}
     if(phase!=="loading"&&phase!=="playing")return;
-    flushTimers();phase="playing";introPending=false;update("Now playing · 585 Radio",voiceEnabled?"Virtual DJ · on the air":"Virtual DJ voice off");
+    flushTimers();phase="playing";introPending=false;if(live)syncPosition();update(live?"Now playing · shared live broadcast":"Now playing · 585 Radio",voiceEnabled?"Virtual DJ · on the air":"Virtual DJ voice off");
     if(!counted){counted=true;onPlay(id(current));}
   }
   function onPaused(){
@@ -300,7 +346,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
     update(undefined,voiceEnabled?"Virtual DJ voice enabled":"Virtual DJ voice off");
     return voiceEnabled;
   }
-  return {replaceTracks,setAds,play,pause,skip,select,ended,mediaError,onPlaying,onPaused,onWaiting,onProgress,toggleVoice,peek,getState:()=>({phase,wantPlay,current,voiceEnabled,tracks:[...library]})};
+  return {replaceTracks,setAds,play,pause,skip,select,followLive,ended,mediaError,onPlaying,onPaused,onWaiting,onProgress,toggleVoice,peek,getState:()=>({phase,wantPlay,current,voiceEnabled,live:!!live,tracks:[...library]})};
 }
 
 (()=> {
@@ -417,42 +463,51 @@ function initRadioChat(){
 
 const el=id=>document.getElementById(id),seek=el("seek"),djStatus=el("dj-live-status"),djToggle=el("dj-toggle");let lastMediaTrack=null;
 let djVoiceInitially=true;try{djVoiceInitially=localStorage.getItem("585-radio-dj-voice")!=="off";}catch{}
-// A shared station timeline is authoritative only when the radio API supplies it.
-// Never claim synchronized live playback when the endpoint is unavailable.
-let liveStation=null,liveStationTimer=null;
+// Shared station clock corrected for request latency. Manual track choice
+// leaves the shared station and starts independent on-demand playback.
+let liveStation=null,lastLiveStation=null,liveStationTimer=null,liveRequested=false,livePollVersion=0;
+function leaveLiveStation(){
+ liveRequested=false;liveStation=null;livePollVersion++;
+ if(liveStationTimer!==null)clearTimeout(liveStationTimer);liveStationTimer=null;
+}
+function refreshLiveAt(at){
+ if(!liveRequested)return;
+ if(liveStationTimer!==null)clearTimeout(liveStationTimer);
+ liveStationTimer=setTimeout(()=>{liveStationTimer=null;if(liveRequested)joinLiveStation(false,true);},Math.max(100,at-Date.now()+100));
+}
 async function getLiveStation(){
  if(!apiBase)return null;
  try{
-  const response=await fetch(apiBase+"/api/radio/live",{cache:"no-store",signal:AbortSignal.timeout(4500)});
+  const sent=Date.now(),response=await fetch(apiBase+"/api/radio/live",{cache:"no-store",signal:AbortSignal.timeout(6500)});
   if(!response.ok)return null;
-  const value=await response.json();
-  if(!value||value.live!==true||typeof value.trackId!=="string"||
-     !Number.isFinite(Number(value.positionSeconds))||Number(value.positionSeconds)<0||
-     !Number.isFinite(Number(value.serverTime)))return null;
-  return value;
+  const value=await response.json(),received=Date.now(),localServer=sent+(received-sent)/2;
+  if(!value||value.live!==true||typeof value.trackId!=="string"||typeof value.segmentKey!=="string"||
+     !Number.isFinite(value.positionSeconds)||value.positionSeconds<0||
+     !Number.isFinite(value.serverTime)||!Number.isFinite(value.musicStart)||!Number.isFinite(value.trackEnd)||
+     value.trackEnd<=value.musicStart||value.trackEnd<=value.serverTime)return null;
+  const delta=localServer-value.serverTime;
+  return {...value,introStart:Number.isFinite(value.introStart)?value.introStart+delta:undefined,musicStart:value.musicStart+delta,trackEnd:value.trackEnd+delta};
  }catch{return null;}
 }
-async function joinLiveStation(){
+async function joinLiveStation(user=false,retry=false){
+ liveRequested=true;const version=++livePollVersion;
  const station=await getLiveStation();
- if(!station){liveStation=null;return false;}
- const row=tracks.find(track=>String(track.id)===station.trackId);
- if(!row)return false;
- const elapsed=Math.max(0,(Date.now()-Number(station.serverTime))/1000);
- const position=Number(station.positionSeconds)+elapsed;
- if(!Number.isFinite(position))return false;
- liveStation=station;
- const state=player.getState();
- if(String(state.current?.id)!==station.trackId)player.select(row);
- const sync=()=>{
-  if(!liveStation||String(player.getState().current?.id)!==station.trackId)return;
-  if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
-  const target=Math.min(Math.max(0,position),Math.max(0,audio.duration-.2));
-  if(Math.abs(audio.currentTime-target)>2)audio.currentTime=target;
- };
- if(audio.readyState>=1)sync();else audio.addEventListener("loadedmetadata",sync,{once:true});
- return true;
+ if(version!==livePollVersion||!liveRequested)return true;
+ if(!station){
+  if(retry){refreshLiveAt(Date.now()+12000);return false;}
+  leaveLiveStation();return false;
+ }
+ let row=tracks.find(track=>String(track.id)===station.trackId);
+ if(!row){await load(false);if(version!==livePollVersion||!liveRequested)return true;row=tracks.find(track=>String(track.id)===station.trackId);}
+ if(!row){if(retry)refreshLiveAt(Date.now()+12000);else leaveLiveStation();return false;}
+ liveStation=lastLiveStation=station;
+ const didStart=player.followLive(row,station,{user});
+ if(didStart&&player.getState().wantPlay)refreshLiveAt(Math.min(station.trackEnd,Date.now()+12000));
+ else leaveLiveStation();
+ return didStart;
 }
 const djAudio=new Audio();
+djAudio.crossOrigin="anonymous";
 // Broadcast-style processing for generated DJ clips (no paid API required).
 // Use a single media-element source: Web Audio permits only one per element.
 let djAudioContext=null;
@@ -485,6 +540,8 @@ const player=createRadioPlayer({audio,djAudio,apiBase,voiceInitially:djVoiceInit
  if(state.status!==undefined)status.textContent=state.status;
  if(state.dj!==undefined&&djStatus){djStatus.textContent=state.dj;djStatus.title=state.dj+" · AI voice with device speech backup.";}
  document.body.classList.toggle("playing",state.phase==="playing");
+ if(state.phase==="blocked"||state.phase==="paused")leaveLiveStation();
+ if(seek){seek.disabled=state.live&&state.wantPlay;seek.title=seek.disabled?"Shared broadcast position follows the station clock":"Track position";}
  el("play-random").hidden=state.wantPlay;el("pause-music").hidden=!state.wantPlay;
  el("listen").textContent=state.wantPlay?"Ⅱ  Pause":state.current&&state.phase==="paused"?"▶  Resume":"▶  Listen now";
  if(djToggle){djToggle.textContent=state.voiceEnabled?"DJ voice on":"DJ voice off";djToggle.setAttribute("aria-pressed",String(state.voiceEnabled));}
@@ -494,8 +551,8 @@ const player=createRadioPlayer({audio,djAudio,apiBase,voiceInitially:djVoiceInit
      if(activeId!==lastMediaTrack&&state.current&&typeof MediaMetadata!=="undefined"){lastMediaTrack=activeId;navigator.mediaSession.metadata=new MediaMetadata({title:state.current.title,artist:state.current.artist,album:"585 Radio · Rochester, NY"});}
    }
  }catch{}
-},onPlay:id=>request("/api/talent/tracks/"+encodeURIComponent(id)+"/play",{method:"POST"}).catch(()=>{})});
-function startTrack(track){if(track)player.select(track);}
+},onPlay:id=>request("/api/talent/tracks/"+encodeURIComponent(id)+"/play",{method:"POST"}).catch(()=>{}),onLiveBoundary:refreshLiveAt});
+function startTrack(track){if(track){leaveLiveStation();player.select(track);}}
 async function refreshRadioAds(){try{const response=await fetch("radio-approved-ads.json",{cache:"no-store"});if(!response.ok)throw new Error("Ad list unavailable");player.setAds(await response.json());}catch{player.setAds([]);}}
 async function refreshUploadQuota(){
  const out=el("radio-upload-quota");if(!out||!ready())return;
@@ -520,7 +577,7 @@ async function load(autoplay=false,user=false){
    loadingPlaylist=task;task.finally(()=>{if(loadingPlaylist===task)loadingPlaylist=null;});
  }
  await loadingPlaylist;
- if(autoplay&&tracks.length){if(!await joinLiveStation())player.play({user,initial:!user});}
+ if(autoplay&&tracks.length){if(!await joinLiveStation(user))player.play({user,initial:!user});}
 }
 
 const streamForm=document.getElementById("talent-stream-form");
@@ -545,8 +602,17 @@ if(streamForm){
  });
 }
 
-el("play-random").addEventListener("click",()=>{if(tracks.length)player.play({user:true});else load(true,true);});
-el("pause-music").addEventListener("click",()=>player.pause());
+el("play-random").addEventListener("click",()=>{
+ const cached=lastLiveStation,now=Date.now(),row=tracks.find(t=>String(t.id)===cached?.trackId);
+ // A cached authoritative segment allows play() to run inside the actual
+ // click gesture, which is important for Safari's autoplay permission.
+ if(row&&cached.trackEnd>now&&(cached.introStart??cached.musicStart)-30000<=now){
+  liveRequested=true;livePollVersion++;liveStation=cached;
+  if(player.followLive(row,cached,{user:true})){refreshLiveAt(Math.min(cached.trackEnd,now+1000));return;}
+ }
+ if(tracks.length)joinLiveStation(true).then(ok=>{if(!ok&&!liveRequested)player.play({user:true});});else load(true,true);
+});
+el("pause-music").addEventListener("click",()=>{leaveLiveStation();player.pause();});
 audio.addEventListener("ended",player.ended);
 audio.addEventListener("error",player.mediaError);
 audio.addEventListener("playing",player.onPlaying);
@@ -612,13 +678,13 @@ form.addEventListener("submit",async e=>{
 document.querySelectorAll('main>details').forEach(d=>d.ontoggle=()=>{const f=d.querySelector('iframe');if(d.open&&!f.src)f.src=f.dataset.src});
 document.querySelectorAll('footer a').forEach(a=>a.onclick=()=>{let d=document.querySelector(a.hash);if(d?.tagName==="DETAILS")d.open=true});
 
-el("listen").onclick=()=>{if(player.getState().wantPlay)player.pause();else el("play-random").click();};
-el("next").onclick=()=>{if(tracks.length)player.skip();else load(true,true);};
+el("listen").onclick=()=>{if(player.getState().wantPlay){leaveLiveStation();player.pause();}else el("play-random").click();};
+el("next").onclick=()=>{leaveLiveStation();if(tracks.length)player.skip();else load(true,true);};
 if(djToggle)djToggle.onclick=()=>{const enabled=player.toggleVoice();try{localStorage.setItem("585-radio-dj-voice",enabled?"on":"off");}catch{}};
 el("volume").oninput=e=>djAudio.volume=audio.volume=+e.target.value;
-seek.oninput=()=>{if(Number.isFinite(audio.duration))audio.currentTime=audio.duration*seek.value/1000;};
+seek.oninput=()=>{if(Number.isFinite(audio.duration)){if(liveRequested){seek.value=1000*audio.currentTime/audio.duration;return;}audio.currentTime=audio.duration*seek.value/1000;}};
 audio.ontimeupdate=()=>seek.value=audio.duration?1000*audio.currentTime/audio.duration:0;
-try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>el("play-random").click());navigator.mediaSession.setActionHandler("pause",()=>player.pause());navigator.mediaSession.setActionHandler("nexttrack",()=>player.skip());}}catch{}
+try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>el("play-random").click());navigator.mediaSession.setActionHandler("pause",()=>{leaveLiveStation();player.pause();});navigator.mediaSession.setActionHandler("nexttrack",()=>{leaveLiveStation();player.skip();});}}catch{}
 el("ask-dj").onsubmit=async event=>{
  event.preventDefault();
  const f=event.currentTarget,q=f.querySelector("input").value.trim(),button=f.querySelector("button"),out=el("dj-answer");
@@ -631,7 +697,8 @@ el("ask-dj").onsubmit=async event=>{
 loadTalentStreams();
 refreshRadioAds();
 refreshUploadQuota();
-load(false);
+load(true);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&liveRequested&&player.getState().wantPlay)joinLiveStation(false,true);});
 setInterval(()=>{load(player.getState().phase==="waiting"&&!tracks.length);refreshRadioAds();refreshUploadQuota();},5*60*1000);
 initRadioChat();
 

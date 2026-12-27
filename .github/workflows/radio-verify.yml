@@ -27,4 +27,6 @@ jobs:
           node --experimental-default-type=module workers/flyers/tests/worker-test.mjs
           node --check workers/flyers/src/index.js
           node --check workers/flyers/src/radio-dj.mjs
+          node workers/flyers/tests/radio-live-test.mjs
           node --check workers/flyers/src/upload-quota.mjs
+

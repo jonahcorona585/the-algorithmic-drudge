@@ -1,40 +1,44 @@
-# 585 Radio — shared live broadcast deployment
+# 585 Radio — shared live broadcast
 
-The public site is GitHub Pages. Its configured radio API is `https://585-radio-api.jonahsanchez83.workers.dev`. **Do not replace `worker/src/index.js`**: that file is a retired payment endpoint, not the live upload/radio Worker.
+The public site is GitHub Pages. Its configured radio API is
+`https://585-radio-api.jonahsanchez83.workers.dev`. Deploy the **existing**
+Worker in `workers/flyers`, not the retired payment Worker in `worker`.
 
-## Required server contract
+## Shared timeline
+`GET /api/radio/live` returns a persistent D1-backed schedule with
+`live`, `trackId`, `segment`, `segmentKey`, `positionSeconds`,
+`serverTime` (epoch ms), `musicStart`, and `trackEnd`. All listeners
+join the same track and position. Each track has a 15-second intro slot.
+The frontend tries the cached AI DJ clip, then device speech, and uses
+the station clock to start music, even if a voice fails. It attempts
+autoplay, respecting browser permission; listeners may need to tap Listen.
+Manual track selection or skip leaves synchronized playback.
 
-Implement `GET /api/radio/live` on the **existing radio API Worker**, alongside `GET /api/talent/tracks`.
+The API inspects a small range of the station's authorized audio in R2 to
+derive duration and persists successful metadata in D1. MP3 Xing/VBRI
+headers, consistent-bitrate MP3, standard WAV, and FLAC are supported;
+unknown/unsupported duration formats remain playable on demand instead
+of being put into an unverifiable timeline. MP3 bitrate estimates may
+vary slightly, so the player corrects drift and handles early endings.
+R2 media supports single byte-range requests. New catalog additions keep
+the current segment's position whenever possible; removed tracks are skipped.
+When the owner-approved manifest has active paid ads, the shared schedule reserves
+a 30-second clearly labeled sponsor slot after at least five completed tracks and
+fifteen minutes; slots use device speech. The Worker redeploys whenever the
+manifest changes. Expired and unapproved ads are excluded.
 
-Successful response (200, `Cache-Control: no-store`):
+## Validate
+1. Run `node workers/flyers/tests/radio-live-test.mjs` and
+   `node scripts/radio-player-test.mjs`.
+2. Apply migration 0010 and deploy the Worker from GitHub Actions.
+3. Check the root capabilities include `liveStation: timeline-v1`.
+4. Open the live endpoint twice a few seconds apart. During music the
+   position should advance; during an intro, musicStart is in the future.
+   Verify the track ID resolves to a public catalog row.
+5. Join the deployed site from two browsers at different times; verify
+   both show the same song and similar positions. Verify transitions and
+   pause/skip. Browser-specific audio autoplay and installed speech voice
+   policies remain outside the station's control.
 
-```json
-{
-  "live": true,
-  "trackId": "existing-track-id",
-  "positionSeconds": 84.2,
-  "serverTime": 1798416000000
-}
-```
-
-- `trackId` must match a playable row ID from `GET /api/talent/tracks`.
-- `positionSeconds` is the position in that track at `serverTime`, in seconds.
-- `serverTime` is **Unix milliseconds** (not seconds).
-- All listeners must get the same track and position for the same instant.
-- Maintain the schedule in shared persistent storage (Durable Object, D1, or equivalent), **not Worker instance memory**.
-- Store the scheduled track's duration, start time, and stable playlist order. Skip removed tracks; never return a track not in the active public playlist.
-- Future DJ intros and sponsor spots must be scheduled as shared timeline segments, not independently generated in each browser.
-- If the schedule is not initialized or contains no valid tracks, return `{"live":false}` rather than an invented track.
-
-## Deploy and verify
-
-1. Locate the Cloudflare Worker whose deployed URL is `585-radio-api.jonahsanchez83.workers.dev`. Export/inspect its current source and bindings before modifying it.
-2. Implement the contract and test it with two requests a few seconds apart: track ID stays constant during a track and the reported position advances by elapsed seconds.
-3. Deploy the API Worker without changing upload, voting, comments, ads, or quota endpoints.
-4. Open the GitHub Pages site in two separate browsers. Join 20 seconds apart. Confirm the second listener joins the current song near the first listener's position, not at zero.
-5. Verify track boundary transitions, deleted tracks, ads, muted autoplay, browser backgrounding, and the DJ voice fallback.
-6. Verify the static site deployment independently; a GitHub commit does not prove the public site updated.
-
-## Voice
-
-The static player now prioritizes higher-quality installed speech voices and applies Web Audio EQ/compression to backend DJ audio. A consistent neural DJ voice requires pre-generated recordings or a voice-generation service; no paid TTS or unverified free compute should be assumed. Generate and cache station IDs, introductions, and approved ad reads before scheduling them into the shared timeline.
+No paid services, tokens, keys, or account changes are introduced here.
+The existing voice service and quota configuration are retained.
