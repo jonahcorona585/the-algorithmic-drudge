@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildRequestDraft,generateReference,STATION_EMAIL,PAYMENT_HANDLE} from '../radio-ad-request.js';
+const fields={sponsor:'Example Records',contact:'test@example.invalid',script:'Visit Example Records.',reference:'585AD-TEST123',confirmed:true};
+const draft=buildRequestDraft(fields);
+assert.equal(draft.to,'585hiphop@gmail.com');
+assert.equal(STATION_EMAIL,draft.to);
+assert.equal(PAYMENT_HANDLE,'$TheJonahCorona');
+assert.ok(draft.mailto.startsWith('mailto:585hiphop@gmail.com?subject='));
+assert.ok(decodeURIComponent(draft.mailto).includes('not verified by this page'));
+assert.ok(draft.body.includes('PRIVATE REVIEW DETAILS'));
+assert.ok(draft.body.includes('$5.00'));
+assert.ok(/^585AD-[A-Z0-9]{7}$/.test(generateReference({getRandomValues:b=>b.fill(7)})));
+for (const patch of [{sponsor:''},{script:'x'.repeat(281)},{contact:'broken'},{reference:'1234567890123456'},{confirmed:false}]) assert.throws(()=>buildRequestDraft({...fields,...patch}));
+const attack=buildRequestDraft({...fields,sponsor:'Business\r\nBcc: x@example.invalid'});
+assert.match(attack.mailto,/^mailto:585hiphop@gmail\.com\?subject=/);
+assert.ok(!attack.mailto.includes('&bcc='));
+const html=readFileSync(new URL('../radio-ad-request.html',import.meta.url),'utf8');
+assert.ok(html.includes('https://cash.app/$TheJonahCorona'));
+assert.ok(html.includes('Nothing has been sent'));
+assert.ok(readFileSync(new URL('../index.html',import.meta.url),'utf8').includes('href="./radio-ad-request.html"'));
+const ads=JSON.parse(readFileSync(new URL('../radio-approved-ads.json',import.meta.url),'utf8'));
+assert.ok(Array.isArray(ads));
+const ids=new Set();
+for(const ad of ads){assert.equal(ad.approved,true);assert.match(ad.id,/^[A-Za-z0-9_-]{1,100}$/); assert.ok(!ids.has(ad.id));ids.add(ad.id);assert.ok(ad.sponsor?.length>0&&ad.sponsor.length<=80);assert.ok(ad.script?.length>0&&ad.script.length<=280);assert.ok(Date.parse(ad.startsAt)<Date.parse(ad.endsAt));assert.ok(!Object.keys(ad).some(key=>/email|payment|reference|contact|cashapp/i.test(key)));}
+console.log('Radio ad request validation passed: manual payment, private review, message encoding, draft and approved-only manifest.');

@@ -15,6 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Check out latest main revision before building
         run: |
           git fetch origin main
@@ -53,6 +56,8 @@ jobs:
           PY
           node --check /tmp/index-inline.js
           node --check talent-config.js
+          node scripts/radio-player-test.mjs
+          node --experimental-default-type=module scripts/radio-ad-request-test.mjs
           node --check report-config.js
           node --check flyer-config.js
           node --check workers/flyers/src/index.js
@@ -71,7 +76,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site/data
-          cp index.html report-news.html talent.html flyers.html flyer-admin.html classifieds.html deals.html deals.js liquor-bottles.svg classifieds.js talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html indexnow-key.txt _site/
+          cp index.html report-news.html talent.html flyers.html flyer-admin.html classifieds.html deals.html deals.js liquor-bottles.svg classifieds.js talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html radio-ad-request.html radio-ad-request.js radio-approved-ads.json privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html indexnow-key.txt _site/
           cp -R assets _site/assets
           mkdir -p _site/assets/generated
           cp data/latest.json _site/data/latest.json

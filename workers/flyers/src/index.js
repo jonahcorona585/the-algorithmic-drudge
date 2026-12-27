@@ -1,18 +1,17 @@
+import { reserveUpload, releaseUploadReservation, getUploadQuota } from "./upload-quota.mjs";
+import { DJ_VISITOR_PREFIX, isReservedDjIdentity, publicChatRow, maybeReplyDj, radioDjCapabilities } from "./radio-dj.mjs";
 /* Public community endpoints are used by GitHub Pages and the custom news domain. */
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Max-Age":"86400","Vary":"Origin"};
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{...cors,"Content-Type":"application/json","Cache-Control":"no-store"}});
 const clean=(v,n)=>String(v??"").trim().slice(0,n);
 const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const fileUrl=(key,request)=>new URL("/files/"+key,request.url).toString();
-const UPLOAD_MAX_BYTES=8*1024*1024*1024;
-const UPLOAD_MAX_WRITES=700000;
-const UPLOAD_COOLDOWN_MS=30*24*60*60*1000;
 let flyerStreamSchemaReady=false;
 async function ensureFlyerStreamSchema(env){if(flyerStreamSchemaReady)return;try{await env.DB.prepare("ALTER TABLE flyers ADD COLUMN stream_url TEXT").run();}catch(e){}flyerStreamSchemaReady=true;}
 async function ensureTalentSchema(env){
  if(!env.DB)throw Object.assign(new Error("The Worker database binding (DB) is not connected."),{status:503});
  if(!env.UPLOADS)throw Object.assign(new Error("The audio storage binding (UPLOADS) is not connected."),{status:503});
- await env.DB.prepare("CREATE TABLE IF NOT EXISTS upload_quota (id INTEGER PRIMARY KEY CHECK(id=1), stored_bytes INTEGER NOT NULL DEFAULT 0, write_count INTEGER NOT NULL DEFAULT 0, blocked_until TEXT, limit_reached_at TEXT)").run();
+ await env.DB.prepare("CREATE TABLE IF NOT EXISTS upload_quota (id INTEGER PRIMARY KEY CHECK(id=1), stored_bytes INTEGER NOT NULL DEFAULT 0, write_count INTEGER NOT NULL DEFAULT 0, blocked_until TEXT, limit_reached_at TEXT, month_key TEXT, monthly_uploaded_bytes INTEGER NOT NULL DEFAULT 0)").run();
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS talent_tracks (id TEXT PRIMARY KEY, artist TEXT NOT NULL, title TEXT NOT NULL, genre TEXT, public_url TEXT NOT NULL, play_count INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL)").run();
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS talent_votes (id TEXT PRIMARY KEY, track_id TEXT NOT NULL, voter_id TEXT NOT NULL, vote TEXT NOT NULL CHECK(vote IN ('up','down')), created_at TEXT NOT NULL)").run();
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS talent_streams (id TEXT PRIMARY KEY, title TEXT NOT NULL, streamer TEXT NOT NULL, stream_url TEXT NOT NULL, created_at TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1)").run();
@@ -43,30 +42,6 @@ async function purgeInactiveTalentTracks(env){
  for(const track of results||[]){await removeTalentTrack(env,track);deleted++;}
  return deleted;
 }
-async function reserveUpload(env,size){
- const now=Date.now(),iso=new Date(now).toISOString();
- await env.DB.prepare("INSERT OR IGNORE INTO upload_quota (id,stored_bytes,write_count,blocked_until,limit_reached_at) VALUES (1,0,0,NULL,NULL)").run();
- let row=await env.DB.prepare("SELECT stored_bytes,write_count,blocked_until FROM upload_quota WHERE id=1").first();
- if(row?.blocked_until&&Date.parse(row.blocked_until)>now)throw Object.assign(new Error("Uploads are paused because the free storage allowance has been reached. They will be reconsidered after the 30-day cooldown."),{status:429});
- if(row?.blocked_until&&Date.parse(row.blocked_until)<=now){
-  await env.DB.prepare("UPDATE upload_quota SET write_count=0,blocked_until=NULL,limit_reached_at=NULL WHERE id=1 AND blocked_until<=?").bind(iso).run();
-  row=await env.DB.prepare("SELECT stored_bytes,write_count,blocked_until FROM upload_quota WHERE id=1").first();
- }
- if(!row||Number(row.stored_bytes)+size>UPLOAD_MAX_BYTES||Number(row.write_count)>=UPLOAD_MAX_WRITES){
-  const until=new Date(now+UPLOAD_COOLDOWN_MS).toISOString();
-  await env.DB.prepare("UPDATE upload_quota SET blocked_until=COALESCE(blocked_until,?),limit_reached_at=COALESCE(limit_reached_at,?) WHERE id=1").bind(until,iso).run();
-  throw Object.assign(new Error("The conservative free-tier upload limit has been reached. New uploads are paused for 30 days."),{status:429});
- }
- const reservation=await env.DB.prepare("UPDATE upload_quota SET stored_bytes=stored_bytes+?,write_count=write_count+1 WHERE id=1 AND stored_bytes+?<=? AND write_count<? AND (blocked_until IS NULL OR blocked_until<=?) RETURNING id").bind(size,size,UPLOAD_MAX_BYTES,UPLOAD_MAX_WRITES,iso).first();
- if(!reservation){
-  const until=new Date(now+UPLOAD_COOLDOWN_MS).toISOString();
-  await env.DB.prepare("UPDATE upload_quota SET blocked_until=COALESCE(blocked_until,?),limit_reached_at=COALESCE(limit_reached_at,?) WHERE id=1").bind(until,iso).run();
-  throw Object.assign(new Error("The conservative free-tier upload limit has been reached. New uploads are paused for 30 days."),{status:429});
- }
-}
-async function releaseUploadReservation(env,size){
- await env.DB.prepare("UPDATE upload_quota SET stored_bytes=MAX(0,stored_bytes-?),write_count=MAX(0,write_count-1) WHERE id=1").bind(size).run();
-}
 async function saveDataUrl(env,data,category,name,request){
  const m=/^data:([^;,]+);base64,([A-Za-z0-9+/=]+)$/.exec(data||"");
  if(!m)throw new Error("Invalid upload data.");
@@ -78,28 +53,39 @@ async function saveDataUrl(env,data,category,name,request){
  try{await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:m[1]},customMetadata:{category,originalName:clean(name,120)}});}catch(err){await releaseUploadReservation(env,bytes.byteLength);throw err;}
  return fileUrl(key,request);
 }
-export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveTalentTracks(env));},async fetch(request,env){const url=new URL(request.url);if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});if(url.pathname==="/"&&request.method==="GET")return json({ok:true,service:"585 Radio API",database:!!env.DB,storage:!!env.UPLOADS,endpoints:["POST /api/upload","GET /api/talent/tracks","POST /api/talent/tracks","GET /files/:key"]});try{
+export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveTalentTracks(env));},async fetch(request,env){const url=new URL(request.url);if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});if(url.pathname==="/"&&request.method==="GET")return json({ok:true,service:"585 Radio API",database:!!env.DB,storage:!!env.UPLOADS,capabilities:{...radioDjCapabilities(),uploadQuota:"monthly-v1"},endpoints:["POST /api/upload","GET /api/radio/upload-quota","GET /api/radio/chat","POST /api/radio/chat","GET /api/talent/tracks","POST /api/talent/tracks","GET /files/:key"]});try{
  if(url.pathname.startsWith("/files/")&&request.method==="GET"){const key=decodeURIComponent(url.pathname.slice(7));if(!/^(flyers|talent|reports\/[a-z0-9-]+|classifieds\/(jobs|for-sale|lost-found|services|housing|community))\/[a-zA-Z0-9._-]+$/.test(key))return json({error:"Not found"},404);const object=await env.UPLOADS.get(key);if(!object)return json({error:"Not found"},404);const headers=new Headers(cors);object.writeHttpMetadata(headers);headers.set("Cache-Control","public, max-age=86400");headers.set("ETag",object.httpEtag);return new Response(object.body,{headers});}
  if(url.pathname==="/api/upload"&&request.method==="POST"){await ensureTalentSchema(env);const form=await request.formData(),file=form.get("file"),category=clean(form.get("category"),20),reportCategory=clean(form.get("report_category"),50);const limits={talent:50*1024*1024,reports:20*1024*1024};const audioTypes={"audio/mpeg":1,"audio/mp3":1,"audio/mp4":1,"audio/aac":1,"audio/wav":1,"audio/x-wav":1,"audio/ogg":1,"audio/webm":1,"audio/flac":1,"audio/x-flac":1,"audio/aiff":1,"audio/x-aiff":1};const reportTypes={"image/jpeg":1,"image/png":1,"image/webp":1,"image/gif":1,"video/mp4":1,"video/quicktime":1,"video/webm":1,"application/pdf":1};const valid=category==="talent"?!!(audioTypes[file?.type]||/\.(mp3|m4a|aac|wav|ogg|oga|opus|webm|flac|aiff|aif)$/i.test(file?.name||"")):category==="reports"?!!reportTypes[file?.type]:false;if(!limits[category]||!file||typeof file.arrayBuffer!=="function"||file.size<1||file.size>limits[category]||!valid)return json({error:category==="reports"?"News evidence must be a JPG, PNG, WebP, GIF, MP4, MOV, WebM or PDF no larger than 20 MB.":"Choose a supported audio file no larger than 50 MB."},400);const ext=(clean(file.name,120).match(/\.([a-z0-9]{2,5})$/i)||[])[1]?.toLowerCase()||"bin",reportSlugs={"Breaking news":"breaking-news","Community":"community","Public safety":"public-safety","Local business":"local-business","Events":"events","Correction":"correction","Other Rochester news":"other-rochester-news"},folder=category==="reports"?"reports/"+(reportSlugs[reportCategory]||""):category;if(category==="reports"&&!reportSlugs[reportCategory])return json({error:"Choose a valid news report category before uploading evidence."},400);const key=folder+"/"+crypto.randomUUID()+"."+ext;const bytes=await file.arrayBuffer();const mime=file.type||({mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/aac",wav:"audio/wav",ogg:"audio/ogg",oga:"audio/ogg",opus:"audio/ogg",webm:"audio/webm",flac:"audio/flac",aiff:"audio/aiff",aif:"audio/aiff"}[ext]||"application/octet-stream");await reserveUpload(env,bytes.byteLength);try{await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:mime},customMetadata:{category:folder,originalName:clean(file.name,120),uploadedAt:new Date().toISOString()}});}catch(err){await releaseUploadReservation(env,bytes.byteLength);throw err;}return json({url:fileUrl(key,request),key,name:clean(file.name,120),size:file.size},201);}
 
+ if(url.pathname==="/api/radio/upload-quota"&&request.method==="GET"){
+  await ensureTalentSchema(env);
+  return json(await getUploadQuota(env));
+ }
  if(url.pathname==="/api/radio/chat"&&request.method==="GET"){
   await ensureTalentSchema(env);
   await env.DB.prepare("DELETE FROM radio_chat_messages WHERE created_at<?").bind(new Date(Date.now()-48*60*60*1000).toISOString()).run();
-  const {results}=await env.DB.prepare("SELECT id,nickname,message,created_at FROM radio_chat_messages ORDER BY id DESC LIMIT 70").all();
-  const online=await env.DB.prepare("SELECT COUNT(DISTINCT visitor_id) AS count FROM radio_chat_messages WHERE created_at>=?").bind(new Date(Date.now()-3*60*1000).toISOString()).first();
-  return json({messages:(results||[]).reverse(),online:Number(online?.count)||0});
+  const {results}=await env.DB.prepare("SELECT id,nickname,message,visitor_id,created_at FROM radio_chat_messages ORDER BY id DESC LIMIT 70").all();
+  const online=await env.DB.prepare("SELECT COUNT(DISTINCT visitor_id) AS count FROM radio_chat_messages WHERE created_at>=? AND substr(visitor_id,1,?)<>?").bind(new Date(Date.now()-3*60*1000).toISOString(),DJ_VISITOR_PREFIX.length,DJ_VISITOR_PREFIX).first();
+  return json({messages:(results||[]).reverse().map(publicChatRow),online:Number(online?.count)||0,capabilities:radioDjCapabilities()});
  }
  if(url.pathname==="/api/radio/chat"&&request.method==="POST"){
   await ensureTalentSchema(env);
-  const d=await request.json(),nickname=clean(d.nickname,22),message=clean(d.message,320),visitorId=clean(d.visitor_id,80);
+  const d=await request.json();
+  const nickname=clean(typeof d?.nickname==="string"?d.nickname:"",22),message=clean(typeof d?.message==="string"?d.message:"",320),visitorId=clean(typeof d?.visitor_id==="string"?d.visitor_id:"",80);
   if(!/^[a-zA-Z0-9-]{20,80}$/.test(visitorId)||nickname.length<1||message.length<1)return json({error:"Enter a display name and a message."},400);
-  if(message.includes("http://")||message.includes("https://"))return json({error:"Links aren't allowed in listener chat."},400);
+  if(isReservedDjIdentity(nickname,visitorId))return json({error:"That display name is reserved for the station DJ. Choose a listener name."},400);
+  if(/https?:\/\//i.test(message))return json({error:"Links aren't allowed in listener chat."},400);
   const ip=request.headers.get("CF-Connecting-IP")||"",digest=ip?await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip)):null,ipHash=digest?Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join(""):"";
   const previous=await env.DB.prepare("SELECT created_at FROM radio_chat_messages WHERE visitor_id=? OR (?<>'' AND ip_hash=?) ORDER BY id DESC LIMIT 1").bind(visitorId,ipHash,ipHash).first();
   if(previous&&Date.now()-Date.parse(previous.created_at)<4000)return json({error:"Give the chat a few seconds between messages."},429);
   const created=new Date().toISOString();
   const result=await env.DB.prepare("INSERT INTO radio_chat_messages (nickname,message,visitor_id,ip_hash,created_at) VALUES (?,?,?,?,?)").bind(nickname,message,visitorId,ipHash||null,created).run();
-  return json({ok:true,id:Number(result.meta?.last_row_id)||0,created_at:created},201);
+  const id=Number(result.meta?.last_row_id)||0;
+  // The listener message is already persisted. A DJ rate limit or failed
+  // optional reply must never turn this successful human post into an error.
+  let dj={dj_status:"unavailable",dj_reply:null};
+  try{dj=await maybeReplyDj(env.DB,{nickname,message,visitorId,userMessageId:id,playingTrackId:typeof d?.playing_track_id==="string"?d.playing_track_id:null});}catch{console.warn("Optional 585 Radio DJ action failed");}
+  return json({ok:true,id,created_at:created,capabilities:radioDjCapabilities(),...dj},201);
  }
  if(url.pathname==="/api/talent/streams"&&request.method==="GET"){await ensureTalentSchema(env);const {results}=await env.DB.prepare("SELECT id,title,streamer,stream_url,created_at FROM talent_streams WHERE active=1 ORDER BY created_at DESC LIMIT 100").all();return json({streams:results||[]});}
  if(url.pathname==="/api/talent/streams"&&request.method==="POST"){await ensureTalentSchema(env);const d=await request.json(),title=clean(d.title,120),streamer=clean(d.streamer,100),streamUrl=clean(d.stream_url,500);let host="";try{host=new URL(streamUrl).hostname.toLowerCase();}catch(e){}const allowed=["youtube.com","www.youtube.com","youtu.be","www.youtube-nocookie.com","twitch.tv","www.twitch.tv","player.twitch.tv","vimeo.com","www.vimeo.com","player.vimeo.com","kick.com","www.kick.com"];if(!title||!streamer||!/^https:\/\//i.test(streamUrl)||!allowed.includes(host))return json({error:"Enter a title, streamer name and public YouTube, Twitch, Vimeo or Kick URL."},400);const id=crypto.randomUUID(),created=new Date().toISOString();await env.DB.prepare("INSERT INTO talent_streams (id,title,streamer,stream_url,created_at,active) VALUES (?,?,?,?,?,1)").bind(id,title,streamer,streamUrl,created).run();return json({ok:true,id},201);}

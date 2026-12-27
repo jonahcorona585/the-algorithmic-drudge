@@ -1,0 +1,30 @@
+name: Radio change verification
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "radio-*"
+      - "RADIO-AD-REQUESTS.md"
+      - "scripts/radio-*"
+      - "workers/flyers/**"
+      - ".github/workflows/deploy-pages.yml"
+      - ".github/workflows/deploy-flyers-worker.yml"
+      - ".github/workflows/radio-verify.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate radio playback, ad requests, and Worker
+        run: |
+          node scripts/radio-player-test.mjs
+          node --experimental-default-type=module scripts/radio-ad-request-test.mjs
+          node --experimental-default-type=module workers/flyers/tests/worker-test.mjs
+          node --check workers/flyers/src/index.js
+          node --check workers/flyers/src/radio-dj.mjs
+          node --check workers/flyers/src/upload-quota.mjs
