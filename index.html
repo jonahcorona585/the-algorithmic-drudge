@@ -89,10 +89,23 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
   }
   function stopVoice(){cancelClip?.();const finish=speechFinish;speechFinish=null;if(finish)finish(false);try{speech?.cancel();}catch{}}
   function invalidate(){epoch++;flushTimers();stopVoice();}
+  // Prefer natural, locally installed English voices over arbitrary first-match voices.
+  // The browser does not expose gender or vocal texture reliably, so users can
+  // override the choice by setting a voice name in localStorage.
   function speechVoice(){
     let voices=[];try{voices=speech?.getVoices?.()??[];}catch{}
-    const male=/\b(alex|aaron|andrew|anthony|arthur|brian|christopher|daniel|david|derek|eric|fred|guy|james|jorge|mark|matthew|michael|oliver|paul|ralph|reed|richard|robert|ryan|sam|thomas|tom|william|male)\b/i;
-    return voices.find(v=>/^en-US/i.test(v.lang)&&male.test(v.name))||voices.find(v=>/^en[-_]/i.test(v.lang)&&male.test(v.name))||voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en[-_]/i.test(v.lang))||null;
+    let preferred="";try{preferred=localStorage.getItem("585-radio-dj-voice-name")||"";}catch{}
+    const english=voices.filter(v=>/^en(?:[-_]|$)/i.test(v.lang||""));
+    if(preferred){const exact=english.find(v=>v.name===preferred);if(exact)return exact;}
+    const natural=/natural|neural|enhanced|premium|online/i;
+    const male=/\b(alex|aaron|andrew|anthony|arthur|brian|christopher|daniel|david|derek|eric|fred|guy|james|jorge|mark|matthew|michael|oliver|paul|ralph|reed|richard|robert|ryan|sam|thomas|tom|william)\b/i;
+    const ranked=english.map((voice,index)=>({voice,index,score:
+      (/^en[-_]US/i.test(voice.lang)?5:0)+
+      (natural.test(voice.name)?8:0)+
+      (male.test(voice.name)?4:0)+
+      (voice.localService?2:0)}));
+    ranked.sort((a,b)=>b.score-a.score||a.index-b.index);
+    return ranked[0]?.voice||null;
   }
   function speak(text,token){
     return new Promise(resolve=>{
@@ -105,7 +118,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
       try{
         const utterance=new Utterance(text),voice=speechVoice();
         if(voice)utterance.voice=voice;
-        utterance.lang=voice?.lang||"en-US";utterance.pitch=.84;utterance.rate=.96;utterance.volume=Math.max(0,Math.min(1,Number(audio.volume??1)));
+        utterance.lang=voice?.lang||"en-US";utterance.pitch=.9;utterance.rate=.93;utterance.volume=Math.max(0,Math.min(1,Number(audio.volume??1)));
         utterance.onend=()=>finish(true);utterance.onerror=()=>finish(false);
         // Safari and background tabs can silently drop an utterance. A deadline
         // guarantees the station can move back to music.
