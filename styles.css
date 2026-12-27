@@ -2891,3 +2891,53 @@ body.deals-page .desk-section-heading span{min-width:0;max-width:100%;overflow-w
 @media(max-width:520px){.citizen-actions{flex-direction:column}.citizen-action{text-align:center}}
 
 /* 585 HipHop homepage intentionally has no live-camera embed. */
+
+
+/* 585 Radio station rebrand: photorealistic subway broadcast atmosphere. */
+body.talent-page{background-color:#080d12!important}
+body.talent-page .talent-page-background-video{filter:brightness(.76) contrast(1.16) saturate(.82);transform:scale(1.025)}
+body.talent-page .talent-station{background:linear-gradient(90deg,rgba(5,10,14,.78),rgba(8,15,20,.57) 48%,rgba(5,10,14,.82)),repeating-linear-gradient(0deg,transparent 0 46px,rgba(220,228,232,.035) 47px 49px);border-color:#59656c}
+body.talent-page .masthead{border-bottom-color:#aeb9bd!important}
+body.talent-page .brand-red{color:#d21f2b!important;text-shadow:0 2px 12px #d21f2b44}
+body.talent-page .brand-black{color:#f1f3f4!important}
+body.talent-page .tagline{color:#d8e0e3!important}
+body.talent-page .subway-car{position:relative;isolation:isolate;overflow:hidden;border:1px solid #7c898d;box-shadow:0 22px 48px #000c,inset 0 0 45px #0008}
+body.talent-page .subway-car:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 0 34%,rgba(205,226,232,.045) 43%,transparent 53%),linear-gradient(180deg,rgba(255,255,255,.07),transparent 24%,transparent 75%,rgba(0,0,0,.28));animation:radio-window-reflection 14s ease-in-out infinite alternate}
+body.talent-page .subway-car:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 23%,rgba(255,255,255,.018) 23.2%,transparent 23.6%);mix-blend-mode:screen;animation:radio-train-glide 22s linear infinite}
+@keyframes radio-window-reflection{0%{transform:translateX(-2%);opacity:.35}50%{opacity:.75}100%{transform:translateX(2%);opacity:.42}}
+@keyframes radio-train-glide{0%{background-position:0 0}100%{background-position:240px 0}}
+body.talent-page .subway-route-display{background:linear-gradient(180deg,#111a20,#05090d);border:1px solid #8a9698;box-shadow:0 4px 14px #000a}
+body.talent-page .subway-route-display i{color:#ff515a;text-shadow:0 0 10px #ff2635}
+body.talent-page .talent-player{background:linear-gradient(145deg,#263139,#0c1217)!important;border:5px solid #9ca6a7!important;box-shadow:0 18px 38px #000b,inset 0 0 0 2px #111!important}
+body.talent-page .talent-player h2{font-family:Arial,Helvetica,sans-serif;letter-spacing:3px}
+body.talent-page .talent-now{background:#071b18;border-color:#a5b2a4;color:#b6ff9d;text-shadow:0 0 10px #77f26b}
+body.talent-page .talent-live-section{border-color:#56666e;background:linear-gradient(145deg,#081018f5,#18232af5)}
+body.talent-page .talent-live-heading{border-bottom-color:#d21f2b}
+body.talent-page .talent-live-heading span{color:#ff686f}
+body.talent-page .talent-live-card{background:#0d151b;border-color:#4b5b64}
+body.talent-page .community-panel{border-color:#68777c!important;border-top-color:#d21f2b!important;background:rgba(10,18,23,.96)!important}
+body.talent-page .top-voted-panel{border-color:#52616a;border-top-color:#d21f2b}
+body.talent-page .radio-station-tv{max-width:780px;margin:26px auto 24px;padding:0 12px;position:relative;z-index:3}
+body.talent-page .radio-tv-housing{padding:12px 14px 10px;background:linear-gradient(145deg,#30383b 0%,#101619 16%,#20292d 50%,#080c0f 100%);border:5px solid #737e81;border-radius:13px;box-shadow:0 16px 35px #000d,inset 0 1px 2px #ffffff55,inset 0 -4px 8px #000b}
+body.talent-page .radio-tv-topline,body.talent-page .radio-tv-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#d0d8d8;font:900 9px/1.2 Arial,sans-serif;letter-spacing:1.2px;padding:2px 4px 9px}
+body.talent-page .radio-tv-live{color:#ff5d63;white-space:nowrap}
+body.talent-page .radio-tv-live i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#ff2637;box-shadow:0 0 10px #ff2637;animation:radio-onair 1.6s ease-in-out infinite}
+@keyframes radio-onair{50%{opacity:.3;box-shadow:0 0 2px #ff2637}}
+body.talent-page .radio-tv-screen{padding:8px;background:#020608;border:3px solid #050607;border-radius:4px;box-shadow:inset 0 0 24px #000,0 0 0 1px #8a9696}
+body.talent-page .radio-tv-screen-header{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:4px 7px 8px;color:#e7eeee;font:900 10px Arial,sans-serif;letter-spacing:1px}
+body.talent-page .radio-tv-screen-header span{color:#ff6168;font-size:9px}
+body.talent-page .radio-chat-embed{height:310px;min-height:250px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#1a2a32,#081116 72%);border:1px solid #30444d;position:relative}
+body.talent-page .radio-chat-waiting{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#e9f0f2}
+body.talent-page .radio-chat-wave{font-size:36px;color:#f3bd58;text-shadow:0 0 18px #f3bd5866}
+body.talent-page .radio-chat-waiting strong{margin-top:10px;color:#f5c76e;font:900 13px Arial,sans-serif;letter-spacing:1.2px}
+body.talent-page .radio-chat-waiting p{max-width:440px;color:#d4e0e3;font:12px/1.6 Arial,sans-serif}
+body.talent-page .radio-chat-waiting small{color:#8fa1a7;font:10px/1.5 Arial,sans-serif}
+body.talent-page .radio-chat-embed iframe{display:block;width:100%;height:100%;min-height:250px;border:0;background:#071016}
+body.talent-page .radio-tv-controls{padding:9px 4px 1px;font-size:8px;color:#a8b4b8}
+body.talent-page .radio-tv-led{width:7px;height:7px;border-radius:50%;background:#d32431;box-shadow:0 0 9px #e52836}
+body.talent-page .radio-tv-caption{text-align:center;color:#d1dadd;font:900 9px Arial,sans-serif;letter-spacing:2px;margin:9px 0 0;text-shadow:0 2px 5px #000}
+@media(max-width:600px){body.talent-page .radio-station-tv{margin:18px auto;padding:0 4px}body.talent-page .radio-tv-housing{padding:8px;border-width:4px;border-radius:9px}body.talent-page .radio-chat-embed{height:285px;min-height:230px}body.talent-page .radio-tv-topline{font-size:8px}body.talent-page .radio-tv-screen-header{font-size:9px}}
+@media(prefers-reduced-motion:reduce){body.talent-page .subway-car:before,body.talent-page .subway-car:after,body.talent-page .radio-tv-live i{animation:none!important}}
+
+body.talent-page .radio-chat-setup-link{display:inline-block;margin-top:12px;padding:9px 13px;border:1px solid #e7b957;color:#f4cf80;text-decoration:none;font:900 9px Arial,sans-serif;letter-spacing:.8px}
+body.talent-page .radio-chat-setup-link:hover{background:#e7b957;color:#101519}
