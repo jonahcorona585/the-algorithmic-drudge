@@ -2938,3 +2938,6 @@ body.talent-page .radio-tv-led{width:7px;height:7px;border-radius:50%;background
 body.talent-page .radio-tv-caption{text-align:center;color:#d1dadd;font:900 9px Arial,sans-serif;letter-spacing:2px;margin:9px 0 0;text-shadow:0 2px 5px #000}
 @media(max-width:600px){body.talent-page .radio-station-tv{margin:18px auto;padding:0 4px}body.talent-page .radio-tv-housing{padding:8px;border-width:4px;border-radius:9px}body.talent-page .radio-chat-embed{height:285px;min-height:230px}body.talent-page .radio-tv-topline{font-size:8px}body.talent-page .radio-tv-screen-header{font-size:9px}}
 @media(prefers-reduced-motion:reduce){body.talent-page .subway-car:before,body.talent-page .subway-car:after,body.talent-page .radio-tv-live i{animation:none!important}}
+
+body.talent-page .radio-chat-setup-link{display:inline-block;margin-top:12px;padding:9px 13px;border:1px solid #e7b957;color:#f4cf80;text-decoration:none;font:900 9px Arial,sans-serif;letter-spacing:.8px}
+body.talent-page .radio-chat-setup-link:hover{background:#e7b957;color:#101519}
