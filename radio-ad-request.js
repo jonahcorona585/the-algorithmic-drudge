@@ -24,6 +24,7 @@ export function buildRequestDraft(fields={}) {
   if(!reference||reference.length>64)throw new Error("Enter the exact non-sensitive Cash App payment note, maximum 64 characters.");
   if(/^\d[\d\s-]{9,}$/.test(reference))throw new Error("Use the payment note only; do not enter card, account, or long transaction numbers.");
   if(fields.confirmed!==true)throw new Error("Confirm availability, business-payment eligibility and your manual payment declaration first.");
+  const method=fields.paymentMethod==="stripe"?"Stripe":"Cash App";
   const subject="585 Radio DJ advertisement request";
   const body=[
     "Hello 585 Radio,",
@@ -36,8 +37,8 @@ export function buildRequestDraft(fields={}) {
     "",
     "PRIVATE REVIEW DETAILS — DO NOT PUBLISH",
     "Contact email: "+contact,
-    "Cash App payment note: "+reference,
-    "Declared payment: "+PAYMENT_AMOUNT+" sent to "+PAYMENT_HANDLE+" (not verified by this page)",
+    method+" payment reference: "+reference,
+    "Declared payment: "+PAYMENT_AMOUNT+" via "+method+(method==="Cash App"?" to "+PAYMENT_HANDLE:"")+" (not verified by this page)",
     "",
     "I understand that payment and requesting review do not guarantee approval, airing time, playback frequency, audience reach or results. Please independently verify the payment and confirm the exact approved public wording and airing window.",
     "",
@@ -61,7 +62,7 @@ function initialize(){
     status.textContent=message;
     status.classList.toggle("error",Boolean(error));
   };
-  const refreshReference=()=>{display.textContent=reference.value.trim()||"Enter your note below"};
+  const refreshReference=()=>{display.textContent=reference.value.trim()||"Enter your note below";const a=el("dj-stripe-pay"),raw=window.RADIO_STRIPE_LINKS?.dj;if(a&&raw){const u=new URL(raw);u.searchParams.set("client_reference_id",reference.value.trim());a.href=u.href;a.hidden=false;}};refreshReference();
   const resetDraft=()=>{
     if(!draft)return;
     draft=null;panel.hidden=true;preview.value="";openEmail.href="mailto:"+STATION_EMAIL;
@@ -87,12 +88,12 @@ function initialize(){
   el("copy-reference").addEventListener("click",()=>{
     const note=reference.value.trim();
     if(!note){showStatus("Enter a payment note first.",true);reference.focus();return;}
-    copyText(note,reference,"Payment note copied. Paste it in Cash App and verify the recipient and $5 amount.");
+    copyText(note,reference,"Payment reference copied. Verify the recipient and $5 amount before paying.");
   });
   el("prepare-request").addEventListener("click",()=>{
     if(!form.reportValidity()){showStatus("Complete the required fields before preparing your email.",true);return}
     try{
-      draft=buildRequestDraft({sponsor:sponsor.value,contact:contact.value,script:script.value,reference:reference.value,confirmed:confirm.checked});
+      draft=buildRequestDraft({sponsor:sponsor.value,contact:contact.value,script:script.value,reference:reference.value,confirmed:confirm.checked,paymentMethod:el("ad-pay-method")?.value});
       preview.value=draft.preview;
       openEmail.href=draft.mailto;
       panel.hidden=false;

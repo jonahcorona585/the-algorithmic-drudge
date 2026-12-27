@@ -61,21 +61,48 @@ if(display){let list=[],index=0,timer,last="";
 // Existing connected Perch placement; retain the in-world empty poster if the
 // provider fails. Independent of direct Stripe/Cash App ad requests.
 const perch=$("perch-platform-ad");if(perch){const script=document.createElement("script");script.async=true;script.src="https://www.perchads.com/embed.js";script.setAttribute("data-space","ef3dyym9m8");const placeholder=perch.querySelector(".poster-house-link");const monitor=new MutationObserver(()=>{if(Array.from(perch.children).some(x=>x!==script&&x!==placeholder)){placeholder?.remove();monitor.disconnect();}});monitor.observe(perch,{childList:true});perch.append(script);}
+// Photographic train-car compositing, 60-second cadence, rotating sponsor
+// inventory. Stops are inspired by RTS Rochester bus stops, not a transit timetable.
+const train=$("radio-train");
+if(train){
+ const stops=["RTS Transit Center","Portland & Clifford","Clinton & Goodman","Clinton & Upper Falls","Clinton & Central","Clinton & Norton","Clinton & Clifford","Portland & St. Anns","Clinton & Elmwood","Ridge & Perrin"];
+ const screens=[$("train-ad-1"),$("train-ad-2")],fallbacks=screens.map(el=>el.firstElementChild.cloneNode(true));
+ let approved=[],slot=0,cycle=-1,paused=false,freezeTime=0,started=performance.now();
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function fillScreen(el,ad,fallback){
+  el.replaceChildren();
+  if(!ad||!["image","video"].includes(ad.kind)||!safeUrl(ad.media_url)||!ad.media_url.startsWith(API+"/file/")){el.append(fallback.cloneNode(true));return}
+  const v=media(ad.kind,ad.media_url,false);v.autoplay=false;v.loop=false;v.title=ad.sponsor+" — "+ad.caption;
+  v.addEventListener("error",()=>el.replaceChildren(fallback.cloneNode(true)),{once:true});el.append(v);
+  const href=safeUrl(ad.target_url);if(href){const a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener noreferrer sponsored";a.className="train-ad-link";a.textContent=ad.sponsor+" ↗";el.append(a);}
+  else{v.setAttribute("aria-label","Sponsored: "+ad.sponsor);}
+ }
+ async function reloadAds(){try{const r=await api("");approved=Array.isArray(r.ads)?r.ads.filter(a=>a.expires_at>Date.now()):[];if(cycle===0&&slot===0&&approved.length)showTrainAds()}catch{}}
+ function showTrainAds(){const available=approved.filter(a=>a.expires_at>Date.now());screens.forEach((el,i)=>{const ad=available.length?available[(slot+i)%available.length]:null;fillScreen(el,ad,fallbacks[i])});if(available.length)slot+=2}
+ function update(){const elapsed=paused?freezeTime:performance.now()-started;const number=Math.floor(elapsed/60000),sec=(elapsed%60000)/1000;
+  if(number!==cycle){cycle=number;const dest=stops[number%stops.length];set("train-destination",dest);set("train-led",dest.toUpperCase());showTrainAds()}
+  const phase=reduced?"At platform":sec<7?"Arriving":sec<51?"At platform":"Departing";set("train-phase",phase);
+  for(const v of train.querySelectorAll("video")){if(phase==="At platform"&&!document.hidden){if(v.paused&&!v.ended)v.play().catch(()=>{})}else if(!v.paused)v.pause()}
+ }
+ $("train-motion-toggle").addEventListener("click",()=>{if(paused){started=performance.now()-freezeTime;paused=false;train.style.animationPlayState="running";$("train-motion-toggle").textContent="Pause train motion"}else{freezeTime=performance.now()-started;paused=true;train.style.animationPlayState="paused";$("train-motion-toggle").textContent="Resume train motion"}$("train-motion-toggle").setAttribute("aria-pressed",String(paused))});
+ if(reduced){train.classList.add("train-reduced");$("train-motion-toggle").hidden=true}
+ update();reloadAds();setInterval(reloadAds,60000);setInterval(update,350);document.addEventListener("visibilitychange",update);
+}
 const review=$("ad-review");
 if(review){
  const match=location.hash.match(/^#([a-f\d-]{36}):([a-f\d]{64})$/i);
  if(!match){set("review-status","Open the private receipt link from your ad submission. Do not share it publicly.");return}
- const [,id,key]=match,headers={Authorization:"Bearer "+key};let data=null,method="cashapp",previewURL;
+ const [,id,key]=match,headers={Authorization:"Bearer "+key};let data=null,method="stripe",previewURL;
  const get=path=>api(path+"/"+id,{headers}), post=(path,body)=>api(path+"/"+id,{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify(body||{})});
  function emailBody(){
   const o=data.order,cfg=kinds[data.kind];
-  return ["585 Radio private ad review request","Customer: "+data.sponsor,"Contact: "+data.contact,"Format: "+cfg.title,"Order: "+o.id,"Purpose: "+o.purpose,"Base payment: "+money(o.amount_cents)+" USD (applicable Stripe tax may be added)","Payment method: "+(method==="stripe"?"Stripe":"Cash App"),"Payment reference: "+o.reference,"Payment status: customer declaration only; verify actual receipt before approval.","Message / brief: "+data.caption,"Website: "+(data.target_url||"None"),"Private preview and order details: "+location.href,"Please review the creative and independently verify payment before confirming."].join("\n");
+  return ["585 Radio private ad review request","Customer: "+data.sponsor,"Contact: "+data.contact,"Format: "+cfg.title,"Order: "+o.id,"Purpose: "+o.purpose,"Base payment: "+money(o.amount_cents)+" USD","Payment method: "+(method==="stripe"?"Stripe":"Cash App"),"Payment reference: "+o.reference,"Payment status: customer declaration only; verify actual receipt before approval.","Message / brief: "+data.caption,"Website: "+(data.target_url||"None"),"Private preview and order details: "+location.href,"Please review the creative and independently verify payment before confirming."].join("\n");
  }
  function paymentLink(){const o=data.order,k=data.kind+(o.purpose==="renewal"?"_renewal":""),base=window.RADIO_STRIPE_LINKS?.[k];if(!base)return "";try{const u=new URL(base);if(u.protocol!=="https:"||u.hostname!=="buy.stripe.com")return "";u.searchParams.set("client_reference_id",o.reference);return u.href}catch{return ""}}
  function draw(){
   const o=data.order,cfg=kinds[data.kind];set("review-title",cfg.title+" · "+data.sponsor);set("review-sponsor",data.sponsor);set("review-contact",data.contact);set("review-message",data.caption);set("review-format",cfg.title);set("review-amount",money(o.amount_cents));set("review-reference",o.reference);set("review-order",o.id);set("review-state",data.state==="active"?"Approved / on air":data.state==="design_review"?"Design request approved":data.state==="rejected"?"Rejected":data.state==="expired"?"Expired":o.status==="claimed"?"Awaiting owner review":"Awaiting payment");
   set("review-expiry",data.expires_at?new Date(data.expires_at).toLocaleString():"Starts after approval");
-  const pay=paymentLink();$("stripe-pay").hidden=!pay;if(pay)$("stripe-pay").href=pay;$("cash-pay").href=CASH;
+  const pay=paymentLink();$("stripe-pay").hidden=!pay;if(!pay&&method==="stripe"){method="cashapp";const c=document.querySelector('input[name="pay-method"][value="cashapp"]');if(c)c.checked=true;}if(pay)$("stripe-pay").href=pay;$("cash-pay").href=CASH;
   const pending=["awaiting","claimed"].includes(o.status)&&!["expired","rejected"].includes(data.state);$("payment-section").hidden=!pending;$("renew-btn").hidden=data.state!=="active"||pending;
   if(!pending&&data.state==="active")set("renew-note","Extend your placement by 30 days for "+money(kinds[data.kind].price/2)+" before expiration.");
   else set("renew-note","");

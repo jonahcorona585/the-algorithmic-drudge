@@ -38,3 +38,30 @@ body#top{background:linear-gradient(#090b0de3,#0b0d10f5),url("radio-platform.web
 .station-sign{margin-left:18%}
 .platform-edge{height:10px;background:#b8a15a63;opacity:.48}
 @media(max-width:720px){body#top{background-attachment:scroll}.platform-wall{min-height:0;background-position:53% 53%;padding:15px 12px 25px}.poster-rail{margin:16px 0 4px;gap:12px}.station-sign{margin:0}.station-poster{aspect-ratio:1.35}}
+/* 60-second photoreal train entrance, dwell and departure. Live clickable
+   sponsor screens are attached to the two windows of the train photograph. */
+.platform-wall{min-height:clamp(330px,36vw,510px);padding-bottom:clamp(40px,6vw,82px)}
+.radio-train{position:absolute;z-index:5;bottom:1.5%;left:3.5%;width:93%;aspect-ratio:1800/581;transform:translateX(-120%);animation:train-route 60s linear infinite;will-change:transform;filter:drop-shadow(0 18px 14px #050505b3)}
+.train-car{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+@keyframes train-route{
+ 0%{transform:translateX(-118%);filter:drop-shadow(0 14px 13px #05050590) blur(2px);animation-timing-function:cubic-bezier(.12,.59,.31,1)}
+ 11.6667%,85%{transform:translateX(0);filter:drop-shadow(0 18px 14px #050505b3);animation-timing-function:cubic-bezier(.7,0,.9,.54)}
+ 100%{transform:translateX(119%);filter:drop-shadow(0 14px 13px #05050590) blur(2px)}
+}
+.train-status{position:absolute;left:18%;top:12px;z-index:6;display:flex;align-items:center;gap:7px;background:#11191bea;border:1px solid #9c9d8780;color:#e9e4d5;border-radius:4px;padding:6px 10px;font:700 clamp(9px,1.3vw,13px)/1.2 'Courier New',monospace;letter-spacing:.03em;box-shadow:0 3px 12px #0009;max-width:70%}
+.train-status-dot{width:7px;height:7px;border-radius:50%;background:#9ce18b;box-shadow:0 0 7px #b3ff99}
+#train-phase{margin-left:4px;color:#ffbc75;padding-left:6px;border-left:1px solid #6a6358;white-space:nowrap}
+.train-led{position:absolute;top:10.8%;left:37%;width:26%;height:5.8%;display:flex;align-items:center;justify-content:center;background:#131b16;border:1px solid #595744;border-radius:2px;color:#ffba57;text-shadow:0 0 5px #e9a74d;overflow:hidden;font:900 clamp(6px,1.22vw,17px)/1 'Courier New',monospace;text-align:center;letter-spacing:.04em}
+.train-ad{position:absolute;top:31%;height:22.4%;width:18.4%;background:#151b18;border:2px solid #302c25;box-shadow:inset 0 0 8px #000b,0 0 8px #efb05a25;color:#fff7df;overflow:hidden;border-radius:5px;display:grid;place-items:center}
+.train-ad-left{left:21.3%}.train-ad-right{left:60.1%}
+.train-ad>a:not(.train-ad-link){color:#fae5b6;background:linear-gradient(110deg,#663024,#c35326);width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;font:900 clamp(8px,1.65vw,23px)/.95 Arial;letter-spacing:-.04em}
+.train-ad>a:hover{filter:brightness(1.25)}.train-ad>a span{font:700 clamp(4px,.7vw,9px)/1.2 Arial;letter-spacing:.025em;margin-top:3px}
+.train-ad img,.train-ad video{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;background:#171a16}
+.train-ad .train-ad-link{position:absolute;bottom:0;right:0;padding:4px 6px;background:#151515de;color:#fff;font:700 clamp(6px,.8vw,11px)/1 Arial;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.train-shine{position:absolute;inset:16% 0 18%;pointer-events:none;background:linear-gradient(105deg,transparent 25%,#fff3cf2c 40%,transparent 58%);mix-blend-mode:screen;opacity:.15;animation:train-glint 8s linear infinite}
+@keyframes train-glint{0%{opacity:.04;transform:translateX(-17%)}50%{opacity:.28}100%{opacity:.04;transform:translateX(17%)}}
+.train-motion-toggle{position:absolute;right:13px;bottom:12px;z-index:8;padding:7px 11px;border-radius:5px;background:#131617e6;color:#eee;border:1px solid #5f605b;font-size:10px}.train-motion-toggle:hover{transform:none;background:#363b39;color:white}
+.platform-wall .station-sign{margin-top:28px}
+.train-reduced{animation:none!important;transform:none!important}
+@media(max-width:720px){.platform-wall{min-height:245px;padding-bottom:60px}.radio-train{width:114%;left:-7%;bottom:15px;aspect-ratio:1800/581}.platform-wall .station-sign{margin-top:25px;margin-left:3%}.train-status{left:3%;font-size:10px;top:7px}.train-ad{border-width:1px}.train-motion-toggle{bottom:5px;right:5px;font-size:9px;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){.radio-train{transform:none;animation:none}.train-shine{animation:none}}
