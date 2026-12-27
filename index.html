@@ -83,11 +83,27 @@
   <div id="ad-mid" class="ad-slot ad-mid" aria-label="Advertisement"></div>
   <section class="community-invite"><a href="report-news.html"><span class="community-invite-kicker">HAVE A STORY?</span><strong>Help us cover Rochester.</strong><span>Send a news tip, photo, or community update →</span></a><a href="talent.html"><span class="community-invite-kicker">LOCAL CREATORS</span><strong>585 Talent</strong><span>Share your original music with Rochester →</span></a></section>
   <section class="method"><h2>OUR EDITORIAL STANDARD</h2><p>585 News publishes Rochester-focused reporting and source-grounded summaries based on current reports from established publishers. Each article identifies its source publisher and links to the original report. We distinguish reported facts from uncertainty and do not invent quotes or events.</p><p>Automated source digests are clearly labeled and are not independent eyewitness reporting. Publisher-owned reporting remains the property of its publisher.</p></section>
-<div class="visitor-counter-wrap" aria-label="Website traffic"><div class="visitor-counter"><span class="visitor-counter-label">585 NEWS · TOTAL PAGE VISITS</span><div class="counterapi" ns="jonahcorona585.github.io" key="grudge-report-homepage" action="view" label="page visits" startNumber="0" noIcon="true" noCss="true" noLink="true" aria-live="polite">Counting visits…</div></div></div>
+<div class="visitor-counter-wrap" aria-label="Website traffic"><div class="visitor-counter"><span class="visitor-counter-label">585 NEWS · TOTAL PAGE VISITS</span><div id="site-visit-count" class="counterapi" aria-live="polite" aria-atomic="true">Loading visit count…</div></div></div>
 </main>
 <div id="ad-bottom" class="ad-slot ad-bottom" aria-label="Advertisement"></div>
 <footer><strong>585 NEWS</strong><span><a href="./">ROCHESTER NEWS</a> · <a href="report-news.html">REPORT NEWS</a> · <a href="flyers.html">EVENT FLYERS</a> · <a href="classifieds.html">CLASSIFIEDS</a> · <a href="talent.html">585 TALENT</a> · <a href="deals.html">585 DEALS</a> · <a href="privacy.html">PRIVACY</a> · ROCHESTER, NEW YORK</span></footer>
-<script src="https://counterapi.com/c.js?ns=jonahcorona585.github.io" async></script>
+<script>
+(async function loadSiteVisitCount() {
+  const display = document.getElementById('site-visit-count');
+  if (!display) return;
+  try {
+    const response = await fetch('https://countapi.mileshilliard.com/api/v1/hit/585rocknews-com-total-page-visits', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Counter service returned ' + response.status);
+    const data = await response.json();
+    const value = Number(data.value);
+    if (!Number.isFinite(value) || value < 0) throw new Error('Counter returned an invalid value');
+    display.textContent = new Intl.NumberFormat('en-US').format(value);
+  } catch (error) {
+    console.warn('585 News visit counter could not load:', error);
+    display.textContent = 'Visit count temporarily unavailable';
+  }
+})();
+</script>
 <script src="ads-config.js"></script><script src="ads.js?v=20261226-16-centered-cams-no-nav-stream"></script>
 <script src="app.js?v=20261226-cache-refresh-2-centered-cams-no-nav-stream"></script>
 <script src="holiday-theme.js?v=20261226-cams-moved-home-1-centered-cams-no-nav-stream"></script>
