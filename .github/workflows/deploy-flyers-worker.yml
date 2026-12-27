@@ -31,6 +31,7 @@ jobs:
           node --check src/index.js
           node --check src/radio-dj.mjs
           node --check src/upload-quota.mjs
+          node --check src/artist-quota.mjs
           node --experimental-default-type=module tests/worker-test.mjs
 
       - name: Verify Cloudflare token and account ID
@@ -92,12 +93,12 @@ jobs:
           response="$(mktemp)"
           code="$(curl -sS -o "$response" -w '%{http_code}' --retry 5 --retry-delay 3 --retry-all-errors \
             "https://585-radio-api.jonahsanchez83.workers.dev/")"
-          node -e 'const fs=require("fs");const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(Number(process.argv[2])!==200||d.ok!==true||d.service!=="585 Radio API"){console.error("Live Worker smoke test failed:",JSON.stringify({httpStatus:Number(process.argv[2]),body:d}));process.exit(1)}console.log("Live Worker API responds successfully.");console.log("D1 binding:",d.database===true?"connected":"missing");console.log("R2 binding:",d.storage===true?"connected":"missing");if(!d.database||!d.storage||d.capabilities?.radioDj!=="shared-v1"||d.capabilities?.uploadQuota!=="monthly-v1")process.exit(1)' "$response" "$code"
+          node -e 'const fs=require("fs");const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(Number(process.argv[2])!==200||d.ok!==true||d.service!=="585 Radio API"){console.error("Live Worker smoke test failed:",JSON.stringify({httpStatus:Number(process.argv[2]),body:d}));process.exit(1)}console.log("Live Worker API responds successfully.");console.log("D1 binding:",d.database===true?"connected":"missing");console.log("R2 binding:",d.storage===true?"connected":"missing");if(!d.database||!d.storage||d.capabilities?.radioDj!=="shared-v1"||d.capabilities?.uploadQuota!=="monthly-v1"||d.capabilities?.artistUploadQuota!=="normalized-name-v1")process.exit(1)' "$response" "$code"
           rm -f "$response"
       - name: Verify monthly upload quota endpoint
         run: |
           set -euo pipefail
           response="$(mktemp)"
           curl -fsS --retry 5 --retry-delay 3 --retry-all-errors "https://585-radio-api.jonahsanchez83.workers.dev/api/radio/upload-quota" -o "$response"
-          node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); if(d.monthly_limit_bytes!==10000000000||d.stored_limit_bytes!==8589934592||d.account_wide!==false||d.monthly_remaining_bytes<0) process.exit(1); console.log("Radio upload quota verified:", JSON.stringify({utc_month:d.utc_month,monthly_uploaded_bytes:d.monthly_uploaded_bytes,monthly_remaining_bytes:d.monthly_remaining_bytes,stored_bytes:d.stored_bytes}));' "$response"
+          node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); if(d.monthly_limit_bytes!==10000000000||d.stored_limit_bytes!==8589934592||d.account_wide!==false||d.monthly_remaining_bytes<0||d.artist_upload_limit_per_month!==5||d.artist_identity!=="normalized-display-name"||d.artist_identity_verified!==false) process.exit(1); console.log("Radio upload quota verified:", JSON.stringify({utc_month:d.utc_month,monthly_uploaded_bytes:d.monthly_uploaded_bytes,monthly_remaining_bytes:d.monthly_remaining_bytes,stored_bytes:d.stored_bytes,artist_upload_limit_per_month:d.artist_upload_limit_per_month,artist_identity_verified:d.artist_identity_verified}));' "$response"
           rm -f "$response"
