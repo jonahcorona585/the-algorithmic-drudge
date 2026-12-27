@@ -77,12 +77,15 @@ body.talent-page .subway-ad-panel.subway-ad-wide>span{display:block;color:#b8b8b
     <div class="radio-tv-screen">
       <div class="radio-tv-screen-header"><b>THE 585 LISTENER LINE</b><span>LIVE CHAT</span></div>
       <div class="radio-chat-embed" id="radio-chat-embed">
-        <div class="radio-chat-waiting">
-          <span class="radio-chat-wave">♫</span>
-          <strong>THE LISTENER CHAT IS COMING ON AIR</strong>
-          <p>Talk music, shout out Rochester artists, and meet other listeners while the station plays.</p>
-          <small>Free live visitor-to-visitor chat room · setup pending</small><a class="radio-chat-setup-link" href="https://www.cbox.ws/" target="_blank" rel="noopener noreferrer">CREATE FREE CHAT ROOM ↗</a>
-        </div>
+        <div class="radio-chat-toolbar"><span id="radio-chat-status">CONNECTING TO THE 585 LISTENER LINE…</span><span id="radio-chat-online">— LISTENERS</span></div>
+        <div class="radio-chat-messages" id="radio-chat-messages" role="log" aria-live="polite" aria-relevant="additions text"><p class="radio-chat-system">Connecting listeners across Rochester…</p></div>
+        <form class="radio-chat-form" id="radio-chat-form">
+          <label class="radio-chat-name-label" for="radio-chat-name">YOUR NAME</label>
+          <input id="radio-chat-name" name="nickname" maxlength="22" placeholder="Rochester Listener" autocomplete="nickname" required>
+          <label class="radio-chat-message-label" for="radio-chat-message">MESSAGE</label>
+          <input id="radio-chat-message" name="message" maxlength="320" placeholder="Say what's playing…" autocomplete="off" required>
+          <button type="submit" id="radio-chat-send">SEND</button>
+        </form>
       </div>
     </div>
     <div class="radio-tv-controls"><span>CH 585 · ROCHESTER NY</span><span>COMMUNITY CHAT</span><span class="radio-tv-led"></span></div>
@@ -123,8 +126,7 @@ body.talent-page .subway-ad-panel.subway-ad-wide>span{display:block;color:#b8b8b
 <footer><strong>585 RADIO</strong><span>ROCHESTER, NEW YORK · INDEPENDENT ARTISTS · UNDERGROUND CULTURE · <a href="privacy.html">PRIVACY</a></span></footer><script src="talent-config.js"></script><script>
 (()=> {
 const cfg=window.TALENT_CONFIG||{},audio=document.getElementById("talent-audio"),status=document.getElementById("player-status"),list=document.getElementById("talent-list"),uploadStatus=document.getElementById("upload-status"),uploadToast=document.getElementById("upload-toast");
-const chatUrl=String(cfg.chatUrl||"").trim(),chatMount=document.getElementById("radio-chat-embed");
-if(chatMount&&chatUrl.startsWith("https://")){const chatFrame=document.createElement("iframe");chatFrame.src=chatUrl;chatFrame.title="585 Radio live listener chat";chatFrame.loading="lazy";chatFrame.referrerPolicy="strict-origin-when-cross-origin";chatFrame.allow="clipboard-write";chatMount.replaceChildren(chatFrame);}
+
 const apiBase=(cfg.apiBase||"").replace(/\/$/,"");let tracks=[],queue=[],idx=0,activeId=null;let voterId="";try{voterId=localStorage.getItem("585talent-voter-id")||"";if(!voterId){voterId=crypto.randomUUID();localStorage.setItem("585talent-voter-id",voterId);}}catch(e){voterId=crypto.randomUUID();}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -132,6 +134,33 @@ function streamEmbed(raw){try{const u=new URL(raw),h=u.hostname.toLowerCase(),p=
 async function loadTalentStreams(){const grid=document.getElementById("talent-live-grid");if(!grid||!ready())return;try{const data=await request("/api/talent/streams");const streams=data.streams||[];grid.innerHTML=streams.length?streams.map(s=>{const embed=streamEmbed(s.stream_url);return '<article class="talent-live-card"><div class="talent-live-meta"><span>585 RADIO LIVE</span><small>'+esc(s.streamer)+'</small></div><h3>'+esc(s.title)+'</h3>'+(embed?'<div class="talent-live-player"><iframe src="'+esc(embed)+'" title="'+esc(s.title)+' live stream" loading="eager" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="talent-live-open"><a href="'+esc(s.stream_url)+'" target="_blank" rel="noopener noreferrer">OPEN STREAM IN NEW TAB ↗</a></p>':'<p class="community-note">This URL cannot be embedded. <a href="'+esc(s.stream_url)+'" target="_blank" rel="noopener noreferrer">OPEN STREAM ↗</a></p>')+'</article>';}).join(""):'<p class="community-note">No live streams are posted yet. Be the first to go live on 585 Radio.</p>';}catch(e){grid.innerHTML='<p class="community-note">Live streams are temporarily unavailable: '+esc(e.message)+'</p>';}}
 const ready=()=>/^https:\/\//.test(apiBase);let toastTimer;function showUploadComplete(title){if(!uploadToast)return;uploadToast.textContent="✓ UPLOAD COMPLETE — "+title+" IS NOW ON 585 RADIO";uploadToast.classList.add("is-visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>uploadToast.classList.remove("is-visible"),6500);}
 async function request(path,options={}){const headers={...(options.headers||{})};if(typeof options.body==="string"&&!headers["Content-Type"])headers["Content-Type"]="application/json";const r=await fetch(apiBase+path,{...options,headers});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||("Request failed ("+r.status+")"));return data;}
+function initRadioChat(){
+ const form=document.getElementById("radio-chat-form"),messages=document.getElementById("radio-chat-messages"),nameInput=document.getElementById("radio-chat-name"),messageInput=document.getElementById("radio-chat-message"),send=document.getElementById("radio-chat-send"),status=document.getElementById("radio-chat-status"),online=document.getElementById("radio-chat-online");
+ if(!form||!messages)return;
+ let nickname="";try{nickname=localStorage.getItem("585-radio-chat-name")||"";}catch(e){}
+ nameInput.value=nickname;
+ let busy=false;
+ const paint=data=>{
+  const rows=data.messages||[];online.textContent=(Number(data.online)||0)+" LISTENERS";
+  status.textContent="● CONNECTED · LIVE COMMUNITY CHAT";
+  if(!rows.length){messages.innerHTML='<p class="radio-chat-system">You're on 585 Radio. Be the first to say what's up.</p>';return;}
+  const nearBottom=messages.scrollHeight-messages.scrollTop-messages.clientHeight<55;
+  messages.innerHTML=rows.map(m=>'<div class="radio-chat-line"><span class="radio-chat-time">'+esc(new Date(m.created_at).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}))+'</span><b>'+esc(m.nickname)+'</b><span class="radio-chat-colon">:</span> <span class="radio-chat-text">'+esc(m.message)+'</span></div>').join("");
+  if(nearBottom)messages.scrollTop=messages.scrollHeight;
+ };
+ const refresh=async()=>{if(busy||!ready())return;try{const data=await request("/api/radio/chat");paint(data);}catch(e){status.textContent="CHAT RECONNECTING…";}};
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();const nicknameValue=nameInput.value.trim().slice(0,22),messageValue=messageInput.value.trim().slice(0,320);
+  if(!nicknameValue||!messageValue)return;
+  if(!ready()){status.textContent="CHAT SERVICE IS NOT AVAILABLE";return;}
+  busy=true;send.disabled=true;send.textContent="SENDING…";
+  try{await request("/api/radio/chat",{method:"POST",body:JSON.stringify({nickname:nicknameValue,message:messageValue,visitor_id:voterId})});try{localStorage.setItem("585-radio-chat-name",nicknameValue);}catch(e){}messageInput.value="";await refresh();}
+  catch(err){status.textContent=err.message.toUpperCase();}
+  finally{busy=false;send.disabled=false;send.textContent="SEND";messageInput.focus();}
+ });
+ refresh();setInterval(refresh,4500);
+}
+
 function shuffle(){queue=tracks.map((_,i)=>i);for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}idx=0;}
 function startTrack(track){if(!track)return;activeId=String(track.id);audio.src=track.public_url;document.getElementById("now-playing").textContent=track.artist+" — "+track.title;status.textContent="Loading "+track.title+"…";request("/api/talent/tracks/"+encodeURIComponent(track.id)+"/play",{method:"POST"}).catch(()=>{});audio.play().then(()=>{status.textContent="Now playing · shuffled community radio";}).catch(()=>{status.textContent="Ready: tap PLAY RANDOM TRACKS to begin playback.";});render();}
 function playNext(){if(!tracks.length){status.textContent="No approved tracks yet. Be the first to upload.";return;}if(idx>=queue.length)shuffle();startTrack(tracks[queue[idx++]]);}
@@ -169,6 +198,7 @@ audio.addEventListener("error",()=>{status.textContent="This audio file could no
 const form=document.getElementById("upload-form"),button=form.querySelector('button[type="submit"]');
 form.addEventListener("submit",async e=>{e.preventDefault();let stage="checking the selected file";const fd=new FormData(form),file=fd.get("audio");if(!ready()){uploadStatus.textContent="UPLOAD FAILED: Audio storage is not configured.";return;}if(!file||!file.size){uploadStatus.textContent="Choose an audio file.";return;}if(file.size>50*1024*1024){uploadStatus.textContent="UPLOAD FAILED: Maximum file size is 50 MB.";return;}button.disabled=true;button.textContent="UPLOADING…";uploadStatus.textContent="Uploading your track to the shared music library…";try{stage="uploading the audio file";const data=new FormData();data.append("category","talent");data.append("file",file,file.name);const up=await fetch(apiBase+"/api/upload",{method:"POST",body:data});const uploaded=await up.json().catch(()=>({}));if(!up.ok)throw new Error((uploaded.error||uploaded.message||"Audio storage rejected this file")+" (HTTP "+up.status+").");stage="checking the uploaded file response";const audioUrl=uploaded.url||uploaded.public_url||uploaded.file?.url||uploaded.result?.url||uploaded.data?.url;if(!audioUrl)throw new Error("Upload endpoint returned no public audio URL. Response fields: "+Object.keys(uploaded).join(", "));stage="saving the track to the public playlist";const saved=await request("/api/talent/tracks",{method:"POST",body:JSON.stringify({artist:fd.get("artist"),title:fd.get("title"),genre:fd.get("genre"),public_url:audioUrl})});uploadStatus.textContent="Upload complete. Your track is live and remains available until its listener votes cross the removal threshold.";showUploadComplete(fd.get("title"));form.reset();await load(false);const added=tracks.find(t=>String(t.id)===String(saved.id));if(added){shuffle();const random=tracks[queue[0]];idx=1;startTrack(random);}else if(tracks.length)playNext();}catch(err){const detail=err instanceof TypeError?"The browser could not reach the upload service (network or CORS failure). "+err.message:err.message;uploadStatus.textContent="UPLOAD FAILED while "+stage+": "+detail;}finally{button.disabled=false;button.textContent="UPLOAD TRACK";}});
 load(true);
+initRadioChat();
 })();
 </script><script src="ads-config.js"></script><script src="ads.js?v=20261227-585-radio-1"></script>
 </body></html>
