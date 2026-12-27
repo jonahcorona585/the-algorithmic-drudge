@@ -1,6 +1,6 @@
 /* Cloudflare Worker hosts public audio uploads and the shared playlist. Supabase remains optional for likes/comments only. */
 window.TALENT_CONFIG = {
-  apiBase: "https://585-news-flyers.jonahsanchez83.workers.dev",
+  apiBase: "https://585-radio-api.jonahsanchez83.workers.dev",
   supabaseUrl: "",
   supabaseAnonKey: ""
 };
