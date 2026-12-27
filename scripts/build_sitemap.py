@@ -23,7 +23,7 @@ with data_path.open(encoding="utf-8") as handle:
     data = json.load(handle)
 
 def add_story(story_id, published):
-    url = "https://585hiphop.com/?article=" + quote(story_id, safe="-_")
+    url = "https://585rocknews.com/?article=" + quote(story_id, safe="-_")
     if url in existing:
         return
     node = ET.SubElement(root, f"{ns}url")
