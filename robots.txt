@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://585rocknews.com/sitemap.xml
+Sitemap: https://585radio.pages.dev/sitemap.xml
