@@ -1,16 +1,15 @@
-name = "585-news-flyers"
+name = "585-radio-api"
 main = "src/index.js"
 compatibility_date = "2026-12-26"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "585-news-flyers"
-database_id = "25c99620-d770-436e-a63d-c53a5c65fc0b"
-migrations_dir = "migrations"
+database_name = "585-radio-db"
+database_id = "2b8daeca-3ee5-4b22-a143-4032b8e20dce"
 
 [[r2_buckets]]
 binding = "UPLOADS"
-bucket_name = "585-news-uploads"
+bucket_name = "585-radio-uploads"
 
 [triggers]
 crons = ["*/5 * * * *"]
