@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "updatedLabel": "Daily Rochester deal research",
   "researchSources": [
     {
       "name": "MealChase Rochester local restaurant deals",
       "url": "https://mealchase.com/rochester-ny/food-deals",
       "type": "discovery",
-      "checkedAt": "2026-12-26",
-      "summary": "Discovery scan: 209 listed deals at 77 local places.",
+      "checkedAt": "2026-12-27",
+      "summary": "Discovery scan: 208 listed deals at 77 local places.",
       "note": "Discovery lead only; offers are published to the desk after their price, address, schedule and terms can be checked against the business."
     },
     {
@@ -20,22 +20,22 @@
       "name": "GasWiser Rochester station-price comparison",
       "url": "https://www.gaswiser.com/city/city-of-rochester-ny",
       "type": "secondary price comparison",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-27",
       "summary": "Secondary comparison unavailable today."
     }
   ],
   "deals": [
     {
       "category": "gas",
-      "title": "Regular unleaded gasoline",
+      "title": "Lowest reported regular gas price found in Rochester today",
       "business": "Speedway",
-      "price": "$3.189 / gallon",
+      "price": "$3.159 / gallon",
       "location": "222 Jefferson Rd, Rochester, NY 14623",
       "address": "222 Jefferson Rd, Rochester, NY 14623",
       "phone": "(585) 427-0118",
       "detail": "Regular unleaded. Confirm the roadside sign or call before driving over; station prices can change without notice.",
       "description": "Lowest Rochester regular-gas listing found in the station-price tracker checked for this report. This is a third-party reported price, not a guaranteed pump quote.",
-      "offerPeriod": "Price report for December 26, 2026; rechecked daily.",
+      "offerPeriod": "Price report for December 27, 2026; rechecked daily.",
       "restrictions": "Reported price only; taxes and payment conditions may vary. Verify at the pump.",
       "url": "https://speedwaygasprice.com/new-york/rochester-222-jefferson-rd/",
       "verifyUrl": "https://speedwaygasprice.com/new-york/rochester/",
@@ -44,7 +44,7 @@
       "highlight": true,
       "sourceName": "Speedway Gas Price — station price and details",
       "sourceType": "third-party",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-27",
       "verifyTerms": [
         "222 Jefferson Rd"
       ],
@@ -69,7 +69,7 @@
       "highlight": true,
       "sourceName": "Caraglio's Pizza — Weekly Specials",
       "sourceType": "official",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-27",
       "verifyTerms": [
         "12.99",
         "Monday & Tuesday",
@@ -96,7 +96,7 @@
       "highlight": false,
       "sourceName": "Caraglio's Pizza — Daily Lunch Special",
       "sourceType": "official",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-27",
       "verifyTerms": [
         "2 slices",
         "20 oz drink",
@@ -123,7 +123,7 @@
       "highlight": true,
       "sourceName": "Lila's — Official Fall Menu and Martini Hour",
       "sourceType": "official",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-27",
       "verifyTerms": [
         "Martini Hour",
         "Monday–Friday",
@@ -150,7 +150,7 @@
       "highlight": false,
       "sourceName": "Jeremiah's Tavern — Official Happy Hour Specials",
       "sourceType": "official",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-27",
       "verifyTerms": [
         "Monday through Friday 2:00pm-4:30pm",
         "$3.00 wells",
@@ -173,18 +173,18 @@
       "restrictions": "21+ for alcoholic beverages. Confirm current availability.",
       "url": "https://ocallspub.com/",
       "verifyUrl": "https://ocallspub.com/",
-      "status": "check",
+      "status": "verified",
       "featured": false,
       "highlight": false,
       "sourceName": "O'Callaghan's Pub — Official Happy Hour",
       "sourceType": "official",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-27",
       "verifyTerms": [
         "$6 BLOODY MARYS & MIMOSAS",
         "SAT & SUN",
         "11AM-7PM"
       ],
-      "verificationNote": "Offer terms were not fully confirmed on the business source during today's check; confirm directly before visiting."
+      "verificationNote": ""
     },
     {
       "category": "beer",
@@ -200,19 +200,19 @@
       "restrictions": "21+ for alcoholic beverages. Confirm current availability.",
       "url": "https://ocallspub.com/",
       "verifyUrl": "https://ocallspub.com/",
-      "status": "check",
+      "status": "verified",
       "featured": false,
       "highlight": false,
       "sourceName": "O'Callaghan's Pub — Official Happy Hour",
       "sourceType": "official",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-27",
       "verifyTerms": [
         "$3 WELL DRINKS",
         "$5 MINI PITCHERS",
         "MON-FRI",
         "11AM-7PM"
       ],
-      "verificationNote": "Offer terms were not fully confirmed on the business source during today's check; confirm directly before visiting."
+      "verificationNote": ""
     },
     {
       "category": "restaurants",
@@ -228,22 +228,22 @@
       "restrictions": "Ask staff which starter items qualify before ordering.",
       "url": "https://ocallspub.com/menu/",
       "verifyUrl": "https://ocallspub.com/menu/",
-      "status": "check",
+      "status": "verified",
       "featured": false,
       "highlight": false,
       "sourceName": "O'Callaghan's Pub — Official Daily Specials Menu",
       "sourceType": "official",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-27",
       "verifyTerms": [
         "25% OFF STARTERS",
         "Sat."
       ],
-      "verificationNote": "Offer terms were not fully confirmed on the business source during today's check; confirm directly before visiting."
+      "verificationNote": ""
     }
   ],
   "gasRefresh": "success",
   "researchRun": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "officialOffersChecked": 7,
     "localDiscoveryScan": "success"
   }
