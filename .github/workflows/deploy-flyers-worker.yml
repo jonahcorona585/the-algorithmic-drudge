@@ -62,19 +62,21 @@ jobs:
           rm -f "$response"
 
       - name: Apply D1 database migrations
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: e9351a3821c1c96fda470a1611005a66
+          wranglerVersion: "4.177.0"
           workingDirectory: workers/flyers
           command: d1 migrations apply 585-radio-db --remote
 
       - name: Deploy Worker to Cloudflare
         continue-on-error: true
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: e9351a3821c1c96fda470a1611005a66
+          wranglerVersion: "4.177.0"
           workingDirectory: workers/flyers
           command: deploy
 
