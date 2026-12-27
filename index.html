@@ -77,7 +77,7 @@ body.talent-page .subway-ad-panel.subway-ad-wide>span{display:block;color:#b8b8b
     <div class="radio-tv-screen">
       <div class="radio-tv-screen-header"><b>THE 585 LISTENER LINE</b><span>LIVE CHAT</span></div>
       <div class="radio-chat-embed" id="radio-chat-embed">
-        <div class="radio-chat-toolbar"><span id="radio-chat-status">CONNECTING TO THE 585 LISTENER LINE…</span><span id="radio-chat-online">— LISTENERS</span></div>
+        <div class="radio-chat-toolbar"><span id="radio-chat-status">CONNECTING TO THE 585 LISTENER LINE…</span><span id="radio-chat-online">— CHATTERS</span></div>
         <div class="radio-chat-messages" id="radio-chat-messages" role="log" aria-live="polite" aria-relevant="additions text"><p class="radio-chat-system">Connecting listeners across Rochester…</p></div>
         <form class="radio-chat-form" id="radio-chat-form">
           <label class="radio-chat-name-label" for="radio-chat-name">YOUR NAME</label>
@@ -141,7 +141,7 @@ function initRadioChat(){
  nameInput.value=nickname;
  let busy=false;
  const paint=data=>{
-  const rows=data.messages||[];online.textContent=(Number(data.online)||0)+" LISTENERS";
+  const rows=data.messages||[];online.textContent=(Number(data.online)||0)+" CHATTERS";
   status.textContent="● CONNECTED · LIVE COMMUNITY CHAT";
   if(!rows.length){messages.innerHTML='<p class="radio-chat-system">You're on 585 Radio. Be the first to say what's up.</p>';return;}
   const nearBottom=messages.scrollHeight-messages.scrollTop-messages.clientHeight<55;
