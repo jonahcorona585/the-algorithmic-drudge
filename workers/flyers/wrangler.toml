@@ -1,5 +1,6 @@
 name = "585-radio-api"
 main = "src/index.js"
+migrations_dir = "migrations"
 compatibility_date = "2026-12-26"
 
 [[d1_databases]]
