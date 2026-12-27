@@ -83,7 +83,12 @@ function createRadioPlayer({audio,apiBase,view,onPlay,clock=()=>Date.now(),rando
         // Safari and background tabs can silently drop an utterance. A deadline
         // guarantees the station can move back to music.
         const maxMs=Math.min(24000,Math.max(4500,text.length*65+2500));
-        timer=setTimer(()=>{finish(false);try{speech.cancel();}catch{}},maxMs);
+        const timeout=()=>{finish(false);try{speech.cancel();}catch{}};
+        // A blocked/undispatched utterance often emits no event at all on
+        // mobile. Give synthesis 2.5s to start; an actual onstart earns the
+        // complete speaking deadline, so real introductions aren't clipped.
+        timer=setTimer(timeout,2500);
+        utterance.onstart=()=>{if(finished)return;if(timer!==null)clearTimer(timer);timer=setTimer(timeout,maxMs);};
         speech.speak(utterance);
       }catch{finish(false);}
     });
