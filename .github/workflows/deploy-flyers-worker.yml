@@ -43,7 +43,7 @@ jobs:
           response="$(mktemp)"
           code="$(curl -sS -o "$response" -w '%{http_code}' \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts")"
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/585-radio-api")"
           node -e 'const fs=require("fs");const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(d.success){console.log("Cloudflare token accepted for the configured account; Workers Scripts API is reachable.");process.exit(0)}console.error("Cloudflare rejected the token/account:",JSON.stringify((d.errors||[]).map(e=>({code:e.code,message:e.message}))));process.exit(1)' "$response" || { echo "Cloudflare preflight HTTP status: $code"; exit 1; }
           rm -f "$response"
 
