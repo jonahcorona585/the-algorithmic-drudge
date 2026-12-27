@@ -417,6 +417,41 @@ function initRadioChat(){
 
 const el=id=>document.getElementById(id),seek=el("seek"),djStatus=el("dj-live-status"),djToggle=el("dj-toggle");let lastMediaTrack=null;
 let djVoiceInitially=true;try{djVoiceInitially=localStorage.getItem("585-radio-dj-voice")!=="off";}catch{}
+// A shared station timeline is authoritative only when the radio API supplies it.
+// Never claim synchronized live playback when the endpoint is unavailable.
+let liveStation=null,liveStationTimer=null;
+async function getLiveStation(){
+ if(!apiBase)return null;
+ try{
+  const response=await fetch(apiBase+"/api/radio/live",{cache:"no-store",signal:AbortSignal.timeout(4500)});
+  if(!response.ok)return null;
+  const value=await response.json();
+  if(!value||value.live!==true||typeof value.trackId!=="string"||
+     !Number.isFinite(Number(value.positionSeconds))||Number(value.positionSeconds)<0||
+     !Number.isFinite(Number(value.serverTime)))return null;
+  return value;
+ }catch{return null;}
+}
+async function joinLiveStation(){
+ const station=await getLiveStation();
+ if(!station){liveStation=null;return false;}
+ const row=tracks.find(track=>String(track.id)===station.trackId);
+ if(!row)return false;
+ const elapsed=Math.max(0,(Date.now()-Number(station.serverTime))/1000);
+ const position=Number(station.positionSeconds)+elapsed;
+ if(!Number.isFinite(position))return false;
+ liveStation=station;
+ const state=player.getState();
+ if(String(state.current?.id)!==station.trackId)player.select(row);
+ const sync=()=>{
+  if(!liveStation||String(player.getState().current?.id)!==station.trackId)return;
+  if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
+  const target=Math.min(Math.max(0,position),Math.max(0,audio.duration-.2));
+  if(Math.abs(audio.currentTime-target)>2)audio.currentTime=target;
+ };
+ if(audio.readyState>=1)sync();else audio.addEventListener("loadedmetadata",sync,{once:true});
+ return true;
+}
 const djAudio=new Audio();
 // Broadcast-style processing for generated DJ clips (no paid API required).
 // Use a single media-element source: Web Audio permits only one per element.
@@ -485,7 +520,7 @@ async function load(autoplay=false,user=false){
    loadingPlaylist=task;task.finally(()=>{if(loadingPlaylist===task)loadingPlaylist=null;});
  }
  await loadingPlaylist;
- if(autoplay&&tracks.length)player.play({user,initial:!user});
+ if(autoplay&&tracks.length){if(!await joinLiveStation())player.play({user,initial:!user});}
 }
 
 const streamForm=document.getElementById("talent-stream-form");
