@@ -44,3 +44,11 @@ body#top .street-waterfall-motion:after{display:none!important}
 
 body#top .street-sky-fix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:#10151b;z-index:1}
 body#top .station-console #dj-toggle{position:static!important;inset:auto!important;display:inline-flex!important;margin:0!important;min-height:40px!important}
+
+/* On phones, show the complete artwork without cropping or zooming. */
+@media(max-width:760px){
+ body#top .street-scene{aspect-ratio:1671/941!important}
+ body#top .street-scene .street-art{background:none!important}
+ body#top .street-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+}
+@media(min-width:761px){body#top .street-art img{display:none}}
