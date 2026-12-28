@@ -2,7 +2,7 @@ import {hash,random,routeNear,simulationAt,smooth} from "./navigation.js";
 import {skinTones,bodyProfiles} from "./character-profiles.js";
 // IDs and names are maintained in source control. No account can create a player.
 const roster=[
- ["DW-0001","Jonah",385,80],["DW-0002","Avery Vale",450,-145,"HSR0015-Body-023"],
+ ["DW-0001","Jonah",385,80,"jonah-original"],["DW-0002","Avery Vale",450,-145,"HSR0015-Body-023"],
  ["DW-0003","Mika Reed",-70,190,"HSR0042-Body-018"],["DW-0004","Jordan Lane",-270,-35],
  ["DW-0005","Devin Cole",560,200],["DW-0006","Riley Park",450,200],
  ["DW-0007","Nico Brooks",155,70],["DW-0008","Sam West",-160,-430],

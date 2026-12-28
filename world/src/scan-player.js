@@ -1,9 +1,10 @@
 import * as T from "three";
 import {makePlayer} from "./player.js";
 import {loadStaticScan} from "./scan-data.js";
-// Scan coordinates are in the original Z-up space. Only these two poses have
-// hand-placed joint guides suitable for animation. Other scans are reference only.
+import {personalGuide} from "./personal-guide.js";
+// Joint guides use the source model’s Z-up coordinates. Other scans are reference only.
 export const scanGuides={
+ "jonah-original":personalGuide,
  "HSR0015-Body-023":{center:[.10,-.055], joints:{
   pelvis:[.10,-.035,.90],torso:[.09,-.02,1.08],head:[.07,0,1.48],
   upperL:[-.06,-.025,1.40],lowerL:[-.07,.015,1.18],handL:[-.07,.04,.96],
@@ -61,12 +62,17 @@ export function loadScan(id){
   g.setAttribute("position",new T.BufferAttribute(pos,3));g.setAttribute("uv",new T.BufferAttribute(uv,2));
   g.setAttribute("skinIndex",new T.BufferAttribute(skinIndex,4));g.setAttribute("skinWeight",new T.BufferAttribute(weight,4));
   g.setIndex(new T.BufferAttribute(indices,1));g.computeVertexNormals();
-  return {geometry:g,texture:raw.texture,joints};
+  return {geometry:g,texture:raw.texture,joints,personal:!!guide.personal};
  })();
  cache.set(id,promise);return promise;
 }
 export function scanMesh(template){
- const mesh=new T.SkinnedMesh(template.geometry,new T.MeshStandardMaterial({map:template.texture,roughness:.88,side:T.DoubleSide}));
+ const material=new T.MeshStandardMaterial({map:template.texture,roughness:.88,side:T.DoubleSide,
+  alphaTest:template.personal ? .46 : 0,color:template.personal?0xe6e6e6:0xffffff});
+ // The illustration already contains lighting. A small baked-light contribution
+ // keeps its face and clothing readable under the city's changing sun.
+ if(template.personal){material.emissive.setHex(0xffffff);material.emissiveMap=template.texture;material.emissiveIntensity=.25;}
+ const mesh=new T.SkinnedMesh(template.geometry,material);
  const bones=names.map(n=>{const b=new T.Bone();b.name=n;return b;});
  names.forEach((n,i)=>{
   const p=parent[n];bones[i].position.copy(template.joints[n]);
@@ -103,4 +109,18 @@ export function makeScanPlayer(id,profile,template){
   });
  }
  return {root,update,equip:()=>{},dispose(){shadow.geometry.dispose();shadow.material.dispose();mesh.material.dispose();mesh.skeleton.dispose();driver.dispose();}};
+}
+
+// Preserve the authorized appearance if the depth mesh fails to download.
+export async function makePersonalFallback(id,profile){
+ const texture=await new T.TextureLoader().loadAsync(new URL("scene-cast/jonah-stand.webp",document.baseURI).href);
+ texture.colorSpace=T.SRGBColorSpace;
+ const driver=makePlayer(id,null,profile),root=driver.root;
+ for(const child of root.children)child.visible=false;
+ const plane=new T.Mesh(new T.PlaneGeometry(1.76*240/663,1.76),
+  new T.MeshBasicMaterial({map:texture,alphaTest:.46,side:T.DoubleSide}));
+ plane.position.y=.88;root.add(plane);
+ return {root,update:driver.update,equip:()=>{},dispose(){
+  plane.geometry.dispose();plane.material.dispose();texture.dispose();driver.dispose();
+ }};
 }

@@ -8,11 +8,11 @@ export function safeCameraPoint(x,z,y,buildings,margin=.4){
   return inPolygon(x,z,b.poly)||b.poly.some((p,i)=>segmentDistance(x,z,p,b.poly[(i+1)%b.poly.length])<margin);
  });
 }
-export function directorOffset(at,yaw,buildings,terrain,shot=0){
+export function directorOffset(at,yaw,buildings,terrain,shot=0,distance=5.5){
  const angles=[-.65,.72,-1.65,1.65,2.5,0],base=angles[shot%angles.length];
  for(const turn of [0,.7,-.7,1.4,-1.4,Math.PI]){
   const a=yaw+base+turn;
-  for(const d of [5.5,4,2.5,1.5]){
+  for(const d of [distance,distance*.78,distance*.53,1.5]){
    const x=at.x+Math.sin(a)*d,z=at.z+Math.cos(a)*d,y=Math.max(at.y+2.2,terrain.height(x,z)+1.8);
    let clear=true;
    for(let t=.2;t<=1.01;t+=.2){

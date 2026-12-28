@@ -129,8 +129,8 @@ jobs:
           cp -R downtown-photos _site/downtown-photos
           cp -R downtown-materials _site/downtown-materials
           cp human-library.html human-viewer.js vehicle-library.html downtown-credits.html _site/
-          cp -R human-library vehicle-library vehicle-models _site/
-          for file in human-library/manifest.json human-library/HSR0015-Body-023.mesh human-library/HSR0042-Body-018.mesh vehicle-library/manifest.json vehicle-models/blue-sedan-car.glb; do
+          cp -R human-library vehicle-library vehicle-models player-assets _site/
+          for file in human-library/manifest.json human-library/HSR0015-Body-023.mesh human-library/HSR0042-Body-018.mesh player-assets/jonah-original.mesh player-assets/jonah-original.webp vehicle-library/manifest.json vehicle-models/blue-sedan-car.glb; do
             test -s "_site/$file" || exit 1
           done
           for file in asphalt_02-color.webp asphalt_02-normal.webp asphalt_04-color.webp asphalt_04-normal.webp concrete_pavement_02-color.webp concrete_pavement_02-normal.webp brick_wall_02-color.webp brick_wall_02-normal.webp concrete-color.webp concrete-normal.webp leafy_grass-color.webp leafy_grass-normal.webp; do test -s "_site/downtown-materials/$file" || exit 1; done
@@ -161,7 +161,7 @@ jobs:
           artifact_name: github-pages-${{ github.run_id }}
       - name: Verify the deployed park artwork
         run: |
-          for asset in human-library.html human-viewer.js human-library/manifest.json vehicle-library.html vehicle-library/manifest.json downtown-credits.html downtown-interiors.json character-materials/denim_fabric_06-color.webp downtown-world.js downtown-world.css downtown-map.json downtown-presence.js night-rochester.webp park-day.webp park-cast.css radio-park-theme.css park-cast/scene-night.webp scene-ecosystem.js scene-cast/jonah-stand.webp battle-arena.html battle-arena.js; do
+          for asset in player-assets/jonah-original.mesh player-assets/jonah-original.webp human-library.html human-viewer.js human-library/manifest.json vehicle-library.html vehicle-library/manifest.json downtown-credits.html downtown-interiors.json character-materials/denim_fabric_06-color.webp downtown-world.js downtown-world.css downtown-map.json downtown-presence.js night-rochester.webp park-day.webp park-cast.css radio-park-theme.css park-cast/scene-night.webp scene-ecosystem.js scene-cast/jonah-stand.webp battle-arena.html battle-arena.js; do
             code=$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "${{ steps.deployment.outputs.page_url }}$asset")
             test "$code" = 200 || { echo "Deployed park asset $asset returned HTTP $code"; exit 1; }
           done

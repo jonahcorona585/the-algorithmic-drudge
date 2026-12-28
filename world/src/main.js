@@ -11,7 +11,7 @@ import {directorOffset,nextResident,safeCameraPoint} from "./director.js";
 import {createInterior} from "./interiors.js";
 import {worldTrees} from "./vegetation.js";
 import {makeWorldCollision} from "./collisions.js";
-import {loadScan,makeScanPlayer} from "./scan-player.js";
+import {loadScan,makeScanPlayer,makePersonalFallback} from "./scan-player.js";
 const sceneEl=document.querySelector(".street-scene");
 if(!sceneEl)throw Error("World viewport missing");
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
@@ -138,13 +138,14 @@ function selectPlayer(id){
 function watchPlayer(id){
  const p=residents.find(p=>p.profile.id===id);if(!p)return;
  selectPlayer(id);stopDirector();leaveInterior();tracked=id;followOn=true;
+ sub.textContent="Following "+p.profile.name+" · "+id;
  follow.setAttribute("aria-pressed","true");follow.textContent="Stop following";
  controls.target.copy(p.rig.root.position).add(new T.Vector3(0,1,0));
- camera.position.fromArray(directorOffset(p.rig.root.position,p.rig.root.rotation.y,cameraMap,terrain));controls.update();
+ camera.position.fromArray(directorOffset(p.rig.root.position,p.rig.root.rotation.y,cameraMap,terrain,0,3.6));controls.update();
 }
 follow.onclick=()=>{
  if(followOn&&tracked===rosterSelect.value){
-  followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow player";
+  followOn=false;sub.textContent="3D world · simulation-controlled players";follow.setAttribute("aria-pressed","false");follow.textContent="Follow player";
  }else watchPlayer(rosterSelect.value);
 };
 rosterSelect.onchange=()=>{const wasFollowing=followOn;selectPlayer(rosterSelect.value);if(wasFollowing)watchPlayer(rosterSelect.value);};
@@ -169,7 +170,7 @@ function fillRoster(){
  follow.disabled=remember.disabled=share.disabled=!residents.length;
 }
 setCamera("skyline");
-controls.addEventListener("start",()=>{if(directing)stopDirector();if(followOn){followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow player";}});
+controls.addEventListener("start",()=>{if(directing)stopDirector();if(followOn){followOn=false;sub.textContent="3D world · simulation-controlled players";follow.setAttribute("aria-pressed","false");follow.textContent="Follow player";}});
 function resize(){
  const w=sceneEl.clientWidth,h=sceneEl.clientHeight;if(!w||!h)return;
  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
@@ -240,10 +241,16 @@ async function initResidents(){
  await Promise.all([...new Set(entries.map(e=>e.profile.scan).filter(Boolean))].map(async id=>{
   try{scans.set(id,await loadScan(id));}catch(e){console.warn("Scan fallback",id,e.message);}
  }));
+ const personalFallback=entries.some(e=>e.profile.scan==="jonah-original")&&!scans.has("jonah-original")
+  ?await makePersonalFallback("DW-0001",entries.find(e=>e.profile.id==="DW-0001").profile):null;
  residents=entries.map(({profile,route})=>{
-  const rig=scans.has(profile.scan)?makeScanPlayer(profile.id,profile,scans.get(profile.scan)):makePlayer(profile.id,null,profile);
+  const rig=scans.has(profile.scan)?makeScanPlayer(profile.id,profile,scans.get(profile.scan)):
+   profile.id==="DW-0001"&&personalFallback?personalFallback:makePlayer(profile.id,null,profile);
   const label=el("div","world-player-label world-resident-label");
   label.append(el("span","world-player-name",profile.name+" · "+profile.id));labels.append(label);world.add(rig.root);
+  // Place each rig on its route before any follow camera is initialized.
+  const motion=residentMotion(route,worldEpoch+elapsed,profile);
+  rig.update(route,motion.d,1,motion.speed,motion.turn,"",elapsed+profile.seed%100);
   return {profile,route,rig,label};
  });
  fillRoster();if(residents.length)selectPlayer(rosterSelect.value);
@@ -295,12 +302,12 @@ function loop(ms){
    const delta=prevTarget.clone().sub(controls.target).multiplyScalar(Math.min(1,dt*7));
    controls.target.add(delta);camera.position.add(delta);
    if(!safeCameraPoint(camera.position.x,camera.position.z,camera.position.y,cameraMap))
-    camera.position.fromArray(directorOffset(p.rig.root.position,p.rig.root.rotation.y,cameraMap,terrain));
+    camera.position.fromArray(directorOffset(p.rig.root.position,p.rig.root.rotation.y,cameraMap,terrain,0,3.6));
    updateStreetLink(p.rig.root.position.x,p.rig.root.position.z);}
  }
  if(directing)tickDirector(elapsed,dt);else controls.update();camera.updateMatrixWorld();skyLayer.mesh.position.copy(camera.position);
  for(const p of residents){
-  projected.copy(p.rig.root.position);projected.y+=1.95;
+  projected.copy(p.rig.root.position);projected.y+=p.profile.height*1.76+.07;
   const distance=projected.distanceTo(camera.position);projected.project(camera);
   const show=distance<40&&projected.z>-1&&projected.z<1&&Math.abs(projected.x)<.94&&Math.abs(projected.y)<.94;
   p.label.hidden=!show;if(show){p.label.style.left=(projected.x*.5+.5)*100+"%";p.label.style.top=(-projected.y*.5+.5)*100+"%";}
@@ -317,7 +324,7 @@ Promise.all(["downtown-map.json","downtown-terrain.json","downtown-photos.json"]
  graph=makeGraph(data.roads,terrain,collision);
  city.setWeather(conditions?.weather&&Date.now()-Date.parse(conditions.weather.observed_at)<10800000?conditions.weather:null);
  await initResidents();showTraffic();if(!followOn)setCamera(select.value);world.add(city.group);ready=true;notice.hidden=true;refreshPlayers();
- if(!reduced.matches&&!new URLSearchParams(location.search).has("world-test")&&residents.length){directing=true;nextCut=elapsed+12;auto.setAttribute("aria-pressed","true");auto.textContent="Stop auto cameras";}start();
+ start();
  fetch(new URL("downtown-interiors.json",document.baseURI)).then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{
   const outline=data.buildings.find(([p])=>inPolygon(...d.anchor,p))?.[0];
   if(!outline)return;interiorData=d;interior=createInterior(d,outline,terrain);world.add(interior.group);
@@ -325,6 +332,6 @@ Promise.all(["downtown-map.json","downtown-terrain.json","downtown-photos.json"]
   indoor.disabled=false;indoor.title=d.building+" · cutaway floors";
  }).catch(()=>{indoor.disabled=true;});
  
- const requested=new URLSearchParams(location.search).get("player");
- if(requested&&residents.some(p=>p.profile.id===requested))watchPlayer(requested);
+ const requested=new URLSearchParams(location.search).get("player")||"DW-0001";
+ if(residents.some(p=>p.profile.id===requested))watchPlayer(requested);
 }).catch(e=>{notice.hidden=false;notice.textContent="Downtown could not load. Please refresh to try again.";console.error(e);});

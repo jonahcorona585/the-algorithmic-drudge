@@ -3,7 +3,7 @@ const cache=new Map();
 export function loadStaticScan(id){
  if(cache.has(id))return cache.get(id);
  const p=(async()=>{
-  const base=new URL("human-library/"+id,document.baseURI);
+  const base=new URL((id==="jonah-original"?"player-assets/":"human-library/")+id,document.baseURI);
   const response=await fetch(base.href+".mesh");if(!response.ok)throw Error("Scan unavailable");
   const buf=await response.arrayBuffer(),v=new DataView(buf);
   if(v.getUint32(0,true)!==0x314d5348)throw Error("Invalid scan");
