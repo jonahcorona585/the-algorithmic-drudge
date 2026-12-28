@@ -38,29 +38,10 @@ residentStyle.textContent=`
 @media(prefers-reduced-motion:reduce){.park-resident-dj *{transform:none!important}}
 `;
 document.head.append(residentStyle);layer.append(resident);
-const music=document.getElementById("talent-audio"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
-let motionFrame=0;
-function moveResident(){
- motionFrame=0;
- if(!music||music.paused||music.ended||document.hidden||reduced.matches)return;
- // Playback time keeps the DJ's nod and hands aligned after seeking or pausing.
- const t=music.currentTime,beat=t*Math.PI*2*1.85;
- resident.style.setProperty("--rook-lean",(Math.sin(beat/2)*2.5)+"deg");
- resident.style.setProperty("--rook-nod",(Math.sin(beat)*8)+"deg");
- resident.style.setProperty("--rook-left",(Math.sin(beat)*5)+"deg");
- resident.style.setProperty("--rook-right",(Math.cos(beat)*5)+"deg");
- motionFrame=requestAnimationFrame(moveResident);
-}
-function resumeMotion(){if(!motionFrame)moveResident();}
-function stopMotion(){if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;for(const p of ["--rook-lean","--rook-nod","--rook-left","--rook-right"])resident.style.removeProperty(p);}
-music?.addEventListener("playing",resumeMotion);music?.addEventListener("pause",stopMotion);music?.addEventListener("ended",stopMotion);
-document.addEventListener("visibilitychange",()=>document.hidden?stopMotion():resumeMotion());
-reduced.addEventListener?.("change",()=>reduced.matches?stopMotion():resumeMotion());
-resumeMotion();
 function showResident(message){
  let bubble=resident.querySelector(".park-chat-bubble");
  if(!bubble){bubble=document.createElement("span");bubble.className="park-chat-bubble";resident.append(bubble);}
- bubble.textContent=message.message;
+ bubble.textContent=message.message;bubble.setAttribute("role","status");
  clearTimeout(showResident.timer);showResident.timer=setTimeout(()=>bubble.remove(),10500);
 }
 
@@ -100,7 +81,7 @@ async function pollChat(){
    const id=Number(message.id)||0;
    if(!id||seen.has(id))continue;
    if(message.role==="dj"){seen.add(id);if((Date.parse(message.created_at)||0)>=cutoff)showResident(message);continue;}
-   const actor=actors.get(message.park_avatar_id);
+   const actor=actors.get(message.park_avatar_id||message.visitor_id);
    if(!actor)continue;
    const when=Date.parse(message.created_at)||Date.now();
    if(when<cutoff){seen.add(id);continue;}
@@ -110,6 +91,10 @@ async function pollChat(){
  }catch{}
  finally{busy=false;}
 }
+window.addEventListener("585:park-chat-sent",e=>{
+ const m=e.detail,actor=actors.get(m.avatarId);
+ if(actor){show(m,actor);if(m.id)seen.add(Number(m.id));}
+});
 new MutationObserver(syncActors).observe(layer,{childList:true});
 syncActors();pollChat();
 setInterval(()=>{syncActors();pollChat();},5000);
