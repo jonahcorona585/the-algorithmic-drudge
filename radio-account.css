@@ -1,0 +1,24 @@
+.radio-account-dialog{max-width:min(460px,calc(100vw - 28px));max-height:85dvh;overflow:auto;color:#f3eadd;background:#171b20;border:1px solid #ae8252}
+.radio-account-dialog h2{margin:0 0 .45rem;color:#fff1d8}
+.radio-account-dialog p{color:#e0d5c4;line-height:1.45}
+.radio-account-dialog button,.radio-account-dialog input,.radio-account-dialog select{font:inherit;box-sizing:border-box;border-radius:8px;min-height:42px}
+.radio-account-dialog button{background:#e9b258;color:#19150e;border:1px solid #e9b258;padding:.5rem .8rem;cursor:pointer;font-weight:650}
+.radio-account-dialog button:disabled,.radio-battle-toggle:disabled{opacity:.55;cursor:default}
+.radio-account-dialog input,.radio-account-dialog select{width:100%;background:#23272b;color:#fff3de;border:1px solid #716251;padding:.55rem}
+.radio-account-dialog input::placeholder{color:#c4b9a8}
+.account-form,.account-providers{display:grid;gap:8px;margin:12px 0}
+.radio-account-dialog [hidden],.park-cast-person .cast-mic[hidden]{display:none!important}
+.radio-account-dialog>code{display:block;overflow-wrap:anywhere;color:#fff0c2;padding:8px;background:#28221a}
+.radio-account-dialog>div:not(.account-providers){display:flex;gap:8px;flex-wrap:wrap}
+.radio-battle-toggle[aria-pressed=true]{border-color:#e9b258;color:#ffe3a4}
+.park-cast-person .cast-mic{position:absolute;left:76%;top:48%;width:17%;height:auto;aspect-ratio:1;z-index:4;pointer-events:none;transform:rotate(-22deg);filter:drop-shadow(0 1px 2px #130d08)}
+.park-cast-person[data-kind=seat] .cast-mic{left:71%;top:48%;width:24%}
+.park-cast-person[data-kind=dj] .cast-mic{left:75%;top:43%;width:20%}
+.cast-mic svg{display:block;width:100%;height:100%;fill:#f0bd63;stroke:#342416;stroke-width:1}
+.photo-avatar-dialog{width:min(460px,calc(100vw - 28px))}
+.photo-avatar-dialog select,.photo-avatar-dialog input{margin:3px 0}
+.photo-avatar-preview{display:grid;place-items:center;margin:8px 0;background:repeating-conic-gradient(#30343a 0% 25%,#24282e 0% 50%) 0/20px 20px;border-radius:8px}
+.photo-avatar-preview canvas{width:min(100%,320px);height:auto;touch-action:none;cursor:crosshair}
+.photo-avatar-actions{display:flex;gap:6px;flex-wrap:wrap}
+.photo-avatar-dialog label{display:flex;align-items:center;gap:8px;color:#f3eadd}
+.photo-avatar-dialog input[type=checkbox]{width:auto;min-height:0}

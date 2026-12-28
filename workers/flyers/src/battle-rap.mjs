@@ -1,4 +1,4 @@
-import {verifyParkGuest} from "./park-guests.mjs";
+
 import {sessionUser} from "./community-auth.mjs";
 import {awardBattles} from "./radio-points.mjs";
 import {reserveUpload,releaseUploadReservation} from "./upload-quota.mjs";
@@ -32,10 +32,7 @@ async function ipKey(req,db){
 }
 async function actor(req,db,id){
  if(!uuid(id)||!req.headers.get("Authorization"))throw fail("Join MLK Park live chat first.",401);
- const guest=await verifyParkGuest(req,db,id);
- if(guest)return {id:"g:"+id,avatar:id,name:guest.nickname};
- if(guest===false)throw fail("Your park session expired. Join again.",401);
- const user=await sessionUser(req,{COMMUNITY_DB:db});if(!user)throw fail("Sign in or join the park as a guest.",401);
+ const user=await sessionUser(req,{COMMUNITY_DB:db});if(!user)throw fail("Sign in to the park first.",401);
  const row=await db.prepare("SELECT avatar_id,nickname FROM park_avatars WHERE user_id=? AND avatar_id=? AND last_seen>?").bind(user.user_id,id,Date.now()-90000).first();
  if(!row)throw fail("Join MLK Park live chat first.",401);
  return {id:"u:"+user.user_id,avatar:id,name:row.nickname};
@@ -51,12 +48,8 @@ async function form(req){
 }
 async function activeAvatars(db){
  const cutoff=Date.now()-90000;
- const queries=[
-  ["SELECT avatar_id,nickname,seed AS appearance_seed FROM park_guests WHERE expires>?",Date.now()],
-  ["SELECT avatar_id,nickname,appearance_seed FROM park_avatars WHERE last_seen>?",cutoff]
- ];
- const all=await Promise.all(queries.map(([q,t])=>db.prepare(q).bind(t).all().then(r=>r.results||[]).catch(()=>[])));
- return all.flat().slice(0,48);
+ const {results}=await db.prepare("SELECT p.avatar_id,p.nickname,p.appearance_seed,COALESCE(b.enabled,0) AS battle_ready FROM park_avatars p LEFT JOIN radio_battle_ready b ON b.user_id=p.user_id WHERE p.last_seen>? ORDER BY p.last_seen DESC LIMIT 48").bind(cutoff).all();
+ return results||[];
 }
 const counts=(choice)=>"(SELECT COUNT(*) FROM rap_battle_votes v WHERE v.battle_id=rap_battles.id AND v.round=rap_battles.round AND v.choice='"+choice+"')";
 export async function settleBattles(db,now=Date.now()){
@@ -142,6 +135,8 @@ export async function battleRoute(req,env){
    await cleanup(db,bucket);return json({ok:true});
   }
   if(!["create","accept"].includes(action))throw fail("Invalid action.");
+  const ready=await db.prepare("SELECT b.enabled FROM radio_battle_ready b JOIN park_avatars p ON p.user_id=b.user_id WHERE p.avatar_id=?").bind(who.avatar).first();
+  if(!ready?.enabled)throw fail("Turn on battle mode in your radio account first.",403);
   const file=data.get("audio");if(!file||typeof file.arrayBuffer!=="function"||file.size>MAX_AUDIO)throw fail("Attach a one-minute WAV.");
   const bytes=new Uint8Array(await file.arrayBuffer());if(!validateBattleWav(bytes))throw fail("Audio must be exactly 60 seconds of 44.1 kHz PCM WAV.");
   const ip=await ipKey(req,db),now=Date.now(),battleId=action==="create"?crypto.randomUUID():id;
@@ -149,7 +144,7 @@ export async function battleRoute(req,env){
   if(action==="create"){
    const targetId=get("target");if(targetId){
     target=(await activeAvatars(db)).find(a=>a.avatar_id===targetId&&a.avatar_id!==who.avatar);
-    if(!target)throw fail("That avatar is no longer in the park.",409);
+    if(!target||!target.battle_ready)throw fail("That avatar is no longer battle-ready.",409);
    }
    const limit=await db.prepare("SELECT COUNT(*) AS n FROM rap_battles WHERE a_ip=? AND created_at>? AND state<>'cancelled'").bind(ip,now-24*HOUR).first();
    const pending=await db.prepare("SELECT id FROM rap_battles WHERE a_actor=? AND state='open'").bind(who.id).first();
@@ -183,3 +178,4 @@ export async function battleRoute(req,env){
   }
  }catch(e){return json({error:e.status?e.message:"Arena temporarily unavailable."},e.status||503);}
 }
+

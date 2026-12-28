@@ -1,78 +1,96 @@
-import {rememberPhoto} from "./community-park.mjs";
-// OAuth providers are available only when their credentials are configured.
-const encoder=new TextEncoder();
-const rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,"0")).join("");
-async function hash(s){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(s))),x=>x.toString(16).padStart(2,"0")).join("");}
-const b64url=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const answer=(data,status=200)=>Response.json(data,{status});
+import {randomHex,digest,accountUser,emailRoute,linkTicket,consumeLink,socialUser,adoptGuest} from "./radio-accounts.mjs";
+import {appleEnabled,appleSecret,verifyApple} from "./apple-auth.mjs";
+const enc=new TextEncoder();
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const reply=(d,s=200)=>Response.json(d,{status:s,headers:{"Cache-Control":"no-store"}});
 const providers={
  google:{authorize:"https://accounts.google.com/o/oauth2/v2/auth",token:"https://oauth2.googleapis.com/token",profile:"https://openidconnect.googleapis.com/v1/userinfo",scope:"openid profile",id:"GOOGLE_CLIENT_ID",secret:"GOOGLE_CLIENT_SECRET"},
- facebook:{authorize:"https://www.facebook.com/dialog/oauth",token:"https://graph.facebook.com/oauth/access_token",profile:"https://graph.facebook.com/me?fields=id,name,picture",scope:"public_profile",id:"FACEBOOK_CLIENT_ID",secret:"FACEBOOK_CLIENT_SECRET"},
- x:{authorize:"https://twitter.com/i/oauth2/authorize",token:"https://api.x.com/2/oauth2/token",profile:"https://api.x.com/2/users/me?user.fields=profile_image_url",scope:"users.read tweet.read",id:"X_CLIENT_ID",secret:"X_CLIENT_SECRET"}
+ facebook:{authorize:"https://www.facebook.com/dialog/oauth",token:"https://graph.facebook.com/oauth/access_token",profile:"https://graph.facebook.com/me?fields=id,name",scope:"public_profile",id:"FACEBOOK_CLIENT_ID",secret:"FACEBOOK_CLIENT_SECRET"},
+ apple:{authorize:"https://appleid.apple.com/auth/authorize",token:"https://appleid.apple.com/auth/token",id:"APPLE_CLIENT_ID"}
 };
-const enabled=(env,p)=>!!(p && env[p.id] && env[p.secret] && env.COMMUNITY_DB);
-const cookie=(value,age)=>"__Host-585oauth="+value+"; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age="+age;
-function redirect(url,extra={}){return new Response(null,{status:302,headers:{Location:url,...extra}});}
-function token(req){return (req.headers.get("Authorization")||"").match(/^Bearer ([a-f0-9]{64})$/)?.[1];}
-export async function sessionUser(req,env){
- const t=token(req);if(!t||!env.COMMUNITY_DB)return null;
- return await env.COMMUNITY_DB.prepare("SELECT user_id,nickname FROM community_sessions WHERE token_hash=? AND expires_at>?").bind(await hash(t),Date.now()).first();
-}
+const enabled=(e,n)=>n==="apple"?appleEnabled(e):!!(providers[n]&&e[providers[n].id]&&e[providers[n].secret]);
+const cookie=(v,age,apple=false)=>"__Host-585oauth="+v+"; Path=/; Secure; HttpOnly; SameSite="+(apple?"None":"Lax")+"; Max-Age="+age;
+const redirect=(url,extra={})=>new Response(null,{status:302,headers:{Location:url,"Cache-Control":"no-store",...extra}});
+export async function sessionUser(req,env){return env.COMMUNITY_DB?accountUser(req,env.COMMUNITY_DB):null;}
 export async function authRoute(req,env){
  const url=new URL(req.url),path=url.pathname,db=env.COMMUNITY_DB;
  if(!path.startsWith("/auth/"))return null;
- if(path==="/auth/providers" && req.method==="GET")return answer({providers:Object.keys(providers).filter(k=>enabled(env,providers[k]))});
- if(path==="/auth/me" && req.method==="GET"){const user=await sessionUser(req,env);return answer({user},user?200:401);}
- if(path==="/auth/logout" && req.method==="POST"){
-  const t=token(req);if(t&&db)await db.prepare("DELETE FROM community_sessions WHERE token_hash=?").bind(await hash(t)).run();return answer({ok:true});
+ if(path.startsWith("/auth/email/"))return emailRoute(req,env);
+ if(path==="/auth/link/ticket")return linkTicket(req,env);
+ if(path==="/auth/battle-mode"){
+  const user=await accountUser(req,db);if(!user)return reply({error:"Sign in first"},401);
+  if(req.method==="GET"){const r=await db.prepare("SELECT enabled FROM radio_battle_ready WHERE user_id=?").bind(user.user_id).first();return reply({enabled:!!r?.enabled});}
+  if(req.method!=="POST")return reply({error:"Method not allowed"},405);
+  let b;try{b=await req.json();}catch{return reply({error:"Invalid request"},400);}
+  if(typeof b.enabled!=="boolean")return reply({error:"Invalid setting"},400);
+  await db.prepare("INSERT INTO radio_battle_ready(user_id,enabled) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET enabled=excluded.enabled").bind(user.user_id,b.enabled?1:0).run();
+  return reply({enabled:b.enabled});
  }
- if(path==="/auth/exchange" && req.method==="POST"){
-  if(!db||!req.headers.get("Origin"))return answer({error:"Invalid exchange"},400);
-  let code;try{code=(await req.json()).code;}catch{return answer({error:"Invalid exchange"},400);}
-  if(typeof code!=="string"||!/^[a-f0-9]{64}$/.test(code))return answer({error:"Invalid exchange"},400);
-  const row=await db.prepare("DELETE FROM community_exchanges WHERE code_hash=? AND expires_at>? RETURNING user_id,nickname").bind(await hash(code),Date.now()).first();
-  if(!row)return answer({error:"Expired exchange"},401);
-  const t=rand();await db.prepare("INSERT INTO community_sessions(token_hash,user_id,nickname,expires_at) VALUES(?,?,?,?)").bind(await hash(t),row.user_id,row.nickname,Date.now()+7*86400000).run();
-  return answer({token:t,user:{id:row.user_id,nickname:row.nickname}});
+ if(path==="/auth/adopt-guest")return adoptGuest(req,env);
+ if(path==="/auth/providers"&&req.method==="GET")return reply({providers:Object.keys(providers).filter(n=>enabled(env,n)),email:true});
+ if(path==="/auth/me"&&req.method==="GET"){const user=await sessionUser(req,env);return reply({user},user?200:401);}
+ if(path==="/auth/logout"&&req.method==="POST"){
+  const t=(req.headers.get("Authorization")||"").match(/^Bearer ([a-f0-9]{64})$/)?.[1];
+  if(t)await db.prepare("DELETE FROM community_sessions WHERE token_hash=?").bind(await digest(t)).run();return reply({ok:true});
  }
- const m=path.match(/^\/auth\/(google|facebook|x)\/(start|callback)$/);
- if(!m||req.method!=="GET")return answer({error:"Not found"},404);
+ if(path==="/auth/exchange"&&req.method==="POST"){
+  if(!req.headers.get("Origin"))return reply({error:"Invalid exchange"},400);
+  let code;try{code=(await req.json()).code;}catch{return reply({error:"Invalid exchange"},400);}
+  if(!/^[a-f0-9]{64}$/.test(code||""))return reply({error:"Invalid exchange"},400);
+  const row=await db.prepare("DELETE FROM community_exchanges WHERE code_hash=? AND expires_at>? RETURNING user_id,nickname").bind(await digest(code),Date.now()).first();
+  if(!row)return reply({error:"Expired exchange"},401);
+  const token=randomHex();await db.prepare("INSERT INTO community_sessions(token_hash,user_id,nickname,expires_at) VALUES(?,?,?,?)").bind(await digest(token),row.user_id,row.nickname,Date.now()+30*86400000).run();
+  return reply({token,user:{id:row.user_id,nickname:row.nickname}});
+ }
+ const m=path.match(/^\/auth\/(google|facebook|apple)\/(start|callback)$/);
+ if(!m)return reply({error:"Not found"},404);
  const [,name,action]=m,p=providers[name];
- if(!enabled(env,p))return answer({error:"Provider not configured"},503);
- const callback=(env.PUBLIC_API_BASE||url.origin)+"/auth/"+name+"/callback";
- const site=env.PUBLIC_SITE||"https://585radio.pages.dev/";
- if(!["https://585radio.pages.dev/","https://jonahcorona585.github.io/the-algorithmic-drudge/"].includes(site))return answer({error:"Invalid site configuration"},503);
+ if(!enabled(env,name))return reply({error:"This sign-in provider is not configured"},503);
+ if((action==="start"&&req.method!=="GET")||(action==="callback"&&req.method!==(name==="apple"?"POST":"GET")))return reply({error:"Method not allowed"},405);
+ const callback=(env.PUBLIC_API_BASE||url.origin)+"/auth/"+name+"/callback",site=env.PUBLIC_SITE;
+ if(site!=="https://jonahcorona585.github.io/the-algorithmic-drudge/")return reply({error:"Invalid site configuration"},503);
  if(action==="start"){
-  const ip=req.headers.get("CF-Connecting-IP");
-  if(!ip||!env.COMMUNITY_SALT)return answer({error:"Sign-in unavailable"},503);
-  const rate=await db.prepare("INSERT INTO community_rate(actor,minute,hits) VALUES(?,?,1) ON CONFLICT(actor,minute) DO UPDATE SET hits=hits+1 RETURNING hits").bind(await hash(env.COMMUNITY_SALT+":"+ip),Math.floor(Date.now()/60000)).first();
-  if(rate.hits>12)return answer({error:"Too many attempts"},429);
-  await db.batch(["community_oauth","community_exchanges","community_sessions"].map(t=>db.prepare("DELETE FROM "+t+" WHERE expires_at<=?").bind(Date.now())));
-  const state=rand(),verifier=rand(),challenge=b64url(await crypto.subtle.digest("SHA-256",encoder.encode(verifier)));
-  await db.prepare("INSERT INTO community_oauth(state_hash,provider,verifier,expires_at) VALUES(?,?,?,?)").bind(await hash(state),name,verifier,Date.now()+600000).run();
-  const dest=new URL(p.authorize);dest.search=new URLSearchParams({client_id:env[p.id],redirect_uri:callback,response_type:"code",scope:p.scope,state,code_challenge:challenge,code_challenge_method:"S256"}).toString();
-  if(name==="facebook"){dest.searchParams.delete("code_challenge");dest.searchParams.delete("code_challenge_method");}
-  return redirect(dest.toString(),{"Set-Cookie":cookie(state,600)});
+  const ip=req.headers.get("CF-Connecting-IP");if(!ip||!env.COMMUNITY_SALT)return reply({error:"Sign-in unavailable"},503);
+  const rate=await db.prepare("INSERT INTO community_rate(actor,minute,hits) VALUES(?,?,1) ON CONFLICT(actor,minute) DO UPDATE SET hits=hits+1 RETURNING hits").bind(await digest(env.COMMUNITY_SALT+":"+ip),Math.floor(Date.now()/60000)).first();
+  if(rate.hits>12)return reply({error:"Too many attempts"},429);
+  const ticket=url.searchParams.get("link"),link=ticket?await consumeLink(db,ticket,name):null;
+  if(ticket&&!link)return reply({error:"Expired link request"},400);
+  const state=randomHex(),verifier=randomHex(),stateHash=await digest(state);
+  await db.prepare("INSERT INTO community_oauth(state_hash,provider,verifier,expires_at) VALUES(?,?,?,?)").bind(stateHash,name,verifier,Date.now()+600000).run();
+  if(link)await db.prepare("INSERT INTO radio_auth_pending_links(state_hash,user_id,expires_at) VALUES(?,?,?)").bind(stateHash,link.user_id,Date.now()+600000).run();
+  const dest=new URL(p.authorize);
+  dest.search=new URLSearchParams({client_id:env[p.id],redirect_uri:callback,response_type:"code",scope:p.scope||"name email",state}).toString();
+  if(name==="google"){dest.searchParams.set("code_challenge",b64(await crypto.subtle.digest("SHA-256",enc.encode(verifier))));dest.searchParams.set("code_challenge_method","S256");}
+  if(name==="apple"){dest.searchParams.set("response_mode","form_post");dest.searchParams.set("nonce",verifier);}
+  return redirect(dest.toString(),{"Set-Cookie":cookie(state,600,name==="apple")});
  }
- const state=url.searchParams.get("state"),code=url.searchParams.get("code");
- const saved=(req.headers.get("Cookie")||"").match(/(?:^|; )__Host-585oauth=([a-f0-9]{64})(?:;|$)/)?.[1];
- if(!state||state!==saved||!code)return answer({error:"Sign-in was cancelled or expired"},400);
- const row=await db.prepare("DELETE FROM community_oauth WHERE state_hash=? AND provider=? AND expires_at>? RETURNING verifier").bind(await hash(state),name,Date.now()).first();
- if(!row)return answer({error:"Sign-in expired"},400);
- const form=new URLSearchParams({grant_type:"authorization_code",code,redirect_uri:callback,client_id:env[p.id],code_verifier:row.verifier});
- const headers={"Content-Type":"application/x-www-form-urlencoded"};
- if(name==="facebook")form.delete("code_verifier");
- if(name==="x")headers.Authorization="Basic "+btoa(env[p.id]+":"+env[p.secret]);else form.set("client_secret",env[p.secret]);
+ let params=url.searchParams;if(name==="apple"){try{params=await req.formData();}catch{return reply({error:"Invalid Apple response"},400);}}
+ const state=params.get("state"),code=params.get("code"),saved=(req.headers.get("Cookie")||"").match(/(?:^|; )__Host-585oauth=([a-f0-9]{64})(?:;|$)/)?.[1];
+ if(!state||state!==saved||!code)return reply({error:"Sign-in cancelled or expired"},400);
+ const stateHash=await digest(state);
+ const row=await db.prepare("DELETE FROM community_oauth WHERE state_hash=? AND provider=? AND expires_at>? RETURNING verifier").bind(stateHash,name,Date.now()).first();
+ if(!row)return reply({error:"Sign-in expired"},400);
+ const link=await db.prepare("DELETE FROM radio_auth_pending_links WHERE state_hash=? AND expires_at>? RETURNING user_id").bind(stateHash,Date.now()).first();
+ const form=new URLSearchParams({grant_type:"authorization_code",code,redirect_uri:callback,client_id:env[p.id]}),headers={"Content-Type":"application/x-www-form-urlencoded"};
+ if(name==="google")form.set("code_verifier",row.verifier);
+ form.set("client_secret",name==="apple"?await appleSecret(env):env[p.secret]);
  const exchange=await fetch(p.token,{method:"POST",headers,body:form});
- if(!exchange.ok)return answer({error:"Provider sign-in failed"},502);
- const tok=await exchange.json();if(!tok.access_token)return answer({error:"Provider returned no token"},502);
- const profile=await fetch(p.profile,{headers:{Authorization:"Bearer "+tok.access_token}});
- if(!profile.ok)return answer({error:"Provider profile unavailable"},502);
- const raw=await profile.json(),u=name==="x"?raw.data:raw,id=u?.sub||u?.id;
- if(!id)return answer({error:"Provider profile unavailable"},502);
- const uid=await hash(name+":"+id),nickname=String(u.name||u.username||"Listener").trim().slice(0,24)||"Listener",one=rand();
- const photo=name==="google"?u.picture:name==="facebook"?u.picture?.data?.url:u.profile_image_url;
- if(photo){try{await rememberPhoto(db,uid,name,photo);}catch{/* Login remains available if park storage is unavailable. */}}
- await db.prepare("INSERT INTO community_exchanges(code_hash,user_id,nickname,expires_at) VALUES(?,?,?,?)").bind(await hash(one),uid,nickname,Date.now()+60000).run();
- return redirect(site+"#radio-login="+one,{"Set-Cookie":cookie("",0)});
+ if(!exchange.ok)return reply({error:"Provider sign-in failed"},502);
+ const tok=await exchange.json();let id,nickname="Listener";
+ if(name==="apple"){
+  const claims=await verifyApple(tok.id_token,env,row.verifier);if(!claims)return reply({error:"Apple identity could not be verified"},401);
+  id=claims.sub;
+  try{const u=JSON.parse(params.get("user")||"{}");nickname=[u.name?.firstName,u.name?.lastName].filter(Boolean).join(" ").trim()||nickname;}catch{}
+ }else{
+  if(!tok.access_token)return reply({error:"Provider returned no token"},502);
+  const profile=await fetch(p.profile,{headers:{Authorization:"Bearer "+tok.access_token}});
+  if(!profile.ok)return reply({error:"Provider profile unavailable"},502);
+  const u=await profile.json();id=u.sub||u.id;nickname=String(u.name||"Listener");
+ }
+ if(!id)return reply({error:"Provider identity unavailable"},502);
+ nickname=nickname.replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,22)||"Listener";
+ const user=await socialUser(db,name,String(id),nickname,link?.user_id);
+ if(!user)return reply({error:"This sign-in is already linked to another account"},409);
+ const one=randomHex();await db.prepare("INSERT INTO community_exchanges(code_hash,user_id,nickname,expires_at) VALUES(?,?,?,?)").bind(await digest(one),user.user_id,user.nickname,Date.now()+60000).run();
+ return redirect(site+"#radio-login="+one,{"Set-Cookie":cookie("",0,name==="apple")});
 }

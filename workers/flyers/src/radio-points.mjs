@@ -15,11 +15,6 @@ export async function ensurePoints(db){
 }
 export async function resolveMember(req,db,id){
  if(!validId(id)||!bearer(req))return null;
- const guest=await db.prepare("SELECT avatar_id,nickname,seed,token_hash,expires FROM park_guests WHERE avatar_id=?").bind(id).first().catch(()=>null);
- if(guest){
-  if(guest.expires<Date.now()||guest.token_hash!==await hex(bearer(req)))return null;
-  return {key:"g:"+id,avatar:id,nickname:guest.nickname,seed:guest.seed};
- }
  const user=await sessionUser(req,{COMMUNITY_DB:db});if(!user)return null;
  const row=await db.prepare("SELECT avatar_id,nickname,appearance_seed FROM park_avatars WHERE user_id=? AND avatar_id=? AND last_seen>?").bind(user.user_id,id,Date.now()-90000).first();
  return row?{key:"u:"+user.user_id,avatar:row.avatar_id,nickname:row.nickname,seed:row.appearance_seed}:null;
@@ -54,3 +49,4 @@ export async function awardBattles(db){
   }
  }
 }
+

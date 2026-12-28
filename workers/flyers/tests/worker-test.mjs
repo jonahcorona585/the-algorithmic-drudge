@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
 import { parseDjPrompt, generateDjReply, publicChatRow, isReservedDjIdentity, maybeReplyDj, DJ_VISITOR_PREFIX, DJ_NAME, DJ_GLOBAL_COOLDOWN_MS, DJ_LISTENER_COOLDOWN_MS } from "../src/radio-dj.mjs";
@@ -28,6 +29,7 @@ class MemoryD1{
    this.messages.push(row);return row;
  }
  run(sql,a){
+   if(sql.startsWith("INSERT INTO radio_members")||sql.startsWith("INSERT OR IGNORE INTO radio_point_events"))return {meta:{changes:1}};
    if(sql.startsWith("CREATE ")||sql.startsWith("ALTER ")||sql.startsWith("UPDATE talent_tracks SET last_vote_at"))return {meta:{changes:0}};
    if(sql.startsWith("INSERT OR IGNORE INTO talent_artist_uploads")){
      const [month,begin,end]=a;
@@ -80,7 +82,10 @@ class MemoryD1{
    throw Error("Unhandled mock run: "+sql);
  }
  first(sql,a){
-   if(sql.startsWith("SELECT token_hash,nickname,expires FROM park_guests"))return null;
+   if(sql.startsWith("SELECT user_id,nickname FROM community_sessions"))return fixtureSessions.get(a[0])||null;
+   if(sql.startsWith("SELECT avatar_id,nickname,appearance_seed FROM park_avatars")){
+    const m=fixtureAvatars.get(a[1]);return m&&m.user_id===a[0]?m:null;
+   }
    if(sql.startsWith("INSERT INTO talent_artist_uploads")){
      assert.ok(sql.includes("SELECT COUNT(*)")&&sql.includes("artist_key=? AND month_key=?")&&sql.includes("RETURNING"),"artist cap is one conditional atomic reservation");
      const [key,receipt,name,artist,month,created,matchArtist,matchMonth,max]=a;
@@ -206,7 +211,21 @@ await reserveUpload({DB:writes},1,date);
 assert.equal(writes.quota.write_count,UPLOAD_MAX_WRITES);
 assert.equal((await Promise.allSettled([reserveUpload({DB:writes},1,date)]))[0].reason.status,429);
 
-const request=(path,method="GET",body=null)=>({url:"https://radio.test"+path,method,headers:{get(){return null;}},json:async()=>body});
+const fixtureSessions=new Map(),fixtureAvatars=new Map();
+const request=(path,method="GET",body=null)=>{
+ let token="";
+ if(path==="/api/radio/chat"&&method==="POST"&&body){
+  const raw=body.visitor_id;
+  if(/^visitor-\d+$/.test(raw)||/^[a-f0-9-]{36}$/.test(raw)){
+   const id=raw.startsWith("visitor-")?"00000000-0000-4000-8000-"+raw.slice(-12):raw;
+   body={...body,visitor_id:id};token=createHash("sha256").update(id).digest("hex");
+   const user_id="user:"+id,nickname=body.nickname;
+   fixtureSessions.set(createHash("sha256").update(token).digest("hex"),{user_id,nickname});
+   fixtureAvatars.set(id,{user_id,avatar_id:id,nickname,appearance_seed:"style:1"});
+  }
+ }
+ return {url:"https://radio.test"+path,method,headers:{get(n){return n.toLowerCase()==="authorization"&&token?"Bearer "+token:null;}},json:async()=>body};
+};
 const normalDb=new MemoryD1({tracks:[track]});
 const env={DB:normalDb,UPLOADS:{put:async()=>{}}};
 const root=await worker.fetch(request("/"),env);
@@ -335,3 +354,4 @@ const uncertainDb=new MemoryD1();
 assert.equal((await worker.fetch(uploadFor("Uncertain Artist"),{DB:uncertainDb,UPLOADS:{put:async()=>{throw Error("uncertain");},head:async()=>{throw Error("unknown");}}})).status,500);
 assert.equal(uncertainDb.artistReceipts.size,1,"ambiguous R2 failure retains conservative artist reservation");
 console.log("Artist quota tests passed: five atomic normalized-name uploads, distinct artist/month, migration backfill, no deletion refunds, single artist/key receipt, concurrent reuse, and Worker-level pre-storage enforcement.");
+

@@ -1,9 +1,10 @@
-import {privateAvatarRoute} from "./radio-private-avatar.mjs";
+import {userAvatarRoute} from "./radio-user-avatar.mjs";
+import {privateAvatarRoute,publicAvatarRoute} from "./radio-private-avatar.mjs";
 import {rewardsRoute} from "./radio-rewards.mjs";
 import {ensurePoints,resolveMember,award,visit,rankings} from "./radio-points.mjs";
 import {battleRoute,maintainBattles} from "./battle-rap.mjs";
 import {communityRoute} from "./community-route.mjs";
-import {parkGuestRoute,verifyParkGuest} from "./park-guests.mjs";
+
 import {prepareRadioShow,readyShow,showProgress,showManifest,showAudio} from "./radio-show.mjs";
 import {fullMp3Duration} from "./radio-live.mjs";
 import {handleMediaAds,maintainMediaAds,MEDIA_AD_CAPABILITY} from "./radio-media-ads.mjs";
@@ -108,10 +109,12 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(maintainBattle
   if(!member)return json({error:"Join MLK Park first."},401);
   await visit(env.DB,member);return json({ok:true});
  }
+ if(url.pathname==="/api/radio/user-avatar")return await userAvatarRoute(request,env);
  if(url.pathname==="/api/radio/private-avatar")return await privateAvatarRoute(request,env);
  if(url.pathname==="/api/radio/rewards")return await rewardsRoute(request,env);
  if(url.pathname.startsWith("/api/radio/battles"))return await battleRoute(request,env);
- if(url.pathname==="/api/park/guests")return await parkGuestRoute(request,env);
+ if(url.pathname==="/api/park/guests")return json({error:"Guest access has been retired. Create an account or sign in."},410);
+ if(url.pathname==="/api/radio/park-avatar")return await publicAvatarRoute(request,env);
  if(url.pathname.startsWith("/api/radio/media-ads"))return await handleMediaAds(request,env,url);
  if(url.pathname.startsWith("/files/")&&request.method==="GET"){const key=decodeURIComponent(url.pathname.slice(7));if(!/^(flyers|talent|reports\/[a-z0-9-]+|classifieds\/(jobs|for-sale|lost-found|services|housing|community))\/[a-zA-Z0-9._-]+$/.test(key))return json({error:"Not found"},404);const requestedRange=request.headers.get("Range");let range=null,total=null;
    if(requestedRange){const match=/^bytes=(\d*)-(\d*)$/.exec(requestedRange);
@@ -230,10 +233,9 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(maintainBattle
   const d=await request.json();
   const nickname=clean(typeof d?.nickname==="string"?d.nickname:"",22),message=clean(typeof d?.message==="string"?d.message:"",320),visitorId=clean(typeof d?.visitor_id==="string"?d.visitor_id:"",80);
   if(!/^[a-zA-Z0-9-]{20,80}$/.test(visitorId)||nickname.length<1||message.length<1)return json({error:"Enter a display name and a message."},400);
-  const guest=await verifyParkGuest(request,env.DB,visitorId);
-  const member=await resolveMember(request,env.DB,visitorId);
-  if((request.headers.get("Authorization")&&!member)||guest===false||(guest&&guest.nickname!==nickname)||(member&&member.nickname!==nickname))return json({error:"Park session expired. Join the park again."},401);
   if(isReservedDjIdentity(nickname,visitorId))return json({error:"That display name is reserved for the station DJ. Choose a listener name."},400);
+  const member=await resolveMember(request,env.DB,visitorId);
+  if(!member||member.nickname!==nickname)return json({error:"Sign in and enter the park to chat."},401);
   if(/https?:\/\//i.test(message))return json({error:"Links aren't allowed in listener chat."},400);
   const ip=request.headers.get("CF-Connecting-IP")||"",digest=ip?await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip)):null,ipHash=digest?Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join(""):"";
   const previous=await env.DB.prepare("SELECT created_at FROM radio_chat_messages WHERE visitor_id=? OR (?<>'' AND ip_hash=?) ORDER BY id DESC LIMIT 1").bind(visitorId,ipHash,ipHash).first();
@@ -344,6 +346,7 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(maintainBattle
  }
  return json({error:"Not found"},404);
  }catch(e){return json({error:e.message||"Unexpected server error"},e.status||500);}}};
+
 
 
 

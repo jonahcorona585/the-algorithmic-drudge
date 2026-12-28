@@ -2,7 +2,7 @@
 "use strict";
 const scene=document.querySelector(".street-scene"),consoleEl=document.querySelector(".station-console");
 if(!scene||!consoleEl)return;
-const api="https://585-radio-api.jonahsanchez83.workers.dev",guestApi=api+"/api/park/guests";
+const api="https://585-radio-api.jonahsanchez83.workers.dev";
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
 const layer=el("div","park-cast-layer");scene.append(layer);
@@ -23,15 +23,12 @@ const ratios=[0,340/323,274/400,288/400,340/363,171/400,173/400,267/395,234/400]
 const nodes=slots.map((s,i)=>{
  const n=el("div","park-cast-person");n.dataset.kind=s.kind;n.style.zIndex=String(s.kind==="rear"?20+i:s.kind==="dj"?12:5+i);
  const night=el("img","cast-night"),day=el("img","cast-day");for(const im of [night,day]){im.alt="";im.draggable=false;im.decoding="async";n.append(im);}
- const label=el("span","cast-name"),bubble=el("span","cast-bubble");bubble.hidden=true;n.append(label,bubble);layer.append(n);
+ const label=el("span","cast-name"),bubble=el("span","cast-bubble");bubble.hidden=true;const mic=el("span","cast-mic");mic.hidden=true;mic.title="Battle ready";mic.setAttribute("aria-label","Battle ready");mic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4Zm-7 9a7 7 0 0 0 6 6.9V21h-3v2h8v-2h-3v-3.1A7 7 0 0 0 19 11h-2a5 5 0 0 1-10 0Z"/></svg>';n.append(mic,label,bubble);layer.append(n);
  return {n,night,day,label,bubble,owner:null};
 });
 const join=el("button","park-join","Enter MLK Park");join.type="button";
 const dialog=el("dialog","park-dialog");document.body.append(dialog);
 const heading=el("h2","","Join MLK Park"),description=el("p","","Choose a park name and join the scene."),providers=el("div","park-providers");
-const guestForm=el("form","park-guest-form"),guestName=el("input"),consent=el("input"),consentText=el("label"),guestButton=el("button","","Join as guest");
-guestName.placeholder="Your park name";guestName.maxLength=22;guestName.required=true;consent.type="checkbox";consent.required=true;
-consentText.append(consent,el("span","","Show my name and character publicly in the park."));guestButton.type="submit";guestForm.append(guestName,consentText,guestButton);
 const status=el("p","park-status");status.setAttribute("role","status");
 const close=el("button","park-close","Close");close.type="button";
 const picker=el("fieldset","park-avatar-picker"),legend=el("legend","","Choose your avatar"),choices=el("div","park-avatar-choices");
@@ -59,18 +56,18 @@ gender.onchange=()=>{
  if(checked?.closest("label")?.hidden){const first=Array.from(choices.children).find(x=>!x.hidden);if(first)first.querySelector("input").checked=true;}
 };
 const selectedAppearance=()=>Number(picker.querySelector("input:checked")?.value||1);
-dialog.append(heading,description,providers,picker,guestForm,status,close);
+dialog.append(heading,description,providers,picker,status,close);
 const composer=el("form","park-composer"),who=el("span","park-composer-name"),input=el("input"),send=el("button","","Send"),leave=el("button","park-leave","Leave");
 input.placeholder="Message the park";input.maxLength=320;input.required=true;input.setAttribute("aria-label","Message the park");send.type="submit";leave.type="button";
 composer.append(who,input,send,leave);composer.hidden=true;
 const presence=el("div","park-presence"),presenceLabel=el("span","park-presence-label","MLK Park chat");
 presence.append(presenceLabel,join,composer);consoleEl.append(presence);
 let guest=null,token="",user=null,avatar=null,active=false,visitors=[],messages=[],lastPoll=0,polling=false;
-let savedGuest=null,currentSeed="";
+let savedGuest=null,currentSeed="",battleReady=false;
 try{
  token=sessionStorage.getItem("585-community-token")||localStorage.getItem("585-community-token")||"";
  savedGuest=JSON.parse(localStorage.getItem("585-park-saved-guest")||"null");
- guest=JSON.parse(sessionStorage.getItem("585-park-guest")||"null")||(savedGuest?.active?savedGuest:null);
+ savedGuest=savedGuest||JSON.parse(sessionStorage.getItem("585-park-guest")||"null");
 }catch{}
 function save(){
  try{
@@ -80,7 +77,7 @@ function save(){
   if(guest)sessionStorage.setItem("585-park-guest",JSON.stringify(guest));else sessionStorage.removeItem("585-park-guest");
   if(active&&avatar)sessionStorage.setItem("585-park-avatar-id",avatar);else sessionStorage.removeItem("585-park-avatar-id");
  }catch{}
- join.hidden=active;composer.hidden=!active;composer.style.setProperty("display",active?"flex":"none","important");who.textContent=user?.nickname||guest?.nickname||"";
+ join.textContent=token?"Enter park":"Sign in to enter";join.hidden=active;composer.hidden=!active;composer.style.setProperty("display",active?"flex":"none","important");who.textContent=user?.nickname||guest?.nickname||"";
  window.dispatchEvent(new CustomEvent("585:park-identity"));
  }
 async function call(path,body,bearer=token){
@@ -89,38 +86,39 @@ async function call(path,body,bearer=token){
  const d=await r.json();if(!r.ok)throw Error(d.error||"Park unavailable.");return d;
 }
 function open(){
- status.textContent="";consent.checked=false;
- if(savedGuest&&!token)guestName.value=savedGuest.nickname||"";
- const preferred=token?currentSeed:savedGuest?.appearance_seed;
- const choice=/^style:([1-8])$/.exec(preferred||"");if(choice)picker.querySelector('input[value="'+((Number(choice[1])-1)%4+1)+'"]').checked=true;social.hidden=!token;guestForm.hidden=!!token;dialog.showModal();providers.replaceChildren();
- if(!token)call("/auth/providers").then(d=>{
-  for(const p of d.providers||[]){const b=el("button","park-provider","Continue with "+p);b.type="button";b.onclick=()=>location.assign(api+"/auth/"+encodeURIComponent(p)+"/start");providers.append(b);}
-  if(!(d.providers||[]).length)providers.append(el("p","","Social sign-in is currently unavailable. You can join as a guest."));
- }).catch(()=>{});
- }
+ status.textContent="";
+ if(!token){window.dispatchEvent(new Event("585:account-open"));return;}
+ const choice=/^style:([1-8])$/.exec(currentSeed||"");
+ if(choice)picker.querySelector('input[value="'+((Number(choice[1])-1)%4+1)+'"]').checked=true;
+ social.hidden=false;dialog.showModal();
+}
 join.onclick=open;close.onclick=()=>dialog.close();
 window.addEventListener("585:open-park-chat",()=>{if(!active&&!dialog.open)open();else if(active)input.focus();});
-guestForm.onsubmit=async e=>{
- e.preventDefault();guestButton.disabled=true;
+async function acceptAccount(d){
+ token=d.token;guest=null;active=false;avatar=null;user=null;
  try{
-  guest=await call("/api/park/guests",{action:"join",nickname:guestName.value,consent:consent.checked,appearance:selectedAppearance()},savedGuest?.token||"");
-  user={nickname:guest.nickname};avatar=guest.avatar_id;currentSeed=guest.appearance_seed;active=true;save();dialog.close();await reportVisit();await poll();input.focus();
- }catch(err){guest=null;status.textContent=err.message;}finally{guestButton.disabled=false;}
-};
+  user=(await call("/auth/me")).user;
+  let st=await call("/park/status");
+  if(savedGuest?.token&&savedGuest?.avatar_id){
+   try{await call("/auth/adopt-guest",{avatar_id:savedGuest.avatar_id,guest_token:savedGuest.token});
+    savedGuest=null;localStorage.removeItem("585-park-saved-guest");sessionStorage.removeItem("585-park-guest");st=await call("/park/status");
+   }catch(e){window.dispatchEvent(new CustomEvent("585:account-warning",{detail:"Your old guest data could not be linked. It remains on this device."}));}
+  }
+  const j=await call("/park/avatar",{action:"join",consent:true,...(!st.created?{appearance:selectedAppearance()}: {})});
+  avatar=j.avatar_id;currentSeed=j.appearance_seed;active=true;save();await reportVisit();await poll();
+ }catch(e){save();throw e;}
+}
 async function restore(){
  try{
   const m=location.hash.match(/^#radio-login=([a-f0-9]{64})$/);
-  if(m){history.replaceState(null,"",location.pathname+location.search);const d=await call("/auth/exchange",{code:m[1]},"");token=d.token;guest=null;try{sessionStorage.removeItem("585-park-guest");if(savedGuest){savedGuest.active=false;localStorage.setItem("585-park-saved-guest",JSON.stringify(savedGuest));}}catch{}}
-  if(guest?.token){const g=await call("/api/park/guests",{action:"heartbeat"},guest.token);guest={...guest,...g};user={nickname:g.nickname};avatar=g.avatar_id;currentSeed=g.appearance_seed;active=true;}
-  else if(token){
+  if(m){history.replaceState(null,"",location.pathname+location.search);const d=await call("/auth/exchange",{code:m[1]},"");await acceptAccount(d);return;}
+  if(token){
    user=(await call("/auth/me")).user;const st=await call("/park/status");currentSeed=st.appearance_seed||"";
    if(st.created&&st.active){const j=await call("/park/avatar",{action:"join",consent:true});avatar=j.avatar_id;currentSeed=j.appearance_seed;active=!!avatar;}
-   else if(m)open();
   }
- }catch{guest=null;active=false;avatar=null;}
+ }catch{token="";active=false;avatar=null;user=null;}
  save();if(new URLSearchParams(location.search).has("joinPark")&&!active)open();
- }
-// Social users explicitly consent before their saved character enters.
+}
 const social=el("div","park-social"),socialConsent=el("input"),socialLabel=el("label"),socialJoin=el("button","","Enter with saved account");
 socialConsent.type="checkbox";socialLabel.append(socialConsent,el("span","","Show my name and character publicly in the park."));socialJoin.type="button";social.append(socialLabel,socialJoin);dialog.insertBefore(social,status);
 socialJoin.onclick=async()=>{
@@ -128,19 +126,20 @@ socialJoin.onclick=async()=>{
  try{const j=await call("/park/avatar",{action:"join",consent:true,appearance:selectedAppearance()});user=await call("/auth/me").then(d=>d.user);avatar=j.avatar_id;currentSeed=j.appearance_seed;active=!!avatar;save();dialog.close();await reportVisit();await poll();input.focus();}
  catch(err){status.textContent=err.message;}
 };
-dialog.addEventListener("toggle",()=>{social.hidden=!token;guestForm.hidden=!!token;});
-join.addEventListener("click",()=>{social.hidden=!token;guestForm.hidden=!!token;});
 leave.onclick=async()=>{
- try{if(guest)await call("/api/park/guests",{action:"leave"},guest.token);else if(token)await call("/park/avatar",{action:"leave"});}
- catch{}
- if(guest?.token){savedGuest={...guest,active:false};try{localStorage.setItem("585-park-saved-guest",JSON.stringify(savedGuest));}catch{}}
- guest=null;active=false;avatar=null;user=null;if(!token)currentSeed="";save();await poll();
+ try{if(token)await call("/park/avatar",{action:"leave"});}catch{}
+ active=false;avatar=null;save();await poll();
 };
+async function signout(){
+ try{if(active)await call("/park/avatar",{action:"leave"});if(token)await call("/auth/logout",{});}catch{}
+ token="";guest=null;active=false;avatar=null;user=null;currentSeed="";battleReady=false;save();await poll();
+}
+window.__585ParkAccount={accept:acceptAccount,signout,token:()=>token,name:()=>user?.nickname||"",openPark:open};
 composer.onsubmit=async e=>{
  e.preventDefault();const message=input.value.trim();if(!message||!active||!avatar)return;
  send.disabled=true;
  try{
-  const d=await call("/api/radio/chat",{nickname:user.nickname,message,visitor_id:avatar},guest?.token||token);
+  const d=await call("/api/radio/chat",{nickname:user.nickname,message,visitor_id:avatar},token);
   messages.unshift({id:d.id,park_avatar_id:avatar,nickname:user.nickname,message,created_at:d.created_at,role:"listener"});
   if(d.dj_reply)messages.unshift(d.dj_reply);input.value="";render();window.dispatchEvent(new Event("585:points-changed"));
   input.setCustomValidity("");
@@ -190,7 +189,18 @@ function render(){
 
   let posed=null,ratio=0;
   if(live){
-   posed=window.__585PrivateAvatar?.sprite(v.avatar_id,s.kind==="seat"?"seat":"stand");
+   const scenePose=s.kind==="seat"?"seat":"stand";
+   if(v.photo_avatar&&v.photo_views){
+    const order=s.kind==="seat"?["seat-front","stand-front"]:s.kind==="rear"?["stand-back","stand-front"]:["stand-front"];
+    const view=order.find(k=>v.photo_views[k])||Object.keys(v.photo_views)[0],photo=v.photo_views[view];
+    if(photo)posed={url:api+"/api/radio/user-avatar?member="+encodeURIComponent(v.avatar_id)+"&view="+view+"&v="+photo.version,ratio:photo.width/photo.height};
+   }
+   if(!posed)posed=window.__585PrivateAvatar?.sprite(v.avatar_id,scenePose);
+   if(!posed&&v.custom_variant){
+    const dims={wheat:[[240,663],[368,508]],"winter-blue":[[243,709],[415,638]],"winter-red":[[245,713],[427,640]],"natural-blue":[[416,664],[447,616]],"natural-red":[[415,666],[450,670]],"warm-blue":[[231,664],[393,608]],"warm-red":[[239,673],[399,631]]};
+    const pose=["stand","seat"].includes(v.custom_pose)?v.custom_pose:scenePose,d=dims[v.custom_variant]?.[pose==="seat"?1:0];
+    if(d)posed={url:api+"/api/radio/park-avatar?member="+encodeURIComponent(v.avatar_id)+"&pose="+pose+"&v="+v.custom_version,ratio:d[0]/d[1]};
+   }
    if(!posed&&art<=4){
     const [sex,look,sr,cr]=performers[art-1],pose=s.kind==="seat"?"seat":"stand";
     posed={url:"park-cast/performers/"+sex+"-"+look+"-"+pose+".webp",ratio:pose==="seat"?cr:sr};
@@ -202,6 +212,7 @@ function render(){
   if(p.night.getAttribute("src")!==night){p.night.src=night;p.day.src=day;}
   p.n.classList.toggle("cast-posed",!!posed);
   for(const c of ["amber-frame","ice-frame","violet-frame","amber-bubble","ice-bubble","park-patron"])p.n.classList.toggle("reward-"+c,live&&[v.frame,v.bubble,v.badge].includes(c));
+  p.n.querySelector(".cast-mic").hidden=!(live&&v.battle_ready);
   geometry(p.n,s,s.kind,art,live,posed?.ratio||0);p.label.textContent=name+(live&&v.badge==="park-patron"?" ◆":"");p.n.title=name;p.owner=v?.avatar_id||null;
   const queue=live?recent.get(v.avatar_id)||[]:[];
   const m=queue.length?queue[bubbleTick()%queue.length]:null;
@@ -292,13 +303,14 @@ window.addEventListener("585:scene-change",e=>{
  presenceLabel.textContent=e.detail.name+" chat";join.textContent="Enter park";heading.textContent="Join "+e.detail.name;render();
 });
 window.addEventListener("585:private-sprite",()=>render());
+window.addEventListener("585:photo-changed",()=>poll());
 window.addEventListener("resize",()=>requestAnimationFrame(layoutLabels));
 const djBubble=el("span","park-dj-bubble");djBubble.hidden=true;layer.append(djBubble);
 async function poll(){
  if(polling||document.hidden)return;polling=true;
  try{
-  const [g,s,c]=await Promise.allSettled([call("/api/park/guests",null,""),call("/park/avatars",null,""),call("/api/radio/chat",null,"")]);
-  visitors=[...(g.value?.avatars||[]),...(s.value?.avatars||[])];messages=(c.value?.messages||[]).slice().reverse().slice(0,20);
+  const [s,c]=await Promise.allSettled([call("/park/avatars",null,""),call("/api/radio/chat",null,"")]);
+  visitors=s.value?.avatars||[];messages=(c.value?.messages||[]).slice().reverse().slice(0,20);
   if(active&&avatar&&!visitors.some(v=>v.avatar_id===avatar))visitors.unshift({avatar_id:avatar,nickname:user.nickname});
   render();lastPoll=Date.now();
  }catch{}finally{polling=false;}
@@ -306,13 +318,17 @@ async function poll(){
 async function tick(){
  if(document.hidden)return;
  if(active)try{
-  if(guest)await call("/api/park/guests",{action:"heartbeat"},guest.token);
-  else if(token)await call("/park/avatar",{action:"heartbeat"});
+  if(token)await call("/park/avatar",{action:"heartbeat"});
  }catch{guest=null;active=false;avatar=null;user=null;save();}
  await poll();
 }
 function identity(){return active&&avatar?{avatar_id:avatar,token:guest?.token||token,nickname:user?.nickname||"",appearance_seed:currentSeed||guest?.appearance_seed||""}:null;}
 window.__585ParkIdentity={get:identity,join:open};
+window.__585ParkAccount.setBattle=async enabled=>{
+ if(!token)throw Error("Sign in first.");
+ const d=await call("/auth/battle-mode",{enabled});battleReady=d.enabled;await poll();return d.enabled;
+};
+window.__585ParkAccount.getBattle=async()=>{if(!token)return false;const d=await call("/auth/battle-mode");battleReady=d.enabled;return battleReady;};
 async function reportVisit(){
  const i=identity();if(!i)return;
  try{await call("/api/radio/points/visit",{avatar_id:i.avatar_id},i.token);window.dispatchEvent(new Event("585:points-changed"));}catch{}
@@ -321,4 +337,5 @@ save();restore().then(async()=>{if(active)await reportVisit();await poll();});se
 setInterval(()=>{if(!document.hidden&&messages.length)render();},5000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick();});
 })();
+
 

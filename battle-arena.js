@@ -13,8 +13,6 @@ const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;ret
 const cast=id=>"park-cast/battle-"+String(hash(id||"preview")%8+1).padStart(2,"0")+".webp";
 function identity(){
  try{
-  const g=JSON.parse(sessionStorage.getItem("585-park-guest")||"null");
-  if(g?.token&&g.avatar_id)return {token:g.token,id:g.avatar_id};
   const token=sessionStorage.getItem("585-community-token"),id=sessionStorage.getItem("585-park-avatar-id");
   return token&&id?{token,id}:null;
  }catch{return null;}
@@ -84,7 +82,7 @@ async function refresh(){
   const [list,avatars]=await Promise.all([request(api),request(api+"/avatars")]);
   battles=list.battles||[];clockOffset=Date.now()-list.server_time;board();
   const target=$("target"),old=target.value;target.replaceChildren(new Option("Open challenge",""));
-  for(const a of avatars.avatars||[])if(a.avatar_id!==identity()?.id)target.add(new Option(a.nickname,a.avatar_id));
+  for(const a of avatars.avatars||[])if(a.battle_ready&&a.avatar_id!==identity()?.id)target.add(new Option(a.nickname,a.avatar_id));
   if([...target.options].some(o=>o.value===old))target.value=old;
   const id=selected?.id||new URLSearchParams(location.search).get("battle");
   if(id){let b=battles.find(x=>x.id===id);if(!b)try{b=(await request(api+"/"+encodeURIComponent(id))).battle;}catch{};if(b)show(b);else if(selected)preview();}
@@ -157,3 +155,4 @@ setInterval(updateTimer,1000);setInterval(()=>{if(!document.hidden&&(!window.fra
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
 preview();refresh();
 })();
+

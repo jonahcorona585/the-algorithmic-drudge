@@ -66,7 +66,10 @@ export async function parkRoute(req,env){
  await tables(db);
  const path=new URL(req.url).pathname;
  if(path==="/park/avatars"&&req.method==="GET"){
-  const {results}=await db.prepare("SELECT p.avatar_id,p.nickname,p.personality,p.ability,p.appearance_seed,e.frame,e.bubble,e.badge FROM park_avatars p LEFT JOIN radio_reward_equips e ON e.actor_key='u:'||p.user_id WHERE p.last_seen>? ORDER BY p.last_seen DESC LIMIT 24").bind(Date.now()-90000).all();
+  const {results}=await db.prepare("SELECT p.avatar_id,p.nickname,p.personality,p.ability,p.appearance_seed,e.frame,e.bubble,e.badge,pub.variant AS custom_variant,pub.pose AS custom_pose,pub.version AS custom_version,COALESCE(br.enabled,0) AS battle_ready,COALESCE(ua.enabled,0) AS photo_avatar FROM park_avatars p LEFT JOIN radio_avatar_publications pub ON pub.owner_key='u:'||p.user_id LEFT JOIN radio_battle_ready br ON br.user_id=p.user_id LEFT JOIN radio_user_avatars ua ON ua.user_id=p.user_id LEFT JOIN radio_reward_equips e ON e.actor_key='u:'||p.user_id WHERE p.last_seen>? ORDER BY p.last_seen DESC LIMIT 24").bind(Date.now()-90000).all();
+  const photos=await db.prepare("SELECT p.avatar_id,v.view,v.version,v.width,v.height FROM park_avatars p JOIN radio_user_avatars a ON a.user_id=p.user_id AND a.enabled=1 JOIN radio_user_avatar_views v ON v.user_id=p.user_id WHERE p.last_seen>?").bind(Date.now()-90000).all();
+  const byId=new Map();for(const v of photos.results||[]){if(!byId.has(v.avatar_id))byId.set(v.avatar_id,{});byId.get(v.avatar_id)[v.view]={version:v.version,width:v.width,height:v.height};}
+  for(const p of results||[])if(byId.has(p.avatar_id))p.photo_views=byId.get(p.avatar_id);
   return json({avatars:results});
  }
  const photoMatch=path.match(/^\/park\/photo\/([a-f0-9-]{36})$/);
@@ -123,4 +126,5 @@ export async function parkRoute(req,env){
  const saved=await db.prepare("SELECT avatar_id,personality,ability,appearance_seed FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
  return json({ok:true,avatar_id:saved.avatar_id,personality:saved.personality,ability:saved.ability,appearance_seed:saved.appearance_seed});
 }
+
 

@@ -3,18 +3,19 @@
 const api="https://585-radio-api.jonahsanchez83.workers.dev/api/radio/private-avatar";
 const el=(t,s)=>{const n=document.createElement(t);if(s!=null)n.textContent=s;return n;};
 const presence=document.querySelector(".park-presence");if(!presence)return;
-const button=el("button","My private avatar");button.type="button";button.className="radio-small-action";presence.append(button);
+const button=el("button","My custom avatar");button.type="button";button.className="radio-small-action";presence.append(button);
 const dialog=el("dialog");dialog.className="park-dialog radio-avatar-dialog";document.body.append(dialog);
-const title=el("h2","My private avatar"),note=el("p","Your custom character is visible only in your own view. Your photo and avatar files stay private.");
+const title=el("h2","My custom avatar"),note=el("p","Your chosen character can appear to everyone in the park. Only your account can change it. Your original photo stays private.");
 const claim=el("form"),code=el("input"),unlock=el("button","Unlock avatar");
 code.type="password";code.placeholder="Private claim code";code.autocomplete="off";code.required=true;code.maxLength=64;unlock.type="submit";claim.append(code,unlock);
-const settings=el("form"),outfit=el("select"),pose=el("select"),save=el("button","Save preferences"),status=el("p"),close=el("button","Close"),preview=el("img");
+const settings=el("form"),outfit=el("select"),pose=el("select"),visibility=el("select"),save=el("button","Save preferences"),status=el("p"),close=el("button","Close"),preview=el("img");
 status.setAttribute("role","status");close.type="button";save.type="submit";preview.className="radio-avatar-preview";preview.alt="Private avatar preview";preview.hidden=true;
 for(const [v,t] of [["auto","Automatic Rochester weather"],["wheat","Wheat Timberland + Giants"],["winter","Winter streetwear"],["natural","Cool-weather streetwear"],["warm","Warm-weather streetwear"]]){const o=el("option",t);o.value=v;outfit.append(o);}
 for(const [v,t] of [["auto","Fit the scene spot"],["stand","Standing"],["seat","Seated"]]){const o=el("option",t);o.value=v;pose.append(o);}
-const ol=el("label","Outfit"),pl=el("label","Pose");ol.append(outfit);pl.append(pose);settings.append(ol,pl,save);settings.hidden=true;
+for(const [v,t] of [["public","Visible in park"],["private","Only me"]]){const o=el("option",t);o.value=v;visibility.append(o);}
+const ol=el("label","Outfit"),pl=el("label","Pose"),vl=el("label","Visibility");ol.append(outfit);pl.append(pose);vl.append(visibility);settings.append(ol,pl,vl,save);settings.hidden=true;
 dialog.append(title,note,preview,claim,settings,status,close);
-let member=null,prefs=null,urls={},variant="",generation=0,pending=false,seed="",initialCode="";
+let member=null,prefs=null,urls={},variant="",generation=0,pending=false,seed="",initialCode="",published="";
 const h=()=>{const m=window.__585ParkIdentity?.get();return m||null;};
 async function request(body,extra=""){
  const m=h();if(!m)throw Error("Join the park first.");
@@ -41,7 +42,9 @@ function clearUrls(){for(const v of Object.values(urls))URL.revokeObjectURL(v.ur
 function notify(){window.dispatchEvent(new Event("585:private-sprite"));}
 async function refreshSprites(){
  if(!prefs||!h())return;
- const v=selectVariant();if(v===variant&&urls.stand&&urls.seat)return;
+ const v=selectVariant();
+ if(v!==published){try{await request({action:"publish",variant:v});published=v;}catch(e){status.textContent=e.message;}}
+ if(v===variant&&urls.stand&&urls.seat)return;
  const g=++generation;clearUrls();variant=v;
  try{
   const blobs=await Promise.all(["stand","seat"].map(async p=>{
@@ -56,12 +59,12 @@ async function refreshSprites(){
 async function sync(){
  const m=h();if(!m){member=null;prefs=null;++generation;clearUrls();notify();return;}
  if(member===m.avatar_id&&prefs)return;
- member=m.avatar_id;prefs=null;++generation;clearUrls();
+ member=m.avatar_id;prefs=null;published="";++generation;clearUrls();
  try{const d=await request();prefs=d.settings;fill();await refreshSprites();}catch(e){if(e.status!==404)status.textContent=e.message;fill();}
 }
 function fill(){
  claim.hidden=!!prefs;settings.hidden=!prefs;
- if(prefs){outfit.value=prefs.outfit;pose.value=prefs.pose;}
+ if(prefs){outfit.value=prefs.outfit;pose.value=prefs.pose;visibility.value=prefs.visibility||"public";}
 }
 function open(){
  if(!h()){pending=true;window.__585ParkIdentity?.join();return;}
@@ -75,7 +78,7 @@ claim.onsubmit=async e=>{
 };
 settings.onsubmit=async e=>{
  e.preventDefault();save.disabled=true;
- try{const d=await request({action:"settings",settings:{outfit:outfit.value,pose:pose.value}});prefs=d.settings;seed="";status.textContent="Preferences saved.";await refreshSprites();notify();}
+ try{const d=await request({action:"settings",settings:{outfit:outfit.value,pose:pose.value,visibility:visibility.value}});prefs=d.settings;seed="";published="";status.textContent="Preferences saved.";await refreshSprites();notify();}
  catch(err){status.textContent=err.message;}finally{save.disabled=false;}
 };
 window.addEventListener("585:park-identity",()=>{sync();if(pending&&h()){pending=false;open();}});
@@ -89,3 +92,4 @@ window.__585PrivateAvatar={sprite:(id,p)=>{
 }};
 sync().then(()=>{if(initialCode)open();});
 })();
+

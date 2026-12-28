@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import {DatabaseSync} from "node:sqlite";
+import {readFileSync,existsSync} from "node:fs";
+import {emailRoute,accountUser,socialUser,linkTicket,consumeLink} from "./radio-accounts.mjs";
+import {authRoute} from "./community-auth.mjs";
+import {resolveMember,ensurePoints,award,visit,rankings} from "./radio-points.mjs";
+import {userAvatarRoute} from "./radio-user-avatar.mjs";
+const sql=new DatabaseSync(":memory:");
+const migration=new URL("./0017_radio_accounts.sql",import.meta.url);
+sql.exec(readFileSync(existsSync(migration)?migration:new URL("../migrations/0017_radio_accounts.sql",import.meta.url),"utf8"));
+const rewards=new URL("./0016_radio_rewards.sql",import.meta.url);
+sql.exec(readFileSync(existsSync(rewards)?rewards:new URL("../migrations/0016_radio_rewards.sql",import.meta.url),"utf8"));
+sql.exec("CREATE TABLE park_avatars(user_id TEXT PRIMARY KEY,avatar_id TEXT UNIQUE,nickname TEXT,photo TEXT,last_seen INTEGER,personality TEXT,ability TEXT,appearance_seed TEXT); CREATE TABLE park_guests(avatar_id TEXT PRIMARY KEY,nickname TEXT,seed TEXT,token_hash TEXT,expires INTEGER)");
+const db={prepare(q){let args=[];return {bind(...a){args=a;return this;},async first(){return sql.prepare(q).get(...args)||null;},async all(){return {results:sql.prepare(q).all(...args)};},async run(){return q.includes("RETURNING")?{results:sql.prepare(q).all(...args)}:sql.prepare(q).run(...args);}};},
+ async batch(stmts){sql.exec("BEGIN");try{const r=[];for(const s of stmts)r.push(await s.run());sql.exec("COMMIT");return r;}catch(e){sql.exec("ROLLBACK");throw e;}}};
+const env={COMMUNITY_DB:db,COMMUNITY_SALT:"test-salt",DB:db,UPLOADS:{}};
+function req(path,body,token=""){return new Request("https://example.test"+path,{method:body?"POST":"GET",headers:{"CF-Connecting-IP":"192.0.2.1",...(body?{"Content-Type":"application/json"}:{}),...(token?{Authorization:"Bearer "+token}:{})},...(body?{body:JSON.stringify(body)}:{})});}
+let r=await emailRoute(req("/auth/email/register",{email:"listener@example.test",password:"a long test password",nickname:"Listener"}),env);
+assert.equal(r.status,201);const reg=await r.json();assert(reg.token&&reg.recovery_code);
+r=await emailRoute(req("/auth/email/login",{email:"listener@example.test",password:"wrong password here"}),env);assert.equal(r.status,401);
+r=await emailRoute(req("/auth/email/login",{email:"listener@example.test",password:"a long test password"}),env);assert.equal(r.status,200);
+const user=await accountUser(req("/",null,reg.token),db);assert.equal(user.nickname,"Listener");
+const id="11111111-1111-4111-8111-111111111111";
+sql.prepare("INSERT INTO park_avatars VALUES(?,?,?,'',?,'listener','stationary','style:1')").run(user.user_id,id,"Listener",Date.now());
+const member=await resolveMember(req("/",null,reg.token),db,id);assert.equal(member.key,"u:"+user.user_id);
+assert.equal(await resolveMember(req("/",null,"a".repeat(64)),db,id),null);
+await ensurePoints(db);await visit(db,member);await award(db,member,"chat:1","chat");await award(db,member,"chat:1","chat");assert.equal((await rankings(db))[0].points,2);
+r=await authRoute(req("/auth/battle-mode",{enabled:true},reg.token),env);assert.equal((await r.json()).enabled,true);
+r=await authRoute(req("/auth/battle-mode",null,reg.token),env);assert.equal((await r.json()).enabled,true);
+r=await authRoute(req("/auth/battle-mode",{enabled:true},"b".repeat(64)),env);assert.equal(r.status,401);
+r=await userAvatarRoute(req("/api/radio/user-avatar",null,"b".repeat(64)),env);assert.equal(r.status,401);
+r=await userAvatarRoute(req("/api/radio/user-avatar",{action:"visibility",enabled:true},reg.token),env);assert.equal(r.status,409);
+r=await linkTicket(req("/auth/link/ticket",{provider:"google"},reg.token),env);const ticket=(await r.json()).ticket;
+const linked=await consumeLink(db,ticket,"google");assert.equal(linked.user_id,user.user_id);assert.equal(await consumeLink(db,ticket,"google"),null);
+const social=await socialUser(db,"google","subject","Other",linked.user_id);assert.equal(social.user_id,user.user_id);
+assert.equal((await socialUser(db,"google","subject","Other")).user_id,user.user_id);
+// A photo is private until the owner explicitly enables park display.
+sql.exec("CREATE TABLE upload_quota(id INTEGER PRIMARY KEY,stored_bytes INTEGER NOT NULL DEFAULT 0,write_count INTEGER NOT NULL DEFAULT 0,blocked_until TEXT,limit_reached_at TEXT,month_key TEXT,monthly_uploaded_bytes INTEGER NOT NULL DEFAULT 0)");
+const objects=new Map();
+env.UPLOADS={put:async(k,v)=>objects.set(k,new Uint8Array(v)),delete:async k=>objects.delete(k),get:async k=>objects.has(k)?{body:objects.get(k)}:null};
+const png=Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aX10AAAAASUVORK5CYII="),c=>c.charCodeAt(0));
+// Use an actual 16x16 canvas-compatible PNG header for the size validation fixture.
+new DataView(png.buffer).setUint32(16,16);new DataView(png.buffer).setUint32(20,16);
+const f=new FormData();f.set("view","stand-front");f.set("image",new Blob([png],{type:"image/png"}),"photo.png");
+r=await userAvatarRoute(new Request("https://example.test/api/radio/user-avatar",{method:"POST",headers:{Authorization:"Bearer "+reg.token},body:f}),env);assert.equal(r.status,200,await r.clone().text());
+r=await userAvatarRoute(req("/api/radio/user-avatar?member="+id+"&view=stand-front"),env);assert.equal(r.status,404);
+r=await userAvatarRoute(req("/api/radio/user-avatar",{action:"visibility",enabled:true},reg.token),env);assert.equal(r.status,200);
+r=await userAvatarRoute(req("/api/radio/user-avatar?member="+id+"&view=stand-front"),env);assert.equal(r.status,200);
+r=await userAvatarRoute(req("/api/radio/user-avatar?view=stand-front",null,"b".repeat(64)),env);assert.equal(r.status,401);
+r=await userAvatarRoute(req("/api/radio/user-avatar",{action:"delete"},reg.token),env);assert.equal(r.status,200);assert.equal(objects.size,0);
+r=await userAvatarRoute(req("/api/radio/user-avatar?member="+id+"&view=stand-front"),env);assert.equal(r.status,404);
+r=await authRoute(req("/auth/email/reset",{email:"listener@example.test",password:"another long password",recovery_code:reg.recovery_code}),env);assert.equal(r.status,200);
+assert.equal(await accountUser(req("/",null,reg.token),db),null);
+console.log("Account registration, login, recovery, linking, ownership, points and battle mode passed.");

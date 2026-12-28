@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
 import {battleRoute,settleBattles,validateBattleWav,battleOutcome} from "../src/battle-rap.mjs";
-import {parkGuestRoute} from "../src/park-guests.mjs";
+import {createHash} from "node:crypto";
 
 const sql=new DatabaseSync(":memory:");
 sql.exec(readFileSync(new URL("../migrations/0014_battle_rap.sql",import.meta.url),"utf8"));
@@ -23,7 +23,15 @@ function req(path,ip,body,token,range){
  return new Request("https://example.test"+path,{method:body?"POST":"GET",headers,body:body?(body instanceof FormData?body:JSON.stringify(body)):undefined});
 }
 async function call(path,ip,body,token){const r=await battleRoute(req(path,ip,body,token),env);return [r.status,await r.json()];}
-async function guest(name,ip){const r=await parkGuestRoute(req("/api/park/guests",ip,{action:"join",nickname:name,consent:true}),env);assert.equal(r.status,201);return r.json();}
+sql.exec("CREATE TABLE community_sessions(token_hash TEXT PRIMARY KEY,user_id TEXT,nickname TEXT,expires_at INTEGER); CREATE TABLE park_avatars(user_id TEXT PRIMARY KEY,avatar_id TEXT,nickname TEXT,appearance_seed TEXT,last_seen INTEGER); CREATE TABLE radio_battle_ready(user_id TEXT PRIMARY KEY,enabled INTEGER)");
+async function guest(name,ip){
+ const token=(name==="Alpha"?"a":"b").repeat(64),avatar_id=name==="Alpha"?"11111111-1111-4111-8111-111111111111":"22222222-2222-4222-8222-222222222222";
+ const hash=createHash("sha256").update(token).digest("hex");
+ sql.prepare("INSERT INTO community_sessions VALUES(?,?,?,?)").run(hash,name,name,Date.now()+600000);
+ sql.prepare("INSERT INTO park_avatars VALUES(?,?,?,?,?)").run(name,avatar_id,name,"style:1",Date.now());
+ sql.prepare("INSERT INTO radio_battle_ready VALUES(?,1)").run(name);
+ return {token,avatar_id};
+}
 function wav(){
  const b=new Uint8Array(44+44100*60*2),v=new DataView(b.buffer);
  const tag=(i,s)=>[...s].forEach((c,j)=>b[i+j]=c.charCodeAt(0));
@@ -51,4 +59,5 @@ sql.prepare("UPDATE rap_battles SET ends_at=? WHERE id=?").run(Date.now()-1,id);
 await settleBattles(db);row=sql.prepare("SELECT * FROM rap_battles WHERE id=?").get(id);
 assert.equal(row.state,"finished");assert.equal(row.winner,"a");
 console.log("Battle creation, audio ranges, votes, tie revote and result passed.");
+
 
