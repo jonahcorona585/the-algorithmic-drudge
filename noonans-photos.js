@@ -2,7 +2,7 @@
 (()=> {
  const box=document.getElementById("noonans-photos");
  if(!box)return;
- const key=window.NOONANS_PLACES_KEY||"";
+ const key=document.querySelector('meta[name="noonans-places-key"]')?.content||"";
  const maps="https://www.google.com/maps/search/?api=1&query=Noonans+Bar+and+Grill+3170+Lake+Ave+Rochester+NY";
  if(!key)return;
  const image=box.querySelector("img"),credit=box.querySelector(".photo-credit"),source=box.querySelector(".photo-source"),toggle=box.querySelector(".photo-toggle"),next=box.querySelector(".photo-next");
