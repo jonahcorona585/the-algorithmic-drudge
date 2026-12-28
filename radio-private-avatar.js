@@ -46,7 +46,7 @@ async function refreshSprites(){
  try{
   const blobs=await Promise.all(["stand","seat"].map(async p=>{
    const blob=await request(null,"&variant="+encodeURIComponent(v+"-"+p)),url=URL.createObjectURL(blob);
-   const img=new Image();img.src=url;try{await img.decode();}catch{await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;});}
+   const img=new Image();await new Promise((res,rej)=>{const timer=setTimeout(()=>rej(Error("Avatar image timed out")),12000);img.onload=()=>{clearTimeout(timer);res();};img.onerror=()=>{clearTimeout(timer);rej(Error("Avatar image could not be loaded"));};img.src=url;});
    return [p,{url,ratio:img.naturalWidth/img.naturalHeight}];
   }));
   if(g!==generation){blobs.forEach(([,x])=>URL.revokeObjectURL(x.url));return;}
