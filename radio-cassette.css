@@ -83,3 +83,11 @@ body#top .station-console .street-controls{grid-column:1!important;grid-row:5!im
  body#top .station-console .street-wave{grid-row:4!important}
  body#top .station-console .street-controls{grid-row:5!important}
 }
+
+/* Ensure the Now Playing content spans the deck and stays left aligned. */
+body#top .station-console .street-deck{grid-template-columns:minmax(0,1fr)!important}
+body#top .station-console .street-deck-top{display:flex!important;justify-content:space-between!important;grid-column:1!important}
+body#top .station-console .street-track{grid-column:1!important;text-align:left!important}
+body#top .station-console .street-state{grid-column:1!important;text-align:left!important}
+body#top .station-console .street-wave{display:flex!important;grid-column:1!important}
+body#top .station-console .street-controls{grid-column:1!important}
