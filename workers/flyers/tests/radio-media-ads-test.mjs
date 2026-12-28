@@ -3,6 +3,7 @@ import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
 import {handleMediaAds,processAdDecisions,cleanMediaAds,durationMp4,imageType,PERIOD} from "../src/radio-media-ads.mjs";
 const sqlite=new DatabaseSync(":memory:");sqlite.exec(readFileSync(new URL("../migrations/0011_radio_media_ads.sql",import.meta.url),"utf8"));
+sqlite.exec(readFileSync(new URL("../migrations/0012_cloud_placements.sql",import.meta.url),"utf8"));
 sqlite.exec("CREATE TABLE upload_quota(id INTEGER PRIMARY KEY,stored_bytes INTEGER,write_count INTEGER,blocked_until TEXT,limit_reached_at TEXT,month_key TEXT,monthly_uploaded_bytes INTEGER)");
 const wrap=(sql,args=[])=>({bind:(...a)=>wrap(sql,a),first:async()=>sqlite.prepare(sql).get(...args)??null,all:async()=>({results:sqlite.prepare(sql).all(...args)}),run:async()=>sqlite.prepare(sql).run(...args)});
 const db={prepare:sql=>wrap(sql),batch:async a=>{sqlite.exec("BEGIN");try{for(const s of a)await s.run();sqlite.exec("COMMIT")}catch(e){sqlite.exec("ROLLBACK");throw e}}};
@@ -30,3 +31,11 @@ await call("/claim/"+a.id,{method:"POST",headers:j,body:JSON.stringify({order_id
 await processAdDecisions(env,now+1000,[{order_id:o.id,amount_cents:500,decision:"approve"}]);await processAdDecisions(env,now+1000,[{order_id:o.id,amount_cents:500,decision:"approve"}]);assert.equal((await (await call()).json()).ads[0].expires_at,now+2*PERIOD);
 await cleanMediaAds(env,now+2*PERIOD+1);assert.equal(stored.size,0);assert.equal((await (await call("",{},now+2*PERIOD+1)).json()).ads.length,0);
 console.log("Private media ad tests passed: upload, no unapproved public media, verified MP4 limit, payment declaration, manual approval, half-price renewal, idempotency, expiry.");
+
+const cloudTime=now+2*PERIOD+2;
+const cloudRes=await submit("cloud",prefix);assert.equal(cloudRes.status,201);const cloud=await cloudRes.json();assert.equal(cloud.order.amount_cents,2000);
+const ca={Authorization:"Bearer "+cloud.receipt_key,"Content-Type":"application/json"};
+await call("/claim/"+cloud.id,{method:"POST",headers:ca,body:JSON.stringify({order_id:cloud.order.id,reference:cloud.order.reference,payment_method:"cashapp"})},cloudTime);
+await processAdDecisions(env,cloudTime,[{order_id:cloud.order.id,amount_cents:2000,decision:"approve"}]);
+const cr=await call("/renew/"+cloud.id,{method:"POST",headers:ca},cloudTime+1);assert.equal(cr.status,201);assert.equal((await cr.json()).order.amount_cents,1000);
+assert.equal((await (await call("",{},cloudTime+1)).json()).ads.find(a=>a.id===cloud.id).placement,"cloud");
