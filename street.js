@@ -2,6 +2,21 @@
  const scene=document.querySelector(".street-scene");
  if(!scene)return;
  const mobilePoster=scene.querySelector(".street-mobile-ad").innerHTML;
+ const cloudLayer=document.createElement("div");
+ cloudLayer.className="street-cloud-drift";cloudLayer.setAttribute("aria-hidden","true");
+ scene.insertBefore(cloudLayer,scene.querySelector(".street-intro")||scene.firstChild);
+ const waterfallLayer=document.createElement("div");
+ waterfallLayer.className="street-waterfall-motion";waterfallLayer.setAttribute("aria-hidden","true");scene.append(waterfallLayer);
+ const cityLights=document.createElement("div");
+ cityLights.className="street-building-lights";cityLights.setAttribute("aria-hidden","true");
+ const windowPositions=[[4,54],[10,45],[16,60],[24,40],[31,35],[38,24],[45,43],[52,17],[59,32],[67,48],[74,29],[82,40],[90,53],[28,67],[42,60],[56,55],[71,65],[85,67],[14,70],[49,75],[62,76],[77,76]];
+ windowPositions.forEach(([x,y],i)=>{const light=document.createElement("i");light.style.left=x+"%";light.style.top=y+"%";light.style.animationDelay=(-((i*7)%19))+"s";light.style.animationDuration=(8+(i%5)*2)+"s";cityLights.append(light);});
+ scene.append(cityLights);
+ const performerLayer=document.createElement("div");
+ performerLayer.className="street-performer-motion";performerLayer.setAttribute("aria-hidden","true");
+ const djMotion=document.createElement("i");djMotion.className="street-actor street-actor-dj";
+ const rapperMotion=document.createElement("i");rapperMotion.className="street-actor street-actor-rapper";
+ performerLayer.append(djMotion,rapperMotion);scene.append(performerLayer);
  const adSlot=scene.querySelector(".street-ad-slot");
  scene.addEventListener("pointermove",e=>{
   if(e.pointerType==="touch")return;
