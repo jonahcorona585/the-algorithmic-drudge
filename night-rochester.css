@@ -215,3 +215,38 @@ body#top>header .radio-actions .radio-action-submit{border-color:#d9a032;color:#
 .street-art::after{opacity:.27;top:7%;height:40%;background-image:radial-gradient(ellipse 16% 15% at 20% 53%,#d1d8e06d 0 40%,transparent 76%),radial-gradient(ellipse 19% 19% at 29% 43%,#c5cfde68 0 42%,transparent 78%),radial-gradient(ellipse 12% 14% at 38% 56%,#d1d7df60 0 42%,transparent 75%),radial-gradient(ellipse 18% 18% at 72% 43%,#c4cfdf6b 0 42%,transparent 76%);animation:roc-cloud-drift-b 103s linear infinite alternate}
 @keyframes roc-cloud-drift-a{0%{transform:translate3d(-12%,0,0)}100%{transform:translate3d(12%,-.8%,0)}}
 @keyframes roc-cloud-drift-b{0%{transform:translate3d(11%,.5%,0)}100%{transform:translate3d(-11%,-.6%,0)}}
+
+
+/* Animated life in the park scene. */
+.street-art{z-index:-3!important}
+.street-shade{z-index:-1!important}
+.street-art::before,.street-art::after{display:none!important}
+.street-cloud-drift{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.street-cloud-drift::before,.street-cloud-drift::after{content:"";position:absolute;left:-18%;right:-18%;top:2%;height:48%;background-repeat:no-repeat;filter:blur(15px);mix-blend-mode:screen;will-change:transform;pointer-events:none}
+.street-cloud-drift::before{opacity:.38;background-image:radial-gradient(ellipse 14% 18% at 18% 57%,#c4cfdd72 0 42%,transparent 77%),radial-gradient(ellipse 18% 22% at 26% 48%,#cbd4e077 0 42%,transparent 78%),radial-gradient(ellipse 15% 17% at 37% 57%,#c1ccdc64 0 42%,transparent 77%),radial-gradient(ellipse 19% 19% at 69% 37%,#bdcad76b 0 42%,transparent 78%),radial-gradient(ellipse 15% 16% at 79% 48%,#cbd4e06b 0 42%,transparent 77%);animation:roc-cloud-drift-a 72s linear infinite alternate}
+.street-cloud-drift::after{opacity:.27;top:7%;height:40%;background-image:radial-gradient(ellipse 16% 15% at 20% 53%,#d1d8e06d 0 40%,transparent 76%),radial-gradient(ellipse 19% 19% at 29% 43%,#c5cfde68 0 42%,transparent 78%),radial-gradient(ellipse 12% 14% at 38% 56%,#d1d7df60 0 42%,transparent 75%),radial-gradient(ellipse 18% 18% at 72% 43%,#c4cfdf6b 0 42%,transparent 76%);animation:roc-cloud-drift-b 103s linear infinite alternate}
+@keyframes roc-cloud-drift-a{0%{transform:translate3d(-12%,0,0)}100%{transform:translate3d(12%,-.8%,0)}}
+@keyframes roc-cloud-drift-b{0%{transform:translate3d(11%,.5%,0)}100%{transform:translate3d(-11%,-.6%,0)}}
+.street-waterfall-motion{position:absolute;left:68.7%;top:52.5%;width:15.5%;height:11%;z-index:1;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:.65;mask-image:linear-gradient(180deg,transparent 0%,#000 13%,#000 76%,transparent 100%)}
+.street-waterfall-motion::before,.street-waterfall-motion::after{content:"";position:absolute;inset:-70% -25%;background-repeat:repeat;background-size:100% 100%,29px 100%;will-change:transform}
+.street-waterfall-motion::before{background-image:repeating-linear-gradient(180deg,transparent 0 13px,#d9f0ff86 15px,#9ac7e55e 17px,transparent 21px 35px),repeating-linear-gradient(90deg,transparent 0 5px,#f5fbff72 6px,transparent 8px 19px);animation:roc-waterfall-flow 1.15s linear infinite}
+.street-waterfall-motion::after{inset:-40% -18%;opacity:.6;background-image:repeating-linear-gradient(180deg,transparent 0 8px,#effaff85 10px,transparent 13px 27px),repeating-linear-gradient(90deg,transparent 0 11px,#d8efff4e 12px,transparent 14px 25px);animation:roc-waterfall-flow 1.8s linear infinite reverse}
+@keyframes roc-waterfall-flow{from{transform:translateY(-22%)}to{transform:translateY(22%)}}
+.street-building-lights{position:absolute;left:43.5%;top:31%;width:28%;height:17%;z-index:1;pointer-events:none;overflow:hidden}
+.street-building-lights i{position:absolute;width:2%;height:6%;border-radius:1px;background:#ffcf73;box-shadow:0 0 5px #ffb83d;opacity:.08;animation:roc-window-flicker 11s steps(1,end) infinite}
+@keyframes roc-window-flicker{0%,100%{opacity:.08}17%{opacity:.52}31%{opacity:.12}48%{opacity:.68}52%{opacity:.08}74%{opacity:.38}83%{opacity:.1}}
+.street-performer-motion{position:absolute;inset:0;z-index:2;pointer-events:none}
+.street-actor{position:absolute;inset:0;background-image:url("night-rochester.webp");background-size:cover;background-position:center 52%;will-change:transform;pointer-events:none}
+.street-actor-dj{clip-path:polygon(11% 49%,24% 49%,27% 70%,23% 76%,12% 76%,10% 62%);transform-origin:18% 63%;animation:roc-dj-groove 2.7s ease-in-out infinite}
+.street-actor-rapper{clip-path:polygon(28% 45%,43% 45%,45% 79%,41% 83%,30% 82%,27% 68%);transform-origin:36% 66%;animation:roc-rapper-performance 1.9s ease-in-out infinite}
+@keyframes roc-dj-groove{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-1.5px,0) rotate(.1deg)}}
+@keyframes roc-rapper-performance{0%,100%{transform:translate3d(0,0,0) rotate(0)}38%{transform:translate3d(0,-1.8px,0) rotate(-.12deg)}70%{transform:translate3d(0,.8px,0) rotate(.08deg)}}
+@media(max-width:620px){
+ .street-actor{background-position:50% center}
+ .street-actor-dj{display:none}
+ .street-actor-rapper{clip-path:polygon(0 48%,28% 48%,31% 84%,24% 90%,4% 84%)}
+ .street-waterfall-motion,.street-building-lights{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .street-cloud-drift::before,.street-cloud-drift::after,.street-waterfall-motion::before,.street-waterfall-motion::after,.street-building-lights i,.street-actor-dj,.street-actor-rapper{animation:none!important}
+}
