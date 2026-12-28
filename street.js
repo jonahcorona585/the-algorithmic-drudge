@@ -5,12 +5,24 @@
  const names=["Broad Street","Downtown","East End","High Falls"];
  let current=0;
  const mobilePoster=scene.querySelector(".street-mobile-ad").innerHTML;
+ const chatButton=scene.querySelector(".street-scene-chat"),adSlot=scene.querySelector(".street-ad-slot"),motion=scene.querySelector(".street-motion");
+ let motionPaused=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function setMotion(){scene.classList.toggle("motion-paused",motionPaused);motion.setAttribute("aria-pressed",String(motionPaused));motion.textContent=motionPaused?"Resume scene motion":"Pause scene motion";}
+ motion.onclick=()=>{motionPaused=!motionPaused;setMotion();};setMotion();
+ scene.addEventListener("pointermove",e=>{
+  if(motionPaused||e.pointerType==="touch")return;
+  const r=scene.getBoundingClientRect();
+  scene.style.setProperty("--pan-x",((e.clientX-r.left-r.width/2)/r.width*8).toFixed(1)+"px");
+  scene.style.setProperty("--pan-y",((e.clientY-r.top-r.height/2)/r.height*5).toFixed(1)+"px");
+ });
+ scene.addEventListener("pointerleave",()=>{scene.style.setProperty("--pan-x","0px");scene.style.setProperty("--pan-y","0px");});
  function show(n){
   current=(n+frames.length)%frames.length;
   frames.forEach((f,i)=>{f.classList.toggle("active",i===current);f.inert=i!==current;f.setAttribute("aria-hidden",String(i!==current));});
   dots.forEach((d,i)=>d.setAttribute("aria-current",String(i===current)));
   scene.querySelector(".street-stop").textContent=names[current];
   scene.querySelector(".street-stop-count").textContent="Stop "+String(current+1).padStart(2,"0")+" / 04";
+  adSlot.hidden=current!==0;
   const mobile=scene.querySelector(".street-mobile-ad");
   mobile.hidden=current===0&&!matchMedia("(max-width:760px)").matches;
   if(current!==0) mobile.textContent="Advertise here ↗"; else mobile.innerHTML=mobilePoster;
@@ -35,6 +47,19 @@
  }
  scene.querySelectorAll("[data-street-ad]").forEach(a=>a.onclick=e=>{e.preventDefault();openAd(a.dataset.streetAd==="local");});
  scene.querySelector(".street-mobile-ad").onclick=()=>openAd(current===0);
+ const chat=document.getElementById("chat"),messages=document.getElementById("radio-chat-messages");
+ if(chat&&chatButton&&typeof HTMLDialogElement!=="undefined"){
+  const modal=document.createElement("dialog"),close=document.createElement("button");
+  modal.className="street-chat-dialog";modal.setAttribute("aria-label","Live listener chat");
+  close.type="button";close.className="street-close";close.textContent="Close ×";close.onclick=()=>modal.close();
+  document.body.append(modal);let marker=null;
+  chatButton.onclick=()=>{if(modal.open)return;marker=document.createComment("chat location");chat.before(marker);modal.append(close,chat);modal.showModal();};
+  modal.addEventListener("close",()=>{if(marker){marker.replaceWith(chat);marker=null;}chatButton.focus();});
+  modal.addEventListener("click",e=>{if(e.target===modal)modal.close();});
+  const preview=()=>{const text=messages?.lastElementChild?.textContent?.trim();if(text)chatButton.querySelector(".scene-chat-preview").textContent=text.slice(0,90);};
+  if(messages){new MutationObserver(preview).observe(messages,{childList:true,subtree:true,characterData:true});preview();}
+ }
+
  const chart=document.getElementById("chart"),wall=scene.querySelector(".street-wall");
  if(chart&&wall&&typeof HTMLDialogElement!=="undefined"){
   const modal=document.createElement("dialog"),close=document.createElement("button");
