@@ -30,6 +30,7 @@ function layout(id,seatSlots=new Set()){
  return [{kind:"reserved",x:0,y:0,w:0,h:0},...list];
 }
 window.__585Preview=new URLSearchParams(location.search).get("preview")==="jonah";
+if(window.__585Preview)document.body.dataset.scenePreview="jonah";
 window.__585EcosystemLayout={names,layout};
 // Walk only along clear ground. The seated and deck positions remain anchored.
 function walk(s,i,seed,now,mode,occupied=[]){

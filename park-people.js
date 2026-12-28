@@ -150,7 +150,7 @@ function renderEmpty(){visitors=[];draw();start();}
 
 window.__585FocusSlot=i=>{const s=slots[Number(i)];if(s)window.__585FocusWorld?.(s.kind==="seat"?s.x:s.x+s.w/2);};
 if(preview){
- const control=el("button","radio-small-action","Next preview scene");control.type="button";presence.append(control);
+ const control=el("button","radio-small-action","Next preview scene");control.type="button";control.classList.add("preview-next");presence.append(control);
  const ids=["mlk","highfalls","market","ontario","genesee","kodak","subway"];let n=0;
  const next=()=>{n=(n+1)%ids.length;window.__585SelectScene?.(ids[n]);status.textContent="Simulation preview · "+window.__585SceneLayouts.names[ids[n]];};
  control.onclick=next;setInterval(()=>{if(!document.hidden&&!reduced.matches)next();},30000);

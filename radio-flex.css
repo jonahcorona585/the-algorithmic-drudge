@@ -280,3 +280,7 @@ body#top .event-list,.event-row,.event-row~form{display:grid;gap:7px}
 .friends-panel details>form{display:grid;gap:7px;padding:8px 0}
 .friends-panel input,.friends-panel select{min-width:0;background:var(--scene-inset);color:var(--scene-ink);border:1px solid var(--scene-edge);border-radius:5px;padding:6px}
 .friends-panel [hidden]{display:none!important}
+body#top .park-join-action[hidden],body#top .park-composer[hidden],
+body#top[data-scene-preview="jonah"] .park-presence button:not(.preview-next),
+body#top[data-scene-preview="jonah"] .friends-map,
+body#top[data-scene-preview="jonah"] .flex-wallet{display:none!important}
