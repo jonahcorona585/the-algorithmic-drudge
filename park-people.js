@@ -1,7 +1,7 @@
 /* Opt-in public photo avatars for the MLK Park scene. */
 (()=>{
  "use strict";
- const scene=document.querySelector(".street-scene"),api=(window.RADIO_COMMUNITY_API||"").replace(/\/$/,"");
+ const scene=document.querySelector(".street-scene"),api="https://585-radio-api.jonahsanchez83.workers.dev";
  if(!scene||!api)return;
  const make=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n;};
  const style=make("style");
@@ -72,7 +72,7 @@
   providers.replaceChildren();
   try{
    const d=await call("/auth/providers");
-   if(!d.providers?.length){providers.append(make("p","Social sign-in is not configured yet."));return;}
+   if(!d.providers?.length){providers.append(make("p","Social sign-in is not configured yet. You can join as a guest below."));return;}
    for(const name of d.providers){
     const b=make("button","Continue with "+({google:"Google",facebook:"Facebook",x:"X"}[name]||name));b.type="button";
     b.onclick=()=>location.assign(api+"/auth/"+encodeURIComponent(name)+"/start");providers.append(b);
@@ -112,7 +112,7 @@
   e.preventDefault();const message=chatInput.value.trim();if(!message||!active||!activeAvatarId)return;
   chatSend.disabled=true;
   try{
-   const r=await fetch(stationApi+"/api/radio/chat",{method:"POST",headers:{"Content-Type":"application/json",...(guest?{Authorization:"Bearer "+guest.token}:{})},body:JSON.stringify({nickname:user.nickname,message,visitor_id:activeAvatarId})});
+   const r=await fetch(stationApi+"/api/radio/chat",{method:"POST",headers:{"Content-Type":"application/json",...(guest?{Authorization:"Bearer "+guest.token}:token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify({nickname:user.nickname,message,visitor_id:activeAvatarId})});
    const d=await r.json();if(!r.ok)throw Error(d.error||"Message could not be sent.");
    window.dispatchEvent(new CustomEvent("585:park-chat-sent",{detail:{avatarId:activeAvatarId,nickname:user.nickname,message,id:d.message?.id||d.id}}));
    chatInput.value="";status.textContent="Message sent. Your character will show it in the park.";await loadChat();

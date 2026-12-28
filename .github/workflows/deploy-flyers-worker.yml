@@ -31,6 +31,9 @@ jobs:
         working-directory: workers/flyers
         run: |
           node --check src/index.js
+          node --check src/community-auth.mjs
+          node --check src/community-park.mjs
+          node tests/community-route-test.mjs
           node --check src/radio-dj.mjs
           node --check src/radio-live.mjs
           node --check src/radio-show.mjs
