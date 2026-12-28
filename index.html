@@ -40,6 +40,25 @@
 @media(max-width:560px){.noonans-feature{gap:10px;padding:13px;flex-wrap:wrap}.noonans-mark{width:36px;height:36px}.noonans-mark svg{width:24px;height:24px}.noonans-directions{margin-left:46px}.noonans-copy .noonans-shift{font-size:12px}}
 </style><script src="noonans-photos.js" defer></script><style>
 #noonans-photos[hidden]{display:none}#noonans-photos{width:clamp(160px,24vw,320px);flex:none;background:#101816;border:1px solid #786b50;border-radius:8px;overflow:hidden}#noonans-photos img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover}#noonans-photos .photo-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px;font-size:11px}#noonans-photos button{font-size:11px;padding:8px 10px;border-radius:5px}#noonans-photos a,.noonans-map-photos{color:#edcb91;text-decoration:underline}#noonans-photos .photo-credit{padding:0 6px 5px;font-size:10px;color:#e2d8c7}.noonans-map-photos{font-size:12px;display:inline-block;margin-top:5px}@media(max-width:560px){#noonans-photos{width:100%}}
+</style><style id="doomsday-chart-style">
+#chart.doomsday-chart{position:relative;overflow:hidden;background:linear-gradient(155deg,#151622f5,#10191cf0 65%,#182724ec)!important;border:1px solid #9b805b70;border-radius:14px;padding:clamp(16px,2.3vw,32px)}
+.chart-banner{position:relative;isolation:isolate;overflow:hidden;padding:18px 16px 14px;background:radial-gradient(ellipse at 95% 20%,#365e58 0,transparent 48%),linear-gradient(120deg,#211d2f,#111c20);border:1px solid #ab8c5d70;border-radius:10px}
+.chart-banner .tag,.chart-event,.chart-banner h2,.chart-clock{position:relative;z-index:1}
+.chart-event{color:#e6bd77;font:700 11px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.4px;margin:12px 0 4px}
+.chart-banner h2{margin:0;color:#fff2d8}
+.chart-clock{font-size:12px;color:#cbd8d5;margin:8px 0 0}
+.chart-orbit{position:absolute;right:-22px;top:50%;width:125px;height:125px;transform:translateY(-50%);opacity:.7;z-index:-1;pointer-events:none}
+.chart-orbit i{position:absolute;inset:0;border:1px solid #debc7880;border-radius:50%;transform:rotateX(25deg)}
+.chart-orbit i:nth-child(2){inset:10%;border-color:#63d6b3aa}.chart-orbit i:nth-child(3){inset:20%;border-color:#a384e2aa}.chart-orbit i:nth-child(4){inset:30%;border-color:#ed786caa}.chart-orbit i:nth-child(5){inset:40%;background:#e2ba78aa}
+#chart .top-voted-track.cosmic-rank{--gem:#edbb67;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:3px 12px;position:relative;padding:16px 4px;border-top:1px solid #a69b8040;align-items:center}
+#chart .rank-2{--gem:#6cbaff!important}#chart .rank-3{--gem:#f07876!important}#chart .rank-4{--gem:#ed9c59!important}#chart .rank-5{--gem:#6bd4a0!important}
+#chart .cosmic-rank .rank{grid-row:1/4;grid-column:1;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gem);box-shadow:inset 0 0 0 3px #15191c,0 0 10px color-mix(in srgb,var(--gem) 25%,transparent);background:#1a2024;color:var(--gem);font-size:15px}
+#chart .cosmic-rank strong{grid-column:2;overflow-wrap:anywhere;font-size:18px}
+#chart .cosmic-rank .artist{grid-column:2;color:#c4ccca}
+#chart .cosmic-meta{grid-column:2;color:var(--gem);font:700 10px/1.4 'Courier New',monospace;text-transform:uppercase}
+#chart .cosmic-rank button{grid-column:3;grid-row:1/4;background:#262e30;border:1px solid #788581;color:#fff;border-radius:8px;padding:9px 12px}
+.chart-note{font-size:12px;color:#b9c2c0;margin:8px 0 0}
+@media(max-width:400px){#chart .top-voted-track.cosmic-rank{grid-template-columns:36px minmax(0,1fr) auto;gap:4px 7px}#chart .cosmic-rank .rank{width:34px;height:34px}#chart .cosmic-rank button{padding:8px}}
 </style></head>
 <body id="top"><header><a href="#top" class="logo">585 <b>RADIO</b></a><nav><a href="#rotation">Music</a><a href="#chart">Top 5</a><a href="#chat">Chat</a><a href="#live">Live streams</a></nav><a href="#upload" class="cta">↑ Upload music</a></header>
 <main><div class="hero"><div class="disc" aria-hidden="true"><div class="label">585<small>RADIO • NY</small></div></div>
@@ -109,7 +128,7 @@
   <a class="noonans-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Noonans+Bar+and+Grill+3170+Lake+Ave+Rochester+NY" target="_blank" rel="noopener noreferrer">Directions ↗</a>
 </aside>
 <div class="grid"><section id="rotation"><div class="tag">01 &nbsp; / &nbsp; Station playlist</div><h2>In rotation</h2><div id="talent-list">Loading playlist…</div></section>
-<section id="chart"><div class="tag">02 &nbsp; / &nbsp; Listener votes</div><h2>Top 5 tracks</h2><div id="top-voted-list">Loading chart…</div></section></div>
+<section id="chart" class="doomsday-chart"><div class="chart-banner"><div class="chart-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="tag">02 / Listener votes</div><p class="chart-event">Avengers: Doomsday inspired</p><h2>Top 5 tracks</h2><p class="chart-clock" id="chart-clock">Hourly rankings</p></div><div id="top-voted-list">Loading chart…</div><p class="chart-note">Ranked by upvotes, then plays. Rankings refresh each hour.</p></section></div>
 <div class="grid"><section class="panel" id="chat"><div class="tag">03 &nbsp; / &nbsp; Community</div><h2>Listener chat</h2><div class="chatbar"><span id="radio-chat-status">Connecting…</span><span id="radio-chat-online"></span></div><div id="radio-chat-messages" role="log"></div><form class="radio-chat-form" id="radio-chat-form">
           <label class="radio-chat-name-label" for="radio-chat-name">YOUR NAME</label>
           <input id="radio-chat-name" name="nickname" maxlength="22" placeholder="Rochester Listener" autocomplete="nickname">
@@ -672,14 +691,39 @@ async function refreshUploadQuota(){
  }catch{out.textContent="";}
 }
 
-function renderTopTracks(){const target=document.getElementById("top-voted-list");if(!target)return;const ranked=[...tracks].sort((a,b)=>Number(b.up_votes||0)-Number(a.up_votes||0)||Number(b.play_count||0)-Number(a.play_count||0)||String(a.title||"").localeCompare(String(b.title||""))).slice(0,5);target.innerHTML=ranked.length?ranked.map((t,i)=>`<article class="top-voted-track"><span class="rank">0${i+1}</span><strong>${esc(t.title)}</strong><span class="artist">${esc(t.artist)}</span><span class="votes">▲ ${Number(t.up_votes||0)} UPVOTES</span><button type="button" data-top-track="${esc(t.id)}">▶ Play</button></article>`).join(""):`<p class="community-note">No listener votes yet. Be the first to upvote a Rochester track.</p>`;target.querySelectorAll("[data-top-track]").forEach(b=>b.addEventListener("click",()=>{const track=tracks.find(t=>String(t.id)===String(b.dataset.topTrack));if(track)startTrack(track);}));}
+let chartEpoch=-1,chartSnapshot=[],lastPlaylistSuccess=0,chartRefreshing=false;
+const chartHour=()=>Math.floor(Date.now()/3600000);
+function renderTopTracks(){
+ const target=document.getElementById("top-voted-list");if(!target)return;
+ if(tracks.length&&chartEpoch!==chartHour()&&lastPlaylistSuccess>=chartHour()*3600000){
+  chartEpoch=chartHour();
+  chartSnapshot=[...tracks].sort((a,b)=>Number(b.up_votes||0)-Number(a.up_votes||0)||Number(b.play_count||0)-Number(a.play_count||0)||String(a.title||"").localeCompare(String(b.title||""))).slice(0,5).map(t=>({...t}));
+ }
+ const names=["Power","Space","Reality","Soul","Time"];
+ target.innerHTML=chartSnapshot.length?chartSnapshot.map((t,i)=>`<article class="top-voted-track cosmic-rank rank-${i+1}"><span class="rank" aria-label="Rank ${i+1}">0${i+1}</span><strong>${esc(t.title)}</strong><span class="artist">${esc(t.artist)}</span><span class="cosmic-meta">${names[i]} · ${Number(t.up_votes||0)} upvotes</span><button type="button" data-top-track="${esc(t.id)}" aria-label="Play ${esc(t.title)}">▶ Play</button></article>`).join(""):`<p class="community-note">No ranked tracks yet. Listener votes will appear here.</p>`;
+ target.querySelectorAll("[data-top-track]").forEach(b=>b.addEventListener("click",()=>{const track=tracks.find(t=>String(t.id)===String(b.dataset.topTrack));if(track)startTrack(track);}));
+ updateChartClock();
+}
+function updateChartClock(){
+ const el=document.getElementById("chart-clock");if(!el)return;
+ const next=new Date((chartHour()+1)*3600000);
+ el.textContent=(chartEpoch>=0&&chartEpoch!==chartHour()?"Refresh pending · ":"Hourly update · next ")+next.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+}
+async function refreshHourlyChart(){
+ updateChartClock();
+ if(chartRefreshing||chartEpoch===chartHour()||document.hidden)return;
+ chartRefreshing=true;
+ try{await load(false);renderTopTracks();}finally{chartRefreshing=false;}
+}
+setInterval(refreshHourlyChart,30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshHourlyChart();});
 function render(){renderTopTracks();list.innerHTML=tracks.length?tracks.map((t,i)=>'<article class="talent-track"><div class="talent-track-head"><div><strong>'+esc(t.title)+'</strong><div class="community-note">'+esc(t.artist)+' · '+esc(t.genre||"Independent")+'</div><small class="talent-play-count">'+Number(t.play_count||0)+' plays · '+Number(t.up_votes||0)+' up · '+Number(t.down_votes||0)+' down</small><div class="talent-vote"><button type="button" data-vote="up" data-id="'+esc(t.id)+'" aria-label="Like this song">▲ UP</button><span class="vote-count">'+Number(t.up_votes||0)+'</span><button type="button" data-vote="down" data-id="'+esc(t.id)+'" aria-label="Dislike this song">▼ DOWN</button><span class="vote-count">'+Number(t.down_votes||0)+'</span><span class="vote-message" aria-live="polite">One vote per 24 hours per song</span></div></div><button type="button" data-track="'+i+'">▶ Play track</button></div></article>').join(""):'<p class="community-note">No active tracks yet. Upload a song to start the station.</p>';list.querySelectorAll("[data-track]").forEach(b=>b.addEventListener("click",()=>startTrack(tracks[Number(b.dataset.track)])));list.querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",async()=>{const group=b.closest(".talent-vote"),buttons=group.querySelectorAll("button"),message=group.querySelector(".vote-message");buttons.forEach(x=>x.disabled=true);message.textContent="Submitting vote…";try{const result=await request("/api/talent/tracks/"+encodeURIComponent(b.dataset.id)+"/vote",{method:"POST",body:JSON.stringify({vote:b.dataset.vote,voter_id:voterId})});if(result.deleted){tracks=player.replaceTracks(tracks.filter(x=>String(x.id)!==String(b.dataset.id)));render();message.textContent="This song was removed after crossing the community down-vote threshold.";return;}const current=tracks.find(x=>String(x.id)===String(b.dataset.id));if(current){current.up_votes=result.up_votes;current.down_votes=result.down_votes;}message.textContent=result.message||"Vote recorded. You can vote on this song again in 24 hours.";render();}catch(err){message.textContent=err.message;buttons.forEach(x=>x.disabled=false);}}));}
 
 let loadingPlaylist=null;
 async function load(autoplay=false,user=false,entry=false){
  if(!ready()){status.textContent="Audio storage is not configured.";return;}
  if(!loadingPlaylist){
-   const task=(async()=>{try{const data=await request("/api/talent/tracks");tracks=player.replaceTracks(data.tracks||[]);render();}
+   const task=(async()=>{try{const data=await request("/api/talent/tracks");tracks=player.replaceTracks(data.tracks||[]);lastPlaylistSuccess=Date.now();render();}
      catch(e){if(!player.getState().current){el("now-playing").textContent="Playlist unavailable";status.textContent="Playlist unavailable: "+e.message;}}})();
    loadingPlaylist=task;task.finally(()=>{if(loadingPlaylist===task)loadingPlaylist=null;});
  }
