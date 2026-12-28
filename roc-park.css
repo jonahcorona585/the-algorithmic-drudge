@@ -91,3 +91,10 @@
 @media(min-width:761px){body#top .street-scene .park-join{top:8px!important;right:8px!important}}
 .radio-list-pager button:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.park-chat-bubble{animation:none!important}}
+
+#upload-form [hidden]{display:none!important}
+.upload-stepper{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;padding:8px;border:1px solid #65563d;border-radius:8px;background:#141a22}
+.upload-stepper span{font:700 12px system-ui;color:#e5cc9b;text-align:center}
+.upload-stepper button{padding:7px 10px!important;font-size:12px!important}
+.upload-rules{margin-top:10px;color:#c9c0b1;font-size:12px}
+.upload-rules summary{cursor:pointer;color:#e5cc9b}
