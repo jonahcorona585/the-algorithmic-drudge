@@ -1,0 +1,10 @@
+.cloud-signal[hidden]{display:none!important}
+.cloud-signal{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;isolation:isolate}
+.cloud-light-beam{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.7}
+.cloud-light-beam svg{display:block;width:100%;height:100%}
+.cloud-projection{position:absolute;left:52%;top:4%;width:36%;height:auto;aspect-ratio:3/1;display:block;pointer-events:auto;transform-origin:50% 50%;cursor:pointer}
+.cloud-projection canvas{display:block;width:100%;height:100%;pointer-events:none}
+.cloud-projection:focus-visible{outline:2px solid #ffe3a0;outline-offset:3px;border-radius:12px}
+.cloud-changing{animation:signal-appear 30s linear both}
+@keyframes signal-appear{0%{opacity:0}10%,89%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cloud-changing{animation:none;opacity:1}}
