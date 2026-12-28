@@ -1,0 +1,17 @@
+.park-picker{border:1px solid #60513c;border-radius:14px;padding:16px;margin:12px 0;color:#f4ead8}
+.park-picker legend{color:#f5ba55;font-weight:800;padding:0 6px}
+.park-picker p{font-size:14px;color:#d4c7b3}
+.park-choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.park-choice{position:relative;display:flex!important;flex-direction:column;align-items:center;gap:5px;padding:8px 3px;border:1px solid #5b5143;border-radius:9px;background:#191a1d;cursor:pointer;text-align:center;font-size:12px!important}
+.park-choice:has(input:checked){border-color:#ffc25a;box-shadow:inset 0 0 0 1px #ffc25a}
+.park-choice input{accent-color:#f5b343;width:auto!important;margin:0!important}
+.park-portrait{display:block;width:100%;height:100px;background-image:url("park-performers.webp");background-repeat:no-repeat;background-size:600% 100%}
+.park-preview{margin-top:10px!important}
+.park-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;display:none;pointer-events:none}
+.street-scene.park-active .park-canvas{display:block}
+.street-scene.park-active .street-waterfall-motion,.street-scene.park-active .street-sky-fix{display:none!important}
+.park-status{width:min(94%,1400px);margin:8px auto;display:flex;align-items:center;justify-content:space-between;gap:12px;font:13px/1.4 system-ui;color:#dfd0b7}
+.park-status[hidden]{display:none!important}
+.park-status button{background:#29221a;color:#ffe1a5;border:1px solid #80633d;border-radius:8px;padding:8px 12px;white-space:nowrap}
+@media(max-width:760px){.park-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.park-portrait{height:92px}.park-status{width:calc(100% - 24px)}}
+.park-portrait{width:50px;height:100px;max-width:100%;background-size:600% 100%}
