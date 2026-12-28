@@ -33,3 +33,14 @@ body#top .station-links .street-mobile-ad .sponsor-poster{display:none!important
 @media(prefers-reduced-motion:reduce){.station-window-lights rect{animation:none!important;opacity:0!important}}
 
 body#top .street-cloud-drift:before,body#top .street-cloud-drift:after{top:0!important;height:100%!important;left:0!important;right:0!important;opacity:.12!important}
+
+/* The water is clipped to the visible falls in the original artwork. */
+body#top .street-art:before,body#top .street-art:after,body#top .street-cloud-drift,body#top .station-window-lights{display:none!important}
+body#top .street-waterfall-motion{inset:0!important;width:100%!important;height:100%!important;left:0!important;top:0!important;clip-path:polygon(68.462% 58.130%,70.497% 57.917%,74.207% 58.236%,77.798% 58.023%,81.388% 57.811%,81.089% 60.468%,80.491% 62.062%,78.695% 62.593%,68.881% 62.380%)!important;opacity:.18!important;mask-image:none!important;mix-blend-mode:screen;pointer-events:none;background:none!important}
+body#top .street-waterfall-motion:before,body#top .street-waterfall-motion:after{content:"";position:absolute;inset:0!important;background-size:100% 35px!important;background-image:repeating-linear-gradient(176deg,transparent 0 12px,#c9dce5 15px,transparent 19px 35px)!important;animation:water-flow 1.5s linear infinite!important}
+body#top .street-waterfall-motion:after{display:none!important}
+@keyframes water-flow{from{background-position:0 0}to{background-position:0 35px}}
+@media(prefers-reduced-motion:reduce){body#top .street-waterfall-motion{display:none!important}}
+
+body#top .street-sky-fix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:#10151b;z-index:1}
+body#top .station-console #dj-toggle{position:static!important;inset:auto!important;display:inline-flex!important;margin:0!important;min-height:40px!important}
