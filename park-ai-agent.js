@@ -7,11 +7,6 @@ const status=document.createElement("span");
 status.className="park-ai-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
 scene.append(status);
 // Resident DJ is part of the scene and never requires visitor authentication.
-// The foreground performer and the DJ have separate anchors on the artwork.
-const rapper=document.createElement("div");
-rapper.className="park-resident-rapper";rapper.setAttribute("role","img");rapper.setAttribute("aria-label","Resident rapper holding a microphone");
-rapper.style.cssText="position:absolute;left:38%;top:51%;width:1px;height:1px;z-index:5;pointer-events:none";
-scene.append(rapper);
 const resident=document.createElement("div");
 resident.className="park-resident-dj";
 resident.setAttribute("role","img");resident.setAttribute("aria-label","DJ Rook, resident park DJ");
