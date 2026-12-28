@@ -9,7 +9,7 @@
  waterfallLayer.className="street-waterfall-motion";waterfallLayer.setAttribute("aria-hidden","true");scene.append(waterfallLayer);
  const cityLights=document.createElement("div");
  cityLights.className="street-building-lights";cityLights.setAttribute("aria-hidden","true");
- const windowPositions=[[4,54],[10,45],[16,60],[24,40],[31,35],[38,24],[45,43],[52,17],[59,32],[67,48],[74,29],[82,40],[90,53],[28,67],[42,60],[56,55],[71,65],[85,67],[14,70],[49,75],[62,76],[77,76]];
+ const windowPositions=[[7,35],[15,48],[8,62],[18,78],[28,14],[36,23],[31,44],[39,62],[33,81],[49,43],[56,56],[68,52],[73,69],[82,38],[89,57],[64,82]];
  windowPositions.forEach(([x,y],i)=>{const light=document.createElement("i");light.style.left=x+"%";light.style.top=y+"%";light.style.animationDelay=(-((i*7)%19))+"s";light.style.animationDuration=(8+(i%5)*2)+"s";cityLights.append(light);});
  scene.append(cityLights);
  const performerLayer=document.createElement("div");
