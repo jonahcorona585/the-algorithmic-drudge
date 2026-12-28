@@ -125,3 +125,5 @@ body#top .bar{display:none!important;visibility:hidden!important}
  .street-route{top:auto;left:16px;right:auto;bottom:188px;min-width:225px}
  .street-deck{left:12px;right:12px;bottom:12px;width:auto}
 }
+/* The top navigation is the chart shortcut; keep the route card unobstructed. */
+.street-wall{display:none!important}
