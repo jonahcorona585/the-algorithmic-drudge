@@ -1,3 +1,4 @@
+import {rememberPhoto} from "./park-avatar.mjs";
 // OAuth providers are available only when their credentials are configured.
 const encoder=new TextEncoder();
 const rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,"0")).join("");
@@ -6,8 +7,8 @@ const b64url=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-
 const answer=(data,status=200)=>Response.json(data,{status});
 const providers={
  google:{authorize:"https://accounts.google.com/o/oauth2/v2/auth",token:"https://oauth2.googleapis.com/token",profile:"https://openidconnect.googleapis.com/v1/userinfo",scope:"openid profile",id:"GOOGLE_CLIENT_ID",secret:"GOOGLE_CLIENT_SECRET"},
- facebook:{authorize:"https://www.facebook.com/dialog/oauth",token:"https://graph.facebook.com/oauth/access_token",profile:"https://graph.facebook.com/me?fields=id,name",scope:"public_profile",id:"FACEBOOK_CLIENT_ID",secret:"FACEBOOK_CLIENT_SECRET"},
- x:{authorize:"https://twitter.com/i/oauth2/authorize",token:"https://api.x.com/2/oauth2/token",profile:"https://api.x.com/2/users/me",scope:"users.read tweet.read",id:"X_CLIENT_ID",secret:"X_CLIENT_SECRET"}
+ facebook:{authorize:"https://www.facebook.com/dialog/oauth",token:"https://graph.facebook.com/oauth/access_token",profile:"https://graph.facebook.com/me?fields=id,name,picture",scope:"public_profile",id:"FACEBOOK_CLIENT_ID",secret:"FACEBOOK_CLIENT_SECRET"},
+ x:{authorize:"https://twitter.com/i/oauth2/authorize",token:"https://api.x.com/2/oauth2/token",profile:"https://api.x.com/2/users/me?user.fields=profile_image_url",scope:"users.read tweet.read",id:"X_CLIENT_ID",secret:"X_CLIENT_SECRET"}
 };
 const enabled=(env,p)=>!!(p && env[p.id] && env[p.secret] && env.COMMUNITY_DB);
 const cookie=(value,age)=>"__Host-585oauth="+value+"; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age="+age;
@@ -70,6 +71,8 @@ export async function authRoute(req,env){
  const raw=await profile.json(),u=name==="x"?raw.data:raw,id=u?.sub||u?.id;
  if(!id)return answer({error:"Provider profile unavailable"},502);
  const uid=await hash(name+":"+id),nickname=String(u.name||u.username||"Listener").trim().slice(0,24)||"Listener",one=rand();
+ const photo=name==="google"?u.picture:name==="facebook"?u.picture?.data?.url:u.profile_image_url;
+ if(photo){try{await rememberPhoto(db,uid,name,photo);}catch{/* Login remains available if park storage is unavailable. */}}
  await db.prepare("INSERT INTO community_exchanges(code_hash,user_id,nickname,expires_at) VALUES(?,?,?,?)").bind(await hash(one),uid,nickname,Date.now()+60000).run();
  return redirect(site+"#radio-login="+one,{"Set-Cookie":cookie("",0)});
 }
