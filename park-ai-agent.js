@@ -29,8 +29,8 @@ resident.innerHTML=`<svg viewBox="0 0 80 112" xmlns="http://www.w3.org/2000/svg"
 </svg>`;
 const residentStyle=document.createElement("style");
 residentStyle.textContent=`
-.park-resident-dj{position:absolute;left:64%;top:70%;width:8%;aspect-ratio:80/112;transform:translate(-50%,-100%);z-index:5;pointer-events:none;filter:drop-shadow(1px 2px 2px #0009)}
-.park-resident-dj svg{width:100%;height:100%;overflow:visible}
+.park-resident-dj{position:absolute;left:20%;top:56%;width:1px;height:1px;z-index:5;pointer-events:none}
+.park-resident-dj svg{display:none}
 .park-resident-dj .rook-body{transform-origin:40px 72px;transform:rotate(var(--rook-lean,0deg))}
 .park-resident-dj .rook-head{transform-origin:40px 33px;transform:rotate(var(--rook-nod,0deg))}
 .park-resident-dj .rook-arm-left{transform-origin:24px 38px;transform:rotate(var(--rook-left,0deg))}
