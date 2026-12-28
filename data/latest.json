@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T05:58:48.798887+00:00",
+  "generated_at": "2026-12-28T07:23:19.739058+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
@@ -311,8 +311,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-27T23:58:36+00:00",
-      "published_at": "2026-12-28T05:58:48.873698+00:00",
-      "created_at": "2026-12-28T05:58:48.873698+00:00",
+      "published_at": "2026-12-28T07:23:19.801386+00:00",
+      "created_at": "2026-12-28T07:23:19.801386+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/GRAF-Futurecast-Wide-VICTORIA-5.png",
       "writer_mode": "automated-source-digest"
     },
@@ -331,8 +331,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-27T23:27:24+00:00",
-      "published_at": "2026-12-28T05:58:48.873698+00:00",
-      "created_at": "2026-12-28T05:58:48.873698+00:00",
+      "published_at": "2026-12-28T07:23:19.801386+00:00",
+      "created_at": "2026-12-28T07:23:19.801386+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/07/Screenshot-2026-07-21-171434.jpg?w=664",
       "writer_mode": "automated-source-digest"
     },
@@ -391,8 +391,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-27T14:02:40+00:00",
-      "published_at": "2026-12-28T05:58:48.873698+00:00",
-      "created_at": "2026-12-28T05:58:48.873698+00:00",
+      "published_at": "2026-12-28T07:23:19.801386+00:00",
+      "created_at": "2026-12-28T07:23:19.801386+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/02/Auxiliary-Heat-Thermostat-Setting-GettyImages-e1705521068916.jpg?w=800",
       "writer_mode": "automated-source-digest"
     },
@@ -411,8 +411,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-27T13:21:00+00:00",
-      "published_at": "2026-12-28T05:58:48.873698+00:00",
-      "created_at": "2026-12-28T05:58:48.873698+00:00",
+      "published_at": "2026-12-28T07:23:19.801386+00:00",
+      "created_at": "2026-12-28T07:23:19.801386+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/TH_Headlines2-5.png",
       "writer_mode": "automated-source-digest"
     },
@@ -491,8 +491,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-27T00:09:11+00:00",
-      "published_at": "2026-12-28T05:58:48.873698+00:00",
-      "created_at": "2026-12-28T05:58:48.873698+00:00",
+      "published_at": "2026-12-28T07:23:19.801386+00:00",
+      "created_at": "2026-12-28T07:23:19.801386+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-3-Part-21.png",
       "writer_mode": "automated-source-digest"
     },
@@ -651,8 +651,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-26T14:46:53+00:00",
-      "published_at": "2026-12-28T05:58:48.873698+00:00",
-      "created_at": "2026-12-28T05:58:48.873698+00:00",
+      "published_at": "2026-12-28T07:23:19.801386+00:00",
+      "created_at": "2026-12-28T07:23:19.801386+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Rochester-Kwanzaa-Coalition-image.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -788,7 +788,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-28T05:58:48.873929+00:00",
+    "last_attempt_at": "2026-12-28T07:23:19.801550+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
