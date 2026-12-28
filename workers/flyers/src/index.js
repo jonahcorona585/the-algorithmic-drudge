@@ -1,3 +1,4 @@
+import {friendsRoute} from "./radio-friends.mjs";
 import {flexRoute} from "./radio-flex.mjs";
 import {userAvatarRoute} from "./radio-user-avatar.mjs";
 import {privateAvatarRoute,publicAvatarRoute} from "./radio-private-avatar.mjs";
@@ -112,6 +113,7 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(maintainBattle
  if(url.pathname==="/api/radio/user-avatar")return await userAvatarRoute(request,env);
  if(url.pathname==="/api/radio/private-avatar")return await privateAvatarRoute(request,env);
  if(url.pathname==="/api/radio/rewards")return await rewardsRoute(request,env);
+ if(url.pathname==="/api/radio/friends")return await friendsRoute(request,env);
  if(url.pathname==="/api/radio/flex")return await flexRoute(request,env);
  if(url.pathname.startsWith("/api/radio/battles"))return await battleRoute(request,env);
  if(url.pathname==="/api/park/guests")return json({error:"Guest access has been retired. Create an account or sign in."},410);

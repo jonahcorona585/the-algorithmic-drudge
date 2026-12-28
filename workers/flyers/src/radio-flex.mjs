@@ -8,6 +8,8 @@ const catalog=[
  {id:"cash-fan",name:"Cash fan",cost:12,seconds:30,description:"Show a fan of stylized bills."},
  {id:"mic-flourish",name:"Mic flourish",cost:10,seconds:30,description:"Spin a microphone with a stage glow."},
  {id:"luxury-ride",name:"Luxury drop-off",cost:35,seconds:20,description:"A rotating luxury car pulls up for a drop-off."},
+ {id:"scene-strut",name:"Scene strut",cost:15,seconds:30,description:"Let your avatar strut along its nearby path for 30 seconds."},
+ {id:"scene-dance",name:"Dance step",cost:12,seconds:30,description:"Give your avatar a 30-second dance step."},
  {id:"comic-tap",name:"Comic slap",cost:15,seconds:10,description:"One playful animated slap toward a consenting avatar."}
 ];
 const headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Content-Type,Authorization","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Cache-Control":"no-store"};
@@ -75,9 +77,9 @@ export async function flexRoute(req,env){
  const target=item.id==="comic-tap"?b.target:null;
  if(item.id==="comic-tap"&&(!/^[a-f0-9-]{36}$/.test(target||"")||target===member.avatar))return json({error:"Choose a consenting avatar in this scene"},400);
  const id=crypto.randomUUID(),end=now+item.seconds*1000;
- const q="INSERT OR IGNORE INTO radio_flex_events(id,actor_key,avatar_id,scene_id,effect,target_avatar,cost,started_at,ends_at,request_key) SELECT ?,?,?,?,?,?,?,?,?,? WHERE ("+balanceSql+")>=? AND EXISTS(SELECT 1 FROM radio_flex_presence WHERE user_id=? AND scene_id=? AND seen_at>?) AND NOT EXISTS(SELECT 1 FROM radio_flex_events WHERE actor_key=? AND effect=? AND ends_at>?)"+
+ const q="INSERT OR IGNORE INTO radio_flex_events(id,actor_key,avatar_id,scene_id,effect,target_avatar,cost,started_at,ends_at,request_key) SELECT ?,?,?,?,?,?,?,?,?,? WHERE ("+balanceSql+")>=? AND EXISTS(SELECT 1 FROM radio_flex_presence WHERE user_id=? AND scene_id=? AND seen_at>?) AND NOT EXISTS(SELECT 1 FROM radio_flex_events WHERE actor_key=? AND (effect=? OR (? IN ('scene-strut','scene-dance') AND effect IN ('scene-strut','scene-dance'))) AND ends_at>?)"+
   (target?" AND EXISTS(SELECT 1 FROM park_avatars p JOIN radio_flex_preferences f ON f.user_id=p.user_id AND f.allow_taps=1 JOIN radio_flex_presence s ON s.user_id=p.user_id WHERE p.avatar_id=? AND p.last_seen>? AND s.scene_id=? AND s.seen_at>?)":"")+" RETURNING id";
- const args=[id,member.key,member.avatar,b.scene,item.id,target||null,item.cost,now,end,b.request_id,member.key,member.key,item.cost,user.user_id,b.scene,now-60000,member.key,item.id,now];
+ const args=[id,member.key,member.avatar,b.scene,item.id,target||null,item.cost,now,end,b.request_id,member.key,member.key,item.cost,user.user_id,b.scene,now-60000,member.key,item.id,item.id,now];
  if(target)args.push(target,now-90000,b.scene,now-60000);
  const row=await db.prepare(q).bind(...args).first();
  if(!row)return json({error:"Not enough Flex Points, effect already active, or target is unavailable.",balance:await balance(db,member.key)},409);

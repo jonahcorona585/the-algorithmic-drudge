@@ -5,7 +5,7 @@ if(!scene||!consoleEl)return;
 const api="https://585-radio-api.jonahsanchez83.workers.dev";
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
-const layer=el("div","park-cast-layer");scene.append(layer);
+const layer=el("div","park-cast-layer");(scene.querySelector(".scene-world")||scene).append(layer);
 const slots=[
  {kind:"dj",x:315,y:490,w:190,h:214,f:"DJ Rook",art:1},
  {kind:"rear",x:118,y:601,w:357,h:340,f:"Malik",art:2},
@@ -183,7 +183,10 @@ function render(){
   if(i!=null){free.delete(i);assignment.set(i,v);}
  }
  nodes.forEach((p,i)=>{
-  const s=slots[i],v=assignment.get(i),live=!!v;
+  const slotBase=slots[i],v=assignment.get(i),live=!!v,motion=p.n.dataset.flexMotion||"";
+  // A seated avatar stands on the floor before a purchased movement begins.
+  const s=live&&motion&&slotBase.kind==="seat"?{...slotBase,kind:"rear",x:slotBase.x-slotBase.h*.36,y:slotBase.foot-slotBase.h*1.2,w:slotBase.h*.72,h:slotBase.h*1.2}:slotBase;
+  p.n.dataset.kind=s.kind;p.n.dataset.slot=String(i);p.n.style.zIndex=String(s.kind==="rear"?20+i:s.kind==="dj"?12:5+i);
   let art=s.art,base="fallback-",name=s.f;
   if(live){
    name=v.nickname;
@@ -263,6 +266,8 @@ function layoutLabels(){
  const occupied=[];
  for(const p of nodes){
   const host=p.n.getBoundingClientRect(),image=p.night.getBoundingClientRect(),head=headAnchor(p.night);
+  if(image.right<bounds.left||image.left>bounds.right||image.bottom<bounds.top||image.top>bounds.bottom){p.n.classList.add("cast-outside");continue;}
+  p.n.classList.remove("cast-outside");
   const flipped=p.n.classList.contains("cast-live-dj"),hx=image.left+image.width*(flipped?1-head.x:head.x);
   const hy=image.top+image.height*head.y;
   p.n.style.setProperty("--label-x",(hx-(host.left+host.width/2))+"px");
@@ -284,7 +289,7 @@ for(const p of nodes)for(const im of [p.night,p.day])im.addEventListener("load",
 // Pack messages near their speakers, keeping a narrow gap between neighboring bubbles.
 function layoutBubbles(bounds,labels){
  const gap=3,edge=3,placed=[],obstacles=labels.map(r=>({left:r.left-bounds.left,top:r.top-bounds.top,right:r.right-bounds.left,bottom:r.bottom-bounds.top}));
- const items=nodes.filter(p=>!p.bubble.hidden).map(p=>({bubble:p.bubble,host:p.n,anchor:p.label}));
+ const items=nodes.filter(p=>!p.bubble.hidden&&!p.n.classList.contains("cast-outside")).map(p=>({bubble:p.bubble,host:p.n,anchor:p.label}));
  if(!djBubble.hidden)items.push({bubble:djBubble,host:layer,anchor:nodes[0].label});
  items.sort((a,b)=>b.anchor.getBoundingClientRect().top-a.anchor.getBoundingClientRect().top);
  const W=bounds.width,H=bounds.height;
@@ -316,6 +321,59 @@ function layoutBubbles(bounds,labels){
  }
 }
 
+// Residents follow short, shared paths near their assigned spots. Paths stay on
+// the same ground plane and avoid neighboring spots. Owners cannot steer them.
+const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
+const hashMotion=s=>{let n=2166136261;for(const c of String(s))n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;};
+const center=s=>s.kind==="seat"?s.x:s.x+s.w/2;
+const floor=s=>s.kind==="seat"?s.foot:s.y+s.h;
+const smooth=t=>t*t*(3-2*t);
+let motionFrame=0,motionLast=0,motionLabels=0,inView=true;
+function moveResidents(time=0){
+ motionFrame=0;if(document.hidden||motionPreference.matches||!inView)return;
+ if(time-motionLast<85){motionFrame=requestAnimationFrame(moveResidents);return;}motionLast=time;
+ const world=scene.querySelector(".scene-world"),scale=(world?.getBoundingClientRect().width||scene.clientWidth)/1671;
+ const now=Date.now()+(window.__585SceneClockOffset||0);
+ for(let i=0;i<nodes.length;i++){
+  const p=nodes[i],s=slots[i];if(!i||!s)continue;
+  const mode=p.n.dataset.flexMotion||"",seed=hashMotion(p.owner||"resident:"+i),kind=p.n.dataset.kind;
+  if(kind==="seat"){
+   p.n.style.setProperty("--npc-x","0px");p.n.style.setProperty("--npc-y","0px");continue;
+  }
+  const x=center(s),foot=floor(s);let room=Math.min(x-12,1659-x,s.h*(mode==="scene-strut"?.24:.12));
+  for(let j=1;j<slots.length;j++){
+   if(j===i)continue;const other=slots[j],dy=Math.abs(foot-floor(other));
+   if(dy<Math.max(s.h,other.h)*.24)room=Math.min(room,Math.max(0,(Math.abs(x-center(other))-(s.h+other.h)*.22)*.38));
+  }
+  room=Math.max(0,room);
+  const period=mode==="scene-strut"?17000:mode==="scene-dance"?6500:55000+(seed%35000);
+  const t=((now/period+(seed%1000)/1000)%1+1)%1;
+  let progress=0,walking=false;
+  if(t<.2)progress=-1;
+  else if(t<.5){progress=-1+2*smooth((t-.2)/.3);walking=true;}
+  else if(t<.7)progress=1;
+  else{progress=1-2*smooth((t-.7)/.3);walking=true;}
+  const stride=walking?Math.abs(Math.sin(now/(mode==="scene-strut"?165:260)))*Math.min(2.2,s.h*.009):0;
+  const dance=mode==="scene-dance"?Math.sin(now/155)*Math.min(4,s.h*.018):0;
+  p.n.style.setProperty("--npc-x",(progress*room*scale+dance*scale)+"px");
+  p.n.style.setProperty("--npc-y",(-stride*scale)+"px");
+  const lean=walking?Math.sin(now/260)*.65:0;
+  p.n.style.setProperty("--npc-lean",lean+"deg");
+ }
+ if(time-motionLabels>700){motionLabels=time;layoutLabels();}
+ motionFrame=requestAnimationFrame(moveResidents);
+}
+function startMotion(){
+ if(motionPreference.matches||!inView){
+  if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;
+  for(const p of nodes){p.n.style.removeProperty("--npc-x");p.n.style.removeProperty("--npc-y");p.n.style.removeProperty("--npc-lean");}
+ }else if(!motionFrame&&!document.hidden)motionFrame=requestAnimationFrame(moveResidents);
+}
+motionPreference.addEventListener?.("change",startMotion);
+document.addEventListener("visibilitychange",startMotion);
+if("IntersectionObserver" in window)new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;startMotion();}).observe(scene);
+startMotion();
+
 const cascade=el("aside","park-chat-cascade");cascade.setAttribute("aria-label","More recent park messages");scene.append(cascade);
 const seenOverflow=new Set();
 function updateOverflow(assignment){
@@ -336,16 +394,21 @@ window.addEventListener("585:scene-change",e=>{
  if(next.length!==slots.length)return;
  slots.splice(0,slots.length,...next.map(s=>({...s})));
  nodes.forEach((p,i)=>{const s=slots[i];p.n.dataset.kind=s.kind;p.n.style.zIndex=String(s.kind==="rear"?20+i:s.kind==="dj"?12:5+i);});
- presenceLabel.textContent=e.detail.name+" chat";join.textContent="Enter park";heading.textContent="Join "+e.detail.name;render();
+ presenceLabel.textContent=e.detail.name+" chat";join.textContent="Enter park";heading.textContent="Join "+e.detail.name;render();poll();
 });
 window.addEventListener("585:private-sprite",()=>render());
+window.addEventListener("585:flex-motion",()=>render());
 window.addEventListener("585:photo-changed",()=>poll());
 window.addEventListener("resize",()=>requestAnimationFrame(layoutLabels));
+let panFrame=0;window.addEventListener("585:scene-pan",()=>{if(!panFrame)panFrame=requestAnimationFrame(()=>{panFrame=0;layoutLabels();});});
+window.__585FocusSlot=slot=>{const s=slots[Number(slot)];if(s)window.__585FocusWorld?.(s.kind==="seat"?s.x:s.x+s.w/2);};
 const djBubble=el("span","park-dj-bubble");djBubble.hidden=true;layer.append(djBubble);
 async function poll(){
  if(polling||document.hidden)return;polling=true;
  try{
-  const [s,c]=await Promise.allSettled([call("/park/avatars",null,""),call("/api/radio/chat",null,"")]);
+  const currentScene=window.__585SceneId||"mlk";
+  const [s,c]=await Promise.allSettled([call("/park/avatars?scene="+encodeURIComponent(currentScene),null,""),call("/api/radio/chat",null,"")]);
+  if(currentScene!==(window.__585SceneId||"mlk"))return;
   visitors=s.value?.avatars||[];messages=(c.value?.messages||[]).slice().reverse().slice(0,20);
 
   render();lastPoll=Date.now();

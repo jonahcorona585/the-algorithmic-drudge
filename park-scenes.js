@@ -1,5 +1,50 @@
 (()=>{
 "use strict";
+const scene=document.querySelector(".street-scene");
+if(!scene)return;
+const world=document.createElement("div");world.className="scene-world";
+for(const node of Array.from(scene.children))world.append(node);
+scene.prepend(world);
+// Cover the viewport while keeping the artwork and its avatar coordinates in the same space.
+let centerX=835.5,centerY=470.5,scale=1,maxX=0,maxY=0;
+const tools=document.createElement("div");tools.className="scene-tools";
+const hint=document.createElement("span");hint.textContent="Explore the scene";
+const makeButton=(label,dx,dy)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>pan(dx,dy);return b;};
+const left=makeButton("←",-.34,0),right=makeButton("→",.34,0),up=makeButton("↑",0,-.34),down=makeButton("↓",0,.34);
+for(const [b,label] of [[left,"Pan left"],[right,"Pan right"],[up,"Pan up"],[down,"Pan down"]])b.setAttribute("aria-label",label);
+tools.append(hint,left,right,up,down);scene.after(tools);
+function fit(){
+ const r=scene.getBoundingClientRect();if(!r.width||!r.height)return;
+ scale=Math.max(r.width/1671,r.height/941);
+ const w=1671*scale,h=941*scale;
+ maxX=Math.max(0,(w-r.width)/2);maxY=Math.max(0,(h-r.height)/2);
+ const limitX=maxX/scale,limitY=maxY/scale;
+ centerX=Math.max(835.5-limitX,Math.min(835.5+limitX,centerX));
+ centerY=Math.max(470.5-limitY,Math.min(470.5+limitY,centerY));
+ world.style.width=w+"px";world.style.height=h+"px";
+ world.style.left=((r.width-w)/2+(835.5-centerX)*scale)+"px";
+ world.style.top=((r.height-h)/2+(470.5-centerY)*scale)+"px";
+ left.hidden=right.hidden=maxX<2;up.hidden=down.hidden=maxY<2;
+ tools.classList.toggle("no-pan",maxX<2&&maxY<2);
+ window.dispatchEvent(new Event("585:scene-pan"));
+}
+function pan(dx,dy){
+ const r=scene.getBoundingClientRect();centerX+=dx*r.width/scale;centerY+=dy*r.height/scale;fit();
+}
+window.__585FocusWorld=x=>{centerX=Math.max(0,Math.min(1671,x));fit();};
+let drag=null;
+scene.addEventListener("pointerdown",e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:centerX,cy:centerY};});
+scene.addEventListener("pointermove",e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(Math.abs(dx)<4&&Math.abs(dy)<4)return;
+ if(!scene.hasPointerCapture(e.pointerId))try{scene.setPointerCapture(e.pointerId);}catch{}
+ centerX=drag.cx-dx/scale;if(e.pointerType!=="touch")centerY=drag.cy-dy/scale;fit();
+});
+for(const type of ["pointerup","pointercancel","lostpointercapture"])scene.addEventListener(type,()=>{drag=null;});
+if(scene.clientWidth<600)centerX=590;
+new ResizeObserver(fit).observe(scene);window.addEventListener("resize",fit);requestAnimationFrame(fit);
+const header=document.querySelector("body#top>header");if(header)tools.after(header);
 const names={mlk:"MLK Park",highfalls:"High Falls",market:"Rochester Public Market",ontario:"Ontario Beach Park",genesee:"Genesee Riverway",kodak:"Kodak Park",subway:"Rochester Subway"};
 const ratios=[0,340/323,274/400,288/400,340/363,171/400,173/400,267/395,234/400];
 const stand=(x,foot,h,art,i)=>({kind:"rear",x:x-h*ratios[art]/2,y:foot-h,w:h*ratios[art],h,art,f:["Kade","Imani","Micah","Tess","Rae","Eli","Jules","Nia","Dez","Andre"][i%10]});

@@ -14,9 +14,13 @@ teleport.onclick=async()=>{
  while(loading)await new Promise(resolve=>setTimeout(resolve,50));
  try{
   const d=await req({action:"teleport",avatar_id:i.avatar_id,scene:sceneId()});
-  lastPresence=Date.now();window.__585SelectScene?.(d.scene);
+  lastPresence=Date.now();
+  const focus=()=>window.__585FocusSlot?.(d.slot);
+  if(d.scene!==sceneId())window.addEventListener("585:scene-change",focus,{once:true});
+  window.__585SelectScene?.(d.scene);
   const name=window.__585SceneLayouts?.names[d.scene]||d.scene;
   teleportStatus.textContent=name+" · "+(d.pose==="seat"?"Seated":"Standing");
+  scene.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});
   window.dispatchEvent(new Event("585:photo-changed"));
   setTimeout(()=>sync(true),100);
  }catch(e){teleportStatus.textContent=e.message;}
@@ -26,7 +30,7 @@ const box=el("details",null,"flex-wallet"),summary=el("summary","Flex Points · 
 allow.type="checkbox";label.append(allow,document.createTextNode(" Allow other avatars to use a comic slap on me"));
 target.setAttribute("aria-label","Consenting avatar for comic slap");status.setAttribute("role","status");
 panel.append(balance,el("p","Win a battle to earn 25 Flex Points. Spend them on temporary scene effects."),label,target,catalog,status);box.append(summary,panel);consoleEl.append(box);
-const fx=el("div",null,"flex-stage-fx");fx.setAttribute("aria-hidden","true");scene.append(fx);
+const fx=el("div",null,"flex-stage-fx");fx.setAttribute("aria-hidden","true");(scene.querySelector(".scene-world")||scene).append(fx);
 const identity=()=>window.__585ParkIdentity?.get(),token=()=>window.__585ParkAccount?.token()||"";
 const sceneId=()=>window.__585SceneId||"mlk";
 let events=[],catalogData=[],seen=new Set(),sceneKey="",lastPresence=0,loading=false,walletBusy=false,traveling=false;
@@ -80,8 +84,14 @@ function car(){
 const art={"gold-chain":chain,crown,shades,"cash-fan":cash,"mic-flourish":mic};
 function paint(){
  const nodes=people(),now=Date.now(),active=events.filter(e=>e.ends_at>now-3000);
+ let motionChanged=false;
  for(const p of nodes){
-  const applicable=active.filter(e=>e.avatar_id===p.dataset.avatarId&&e.effect!=="comic-tap"&&e.effect!=="luxury-ride"&&e.ends_at>now);
+  const motion=active.find(e=>e.avatar_id===p.dataset.avatarId&&["scene-strut","scene-dance"].includes(e.effect)&&e.ends_at>now)?.effect||"";
+  if((p.dataset.flexMotion||"")!==motion){
+   if(motion)p.dataset.flexMotion=motion;else delete p.dataset.flexMotion;
+   motionChanged=true;
+  }
+  const applicable=active.filter(e=>e.avatar_id===p.dataset.avatarId&&!["comic-tap","luxury-ride","scene-strut","scene-dance"].includes(e.effect)&&e.ends_at>now);
   const keys=new Set(applicable.map(e=>e.id));
   for(const n of p.querySelectorAll(".flex-wear"))if(!keys.has(n.dataset.id))n.remove();
   for(const e of applicable){
@@ -89,11 +99,13 @@ function paint(){
    const w=el("span",null,"flex-wear flex-"+e.effect);w.dataset.id=e.id;w.innerHTML=art[e.effect]||"";p.append(w);
   }
  }
+ if(motionChanged)window.dispatchEvent(new Event("585:flex-motion"));
+
  for(const e of active){
   if(e.effect==="comic-tap"&&!seen.has(e.id)){
    const a=nodes.find(p=>p.dataset.avatarId===e.avatar_id),b=nodes.find(p=>p.dataset.avatarId===e.target_avatar);
    if(!a||!b)continue;
-   seen.add(e.id);const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),sr=scene.getBoundingClientRect();
+   seen.add(e.id);const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),sr=fx.getBoundingClientRect();
    const hand=el("span","🖐","flex-slap");hand.style.setProperty("--ax",(ar.left+ar.width*.8-sr.left)+"px");hand.style.setProperty("--ay",(ar.top+ar.height*.45-sr.top)+"px");
    hand.style.setProperty("--dx",(br.left+br.width*.5-ar.left-ar.width*.8)+"px");hand.style.setProperty("--dy",(br.top+br.height*.2-ar.top-ar.height*.45)+"px");
    fx.append(hand);setTimeout(()=>hand.remove(),1800);
@@ -111,7 +123,7 @@ async function sync(force=false){
   const id=sceneId(),i=identity();
   if(id!==sceneKey){sceneKey=id;events=[];fx.replaceChildren();for(const n of scene.querySelectorAll(".flex-wear"))n.remove();}
   if(i&&(force||Date.now()-lastPresence>15000)){await req({action:"presence",avatar_id:i.avatar_id,scene:id});lastPresence=Date.now();}
-  const d=await req(null,"?scene="+id);if(id!==sceneId())return;events=d.events||[];paint();if(box.open)targets();
+  const d=await req(null,"?scene="+id);if(id!==sceneId())return;if(Number.isFinite(d.server_time))window.__585SceneClockOffset=d.server_time-Date.now();events=d.events||[];paint();if(box.open)targets();
  }catch{}finally{loading=false;}
 }
 window.addEventListener("585:scene-change",()=>sync(true));

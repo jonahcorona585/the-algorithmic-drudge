@@ -7,7 +7,7 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const canvas=document.createElement("canvas");
 canvas.className="park-canvas";canvas.width=matchMedia("(max-width:760px)").matches?960:1440;canvas.height=Math.round(canvas.width*H/W);
 canvas.setAttribute("role","img");canvas.setAttribute("aria-label","MLK Park at night with the resident DJ, live chat visitors and Rochester skyline");
-scene.append(canvas);
+(scene.querySelector(".scene-world")||scene).append(canvas);
 const ctx=canvas.getContext("2d",{alpha:false});
 const buffers=[0,1].map(()=>{const c=document.createElement("canvas");c.width=canvas.width;c.height=canvas.height;return c;});
 const layers=buffers.map(c=>c.getContext("2d",{alpha:false}));
@@ -152,7 +152,7 @@ function mount(){
   select(buttons[n].dataset.tab);buttons[n].focus();
  });
  main.append(shell);
- function placeNav(){if(!shell||!nav)return;if(wideNav.matches)shell.prepend(nav);else document.body.append(nav);}
+ function placeNav(){if(shell&&nav)shell.prepend(nav);}
  placeNav();
  const hash=location.hash.slice(1);select(tabs.some(t=>t[0]===hash)?hash:"rotation",false);
 }
@@ -163,7 +163,7 @@ function unmount(){
 }
 function update(){if(media.matches)mount();else unmount();}
 media.addEventListener?.("change",update);
-wideNav.addEventListener?.("change",()=>{if(shell&&nav){if(wideNav.matches)shell.prepend(nav);else document.body.append(nav);}});
+wideNav.addEventListener?.("change",()=>{if(shell&&nav)shell.prepend(nav);});
 window.addEventListener("hashchange",()=>{if(shell)select(location.hash.slice(1)==="chart"?"rotation":location.hash.slice(1),false);});
 update();
 })();

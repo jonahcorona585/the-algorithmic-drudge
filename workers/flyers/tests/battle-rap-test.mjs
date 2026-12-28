@@ -4,9 +4,10 @@ import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {battleRoute,settleBattles,validateBattleWav} from "../src/battle-rap.mjs";
 import {flexRoute} from "../src/radio-flex.mjs";
+import {friendsRoute} from "../src/radio-friends.mjs";
 const sql=new DatabaseSync(":memory:");
 const migration=n=>readFileSync(new URL("../migrations/"+n,import.meta.url),"utf8");
-for(const n of ["0014_battle_rap.sql","0015_radio_points.sql","0016_radio_rewards.sql","0017_radio_accounts.sql","0018_battle_flex.sql"])sql.exec(migration(n));
+for(const n of ["0014_battle_rap.sql","0015_radio_points.sql","0016_radio_rewards.sql","0017_radio_accounts.sql","0018_battle_flex.sql","0019_radio_friends.sql"])sql.exec(migration(n));
 sql.exec("CREATE TABLE park_avatars(user_id TEXT PRIMARY KEY,avatar_id TEXT,nickname TEXT,appearance_seed TEXT,last_seen INTEGER); CREATE TABLE upload_quota(id INTEGER PRIMARY KEY,stored_bytes INTEGER NOT NULL DEFAULT 0,write_count INTEGER NOT NULL DEFAULT 0,blocked_until TEXT,limit_reached_at TEXT,month_key TEXT,monthly_uploaded_bytes INTEGER NOT NULL DEFAULT 0)");
 const db={
  prepare(q){let args=[];return {bind(...a){args=a;return this;},async first(){return sql.prepare(q).get(...args)||null;},async all(){return {results:sql.prepare(q).all(...args)};},async run(){const r=sql.prepare(q).run(...args);return {meta:{changes:r.changes,last_row_id:r.lastInsertRowid}};}};},
@@ -51,4 +52,19 @@ row=sql.prepare("SELECT * FROM rap_battles WHERE id=?").get(id);assert.equal(row
 await call(flexRoute,flex,"192.0.2.2",{action:"preferences",allow_taps:true},b.token);
 [s,d]=await call(flexRoute,flex,"192.0.2.1",{action:"activate",avatar_id:a.avatar_id,scene:"mlk",effect:"comic-tap",target:b.avatar_id,request_id:crypto.randomUUID()},a.token);assert.equal(s,201,JSON.stringify(d));assert.equal(d.balance,0);
 [s,d]=await call(flexRoute,flex,"192.0.2.1",{action:"teleport",avatar_id:a.avatar_id,scene:"mlk"},a.token);assert.equal(s,200,JSON.stringify(d));assert.notEqual(d.scene,"mlk");assert(d.slot>=1&&d.slot<=12);assert(["stand","seat"].includes(d.pose));
+sql.prepare("INSERT INTO radio_flex_credits VALUES(?,?,?,?)").run("test-credit","u:Alpha",50,Date.now());
+[s,d]=await call(flexRoute,flex,"192.0.2.1",{action:"activate",avatar_id:a.avatar_id,scene:d.scene||"mlk",effect:"scene-strut",request_id:crypto.randomUUID()},a.token);
+assert.equal(s,201,JSON.stringify(d));
+const scene=sql.prepare("SELECT scene_id FROM radio_scene_placements WHERE user_id='Alpha'").get().scene_id;
+[s,d]=await call(flexRoute,flex,"192.0.2.1",{action:"activate",avatar_id:a.avatar_id,scene,effect:"scene-dance",request_id:crypto.randomUUID()},a.token);assert.equal(s,409);
+const friends="/api/radio/friends";
+await call(friendsRoute,friends,"192.0.2.1",{action:"follow",avatar_id:b.avatar_id},a.token);
+await call(friendsRoute,friends,"192.0.2.2",{action:"share",enabled:true},b.token);
+[s,d]=await call(friendsRoute,friends,"192.0.2.1",null,a.token);assert.equal(s,200);assert.equal(d.roster[0].scene,null);
+await call(friendsRoute,friends,"192.0.2.2",{action:"follow",avatar_id:a.avatar_id},b.token);
+[s,d]=await call(friendsRoute,friends,"192.0.2.1",null,a.token);assert.equal(d.roster[0].scene,"mlk");
+await call(friendsRoute,friends,"192.0.2.2",{action:"share",enabled:false},b.token);
+[s,d]=await call(friendsRoute,friends,"192.0.2.1",null,a.token);assert.equal(d.roster[0].scene,null);
+await call(friendsRoute,friends,"192.0.2.1",{action:"unfollow",avatar_id:b.avatar_id},a.token);
+[s,d]=await call(friendsRoute,friends,"192.0.2.1",null,a.token);assert.equal(d.roster[0].following,0);
 console.log("Battle schedules, revotes, awards, Flex spending, consent and teleport passed.");
