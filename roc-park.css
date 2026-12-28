@@ -71,3 +71,19 @@
 .mobile-radio-panel{scrollbar-width:none;-ms-overflow-style:none}.mobile-radio-panel::-webkit-scrollbar{display:none;width:0;height:0}
 
 @media(min-width:761px){body#top .mobile-radio-panel>.mobile-ads-view{height:100%!important;min-height:0!important}}
+
+/* Keep the complete park scene visible alongside the station controls. */
+@media(min-width:761px){
+ body#top>main{display:grid!important;grid-template-columns:minmax(0,1.7fr) minmax(285px,.85fr);grid-template-rows:minmax(0,1fr) auto;gap:12px clamp(12px,2vw,28px);padding:68px clamp(12px,2.4vw,36px) 12px!important;box-sizing:border-box}
+ body#top>main>.street-scene{position:relative!important;inset:auto!important;grid-column:1;grid-row:1;align-self:center;justify-self:center;width:min(100%,calc((100dvh - 245px)*1.7768))!important;height:auto!important;aspect-ratio:1671/941!important;min-height:0!important}
+ body#top .street-scene .street-art img{display:block!important;width:100%;height:100%;object-fit:cover}
+ body#top>main>.station-console{position:static!important;grid-column:1;grid-row:2;width:100%!important;max-width:none!important;align-self:end}
+ body#top>main>.mobile-radio-panel{position:static!important;grid-column:2;grid-row:1 / span 2;width:100%!important;height:100%!important;box-sizing:border-box;min-width:0}
+}
+.radio-list-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 14px;padding:6px;border:1px solid #65563d;border-radius:9px;background:#141a22}
+.radio-list-pager[hidden]{display:none!important}
+.radio-list-pager button{border:1px solid #665b47;background:#262b32;color:#f4ead7;border-radius:6px;padding:7px 9px;font:700 12px system-ui;cursor:pointer}
+.radio-list-pager button:disabled{opacity:.4;cursor:default}
+.radio-list-pager span{color:#d9c6a0;font:700 11px system-ui;white-space:nowrap}
+[data-radio-page-hidden]{display:none!important}
+@media(max-width:760px){.radio-list-pager{margin:5px 0 8px;padding:4px}.radio-list-pager button{padding:5px 8px}}
