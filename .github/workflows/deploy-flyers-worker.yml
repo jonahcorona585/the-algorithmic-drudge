@@ -37,6 +37,7 @@ jobs:
           node tests/radio-show-test.mjs
           node --check src/radio-media-ads.mjs
           node tests/radio-media-ads-test.mjs
+          node tests/cloud-schedule-test.mjs
           node tests/radio-live-test.mjs
           node --check src/upload-quota.mjs
           node --check src/artist-quota.mjs
