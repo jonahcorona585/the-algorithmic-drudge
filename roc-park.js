@@ -129,7 +129,7 @@ async function updateWeather(){
   const url=point.properties.forecastHourly;if(!/^https:\/\/api\.weather\.gov\//.test(url))throw Error();
   const p=(await get(url)).properties.periods[0],s=String(p.shortForecast).toLowerCase();
   weather={kind:/snow|flurr|sleet|ice pellet/.test(s)?"snow":/rain|shower|thunder/.test(s)?"rain":/fog|mist/.test(s)?"fog":"clear",wind:Math.min(20,parseFloat(p.windSpeed)||0),direction:/W/.test(p.windDirection)?1:/E/.test(p.windDirection)?-1:0};
-  weatherAt=Date.now();schedule();
+  window.__585ParkWeather=weather;weatherAt=Date.now();schedule();
  }catch{if(Date.now()-weatherAt>7200000)weather=null;}
 }
 updateWeather();setInterval(updateWeather,1800000);
