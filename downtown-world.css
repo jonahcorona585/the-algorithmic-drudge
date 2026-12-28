@@ -38,3 +38,11 @@ body#top>main>.downtown-toolbar{
 .downtown-friends-map{position:relative;width:min(100%,280px);aspect-ratio:1220/1430;background:#505b60;border:1px solid #82909a;border-radius:8px;overflow:hidden;margin:10px auto}
 .downtown-friends-map[hidden]{display:none!important}.downtown-friends-map svg{width:100%;height:100%;display:block}
 .downtown-friend-pin{position:absolute;transform:translate(-50%,-50%);font:600 10px/1.1 system-ui!important;padding:3px 5px!important;border-radius:8px!important;background:#e5b653!important;color:#18212b!important;white-space:nowrap}
+
+.world-resident-label .world-player-name{font-size:10px;background:#202a32d9;border-color:#8b9ca7;color:#ecf0ef}
+.downtown-context{background:#19212b;color:#e3eaf0;padding:10px max(16px,env(safe-area-inset-left));font:500 14px/1.5 system-ui,sans-serif;border-bottom:1px solid #52616e}
+.downtown-context summary{cursor:pointer;font-weight:650}
+.downtown-context-body{max-width:760px}
+.downtown-context-body p{margin:.55em 0;color:#e3eaf0}
+.downtown-source-links{display:flex;flex-wrap:wrap;gap:12px}
+.downtown-source-links a{color:#f0c779}

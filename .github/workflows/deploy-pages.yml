@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
 permissions:
   contents: read
   pages: write
@@ -78,6 +80,28 @@ jobs:
               if any(not article.get(key) for key in required):
                   raise SystemExit("Refusing to deploy an incomplete original article")
           PY
+      - name: Restore last published downtown observations when newer
+        continue-on-error: true
+        run: |
+          curl --fail --silent --show-error --max-time 15 https://jonahcorona585.github.io/the-algorithmic-drudge/downtown-conditions.json -o /tmp/downtown-published.json
+          python3 - <<'PYRESTORE'
+          import json, datetime
+          from pathlib import Path
+          p = Path("downtown-conditions.json")
+          current = json.loads(p.read_text())
+          previous = json.loads(Path("/tmp/downtown-published.json").read_text())
+          if previous.get("schema") == 1:
+              for key in ("weather", "streets", "safety", "traffic"):
+                  a, b = current.get(key), previous.get(key)
+                  if isinstance(b, dict) and b.get("fetched_at") and (not a or b["fetched_at"] > a.get("fetched_at", "")):
+                      current[key] = b
+              p.write_text(json.dumps(current, indent=2) + "\n")
+          PYRESTORE
+      - name: Refresh downtown public conditions
+        continue-on-error: true
+        env:
+          NY511_API_KEY: ${{ secrets.NY511_API_KEY }}
+        run: python3 scripts/update-downtown-conditions.py
       - name: Assemble static site
         run: |
           mkdir -p _site/data
@@ -91,7 +115,7 @@ jobs:
             test -s "$file" || { echo "Missing radio asset: $file"; exit 1; }
           done
           cp scene-ecosystem.js radio-events.js radio-photo-avatar.js radio-friends.js radio-flex.js radio-flex.css radio-photo-avatar.js radio-account.js radio-account.css park-scenes.js radio-private-avatar.js radio-rewards.js radio-avatar-rewards.css park-cast.css radio-park-theme.css battle-arena.html battle-arena.css battle-arena.js _site/
-          cp downtown-world.js downtown-world.css downtown-map.json downtown-terrain.json downtown-photos.json downtown-map-LICENSE.txt downtown-presence.js radio-signin.html radio-signin.js _site/
+          cp downtown-world.js downtown-world.css downtown-map.json downtown-terrain.json downtown-photos.json downtown-conditions.json downtown-map-LICENSE.txt downtown-presence.js radio-signin.html radio-signin.js _site/
           cp -R downtown-photos _site/downtown-photos
           cp -R park-cast _site/park-cast
           cp -R scene-cast _site/scene-cast
@@ -126,6 +150,7 @@ jobs:
           done
       - uses: actions/checkout@v4
       - name: Notify IndexNow search engines after publishing
+        if: github.event_name != 'schedule'
         run: |
           mkdir -p _site/data
           cp sitemap.xml _site/sitemap.xml

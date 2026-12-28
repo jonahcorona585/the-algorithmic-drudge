@@ -73,11 +73,11 @@ function fabricPanel(parent,texture,y0,y1,r0,r1,depth,spread){
  const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
  parent.add(new T.Mesh(g,new T.MeshStandardMaterial({map:texture,transparent:true,depthWrite:false,roughness:1,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1})));
 }
-export function makePlayer(id,image){
- const c=colorsFor(image,id),root=new T.Group();
+export function makePlayer(id,image,npc=null){
+ const c=npc||colorsFor(image,id),root=new T.Group();
  const soleMat=mat(0x28282a);
  const skin=mat(c.skin),cloth=mat(c.shirt),denim=mat(c.pants),shoe=mat(c.shoe);
- const torso=group(root);torso.position.y=.88;
+ const torso=group(root);torso.position.y=.88;if(npc)torso.scale.x=npc.build;
  const shirtPhoto=fabricTexture(image,.25,.46,.22,.78);
  fabricPanel(torso,shirtPhoto,.09,.43,.161,.207,.62,1.08);
  sphere(torso,denim,0,.015,0,.165,.13,.12);
@@ -96,20 +96,60 @@ export function makePlayer(id,image){
  const head=group(torso);head.position.y=.56;
  const headMat=skin;
  sphere(head,headMat,0,.135,.005,.114,.151,.115);
- // An opaque balaclava covers the entire head. Only modeled eyes show through.
- const eyes=mat(0x25211d);
- for(const s of [-1,1])sphere(head,eyes,s*.043,.151,.107,.015,.007,.009);
- const weave=document.createElement("canvas");weave.width=128;weave.height=128;
- const wc=weave.getContext("2d");wc.fillStyle="#292c32";wc.fillRect(0,0,128,128);
- for(let x=0;x<128;x+=4){wc.fillStyle=x%8?"#24272d":"#33363c";wc.fillRect(x,0,1,128);}
- const clothTex=new T.CanvasTexture(weave);clothTex.colorSpace=T.SRGBColorSpace;clothTex.wrapS=clothTex.wrapT=T.RepeatWrapping;clothTex.repeat.set(3,2);
- const aperture=document.createElement("canvas");aperture.width=512;aperture.height=256;
- const ac=aperture.getContext("2d");ac.fillStyle="white";ac.fillRect(0,0,512,256);
- ac.fillStyle="black";ac.beginPath();ac.ellipse(128,113,46,14,0,0,Math.PI*2);ac.fill();
- const alpha=new T.CanvasTexture(aperture);
- const mask=new T.MeshStandardMaterial({map:clothTex,alphaMap:alpha,alphaTest:.5,roughness:1,side:T.DoubleSide});
- sphere(head,mask,0,.135,.005,.123,.16,.126);
- segment(torso,mat(0x292c32),.535,.11,.077,.079);
+ if(npc){
+  // Individually varied fictional faces and hair, built in the same 3D rig.
+  const hair=mat(npc.hair),eyeWhite=mat(0xd9c9b5),iris=mat(0x29201b);
+  for(const s of [-1,1]){
+   sphere(head,skin,s*.112,.128,0,.024,.042,.022);
+   sphere(head,eyeWhite,s*.040,.151,.108,.021,.009,.009);
+   sphere(head,iris,s*.040,.151,.116,.008,.008,.005);
+   const brow=sphere(head,hair,s*.043,.173,.106,.028,.006,.008);brow.rotation.z=-s*.10;
+  }
+  sphere(head,skin,0,.126,.118,.020,.036,.025);
+  sphere(head,mat(new T.Color(c.skin).multiplyScalar(.64)),0,.080,.105,.029,.005,.008);
+  sphere(head,hair,0,.231,-.012,.119,.071,.118);
+  if(npc.hairStyle===1||npc.hairStyle===3){
+   sphere(head,hair,0,.155,-.088,.106,npc.hairStyle===3?.15:.09,.066);
+  }
+  if(npc.hairStyle===2){
+   for(let j=0;j<7;j++){const a=j*Math.PI*2/7;
+    sphere(head,hair,Math.sin(a)*.074,.251,Math.cos(a)*.073-.01,.050,.048,.050);}
+  }
+  if(npc.cap){
+   sphere(head,cloth,0,.247,-.008,.125,.065,.126);
+   sphere(head,cloth,0,.225,.107,.095,.012,.091);
+  }
+  if(npc.glasses){
+   const frames=mat(0x252629);
+   for(const s of [-1,1]){
+    const ring=mesh(head,new T.TorusGeometry(.026,.003,5,14),frames,s*.042,.152,.119,1,.70,1);
+   }
+   mesh(head,new T.BoxGeometry(.025,.004,.004),frames,0,.152,.121);
+  }
+  if(npc.coat===1){
+   sphere(torso,cloth,0,.47,-.082,.15,.10,.095);
+   for(const s of [-1,1])mesh(torso,new T.BoxGeometry(.012,.10,.009),trim,s*.063,.40,.13);
+  }
+  if(npc.coat===2){
+   const collar=mesh(torso,new T.TorusGeometry(.072,.013,6,18),trim,0,.50,0);
+   collar.rotation.x=Math.PI/2;
+  }
+ }else{
+  // Account players retain the opaque privacy mask.
+  const eyes=mat(0x25211d);
+  for(const s of [-1,1])sphere(head,eyes,s*.043,.151,.107,.015,.007,.009);
+  const weave=document.createElement("canvas");weave.width=128;weave.height=128;
+  const wc=weave.getContext("2d");wc.fillStyle="#292c32";wc.fillRect(0,0,128,128);
+  for(let x=0;x<128;x+=4){wc.fillStyle=x%8?"#24272d":"#33363c";wc.fillRect(x,0,1,128);}
+  const clothTex=new T.CanvasTexture(weave);clothTex.colorSpace=T.SRGBColorSpace;clothTex.wrapS=clothTex.wrapT=T.RepeatWrapping;clothTex.repeat.set(3,2);
+  const aperture=document.createElement("canvas");aperture.width=512;aperture.height=256;
+  const ac=aperture.getContext("2d");ac.fillStyle="white";ac.fillRect(0,0,512,256);
+  ac.fillStyle="black";ac.beginPath();ac.ellipse(128,113,46,14,0,0,Math.PI*2);ac.fill();
+  const alpha=new T.CanvasTexture(aperture);
+  const mask=new T.MeshStandardMaterial({map:clothTex,alphaMap:alpha,alphaTest:.5,roughness:1,side:T.DoubleSide});
+  sphere(head,mask,0,.135,.005,.123,.16,.126);
+  segment(torso,mat(0x292c32),.535,.11,.077,.079);
+ }
  const arms=[];
  for(const s of [-1,1]){
   const shoulder=group(torso);shoulder.position.set(s*.188,.433,0);
@@ -177,10 +217,14 @@ export function makePlayer(id,image){
   torso.rotation.set(.065*activity+.012*Math.sin(clock*1.5),
    -.13*Math.cos(phase-.25)*activity,.045*Math.sin(phase)*activity);
   head.rotation.set(.025*Math.sin(phase*2)*activity+.012*Math.sin(clock*1.5),
-   .16*Math.sin(clock*.43)+.055*Math.sin(dist*.37),.018*Math.cos(phase)*activity);
+   (.16+(npc?.temperament||0)*.035)*Math.sin(clock*.43)+.055*Math.sin(dist*.37),.018*Math.cos(phase)*activity);
   for(const {s,shoulder,elbow} of arms){
    shoulder.rotation.x=-s*.53*Math.cos(phase-.25)*activity-.045+(effect==="scene-dance"?s*.45*Math.sin(clock*7):0);
    shoulder.rotation.z=s*(.10+(effect==="scene-dance"?.22:0));
+   if(npc&&activity<.12&&npc.temperament===1){
+    shoulder.rotation.x+=s*.18*Math.sin(clock*1.8);
+    shoulder.rotation.z+=s*.12*(.5+.5*Math.sin(clock*1.4));
+   }
    elbow.rotation.x=-.35-.15*(1-s*Math.cos(phase-.25))*activity;
   }
   for(let j=0;j<2;j++){

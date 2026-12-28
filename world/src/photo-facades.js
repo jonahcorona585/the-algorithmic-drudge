@@ -2,6 +2,7 @@ import * as T from "three";
 // Each index names a specific edge of the OSM footprint, ordered from the
 // photographer's viewpoint. Crops are licensed in downtown-photos/CREDITS.md.
 const placements={
+ "The Metropolitan":[[2,3], [43.155605,-77.605598]],
  "Xerox Tower":[[0], [43.154694,-77.605537]],
  "Legacy Tower":[[0], [43.154602,-77.611817]],
  "Times Square Building":[[5,7], [43.154361,-77.611795]],

@@ -181,7 +181,14 @@ export function createCity(data,terrain=flatTerrain,photos={}){
  group.add(shade);
  const foot=new Set(["footway","path","pedestrian","steps","cycleway"]);
  const streets=data.roads.filter(r=>!foot.has(r[0])),paths=data.roads.filter(r=>foot.has(r[0]));
- group.add(ribbons(streets,0x909088,.13,4.2,terrain),ribbons(streets,0x41464a,.16,0,terrain),ribbons(paths,0x959286,.20,0,terrain));
+ const asphalt=ribbons(streets,0x41464a,.16,0,terrain);
+ const dryColor=asphalt.material.color.clone();
+ function setWeather(w){
+  const wet=!!w&&/(RA|DZ|SN|PL|FZ)/.test(w.phenomena||"");
+  asphalt.material.roughness=wet?.30:.96;
+  asphalt.material.color.copy(dryColor).multiplyScalar(wet?.72:1);
+ }
+ group.add(ribbons(streets,0x909088,.13,4.2,terrain),asphalt,ribbons(paths,0x959286,.20,0,terrain));
  group.add(buildings(data.buildings,night,terrain));
  const marks=[];
  for(const [type,w,pts,bridge] of streets){
@@ -233,5 +240,5 @@ export function createCity(data,terrain=flatTerrain,photos={}){
    c.car.rotation.y=yaw;const fade=Math.min(1,d/5,(c.route.total-d)/5);c.car.scale.setScalar(Math.max(.001,fade));
   }
  }
- return {group,night,animate};
+ return {group,night,animate,setWeather};
 }
