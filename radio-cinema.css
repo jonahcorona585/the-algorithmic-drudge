@@ -65,3 +65,38 @@
  .cinema-door-panel{transition:none;will-change:auto}
  .cinema-hold{display:none}
 }
+
+/* The platform extends behind the entire station interface. */
+html{background:#101516}
+body#top{position:relative;isolation:isolate;background:#101516!important}
+body#top::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:url("radio-cinema-platform.webp") center center/cover no-repeat}
+body#top::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,14,16,.68),rgba(9,14,16,.27) 38%,rgba(8,13,16,.72)),linear-gradient(90deg,#080d1166,transparent 60%)}
+body#top header{width:100%;padding-inline:max(4%,calc((100% - 1420px)/2));background:#101719b8;border-bottom:1px solid #d2b58c42}
+body#top .hero{border-radius:0;background:transparent;color:#fff3de;min-height:0;padding:clamp(28px,5vw,76px) 0 clamp(18px,3vw,42px);overflow:visible;isolation:auto;text-shadow:0 2px 12px #000b}
+body#top .hero:after,body#top .hero .disc{display:none}
+body#top .hero h1{width:min(46%,440px);margin:18px 0 12px}
+body#top .hero p{max-width:100%;margin:0 0 20px}
+body#top .hero button{box-shadow:0 2px 12px #0006}
+body#top .radio-platform{width:100vw;margin:0 0 0 calc(50% - 50vw);border:0;border-radius:0;background:transparent;overflow:visible}
+body#top .radio-platform .platform-wall{background:transparent;box-shadow:none;border-block:1px solid #c5aa7250;min-height:clamp(300px,35vw,560px)}
+body#top .radio-platform .platform-wall:before{background:linear-gradient(180deg,#10171933,transparent 35%,#10171955)}
+body#top .radio-platform .station-sign{margin-left:4%;margin-top:12px}
+body#top .radio-platform .poster-rail{margin-left:25%;margin-right:7%;max-width:1000px}
+body#top .radio-platform .train-status{left:4%;top:12px}
+body#top .radio-platform .radio-train{left:4%;width:92%}
+body#top .ad-studio-disclosure{margin-inline:4%;background:#121a1be8;border:1px solid #82745d66;border-radius:0 0 10px 10px;overflow:hidden}
+body#top .ad-studio-disclosure>summary{background:#182123db}
+body#top .noonans-feature,body#top .panel,body#top .talent-live-card{background:#141c1eeb;border:1px solid #8a7a614d;box-shadow:0 8px 24px #0003}
+body#top .grid>section:not(.panel){background:#101719cf;padding:clamp(16px,2vw,30px);border-radius:12px}
+body#top main>details{background:#141c1eeb;border:1px solid #82745d66;border-radius:10px;padding:0 12px 8px}
+body#top footer{background:#101719d9}
+body#top .bar{background:#131b1ef5;border-top-color:#8a7a6177}
+@media(max-width:720px){
+ body#top::before{background-position:53% center}
+ body#top .hero h1{width:min(70%,330px)}
+ body#top .hero p{max-width:100%}
+ body#top .radio-platform .platform-wall{min-height:245px}
+ body#top .radio-platform .poster-rail{margin:16px 4% 0}
+ body#top .radio-platform .radio-train{left:-7%;width:114%}
+}
+@media(prefers-reduced-motion:reduce){body#top::before{background-attachment:scroll}}
