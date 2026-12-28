@@ -31,47 +31,18 @@ export function nextHoliday(date=new Date()){
   add(nth(y,11,4,4),"thanksgiving","Thanksgiving","#dda66c","#c4a06e","harvest");
   add(Date.UTC(y,11,25),"christmas","Christmas","#d69b75","#8bbb9c","stars");
  }
- return events.filter(e=>e.day>=today).sort((a,b)=>a.day-b.day)[0];
+ const next=events.filter(e=>e.day>=today).sort((a,b)=>a.day-b.day)[0];
+ return next.key==="new-year"&&today<next.day?{...next,label:"New Year’s Eve",day:next.day-dayMs}:next;
 }
 function mount(){
  const scene=document.querySelector(".street-scene");if(!scene)return;
- const sky=document.createElement("div");sky.className="radio-season-sky";sky.setAttribute("aria-hidden","true");
- const badge=document.createElement("div");badge.className="radio-season-badge";
- scene.append(sky,badge);
- const ns="http://www.w3.org/2000/svg";
- function svg(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;}
- function decorate(theme){
-  const art=svg("svg",{viewBox:"0 0 600 200",preserveAspectRatio:"xMidYMid meet"});
-  if(theme.motif==="fireworks"){
-   for(const [cx,cy,r] of [[145,75,46],[355,61,48],[475,112,30]]){
-    const group=svg("g",{class:"season-burst",transform:"translate("+cx+" "+cy+")"});
-    for(let i=0;i<24;i++){
-     const a=i*Math.PI/12,inner=r*.25,outer=r*(i%2 ? .82 : 1);
-     group.append(svg("line",{x1:Math.cos(a)*inner,y1:Math.sin(a)*inner,x2:Math.cos(a)*outer,y2:Math.sin(a)*outer,stroke:i%3?"var(--season-color)":"var(--season-secondary)","stroke-width":1.6,"stroke-linecap":"round"}));
-    }
-    art.append(group);
-   }
-  }else{
-   for(let i=0;i<16;i++){
-    const x=24+(i*83)%555,y=18+(i*37)%146,r=2+(i%3);
-    if(theme.motif==="hearts"){
-     art.append(svg("path",{d:"M "+x+" "+(y+r)+" q "+(-2*r)+" "+(-2*r)+" 0 "+(-r)+" q "+(2*r)+" "+(-r)+" 0 "+r,fill:"var(--season-color)",opacity:".65"}));
-    }else if(theme.motif==="spring"||theme.motif==="harvest"){
-     art.append(svg("ellipse",{cx:x,cy:y,rx:r*1.5,ry:r*.7,transform:"rotate(35 "+x+" "+y+")",fill:"var(--season-color)",opacity:".6"}));
-    }else{
-     art.append(svg("path",{d:"M "+x+" "+(y-r*2)+" l "+(r*.5)+" "+(r*1.5)+" l "+(r*1.5)+" "+(r*.5)+" l "+(-r*1.5)+" "+(r*.5)+" l "+(-r*.5)+" "+(r*1.5)+" l "+(-r*.5)+" "+(-r*1.5)+" l "+(-r*1.5)+" "+(-r*.5)+" l "+(r*1.5)+" "+(-r*.5)+" Z",fill:"var(--season-color)",opacity:theme.motif==="tribute"?".35":".65"}));
-    }
-   }
-  }
-  sky.replaceChildren(art);
- }
+ const badge=document.createElement("div");badge.className="radio-season-badge";scene.append(badge);
  let current="";
  function update(){
-  const t=nextHoliday();if(!t||current===t.key)return;current=t.key;
-  scene.dataset.season=t.key;scene.dataset.seasonMotif=t.motif;
-  scene.style.setProperty("--season-color",t.color);scene.style.setProperty("--season-secondary",t.secondary);
+  const t=nextHoliday();if(!t)return;
+  const key=t.key+":"+t.label;if(current===key)return;current=key;
+  scene.dataset.season=t.key;scene.style.setProperty("--season-color",t.color);scene.style.setProperty("--season-secondary",t.secondary);
   badge.textContent=t.label+" · "+new Intl.DateTimeFormat("en-US",{timeZone:"UTC",month:"short",day:"numeric"}).format(new Date(t.day));
-  decorate(t);
  }
  update();setInterval(update,60000);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)update();});
