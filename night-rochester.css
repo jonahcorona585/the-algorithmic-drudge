@@ -250,3 +250,8 @@ body#top>header .radio-actions .radio-action-submit{border-color:#d9a032;color:#
 @media(prefers-reduced-motion:reduce){
  .street-cloud-drift::before,.street-cloud-drift::after,.street-waterfall-motion::before,.street-waterfall-motion::after,.street-building-lights i,.street-actor-dj,.street-actor-rapper{animation:none!important}
 }
+
+/* Keep light flicker aligned with the building silhouettes and use falling water streaks. */
+.street-building-lights{clip-path:polygon(0 18%,22% 18%,22% 0,43% 0,43% 26%,60% 26%,60% 36%,76% 36%,76% 15%,90% 15%,90% 34%,100% 34%,100% 100%,0 100%)}
+.street-waterfall-motion::before{background-image:repeating-linear-gradient(90deg,transparent 0 7px,#e6f4ff72 9px,transparent 12px 22px),linear-gradient(180deg,#f8fdff32,#a9d6ee12 55%,#f8fdff68);background-size:100% 100%,100% 100%;animation:roc-waterfall-flow 1.15s linear infinite}
+.street-waterfall-motion::after{background-image:repeating-linear-gradient(90deg,transparent 0 11px,#d8efff64 13px,transparent 16px 27px),linear-gradient(180deg,transparent 12%,#f3fbff44 78%,transparent);animation:roc-waterfall-flow 1.8s linear infinite reverse}
