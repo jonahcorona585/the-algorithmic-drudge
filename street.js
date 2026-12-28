@@ -1,0 +1,63 @@
+(()=> {
+ const scene=document.querySelector(".street-scene");
+ if(!scene)return;
+ const frames=[...scene.querySelectorAll(".street-frame")],dots=[...scene.querySelectorAll(".street-route-dots button")];
+ const names=["Broad Street","Downtown","East End","High Falls"];
+ let current=0;
+ function show(n){
+  current=(n+frames.length)%frames.length;
+  frames.forEach((f,i)=>{f.classList.toggle("active",i===current);f.inert=i!==current;f.setAttribute("aria-hidden",String(i!==current));});
+  dots.forEach((d,i)=>d.setAttribute("aria-current",String(i===current)));
+  scene.querySelector(".street-stop").textContent=names[current];
+  scene.querySelector(".street-stop-count").textContent="Stop "+String(current+1).padStart(2,"0")+" / 04";
+  scene.querySelector(".street-mobile-ad").textContent=current===0?"Local ad · Noonans ↗":"Advertise here ↗";
+ }
+ scene.querySelector("[data-prev]").onclick=()=>show(current-1);
+ scene.querySelector("[data-next]").onclick=()=>show(current+1);
+ dots.forEach((d,i)=>d.onclick=()=>show(i));
+ let touch=null;
+ scene.addEventListener("touchstart",e=>{touch=e.changedTouches[0].clientX;},{passive:true});
+ scene.addEventListener("touchend",e=>{if(touch===null)return;const dx=e.changedTouches[0].clientX-touch;if(Math.abs(dx)>75)show(current+(dx<0?1:-1));touch=null;},{passive:true});
+ const old=document.getElementById("noonans-feature");
+ let dialog=null;
+ if(old&&typeof HTMLDialogElement!=="undefined"){
+  dialog=document.createElement("dialog");dialog.id=old.id;dialog.className=old.className;dialog.setAttribute("aria-label","Noonans Bar and Grill advertisement");dialog.innerHTML=old.innerHTML;old.replaceWith(dialog);
+  const close=document.createElement("button");close.type="button";close.className="street-close";close.textContent="Close ×";dialog.prepend(close);close.onclick=()=>dialog.close();
+  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+ }
+ function openAd(local){
+  if(local&&dialog){dialog.showModal();return;}
+  if(local&&old){old.scrollIntoView({behavior:"smooth"});return;}
+  const form=document.getElementById("advertise");if(form){form.open=true;form.scrollIntoView({behavior:"smooth",block:"start"});}
+ }
+ scene.querySelectorAll("[data-street-ad]").forEach(a=>a.onclick=e=>{e.preventDefault();openAd(a.dataset.streetAd==="local");});
+ scene.querySelector(".street-mobile-ad").onclick=()=>openAd(current===0);
+ const chart=document.getElementById("chart"),wall=scene.querySelector(".street-wall");
+ if(chart&&wall&&typeof HTMLDialogElement!=="undefined"){
+  const modal=document.createElement("dialog"),close=document.createElement("button");
+  modal.className="street-chart-dialog";modal.setAttribute("aria-label","Street chart Top 5");
+  close.type="button";close.className="street-close";close.textContent="Close ×";close.onclick=()=>modal.close();
+  modal.append(close);document.body.append(modal);
+  let placeholder=null;
+  wall.onclick=e=>{e.preventDefault();if(modal.open)return;placeholder=document.createComment("street chart location");chart.before(placeholder);modal.append(chart);modal.showModal();};
+  modal.addEventListener("close",()=>{if(placeholder){placeholder.replaceWith(chart);placeholder=null;}wall.focus();});
+  modal.addEventListener("click",e=>{if(e.target===modal)modal.close();});
+ }
+ const play=scene.querySelector(".street-play"),deck=scene.querySelector(".street-deck"),audio=document.getElementById("talent-audio");
+ play.onclick=()=>document.getElementById("listen")?.click();
+ scene.querySelector(".street-skip").onclick=()=>document.getElementById("next")?.click();
+ const vol=scene.querySelector(".street-volume"),oldVol=document.getElementById("volume");
+ if(oldVol){vol.value=oldVol.value;vol.oninput=()=>{oldVol.value=vol.value;oldVol.dispatchEvent(new Event("input",{bubbles:true}));};}
+ function sync(){
+  const playing=!document.getElementById("pause-music")?.hidden;
+  deck.classList.toggle("is-playing",playing);
+  play.textContent=playing?"Ⅱ Pause":"▶ Listen";
+  play.setAttribute("aria-pressed",String(playing));
+  scene.querySelector(".street-track").textContent=document.getElementById("now-playing")?.textContent||"585 Radio";
+  scene.querySelector(".street-state").textContent=document.getElementById("player-status")?.textContent||"Ready to listen";
+ }
+ const observer=new MutationObserver(sync);
+ ["now-playing","player-status","pause-music"].forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});});
+ audio?.addEventListener("playing",sync);audio?.addEventListener("pause",sync);
+ show(0);sync();
+})();

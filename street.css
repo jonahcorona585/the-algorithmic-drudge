@@ -1,0 +1,92 @@
+@font-face{font-family:StreetBlock;src:url("street-italic.ttf") format("truetype");font-style:italic;font-weight:700;font-display:swap}
+body#top{background:#151515!important;color:#f1ede2;isolation:isolate;padding-bottom:0}
+body#top::before,body#top::after,#transit-backdrop{display:none!important}
+body#top>header{position:absolute;z-index:8;top:0;left:0;width:100%;height:68px;padding:0 clamp(18px,4vw,68px);background:linear-gradient(180deg,#121211ed,#1212119c 75%,transparent);border:0;display:flex;align-items:center;gap:18px}
+body#top>header .logo{font-size:25px;letter-spacing:-.055em;white-space:nowrap}
+body#top>header nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,34px);margin-left:auto}
+body#top>header nav a{font:700 13px Arial,sans-serif;color:#f4eee3}
+body#top>header .cta{background:#f0dec1;color:#261d15;border:0;border-radius:3px;font-size:12px;padding:11px 14px}
+body#top>main{width:100%;max-width:none;margin:0}
+body#top>main>.hero,body#top .transit-console,body#top .transit-hub>.poster-rail{display:none!important}
+body#top .transit-hub{display:block;width:min(92%,1400px);margin:0 auto}
+body#top .transit-hub .ad-studio-disclosure{margin:18px 0}
+body#top .bar{display:none!important}
+.street-scene{--scene-height:clamp(560px,100svh,1050px);height:var(--scene-height);width:100%;position:relative;overflow:hidden;isolation:isolate;background:#30251d;color:#f5ead7}
+.street-art{position:absolute;inset:0;overflow:hidden;z-index:-3}
+.street-canvas{position:absolute;left:50%;top:50%;width:max(100%,calc(var(--scene-height)*1.7768));aspect-ratio:1672/941;transform:translate(-50%,-50%);overflow:hidden}
+.street-canvas>img{display:block;width:100%;height:100%;object-fit:cover}
+.street-frame{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .65s ease}
+.street-frame.active{opacity:1;pointer-events:auto}
+.street-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#15120fd1 0%,#211a1366 24%,transparent 55%),linear-gradient(0deg,#17120ee8 0%,#17120e60 23%,transparent 48%),linear-gradient(180deg,#17120e3d,transparent 24%)}
+.street-poster{position:absolute;left:86.1%;top:22.5%;width:10.7%;height:35.5%;display:flex;flex-direction:column;justify-content:end;text-decoration:none;overflow:hidden;background:#25221c;color:#f9e9cd;border:1px solid #b68c53;box-shadow:inset 0 0 18px #0008;transform:skewY(-2deg);padding:clamp(5px,.7vw,13px)}
+.street-poster.local{background:linear-gradient(0deg,#19150df5 0%,#21190fc4 34%,transparent 75%),url("noonans-illustration.webp") center/cover}
+.street-poster .ad-tag{font:700 clamp(6px,.55vw,9px)/1.1 'Courier New',monospace;letter-spacing:.12em;text-transform:uppercase;color:#f4c988;margin-bottom:5px}
+.street-poster strong{font:italic 700 clamp(13px,1.7vw,28px)/.95 StreetBlock,Impact,Arial,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.street-poster small{font:700 clamp(6px,.65vw,11px)/1.25 Arial,sans-serif;color:#f3d7ad;margin-top:5px}
+.street-poster:hover,.street-poster:focus-visible{outline:2px solid #ffbc66;outline-offset:3px}
+.street-intro{position:absolute;top:clamp(95px,15vh,170px);left:clamp(18px,4vw,68px);max-width:min(420px,43%);text-shadow:0 2px 12px #17100c}
+.street-kicker,.street-label,.street-route-title{font:700 11px/1.3 'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase}
+.street-kicker{color:#f3bd75;display:flex;align-items:center;gap:8px}
+.street-kicker::before,.street-onair::before{content:"";width:8px;height:8px;background:#ff643b;border-radius:50%;box-shadow:0 0 10px #ff623b9c;display:inline-block;flex:none}
+.street-intro h1{font:italic 700 clamp(44px,6.4vw,105px)/.88 StreetBlock,Impact,Arial,sans-serif;letter-spacing:-.045em;text-transform:uppercase;margin:12px 0 10px;color:#f5e8cd}
+.street-intro p{font:600 clamp(13px,1.2vw,19px)/1.4 Arial,sans-serif;color:#f1dcc2;margin:0}
+.street-deck{position:absolute;bottom:clamp(16px,3.5vh,42px);left:clamp(18px,4vw,68px);width:min(420px,43%);background:linear-gradient(140deg,#292620f5,#171715f5);border:1px solid #79634a;border-top:3px solid #e6a75f;border-radius:4px;box-shadow:0 10px 30px #0007;padding:14px 16px}
+.street-deck-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.street-label,.street-route-title{color:#edb871;font-size:10px}
+.street-onair{display:flex;align-items:center;gap:6px;font:700 10px 'Courier New',monospace;letter-spacing:.1em;color:#f5dbaf}
+.street-onair::before{width:6px;height:6px}
+.street-track{font:700 clamp(17px,1.75vw,27px)/1.15 Arial,sans-serif;letter-spacing:-.035em;margin:8px 0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.street-state{font:12px/1.3 Arial,sans-serif;color:#c8b7a1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.street-wave{height:26px;display:flex;align-items:center;gap:3px;overflow:hidden;margin:8px 0;color:#dc9d56}
+.street-wave i{display:block;flex:1;min-width:2px;height:var(--h);background:currentColor;opacity:.7;border-radius:1px}
+.street-deck.is-playing .street-wave i{animation:street-meter .8s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes street-meter{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+.street-controls{display:flex;align-items:center;gap:8px}
+.street-controls button,.street-route button,.street-mobile-ad{border:1px solid #816e55;background:#292720;color:#f3e7d3;border-radius:3px;cursor:pointer;font:700 12px Arial,sans-serif;padding:9px 12px}
+.street-controls .street-play{background:#eab06a;color:#23190f;border-color:#eab06a;min-width:86px}
+.street-controls input{width:65px;accent-color:#e5a65e;margin-left:auto}
+.street-route{position:absolute;right:clamp(18px,4vw,68px);bottom:clamp(16px,3.5vh,42px);background:#1b1712e8;border:1px solid #6d5842;border-radius:4px;padding:12px 14px;box-shadow:0 7px 25px #0006;min-width:245px}
+.street-route-line{display:flex;align-items:center;gap:7px;margin-top:7px}
+.street-route button{padding:7px 10px;font-size:11px}
+.street-route .street-stop{flex:1;text-align:center;background:transparent;border:0;color:#ead4b6;font-size:14px}
+.street-route-dots{display:flex;gap:4px;margin-top:8px}
+.street-route-dots button{height:4px;padding:0;border:0;background:#685641;flex:1;border-radius:1px}
+.street-route-dots button[aria-current=true]{background:#edb871}
+.street-mobile-ad{display:none}
+.street-wall{position:absolute;left:55%;top:48%;display:flex;flex-direction:column;align-items:start;gap:2px;transform:rotate(-3deg);background:#231b13e8;border:1px solid #d69a57;box-shadow:0 3px 12px #0008;padding:8px 12px;color:#f5d4a0;text-decoration:none;border-radius:2px}
+.street-wall span{font:700 9px 'Courier New',monospace;text-transform:uppercase;letter-spacing:.12em}
+.street-wall b{font:italic 700 23px/.95 StreetBlock,Impact,Arial,sans-serif;text-transform:uppercase}
+.street-stop-count{font:700 9px 'Courier New',monospace;color:#c6aa85;text-transform:uppercase;letter-spacing:.1em;text-align:center;margin-top:5px}
+aside#noonans-feature{display:none!important}
+dialog.street-chart-dialog{width:min(740px,94vw);max-height:88svh;overflow:auto;background:#24211c;color:#f3e7d2;border:1px solid #92724e;border-radius:5px;padding:16px}
+dialog.street-chart-dialog::backdrop{background:#100c08bb}
+dialog.street-chart-dialog #chart{width:100%;margin:0}
+.street-scene button:focus-visible,body#top header a:focus-visible{outline:2px solid #ffbc66;outline-offset:3px}
+body#top dialog#noonans-feature:not([open]){display:none!important}
+body#top dialog#noonans-feature[open]{display:flex;position:fixed;inset:0;margin:auto;width:min(650px,92vw);max-height:85vh;overflow:auto;background:#24201a;color:#f3e4c9;border:1px solid #a4865b;border-radius:5px;flex-wrap:wrap;z-index:20;padding:18px}
+dialog#noonans-feature::backdrop{background:#100c08b8}
+.street-close{border:1px solid #846b4b;background:#342a1e;color:#f1dfbd;border-radius:3px;padding:8px 12px;cursor:pointer;margin-left:auto}
+body#top>main>.grid,body#top>main>.duo-panel,body#top>main>section:not(.street-scene):not(.transit-hub),body#top>main>.panel,body#top>main>details{width:min(92%,1400px);margin-left:auto;margin-right:auto}
+body#top>main>.grid{margin-top:24px}
+@media(max-width:760px){
+ body#top>header{height:60px;padding:0 15px;gap:9px}
+ body#top>header .logo{font-size:20px}
+ body#top>header nav{gap:10px}
+ body#top>header nav a{font-size:11px}
+ body#top>header nav a[href="#live"],body#top>header .cta{display:none}
+ .street-scene{--scene-height:clamp(610px,100svh,900px)}
+ .street-canvas{left:56%}
+ .street-intro{top:85px;left:16px;max-width:65%}
+ .street-intro h1{font-size:clamp(40px,10vw,72px)}
+ .street-deck{left:14px;right:14px;bottom:14px;width:auto;padding:12px}
+ .street-route{bottom:205px;right:14px;min-width:0;padding:7px 10px}
+ .street-route-title{display:none}
+ .street-route-line{margin-top:0}
+ .street-route-dots{margin-top:5px}
+ .street-route .street-stop{font-size:12px}
+ .street-poster{display:none}
+ .street-wall{left:auto;right:14px;top:22%;padding:6px 9px}
+ .street-wall b{font-size:18px}
+ .street-mobile-ad{display:block;position:absolute;left:14px;bottom:213px;padding:7px 10px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.street-frame{transition:none}.street-deck.is-playing .street-wave i{animation:none}}
