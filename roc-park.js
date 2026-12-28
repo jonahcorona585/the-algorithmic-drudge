@@ -75,7 +75,20 @@ function createPerformanceSync(audio){
  };
 }
 
-const performanceSync=createPerformanceSync(document.getElementById("talent-audio"));
+const musicElement=document.getElementById("talent-audio");
+const musicSync=createPerformanceSync(musicElement);
+const voiceSources=(window.__585ParkAudio||[]).map(audio=>({audio,read:createPerformanceSync(audio)}));
+function performanceSync(){
+ const voice=voiceSources.find(s=>!s.audio.paused&&!s.audio.ended&&s.audio.readyState>=2);
+ if(voice)return {...voice.read(),speaker:"dj"};
+ // Speech synthesis has no PCM output exposed to the page. Approximate its
+ // mouth motion only while the browser is actively speaking.
+ if(window.speechSynthesis?.speaking&&!window.speechSynthesis?.paused){
+  const t=performance.now()/1000;
+  return {sway:0,nod:Math.sin(t*7)*.018,mouth:(1+Math.sin(t*23))*.35,speaker:"dj"};
+ }
+ return {...musicSync(),speaker:musicElement&&!musicElement.paused&&!musicElement.ended?"rapper":"idle"};
+}
 const scene=document.querySelector(".street-scene");
 if(!scene)return;
 const W=1671,H=941,TAU=Math.PI*2;
@@ -101,11 +114,11 @@ function drawPeople(c,base,plate,motion){
  clipped(c,erase,()=>c.drawImage(plate,0,0,W,H));
  c.save();
  // A small waist pivot gives the rapper a natural performance sway.
- c.translate(629,779);c.rotate(motion.sway);c.translate(-629,-779);
+ c.translate(629,779);c.rotate(motion.speaker==="rapper"?motion.sway:0);c.translate(-629,-779);
  clipped(c,body,()=>{
   c.drawImage(base,0,0,W,H);
   // The mic covers most of the lips. Move only the visible jaw texture.
-  if(motion.mouth>0){
+  if(motion.speaker==="rapper"&&motion.mouth>0){
    c.save();c.beginPath();c.ellipse(648,542,7,5,0,0,TAU);c.clip();
    c.drawImage(base,640,536,17,13,640,536,17,13+motion.mouth*2.4);c.restore();
   }
@@ -113,7 +126,13 @@ function drawPeople(c,base,plate,motion){
  // The DJ nods at the neck. The decks and wall remain fixed.
  clipped(c,djHead,()=>c.drawImage(plate,0,0,W,H));
  c.save();c.translate(329,594);c.rotate(motion.nod);c.translate(-329,-594);
- clipped(c,djHead,()=>c.drawImage(base,0,0,W,H));c.restore();
+ clipped(c,djHead,()=>{
+  c.drawImage(base,0,0,W,H);
+  if(motion.speaker==="dj"&&motion.mouth>0){
+   c.save();c.beginPath();c.ellipse(341,557,5,4,0,0,TAU);c.clip();
+   c.drawImage(base,335,552,13,10,335,552,13,10+motion.mouth*2);c.restore();
+  }
+ });c.restore();
 }
 function solarLight(date){
  // Solar elevation at Rochester, including the seasonal change in day length.
