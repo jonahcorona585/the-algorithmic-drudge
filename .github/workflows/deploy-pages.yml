@@ -80,7 +80,7 @@ jobs:
           mkdir -p _site/data
           cp index.html report-news.html talent.html flyers.html flyer-admin.html classifieds.html deals.html deals.js liquor-bottles.svg classifieds.js talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html radio-ad-request.html radio-ad-request.js radio-approved-ads.json radio-ad-review.html radio-ad-studio.css radio-media-ads.js radio-stripe-links.js radio-platform.webp radio-train.webp talent-subway.svg street.css street.js night-rochester.css night-rochester.webp favicon.svg privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html indexnow-key.txt _site/
           for file in radio-ad-review.html radio-ad-studio.css radio-media-ads.js radio-stripe-links.js radio-platform.webp radio-train.webp talent-subway.svg street.css street.js night-rochester.css night-rochester.webp favicon.svg; do test -s "_site/$file" || { echo "Missing required radio asset: $file"; exit 1; }; done
-          for file in park-people.js roc-park.js roc-park.css park-clean.webp park-day.webp park-day-clean.webp station-layout.css noonans-ad.css noonans-photos.js track-comments.js radio-community.js radio-community-config.js; do
+          for file in radio-seasonal.mjs radio-seasonal.css park-people.js roc-park.js roc-park.css park-clean.webp park-day.webp park-day-clean.webp station-layout.css noonans-ad.css noonans-photos.js track-comments.js radio-community.js radio-community-config.js; do
             test -s "$file" || { echo "Missing park asset: $file"; exit 1; }
             cp "$file" _site/
           done
