@@ -1,11 +1,22 @@
 .cloud-signal[hidden],.cloud-projection img[hidden]{display:none!important}
 .cloud-signal{position:absolute;inset:0;z-index:5;pointer-events:none}
-.cloud-beam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cloud-beam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform-origin:93% 54%;animation:cloud-sweep 11s ease-in-out infinite}
+.signal-wide{opacity:.9;animation:beam-breathe 4.4s ease-in-out infinite}
+.signal-core{opacity:.58;animation:beam-core 3.8s ease-in-out infinite}
+.signal-cloud{transform-origin:72% 16%;animation:cloud-roll 9s ease-in-out infinite}
+.signal-lamp{animation:lamp-pulse 2.2s ease-in-out infinite}
 .cloud-projection{position:absolute;left:57.5%;top:10%;width:25%;height:11%;display:flex;align-items:center;justify-content:center;overflow:hidden;clip-path:ellipse(48% 45% at 50% 50%);pointer-events:auto;color:#fff0c5;text-align:center;text-decoration:none}
-.cloud-projection img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.76;mask-image:radial-gradient(ellipse,#000 35%,transparent 76%)}
-.cloud-copy{position:relative;font:800 clamp(10px,1.3vw,21px)/1.15 Arial,sans-serif;text-shadow:0 1px 5px #101525,0 0 9px #111;max-width:85%;overflow-wrap:anywhere}
+.cloud-projection::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(ellipse,rgba(244,238,221,.32),rgba(205,219,237,.16) 42%,transparent 72%);mix-blend-mode:screen;animation:cloud-glow 5s ease-in-out infinite}
+.cloud-projection img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.76;mask-image:radial-gradient(ellipse,#000 35%,transparent 76%);filter:saturate(.68) contrast(1.12) brightness(.76)}
+.cloud-copy{position:relative;z-index:1;font:800 clamp(10px,1.3vw,21px)/1.15 Arial,sans-serif;text-shadow:0 1px 5px #101525,0 0 9px #111;max-width:85%;overflow-wrap:anywhere}
 .cloud-projection:focus-visible{outline:2px solid white;outline-offset:-3px}
-.cloud-changing{animation:cloud-project 30s linear both;animation-delay:var(--slot-offset,0ms)}
-@keyframes cloud-project{0%{opacity:0;filter:brightness(1.7)}4%{opacity:1;filter:brightness(1.2)}8%,95%{opacity:1;filter:brightness(1)}100%{opacity:0;filter:brightness(1.5)}}
+.cloud-changing{animation:cloud-project 30s linear both}
+@keyframes cloud-project{0%{opacity:0;filter:brightness(1.8) blur(3px)}2%{opacity:.8;filter:brightness(1.4) blur(1.5px)}5%{opacity:1;filter:brightness(1.08) blur(0)}92%,97%{opacity:1;filter:brightness(1)}100%{opacity:0;filter:brightness(1.55) blur(1px)}}
+@keyframes cloud-sweep{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.55deg)}}
+@keyframes beam-breathe{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes beam-core{0%,100%{opacity:.38}50%{opacity:.72}}
+@keyframes cloud-roll{0%,100%{transform:translate(-1%,0) scale(.99,1)}50%{transform:translate(1%,1%) scale(1.015,.98)}}
+@keyframes lamp-pulse{0%,100%{opacity:.62}50%{opacity:1}}
+@keyframes cloud-glow{0%,100%{transform:scale(.95);opacity:.45}50%{transform:scale(1.05);opacity:.82}}
 @media(max-width:760px){.cloud-projection{left:54%;top:9%;width:29%;height:13%}.cloud-copy{font-size:8px}}
-@media(prefers-reduced-motion:reduce){.cloud-changing{animation:none}}
+@media(prefers-reduced-motion:reduce){.cloud-beam,.signal-wide,.signal-core,.signal-cloud,.signal-lamp,.cloud-projection::before{animation:none}.cloud-changing{animation:none;opacity:1;filter:none}}
