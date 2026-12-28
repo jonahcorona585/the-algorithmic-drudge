@@ -38,7 +38,13 @@ function harness({blockFirst=false,holdSpeech=false,voice=true}={}){
  const audio={volume:.7,paused:true,ended:false,error:null,src:"",pause(){this.paused=true;controller?.onPaused()},load(){this.ended=false;this.error=null;this.paused=true},removeAttribute(){this.src=""},play(){playCalls++;if(blockFirst&&playCalls===1){const e=new Error("gesture needed");e.name="NotAllowedError";return Promise.reject(e)}this.paused=false;Promise.resolve().then(()=>controller.onPlaying());return Promise.resolve()}};
  function Utterance(text){this.text=text;}
  const speech={getVoices:()=>[{name:"Alex",lang:"en-US"}],speak(u){spoken.push({text:u.text,pitch:u.pitch,voice:u.voice?.name});if(holdSpeech)pending.push(u);else Promise.resolve().then(()=>u.onend())},cancel(){for(const u of pending.splice(0))u.onerror?.()}};
- const setTimer=(fn,ms)=>{const id=++timerId;timers.set(id,{fn,ms});return id},clearTimer=id=>timers.delete(id);
+ const setTimer=(fn,ms)=>{const id=++timerId;
+ // Advance the fixture clock after the fixed DJ slot completes.
+ const slotCompletion=(ms===15000||ms===30000)&&[...timers.values()].some(t=>t.ms===ms);
+ timers.set(id,{fn,ms});
+ if(slotCompletion)Promise.resolve().then(()=>{if(timers.has(id)){timers.delete(id);now+=ms;fn();}});
+ return id;
+},clearTimer=id=>timers.delete(id);
  controller=createRadioPlayer({audio,apiBase:"https://station.example",view:s=>{state=s;},onPlay:id=>counts.push(id),clock:()=>now,random:()=>.79,speech:voice?speech:null,Utterance,setTimer,clearTimer,canAnnounce:()=>true});
  return {p:controller,audio,spoken,counts,timers,advance:ms=>{now+=ms},get state(){return state},get calls(){return playCalls},finishSpeech:()=>{const u=pending.shift();if(u)u.onend()},startSpeech:()=>{pending[0]?.onstart?.()},fireTimer:ms=>{const hit=[...timers].find(([,t])=>t.ms===ms);if(!hit)return false;timers.delete(hit[0]);hit[1].fn();return true;}};
 }
