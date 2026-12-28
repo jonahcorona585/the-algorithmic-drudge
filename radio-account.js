@@ -32,23 +32,27 @@ function fields(){
  name.hidden=mode.value!=="register";name.required=!name.hidden;
  recovery.hidden=mode.value!=="reset";recovery.required=!recovery.hidden;
  email.required=password.required=true;password.autocomplete=mode.value==="login"?"current-password":"new-password";
+ title.textContent=signed?"Radio account":({login:"Sign in to 585 Radio",register:"Create your 585 Radio account",reset:"Recover your account"})[mode.value]||"Radio account";
  submit.textContent=({login:"Sign in",register:"Create account",reset:"Reset password",link:"Link email"})[mode.value];
  form.hidden=false;manage.hidden=!signed;change.hidden=!signed;
 }
-async function open(){
- status.textContent="";codebox.hidden=ack.hidden=true;mode.value=account()?.token()?"link":"login";fields();
+async function open(requested="login"){
+ const action=typeof requested==="string"?requested:"login";
+ status.textContent="";codebox.hidden=ack.hidden=true;providers.hidden=false;close.hidden=false;mode.value=account()?.token()?"link":action==="register"?"register":"login";fields();
  intro.textContent=account()?.token()?"Signed in as "+(account().name()||"your account")+". Manage your sign-in methods here.":"Create an account or sign in to chat, save your player and keep your points wallet.";
  providers.replaceChildren();dialog.showModal();
  try{
   const d=await req("/auth/providers",null,false);
   for(const [id,label] of [["google","Google"],["facebook","Facebook"],["apple","Apple"]]){
-   const b=el("button",d.providers.includes(id)?(account()?.token()?"Link ":"Continue with ")+label:label+" · setup required");b.type="button";b.disabled=!d.providers.includes(id);
+   const b=el("button",d.providers.includes(id)?(account()?.token()?"Link ":"Continue with ")+label:label+" · unavailable");b.type="button";b.disabled=!d.providers.includes(id);
    b.onclick=async()=>{b.disabled=true;try{let url=api+"/auth/"+id+"/start";if(account()?.token()){const t=await req("/auth/link/ticket",{provider:id});url+="?link="+encodeURIComponent(t.ticket);}location.assign(url);}catch(e){status.textContent=e.message;b.disabled=false;}};
    providers.append(b);
   }
  }catch(e){status.textContent=e.message;}
 }
-button.onclick=open;close.onclick=()=>dialog.close();mode.onchange=fields;
+button.onclick=()=>open();
+const signup=document.getElementById("radio-signup");if(signup)signup.onclick=()=>open("register");
+close.onclick=()=>dialog.close();mode.onchange=fields;
 dialog.addEventListener("cancel",e=>{if(!codebox.hidden)e.preventDefault();});
 form.onsubmit=async e=>{
  e.preventDefault();submit.disabled=true;status.textContent="";
@@ -68,6 +72,7 @@ change.onclick=()=>{dialog.close();account().openPark();};
 let sequence=0;
 async function update(){
  const n=++sequence,signed=!!account()?.token();button.textContent=signed?"My account":"Account";
+ if(signup)signup.hidden=signed;
  battle.disabled=!signed;battle.textContent="Battle mode off";battle.setAttribute("aria-pressed","false");
  if(!signed)return;
  try{const on=await account().getBattle();if(n!==sequence)return;paint(on);}catch{}
@@ -79,7 +84,7 @@ battle.onclick=async()=>{
  catch(e){status.textContent=e.message;button.click();}
  finally{battle.disabled=false;}
 };
-window.addEventListener("585:account-open",open);
+window.addEventListener("585:account-open",e=>open(e.detail||"login"));
 window.addEventListener("585:park-identity",update);
 window.addEventListener("585:account-warning",e=>{if(!dialog.open)open();status.textContent=e.detail;});
 update();

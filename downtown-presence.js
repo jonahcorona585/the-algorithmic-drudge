@@ -25,7 +25,7 @@ async function ready(){
 }
 async function enter(){
  if(preview)return;
- if(!token){location.assign("radio-signin.html");return;}
+ if(!token){window.dispatchEvent(new CustomEvent("585:account-open",{detail:"login"}));return;}
  join.disabled=true;
  try{
   if(!await ready()){status.textContent="Create and publish your player to enter.";window.__585PhotoAvatar?.open();return;}
