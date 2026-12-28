@@ -41,7 +41,7 @@ async function pollChat(){
   for(const message of messages){
    const id=Number(message.id)||0;
    if(!id||seen.has(id)||message.role==="dj")continue;
-   const actor=actors.get(message.visitor_id);
+   const actor=actors.get(message.park_avatar_id);
    if(!actor)continue;
    const when=Date.parse(message.created_at)||Date.now();
    if(when<cutoff){seen.add(id);continue;}
