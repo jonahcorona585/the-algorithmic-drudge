@@ -1,3 +1,4 @@
+import {authRoute,sessionUser} from "./auth.mjs";
 // 585 Radio community service. Bind D1 as COMMUNITY_DB and set COMMUNITY_SALT as a secret.
 const STATION = "https://585-radio-api.jonahsanchez83.workers.dev";
 const origins = new Set(["https://585radio.pages.dev","https://jonahcorona585.github.io","http://localhost:8788","http://localhost:8080"]);
@@ -24,6 +25,7 @@ export default {
   if(!env.COMMUNITY_DB || !env.COMMUNITY_SALT) return respond(json({error:"Community service is not configured"},503));
   const db=env.COMMUNITY_DB, path=url.pathname;
   try {
+   if(path.startsWith("/auth/")){const response=await authRoute(req,env);return respond(response||json({error:"Not found"},404));}
    if(req.method==="GET" && path==="/health") return respond(json({ok:true}));
    if(req.method==="GET" && path==="/posts") {
     const {results}=await db.prepare("SELECT id, nickname, message, created_at FROM community_posts WHERE hidden=0 ORDER BY created_at DESC LIMIT 40").all();
@@ -53,7 +55,9 @@ export default {
    if(rate.hits>12) return respond(json({error:"Please slow down and try again in a minute."},429));
    if(Math.random()<0.02) await db.prepare("DELETE FROM community_rate WHERE minute<?").bind(minute-60).run();
    if(path==="/posts" || match?.[2]==="comments"){
-    const nickname=clean(body.nickname,24)||"Anonymous", message=clean(body.message,path==="/posts"?500:400);
+    const user=await sessionUser(req,env);
+    if(req.headers.has("Authorization")&&!user)return respond(json({error:"Sign in again"},401));
+    const nickname=user?.nickname||clean(body.nickname,24)||"Anonymous", message=clean(body.message,path==="/posts"?500:400);
     if(!message) return respond(json({error:"Write a message first"},400));
     const id=crypto.randomUUID(), now=Date.now();
     if(path==="/posts") await db.prepare("INSERT INTO community_posts(id,nickname,message,created_at) VALUES(?,?,?,?)").bind(id,nickname,message,now).run();
