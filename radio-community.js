@@ -98,7 +98,7 @@
    if(card.querySelector(".cp-comments"))return;
    const id=card.querySelector("[data-id]")?.dataset.id;if(!id||!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return;
    const wrap=el("div",null,"cp-comments"),open=el("button","Comments","cp-small"),shareBtn=el("button","Share track","cp-small"),panel=el("div"),actions=el("div",null,"cp-actions"),status=el("p","","cp-note");
-   panel.hidden=true;actions.append(open,shareBtn);wrap.append(actions,status,panel);card.append(wrap);
+   panel.hidden=true; if(card.querySelector(".track-comments"))open.style.display="none"; actions.append(open,shareBtn);wrap.append(actions,status,panel);card.append(wrap);
    shareBtn.onclick=()=>share("585 Radio track",location.origin+location.pathname+"?track="+encodeURIComponent(id)+"#rotation");
    async function comments(){
     panel.replaceChildren();
@@ -110,3 +110,4 @@
  }
  const list=document.getElementById("talent-list");if(list){new MutationObserver(attachTracks).observe(list,{childList:true,subtree:true});attachTracks();}
 })();
+

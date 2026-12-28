@@ -917,7 +917,7 @@ setInterval(()=>{load(player.getState().phase==="waiting"&&!tracks.length);refre
 initRadioChat();
 
 })();
-</script><script src="track-comments.js" defer></script><script src="radio-community-config.js"></script><script src="radio-community.js"></script><script>
+</script><script src="track-comments.js?v=2" defer></script><script src="radio-community-config.js"></script><script src="radio-community.js?v=2"></script><script>
 (()=>{const button=document.getElementById("chart-motion"),banner=document.getElementById("chart");if(!button||!banner)return;
 banner.style.setProperty("--phase","-"+(Date.now()%60000)+"ms");let paused=false;try{paused=localStorage.getItem("585-chart-motion")==="paused";}catch{}
 function apply(){banner.classList.toggle("motion-paused",paused);button.textContent=paused?"Resume painting":"Hold finished wall";button.setAttribute("aria-pressed",String(paused));}
