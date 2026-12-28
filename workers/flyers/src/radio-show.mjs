@@ -94,14 +94,14 @@ export async function prepareRadioShow(env,reserve,durationOf){
   stage="voice";
   if(!await reserve(db,"voice",40))throw Error("Daily voice budget reached");
   const line=script[clips.length],speaker=line.host==="Rook"?"orion":"arcas";
-  const stream=await env.AI.run("@cf/deepgram/aura-2-en",{text:line.text,speaker,encoding:"linear16",container:"wav",sample_rate:24000});
+  const stream=await env.AI.run("@cf/deepgram/aura-2-en",{text:line.text,speaker,encoding:"mp3"});
   const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
   stage="audio-format";
   const seconds=durationOf(bytes,bytes.length);
   if(!Number.isFinite(seconds)||seconds<1||seconds>90)throw Error("Invalid voice audio");
   stage="storage";
-  const key="dj/show/"+id+"/"+clips.length+".wav";
-  await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:"audio/wav"}});
+  const key="dj/show/"+id+"/"+clips.length+".mp3";
+  await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:"audio/mpeg"}});
   clips.push({host:line.host,durationMs:Math.round(seconds*1000)});
   await db.prepare("UPDATE radio_shows SET clips_json=?,ready=? WHERE id=?").bind(JSON.stringify(clips),clips.length===script.length?1:0,id).run();
   }
@@ -110,7 +110,7 @@ export async function prepareRadioShow(env,reserve,durationOf){
    const old=(await db.prepare("SELECT id,clips_json FROM radio_shows WHERE created_at<? AND id<>?").bind(now-3*86400000,id).all()).results||[];
    for(const previous of old){
     const previousClips=JSON.parse(previous.clips_json);
-    for(let i=0;i<previousClips.length;i++)await env.UPLOADS.delete("dj/show/"+previous.id+"/"+i+".wav");
+    for(let i=0;i<previousClips.length;i++)await env.UPLOADS.delete("dj/show/"+previous.id+"/"+i+".mp3");
     await db.prepare("DELETE FROM radio_shows WHERE id=?").bind(previous.id).run();
    }
   }
@@ -136,5 +136,5 @@ export async function showManifest(env,id){
 export async function showAudio(env,id,index){
  if(!/^\d{4}-\d{2}-\d{2}-[01]$/.test(id)||!/^\d{1,2}$/.test(index)||Number(index)>17)return null;
  const manifest=await showManifest(env,id);if(!manifest?.[Number(index)])return null;
- return env.UPLOADS.get("dj/show/"+id+"/"+Number(index)+".wav");
+ return env.UPLOADS.get("dj/show/"+id+"/"+Number(index)+".mp3");
 }

@@ -56,6 +56,20 @@ export function mp3Duration(b,total,start=0){
  }
  return null;
 }
+// Measure the complete generated MP3 by counting frames, including VBR.
+// Unlike the catalog header probe, this has the entire short voice clip.
+export function fullMp3Duration(bytes){
+ const start=id3Size(bytes);let at=start,total=0,frames=0;
+ while(at+4<=bytes.length){
+  const frame=mp3Header(bytes,at);
+  if(!frame||at+frame.frame>bytes.length){
+   if(frames>=2)break;
+   at++;continue;
+  }
+  total+=frame.samples/frame.sr;frames++;at+=frame.frame;
+ }
+ return frames>=2&&validSeconds(total)?total:null;
+}
 export function otherDuration(b,total){
  // PCM WAV, including extra RIFF chunks before data.
  if(b.length>=12&&ascii(b,0,4)==="RIFF"&&ascii(b,8,4)==="WAVE"){

@@ -674,7 +674,7 @@ async function playRadioShow(station){
   showAudio.onloadedmetadata=()=>{try{showAudio.currentTime=Math.max(0,(Date.now()-station.showStart-offset)/1000);}catch{}};
   showAudio.onended=()=>{showClip=-1;playCurrent().catch(failed);};
   showAudio.onerror=()=>{showClip=-1;refreshLiveAt(Date.now()+12000);status.textContent="Show audio reconnecting…";};
-  showAudio.src=apiBase+"/api/radio/show/"+encodeURIComponent(station.showId)+"/"+index+".wav";
+  showAudio.src=apiBase+"/api/radio/show/"+encodeURIComponent(station.showId)+"/"+index+".mp3";
   try{await showAudio.play();}catch{if(generation===showGeneration){status.textContent="Tap Listen to start the live show.";el("play-random").hidden=false;el("pause-music").hidden=true;}}
  }
  function failed(){if(generation===showGeneration){status.textContent="Show unavailable · reconnecting";refreshLiveAt(Date.now()+12000);}}
