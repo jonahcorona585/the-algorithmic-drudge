@@ -3,7 +3,7 @@ setlocal EnableExtensions DisableDelayedExpansion
 title 585 Radio - Build and launch RocCity
 set "PROJECT=%~dp0RocCity.uproject"
 set "UE="
-set "DEFAULT_UE=%ProgramFiles%\Epic Games\UE_5.5"
+set "DEFAULT_UE=%ProgramFiles%\Epic Games\UE_5.7"
 for %%I in ("%~dp0..\..") do set "REPO=%%~fI"
 set "DATA=%~dp0Content\WorldData"
 set "LOGDIR=%LOCALAPPDATA%\585Radio"
@@ -14,14 +14,14 @@ echo.
 if not exist "%PROJECT%" goto missingproject
 if exist "%DEFAULT_UE%\Engine\Binaries\Win64\UnrealEditor.exe" set "UE=%DEFAULT_UE%"
 if defined UE goto foundengine
-for /f "tokens=2,*" %%A in ('reg query "HKLM\SOFTWARE\EpicGames\Unreal Engine\5.5" /v InstalledDirectory 2^>nul ^| find "REG_SZ"') do set "UE=%%B"
+for /f "tokens=2,*" %%A in ('reg query "HKLM\SOFTWARE\EpicGames\Unreal Engine\5.7" /v InstalledDirectory 2^>nul ^| find "REG_SZ"') do set "UE=%%B"
 if defined UE if exist "%UE%\Engine\Binaries\Win64\UnrealEditor.exe" goto foundengine
 set "UE="
-echo Unreal Engine 5.5 was not found in the standard location.
+echo Unreal Engine 5.7 was not found in the standard location.
 echo Install it from Epic Games Launcher - Unreal Engine - Library.
 echo https://www.unrealengine.com/download
 echo.
-echo If it is installed elsewhere, enter its folder, such as D:\Epic Games\UE_5.5
+echo If it is installed elsewhere, enter its folder, such as D:\Epic Games\UE_5.7
 echo Press Enter to exit if it is not installed.
 set /p "UE=Engine folder: "
 if not defined UE goto failed
@@ -62,7 +62,7 @@ findstr /i /c:"error" /c:"unable" /c:"not found" "%LOG%"
 echo Full build log: %LOG%
 goto failed
 :missingengine
-echo The selected folder does not contain the Unreal Engine 5.5 editor and build tools.
+echo The selected folder does not contain the Unreal Engine 5.7 editor and build tools.
 goto failed
 :missingproject
 echo RocCity.uproject was not found beside this launcher.
