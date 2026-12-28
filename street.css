@@ -168,3 +168,46 @@ body#top #chart .wall-caption,body#top #chart .wall-foot,body#top #chart .paint-
 }
 body#top>header{position:sticky;top:0;margin-bottom:-68px;backdrop-filter:blur(7px)}
 @media(max-width:760px){body#top>header{height:60px;margin-bottom:-60px}.street-mobile-ad{position:absolute;top:108px;right:14px;left:auto;bottom:auto;display:flex;align-items:stretch;text-align:left;width:min(39vw,184px);height:clamp(180px,27vh,235px);padding:10px;background:linear-gradient(0deg,#17120df5,#1c150d85 75%,#16120d42),url("noonans-illustration.webp") center/cover;border:1px solid #e0b273;box-shadow:0 10px 26px #000a;transform:rotate(-1deg)}.street-mobile-ad .sponsor-poster{display:flex;flex-direction:column;justify-content:end;gap:4px;color:#f4ead7}.street-mobile-ad .sponsor-tag{font:700 8px "Courier New",monospace;letter-spacing:.1em;color:#f0bb72}.street-mobile-ad .sponsor-name{font:italic 700 23px/.95 StreetBlock,Impact,Arial,sans-serif;color:#fff0d0}.street-mobile-ad .sponsor-type,.street-mobile-ad .sponsor-address,.street-mobile-ad .sponsor-shift,.street-mobile-ad .sponsor-action{font:700 9px/1.25 Arial,sans-serif;color:#f4ead7}.street-mobile-ad .sponsor-shift{color:#ffc777}}
+
+/* Small-phone layout, including iPhone 11's 414 x 896 CSS-pixel viewport. */
+@media (max-width:430px) {
+ html,body#top{width:100%;max-width:100%;overflow-x:hidden}
+ body#top>header{height:58px;padding:0 11px;gap:6px}
+ body#top>header .logo{font-size:18px;letter-spacing:-.06em}
+ body#top>header nav{gap:clamp(5px,1.8vw,8px);margin-left:auto;min-width:0;flex:1;justify-content:flex-end}
+ body#top>header nav a{font-size:clamp(9px,2.55vw,11px);letter-spacing:-.02em;white-space:nowrap}
+ body#top>header nav a[href="#live"]{display:none}
+ body#top>header .cta{display:none}
+ .street-scene{height:100svh;min-height:760px;max-height:930px}
+ .street-canvas{left:54%;width:max(100%,calc(var(--scene-height)*1.7768))}
+ .street-intro{top:82px;left:12px;max-width:58%}
+ .street-intro h1{font-size:clamp(34px,9.5vw,40px);line-height:.91;letter-spacing:-.05em}
+ .street-intro p{font-size:12px;line-height:1.35;max-width:100%}
+ .street-mobile-ad{top:100px;right:12px;left:auto;bottom:auto;width:min(36vw,142px);height:205px;padding:8px}
+ .street-mobile-ad .sponsor-name{font-size:clamp(18px,5.6vw,23px)}
+ .street-mobile-ad .sponsor-address,.street-mobile-ad .sponsor-shift,.street-mobile-ad .sponsor-action{font-size:9px}
+ .street-wall{left:auto;right:14px;top:38%;padding:6px 9px}
+ .street-wall b{font-size:21px}
+ .street-route{bottom:205px;right:12px}
+ .street-deck{left:12px;right:12px;bottom:12px;width:auto}
+ .street-controls button{min-height:44px}
+ body#top>main>.grid,body#top>main>.duo-panel,body#top>main>section:not(.street-scene):not(.transit-hub),body#top>main>.panel,body#top>main>details{width:calc(100% - 24px)}
+}
+@media (max-width:375px) {
+ body#top>header{padding:0 8px}
+ body#top>header .logo{font-size:17px}
+ body#top>header nav{gap:5px}
+ body#top>header nav a{font-size:9px}
+ .street-intro{max-width:57%}
+ .street-intro h1{font-size:34px}
+ .street-mobile-ad{width:128px;height:192px}
+ .street-mobile-ad .sponsor-name{font-size:18px}
+ .street-mobile-ad .sponsor-shift{font-size:8px}
+ .street-route{min-width:0}
+}
+@media (max-height:780px) and (max-width:430px) {
+ .street-scene{min-height:700px}
+ .street-intro{top:76px}
+ .street-mobile-ad{top:90px;height:185px}
+ .street-route{bottom:194px}
+}
