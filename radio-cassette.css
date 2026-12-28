@@ -1,77 +1,66 @@
-/* A compact cassette deck inspired by mid-1990s hip-hop portables. */
+/* Rochester radio metalwork, warm brick and park-light accents. */
 body#top .station-console .street-deck{
- grid-template-columns:88px minmax(0,1fr)!important;gap:5px 13px!important;padding:14px 17px!important;
- border:1px solid #80705a!important;border-top:2px solid #bba077!important;border-radius:10px!important;
- background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 4px),linear-gradient(145deg,#39362f,#1b1d1c 43%,#282923 100%)!important;
- box-shadow:inset 0 1px 0 #ffffff20,inset 0 -3px 0 #0006,0 8px 20px #0007!important
+ position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+ grid-template-rows:auto auto auto auto!important;gap:5px 14px!important;
+ padding:clamp(13px,1.8vw,22px)!important;border:1px solid #725544!important;
+ border-top:3px solid #dc6a40!important;border-radius:9px!important;
+ background:repeating-linear-gradient(96deg,#ffffff04 0 1px,transparent 1px 7px),
+ linear-gradient(132deg,#292a29 0%,#171c20 50%,#24211e 100%)!important;
+ color:#f8f1e5!important;box-shadow:0 9px 23px #0008,inset 0 1px #ffffff0d!important;overflow:hidden!important
 }
 body#top .station-console .street-deck::before{
- content:""!important;width:88px!important;height:55px!important;aspect-ratio:auto!important;border-radius:4px!important;
- background:url("./cassette-585.svg") center/contain no-repeat!important;border:0!important;
- box-shadow:0 3px 7px #0009!important;transform:rotate(-2deg)
+ content:"585"!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ grid-column:1;grid-row:1/4;width:clamp(52px,6.2vw,88px)!important;height:clamp(52px,6.2vw,88px)!important;
+ border:1px solid #8d6449!important;border-radius:50%!important;background:
+ radial-gradient(circle at 50% 50%,#211c19 0 20%,#b85e3f 21% 23%,#181b1d 24% 48%,#8e5039 49% 51%,#202326 52% 70%,#111518 71%)!important;
+ color:#f2c178!important;font:800 clamp(12px,1.4vw,18px)/1 system-ui,sans-serif!important;
+ letter-spacing:-.06em!important;box-shadow:0 2px 8px #0008,inset 0 0 0 3px #ffffff08!important;transform:none!important
 }
-body#top .station-console .street-label{font:900 12px/1.1 Impact,"Arial Black",system-ui,sans-serif!important;letter-spacing:.12em!important;color:#ebc588!important}
-body#top .station-console .street-onair{background:#171916!important;border:1px solid #69604b!important;color:#d6c4a4!important;border-radius:3px!important}
-body#top .station-console .street-track{font-family:"Arial Black",Impact,system-ui,sans-serif!important;font-weight:900!important;letter-spacing:-.045em!important;color:#f1e5cc!important;text-shadow:0 2px 2px #0008}
-body#top .station-console .street-state{color:#bcb39f!important;font-family:ui-monospace,Consolas,monospace!important}
+body#top .station-console .street-deck-top{display:contents!important}
+body#top .station-console .street-label{grid-column:2;grid-row:1;color:#eab078!important;
+ font:750 11px/1.25 system-ui,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+body#top .station-console .street-onair{display:none!important}
+body#top .station-console .street-track{grid-column:2;grid-row:2;margin:0!important;max-width:100%!important;
+ color:#fff4e4!important;font:760 clamp(21px,2.2vw,31px)/1.1 system-ui,sans-serif!important;
+ letter-spacing:-.035em!important;text-shadow:0 1px #0008!important;white-space:normal!important;overflow-wrap:anywhere!important}
+body#top .station-console .street-artist{grid-column:2;grid-row:3;color:#c9b8a0!important;
+ font:600 14px/1.25 system-ui,sans-serif!important;overflow-wrap:anywhere!important}
+body#top .station-console .street-artist[hidden]{display:none!important}
+body#top .station-console .street-state{grid-column:2;grid-row:4;max-width:min(44vw,340px)!important;color:#b9c1c4!important;
+ font:550 11px/1.3 system-ui,sans-serif!important;text-align:left!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 body#top .station-console .street-wave{
- height:23px!important;padding:3px 7px!important;gap:3px!important;margin:5px 0!important;
- background:linear-gradient(#101611,#20241a)!important;border:1px solid #545343;border-radius:3px;align-items:end!important;overflow:hidden;
- box-shadow:inset 0 2px 5px #0009
+ grid-column:1/-1!important;grid-row:5!important;height:27px!important;padding:3px 8px!important;
+ gap:3px!important;margin:5px 0 1px!important;background:linear-gradient(180deg,#101517,#202322)!important;
+ border:1px solid #53463a!important;border-radius:4px!important;align-items:end!important;overflow:hidden!important;
+ box-shadow:inset 0 2px 5px #000a!important
 }
 body#top .station-console .street-wave i{
- min-width:3px!important;border-radius:0!important;opacity:.8!important;
- background:repeating-linear-gradient(0deg,transparent 0 2px,#151b15 2px 3px),linear-gradient(0deg,#63966b 0 56%,#d7ae55 57% 83%,#b66642 84% 100%)!important
+ min-width:3px!important;flex:1!important;border-radius:2px 2px 0 0!important;opacity:.9!important;
+ background:linear-gradient(0deg,#a4432d 0%,#d77547 58%,#e4b367 100%)!important
 }
+body#top .station-console .street-controls{grid-column:1/-1!important;grid-row:6!important;display:flex!important;align-items:center!important;
+ gap:8px!important;border-top:1px solid #ffffff18!important;padding-top:10px!important;margin-top:3px!important;flex-wrap:wrap!important}
 body#top .station-console .street-controls button{
- border-radius:4px!important;border:1px solid #625c4e!important;
- background:linear-gradient(#3b3c35,#22241f)!important;color:#e7dfce!important;
- box-shadow:inset 0 1px #ffffff20,0 2px 0 #10110e!important;text-transform:uppercase;letter-spacing:.06em!important
+ border-radius:6px!important;background:linear-gradient(180deg,#353432,#242729)!important;color:#f4eadb!important;
+ border:1px solid #75543e!important;box-shadow:0 2px 0 #0c1012!important;
+ font:700 12px/1.2 system-ui,sans-serif!important;text-transform:uppercase!important;letter-spacing:.045em!important;min-height:36px!important;padding:8px 13px!important
 }
 body#top .station-console .street-controls .street-play{
- background:linear-gradient(#e4bc77,#b57c37)!important;color:#24190d!important;border-color:#ecc78c!important;
- box-shadow:inset 0 1px #ffffff55,0 2px 0 #69451f!important
+ background:linear-gradient(180deg,#e8b873,#c77d43)!important;color:#1d1814!important;border-color:#f0c782!important;min-width:92px!important
 }
-body#top .station-console .street-volume{accent-color:#d1a15e!important}
-body#top .station-console .station-links :is(a,button){border-radius:5px!important}
+body#top .station-console .street-controls #dj-toggle{background:#252b2d!important;color:#e5d4bd!important;border-color:#59615f!important}
+body#top .station-console .street-volume{accent-color:#e6a85f!important;width:88px!important}
+body#top .mobile-radio-panel .station-console .street-deck{grid-template-columns:minmax(0,1fr) auto!important}
 @media(max-width:760px){
- body#top .station-console .street-deck{grid-template-columns:58px minmax(0,1fr)!important;gap:3px 8px!important;padding:8px 10px!important}
- body#top .station-console .street-deck::before{width:58px!important;height:37px!important}
- body#top .station-console .street-wave{height:13px!important;padding:1px 5px!important;margin:2px 0!important}
- body#top .station-console .street-label{font-size:10px!important}
+ body#top .station-console .street-deck{grid-template-columns:46px minmax(0,1fr)!important;gap:4px 9px!important;padding:10px!important}
+ body#top .station-console .street-deck::before{grid-column:1;grid-row:1/5;width:42px!important;height:42px!important}
+ body#top .station-console .street-label{grid-column:2!important;grid-row:1!important;font-size:10px!important}
+ body#top .station-console .street-track{grid-column:2!important;grid-row:2!important;font-size:19px!important}
+ body#top .station-console .street-artist{grid-column:2!important;grid-row:3!important;font-size:12px!important}
+ body#top .station-console .street-state{grid-column:2!important;grid-row:4!important}
+ body#top .station-console .street-wave{grid-row:5!important;height:19px!important;margin:3px 0!important}
+ body#top .station-console .street-controls{grid-row:6!important;padding-top:7px!important;margin-top:0!important;gap:6px!important}
+ body#top .station-console .street-controls button{min-height:32px!important;padding:7px 9px!important;font-size:10px!important}
+ body#top .station-console .street-volume{width:55px!important}
 }
 @media(prefers-reduced-motion:reduce){body#top .station-console .street-deck.is-playing .street-wave i{animation:none!important}}
-
-/* Readable station controls and playlist */
-body#top .station-console .street-deck{
- display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;
- gap:7px!important;padding:clamp(14px,2vw,24px)!important;border:1px solid #46515d!important;
- border-top:2px solid #d5a45e!important;border-radius:14px!important;background:#19212a!important;
- box-shadow:0 5px 18px #0003!important;color:#f4f1e9!important;overflow:hidden!important
-}
-body#top .station-console .street-deck::before{display:none!important;content:none!important}
-body#top .station-console .street-deck-top{display:flex!important;justify-content:space-between!important;align-items:center!important;grid-column:1/-1!important;grid-row:1!important}
-body#top .station-console .street-label{font:650 12px/1.3 system-ui,sans-serif!important;letter-spacing:.08em!important;color:#e7b977!important;text-transform:uppercase!important}
-body#top .station-console .street-onair{display:inline-block!important;background:#293542!important;color:#d8e3ee!important;border:1px solid #46515d!important;border-radius:20px!important;padding:4px 9px!important;font:600 11px/1.2 system-ui,sans-serif!important}
-body#top .station-console .street-track{grid-column:1/-1!important;grid-row:2!important;color:#f7f5ef!important;font:700 clamp(22px,2.4vw,34px)/1.15 system-ui,sans-serif!important;letter-spacing:-.025em!important;text-shadow:none!important;white-space:normal!important}
-body#top .station-console .street-artist{grid-column:1/-1!important;grid-row:3!important;color:#c7d1dc!important;font:500 15px/1.35 system-ui,sans-serif!important}
-body#top .station-console .street-state{color:#b3c0ce!important;font:500 12px/1.4 system-ui,sans-serif!important}
-body#top .station-console .street-wave{display:none!important}
-body#top .station-console .street-controls{grid-column:1/-1!important;grid-row:auto!important;display:flex!important;gap:8px!important;align-items:center!important;border-top:1px solid #394550!important;padding-top:12px!important;margin-top:4px!important;flex-wrap:wrap!important}
-body#top .station-console .street-controls button{background:#283440!important;color:#f4f1e9!important;border:1px solid #495665!important;border-radius:9px!important;padding:9px 14px!important;min-height:38px!important;font:650 14px/1.2 system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important}
-body#top .station-console .street-controls .street-play{background:#e8b96f!important;color:#20180e!important;border-color:#e8b96f!important}
-body#top .station-console .street-volume{accent-color:#e8b96f!important}
-body#top #rotation{font-family:system-ui,sans-serif!important;color:#f4f1e9!important}
-body#top #rotation h2{font:700 clamp(24px,2.5vw,36px)/1.15 system-ui,sans-serif!important;letter-spacing:-.03em!important;color:#f4f1e9!important}
-body#top #rotation .talent-track{background:#1b232c!important;border:1px solid #36424f!important;border-radius:12px!important;padding:14px!important;box-shadow:none!important;margin:8px 0!important}
-body#top #rotation .talent-track-head strong{font:700 clamp(17px,1.5vw,22px)/1.25 system-ui,sans-serif!important;letter-spacing:-.02em!important;color:#f7f5ef!important}
-body#top #rotation .community-note,body#top #rotation .talent-play-count{font:500 13px/1.4 system-ui,sans-serif!important;color:#bdc9d6!important}
-body#top #rotation :is(button,summary){font:650 13px/1.25 system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;background:#283440!important;color:#e8eef5!important;border:1px solid #475565!important;border-radius:8px!important;box-shadow:none!important}
-body#top #rotation :is(button,summary):focus-visible,body#top .station-console button:focus-visible{outline:2px solid #e8b96f!important;outline-offset:2px!important}
-@media(max-width:760px){
- body#top .station-console .street-deck{gap:4px!important;padding:10px 12px!important}
- body#top .station-console .street-track{font-size:21px!important}
- body#top .station-console .street-controls{padding-top:7px!important}
- body#top .station-console .street-controls button{min-height:32px!important;padding:6px 10px!important}
- body#top #rotation .talent-track{padding:10px!important}
-}

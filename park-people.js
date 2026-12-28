@@ -138,16 +138,15 @@
  }
  function hash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;}
  function placePeople(){
-  let index=0;
-  for(const [id,p] of people){
-   if(p.node.dataset.placed==="true"){index++;continue;}
-   const seed=hash(id),slot=index++;
-   const left=54+(seed%36),top=69+(Math.floor(seed/36)%4)*3.1;
-   p.node.style.left=left+"%";p.node.style.top=top+"%";p.node.dataset.bubbleSide=left>78?"right":left<20?"left":"center";
-   p.node.style.width=(20+(top-69)*1.05)+"px";
-   p.node.dataset.placed="true";
-   p.node.style.transform="translate(-50%,-100%)";
-  }
+  const slots=[[55,70],[69,72],[81,77],[92,81],[52,84],[68,86],[82,88],[6,98],[29,99],[59,99],[78,98],[94,97]];
+  const ordered=[...people.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+  ordered.forEach(([id,p],index)=>{
+   const [left,top]=slots[index%slots.length];
+   p.node.style.left=left+"%";p.node.style.top=top+"%";
+   p.node.style.width="clamp(22px,2.1vw,34px)";
+   p.node.dataset.bubbleSide=left>82?"right":left<14?"left":"center";
+   p.node.dataset.placed="true";p.node.style.transform="translate(-50%,-100%)";
+  });
  }
  async function poll(){
   try{
