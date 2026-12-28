@@ -44,7 +44,7 @@ function save(){
   if(guest)sessionStorage.setItem("585-park-guest",JSON.stringify(guest));else sessionStorage.removeItem("585-park-guest");
   if(active&&avatar)sessionStorage.setItem("585-park-avatar-id",avatar);else sessionStorage.removeItem("585-park-avatar-id");
  }catch{}
- join.hidden=active;composer.hidden=!active;who.textContent=user?.nickname||guest?.nickname||"";
+ join.hidden=active;composer.hidden=!active;composer.style.setProperty("display",active?"flex":"none","important");who.textContent=user?.nickname||guest?.nickname||"";
  }
 async function call(path,body,bearer=token){
  const h={};if(bearer)h.Authorization="Bearer "+bearer;if(body)h["Content-Type"]="application/json";

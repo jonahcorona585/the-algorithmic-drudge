@@ -122,7 +122,9 @@ function mount(){
   const wrap=document.createElement("div");wrap.id="mobile-panel-"+id;wrap.setAttribute("role","tabpanel");wrap.setAttribute("aria-labelledby","mobile-tab-"+id);wrap.hidden=true;
   const node=document.getElementById(id),marker=document.createComment("restore "+id);
   if(node){node.before(marker);wrap.append(node);places.push({id,wrap,node,marker});}
-  else if(id==="ads"){
+  else if(id==="battles"){
+   wrap.className="mobile-battles-view";const f=document.createElement("iframe");f.title="Battle rap arena";wrap.append(f);places.push({id,wrap});
+  }else if(id==="ads"){
    wrap.className="mobile-ads-view";const f=document.createElement("iframe");f.title="Local ads and listings";wrap.append(f);places.push({id,wrap});
    f.addEventListener("load",()=>{try{f.contentDocument.querySelectorAll('a[href="./"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();select("rotation");}));}catch{}});
   }else continue;
