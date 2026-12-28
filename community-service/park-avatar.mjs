@@ -107,9 +107,13 @@ export async function parkRoute(req,env){
    db.prepare("DELETE FROM park_pending WHERE user_id=?").bind(user.user_id)
   ]);
  }else{
-  const character=existing.appearance_seed?null:await makeCharacter(user.user_id,existing.avatar_id);
-  await db.prepare("UPDATE park_avatars SET last_seen=?,nickname=?,personality=COALESCE(NULLIF(personality,''),?),ability=COALESCE(NULLIF(ability,''),?),appearance_seed=COALESCE(NULLIF(appearance_seed,''),?) WHERE user_id=?")
-   .bind(Date.now(),user.nickname,character?.personality||"listener",character?.ability||"follows the live beat",character?.appearance_seed||"",user.user_id).run();
+  if(!existing.appearance_seed){
+   const character=await makeCharacter(user.user_id,existing.avatar_id);
+   await db.prepare("UPDATE park_avatars SET last_seen=?,nickname=?,personality=?,ability=?,appearance_seed=? WHERE user_id=?")
+    .bind(Date.now(),user.nickname,character.personality,character.ability,character.appearance_seed,user.user_id).run();
+  }else{
+   await db.prepare("UPDATE park_avatars SET last_seen=?,nickname=? WHERE user_id=?").bind(Date.now(),user.nickname,user.user_id).run();
+  }
  }
  const saved=await db.prepare("SELECT avatar_id,personality,ability,appearance_seed FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
  return json({ok:true,avatar_id:saved.avatar_id,personality:saved.personality,ability:saved.ability,appearance_seed:saved.appearance_seed});
