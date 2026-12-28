@@ -49,17 +49,30 @@
  }
  scene.querySelectorAll("[data-street-ad]").forEach(a=>a.onclick=e=>{e.preventDefault();openAd(a.dataset.streetAd==="local");});
  scene.querySelector(".street-mobile-ad").onclick=()=>openAd(current===0);
- const chat=document.getElementById("chat"),messages=document.getElementById("radio-chat-messages");
- if(chat&&chatButton&&typeof HTMLDialogElement!=="undefined"){
-  const modal=document.createElement("dialog"),close=document.createElement("button");
-  modal.className="street-chat-dialog";modal.setAttribute("aria-label","Live listener chat");
-  close.type="button";close.className="street-close";close.textContent="Close ×";close.onclick=()=>modal.close();
-  document.body.append(modal);let marker=null;
-  chatButton.onclick=()=>{if(modal.open)return;marker=document.createComment("chat location");chat.before(marker);modal.append(close,chat);modal.showModal();};
-  modal.addEventListener("close",()=>{if(marker){marker.replaceWith(chat);marker=null;}chatButton.focus();});
-  modal.addEventListener("click",e=>{if(e.target===modal)modal.close();});
-  const preview=()=>{const text=messages?.lastElementChild?.textContent?.trim();if(text)chatButton.querySelector(".scene-chat-preview").textContent=text.slice(0,90);};
-  if(messages){new MutationObserver(preview).observe(messages,{childList:true,subtree:true,characterData:true});preview();}
+ const chat=document.getElementById("chat");
+ if(chat){
+  const chatStyle=document.createElement("style");
+  chatStyle.textContent=`
+   .street-chat-window{position:absolute!important;z-index:6;top:clamp(112px,15vh,155px)!important;right:clamp(18px,5vw,76px)!important;left:auto!important;bottom:auto!important;width:min(310px,31vw)!important;height:clamp(250px,34vh,330px);overflow:hidden;display:flex;flex-direction:column;background:#0b0e13ed!important;border:1px solid #d5a348!important;border-radius:5px!important;padding:14px!important;box-shadow:0 12px 34px #0009}
+   .street-chat-window>.tag,.street-chat-window>h2,.street-chat-window>.radio-chat-help,.street-chat-window>.ask-box,.street-chat-window>.community-note{display:none!important}
+   .street-chat-window .chatbar{flex:none;gap:8px;font-size:10px;min-height:16px}
+   .street-chat-window #radio-chat-status{font-size:10px;letter-spacing:.03em}
+   .street-chat-window #radio-chat-online{font-size:9px;white-space:nowrap}
+   .street-chat-window #radio-chat-messages{flex:1;min-height:90px;height:auto;margin:8px 0;padding:8px;background:#06080bbd;border:1px solid #343536;border-radius:4px;font-size:12px}
+   .street-chat-window .radio-chat-form{flex:none;display:grid;grid-template-columns:minmax(68px,.72fr) minmax(0,1.6fr) auto;gap:6px;align-items:center;margin:0}
+   .street-chat-window .radio-chat-form label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+   .street-chat-window .radio-chat-form input{min-width:0;margin:0;padding:9px 8px;font-size:12px}
+   .street-chat-window .radio-chat-form button{margin:0;padding:10px 11px;font-size:11px}
+   .street-chat-window #radio-chat-messages>*{margin:0 0 6px}
+   .street-scene-chat{display:none!important}
+   @media(max-width:760px){.street-chat-window{top:142px!important;left:14px!important;right:14px!important;width:auto!important;height:230px;padding:11px!important}.street-chat-window #radio-chat-messages{min-height:80px}.street-chat-window .radio-chat-form{grid-template-columns:minmax(72px,.7fr) minmax(0,1.8fr) auto}.street-chat-window .radio-chat-form input{padding:9px 7px}.street-chat-window .radio-chat-form button{padding:10px 12px}}
+   @media(max-width:360px){.street-chat-window{height:220px}.street-chat-window .radio-chat-form{grid-template-columns:1fr 1.6fr}.street-chat-window .radio-chat-form button{grid-column:1/-1;padding:8px}}
+  `;
+  document.head.append(chatStyle);
+  chat.classList.add("street-chat-window");
+  const sceneChat=scene.querySelector(".street-scene-chat");
+  if(sceneChat)sceneChat.remove();
+  scene.append(chat);
  }
 
  const chart=document.getElementById("chart"),wall=scene.querySelector(".street-wall");
