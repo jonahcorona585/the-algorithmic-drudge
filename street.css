@@ -6,6 +6,7 @@ body#top>header .logo{font-size:25px;letter-spacing:-.055em;white-space:nowrap}
 body#top>header nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,34px);margin-left:auto}
 body#top>header nav a{font:700 13px Arial,sans-serif;color:#f4eee3}
 body#top>header .cta{background:#f0dec1;color:#261d15;border:0;border-radius:3px;font-size:12px;padding:11px 14px}
+body#top>header button{display:none!important}
 body#top>main{width:100%;max-width:none;margin:0}
 body#top>main>.hero,body#top .transit-console,body#top .transit-hub>.poster-rail{display:none!important}
 body#top .transit-hub{display:block;width:min(92%,1400px);margin:0 auto}

@@ -44,20 +44,26 @@
   modal.addEventListener("click",e=>{if(e.target===modal)modal.close();});
  }
  const play=scene.querySelector(".street-play"),deck=scene.querySelector(".street-deck"),audio=document.getElementById("talent-audio");
- play.onclick=()=>document.getElementById("listen")?.click();
+ play.onclick=()=>{
+  if(audio?.muted&&!document.getElementById("pause-music")?.hidden){
+   document.getElementById("unmute-station")?.click();
+   audio.muted=false;sync();return;
+  }
+  document.getElementById("listen")?.click();
+ };
  scene.querySelector(".street-skip").onclick=()=>document.getElementById("next")?.click();
  const vol=scene.querySelector(".street-volume"),oldVol=document.getElementById("volume");
  if(oldVol){vol.value=oldVol.value;vol.oninput=()=>{oldVol.value=vol.value;oldVol.dispatchEvent(new Event("input",{bubbles:true}));};}
  function sync(){
   const playing=!document.getElementById("pause-music")?.hidden;
   deck.classList.toggle("is-playing",playing);
-  play.textContent=playing?"Ⅱ Pause":"▶ Listen";
+  play.textContent=playing&&audio?.muted?"🔊 Unmute":playing?"Ⅱ Pause":"▶ Listen";
   play.setAttribute("aria-pressed",String(playing));
   scene.querySelector(".street-track").textContent=document.getElementById("now-playing")?.textContent||"585 Radio";
   scene.querySelector(".street-state").textContent=document.getElementById("player-status")?.textContent||"Ready to listen";
  }
  const observer=new MutationObserver(sync);
  ["now-playing","player-status","pause-music"].forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});});
- audio?.addEventListener("playing",sync);audio?.addEventListener("pause",sync);
+ audio?.addEventListener("playing",sync);audio?.addEventListener("pause",sync);audio?.addEventListener("volumechange",sync);
  show(0);sync();
 })();
