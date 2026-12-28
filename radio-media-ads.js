@@ -3,7 +3,7 @@
 const API="https://585-radio-api.jonahsanchez83.workers.dev/api/radio/media-ads";
 const EMAIL="585hiphop@gmail.com", CASH="https://cash.app/$TheJonahCorona";
 const $=id=>document.getElementById(id), money=c=>"$"+(Number(c)/100).toFixed(2);
-const kinds={image:{title:"Image ad",price:1000,term:"30-day placement",accept:"image/jpeg,image/png,image/webp",help:"JPG, PNG or WebP · up to 4 MB."},video:{title:"Video ad",price:5000,term:"30-day placement",accept:"video/mp4,.mp4",help:"Standard MP4 · maximum 30 seconds and 20 MB."},design:{title:"Custom image design",price:2500,term:"Custom creative request",help:"Describe the image you want designed. Placement is confirmed separately."}};
+const kinds={cloud:{title:"Cloud signal ad",price:2000,term:"30 days · 30 seconds per 15 minutes",accept:"image/jpeg,image/png,image/webp",help:"JPG, PNG or WebP · up to 4 MB. High-contrast artwork works best."},image:{title:"Image ad",price:1000,term:"30-day placement",accept:"image/jpeg,image/png,image/webp",help:"JPG, PNG or WebP · up to 4 MB."},video:{title:"Video ad",price:5000,term:"30-day placement",accept:"video/mp4,.mp4",help:"Standard MP4 · maximum 30 seconds and 20 MB."},design:{title:"Custom image design",price:2500,term:"Custom creative request",help:"Describe the image you want designed. Placement is confirmed separately."}};
 const safeUrl=raw=>{try{const u=new URL(raw);return u.protocol==="https:"&&!u.username&&!u.password?u.href:""}catch{return ""}};
 async function api(path,options={}){const r=await fetch(API+path,{cache:"no-store",...options});let body;try{body=await r.json()}catch{throw Error("Ad service unavailable. Please try again.")}if(!r.ok)throw Error(body.error||"Ad service unavailable.");return body}
 const set=(id,value)=>{const el=$(id);if(el)el.textContent=value};
@@ -27,6 +27,7 @@ if(form){
   $("media-file-label").hidden=kind==="design";file.required=kind!=="design";file.accept=cfg.accept||"";caption.placeholder=kind==="design"?"Describe your design, audience and preferred colors.":"Tell listeners what you are promoting.";showMedia(preview,kind,null);
  };
  document.querySelectorAll("[data-ad-kind]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.adKind)));
+ if(new URLSearchParams(location.search).get("placement")==="cloud"){select("cloud");reveal();}
  sponsor.addEventListener("input",()=>set("ad-preview-sponsor",sponsor.value||"Your business or artist"));
  caption.addEventListener("input",()=>set("ad-preview-caption",caption.value||"Your message"));
  file.addEventListener("change",()=>{
@@ -55,7 +56,7 @@ if(display){let list=[],index=0,timer,last="";
   const link=safeUrl(ad.target_url);if(link){const a=document.createElement("a");a.href=link;a.target="_blank";a.rel="noopener noreferrer sponsored";a.className="poster-destination";a.textContent=ad.sponsor+" ↗";display.append(a)}
   timer=setTimeout(render,ad.kind==="video"?Math.min(30,Math.max(5,Number(ad.duration_seconds)||30))*1000:18000);
  }
- async function refresh(){try{const r=await api("");list=Array.isArray(r.ads)?r.ads:[];if(!list.some(a=>a.id===last)||!last)render()}catch{if(!last)render()}}
+ async function refresh(){try{const r=await api("");list=Array.isArray(r.ads)?r.ads.filter(a=>a.placement!=="cloud"):[];if(!list.some(a=>a.id===last)||!last)render()}catch{if(!last)render()}}
  refresh();setInterval(refresh,60000);document.addEventListener("visibilitychange",()=>{const v=display.querySelector("video");if(document.hidden)v?.pause();else v?.play().catch(()=>{})});
 }
 // Existing connected Perch placement; retain the in-world empty poster if the
@@ -88,7 +89,7 @@ if(train){
   const href=safeUrl(ad.target_url);if(href){const a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener noreferrer sponsored";a.className="train-ad-link";a.textContent=ad.sponsor+" ↗";el.append(a);}
   else{v.setAttribute("aria-label","Sponsored: "+ad.sponsor);}
  }
- async function reloadAds(){try{const r=await api("");approved=Array.isArray(r.ads)?r.ads.filter(a=>a.expires_at>Date.now()):[];if(cycle===0&&slot===0&&approved.length)showTrainAds()}catch{}}
+ async function reloadAds(){try{const r=await api("");approved=Array.isArray(r.ads)?r.ads.filter(a=>a.placement!=="cloud"&&a.expires_at>Date.now()):[];if(cycle===0&&slot===0&&approved.length)showTrainAds()}catch{}}
  function showTrainAds(){const available=approved.filter(a=>a.expires_at>Date.now());screens.forEach((el,i)=>{const ad=available.length?available[(slot+i)%available.length]:null;fillScreen(el,ad,fallbacks[i])});if(available.length)slot+=2}
  function update(){const elapsed=paused?freezeTime:performance.now()-started;const number=Math.floor(elapsed/60000),sec=(elapsed%60000)/1000;
   if(number!==cycle){cycle=number;const dest=stops[number%stops.length];set("train-destination",dest);set("train-led",dest.toUpperCase());showTrainAds()}
@@ -109,16 +110,16 @@ if(review){
  const [,id,key]=match,headers={Authorization:"Bearer "+key};let data=null,method="stripe",previewURL;
  const get=path=>api(path+"/"+id,{headers}), post=(path,body)=>api(path+"/"+id,{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify(body||{})});
  function emailBody(){
-  const o=data.order,cfg=kinds[data.kind];
+  const o=data.order,cfg=kinds[data.placement==="cloud"?"cloud":data.kind];
   return ["585 Radio private ad review request","Customer: "+data.sponsor,"Contact: "+data.contact,"Format: "+cfg.title,"Order: "+o.id,"Purpose: "+o.purpose,"Base payment: "+money(o.amount_cents)+" USD","Payment method: "+(method==="stripe"?"Stripe":"Cash App"),"Payment reference: "+o.reference,"Payment status: customer declaration only; verify actual receipt before approval.","Message / brief: "+data.caption,"Website: "+(data.target_url||"None"),"Private preview and order details: "+location.href,"Please review the creative and independently verify payment before confirming."].join("\n");
  }
- function paymentLink(){const o=data.order,k=data.kind+(o.purpose==="renewal"?"_renewal":""),base=window.RADIO_STRIPE_LINKS?.[k];if(!base)return "";try{const u=new URL(base);if(u.protocol!=="https:"||u.hostname!=="buy.stripe.com")return "";u.searchParams.set("client_reference_id",o.reference);return u.href}catch{return ""}}
+ function paymentLink(){if(data.placement==="cloud")return "";const o=data.order,k=data.kind+(o.purpose==="renewal"?"_renewal":""),base=window.RADIO_STRIPE_LINKS?.[k];if(!base)return "";try{const u=new URL(base);if(u.protocol!=="https:"||u.hostname!=="buy.stripe.com")return "";u.searchParams.set("client_reference_id",o.reference);return u.href}catch{return ""}}
  function draw(){
-  const o=data.order,cfg=kinds[data.kind];set("review-title",cfg.title+" · "+data.sponsor);set("review-sponsor",data.sponsor);set("review-contact",data.contact);set("review-message",data.caption);set("review-format",cfg.title);set("review-amount",money(o.amount_cents));set("review-reference",o.reference);set("review-order",o.id);set("review-state",data.state==="active"?"Approved / on air":data.state==="design_review"?"Design request approved":data.state==="rejected"?"Rejected":data.state==="expired"?"Expired":o.status==="claimed"?"Awaiting owner review":"Awaiting payment");
+  const o=data.order,cfg=kinds[data.placement==="cloud"?"cloud":data.kind];set("review-title",cfg.title+" · "+data.sponsor);set("review-sponsor",data.sponsor);set("review-contact",data.contact);set("review-message",data.caption);set("review-format",cfg.title);set("review-amount",money(o.amount_cents));set("review-reference",o.reference);set("review-order",o.id);set("review-state",data.state==="active"?"Approved / on air":data.state==="design_review"?"Design request approved":data.state==="rejected"?"Rejected":data.state==="expired"?"Expired":o.status==="claimed"?"Awaiting owner review":"Awaiting payment");
   set("review-expiry",data.expires_at?new Date(data.expires_at).toLocaleString():"Starts after approval");
   const pay=paymentLink();$("stripe-pay").hidden=!pay;if(!pay&&method==="stripe"){method="cashapp";const c=document.querySelector('input[name="pay-method"][value="cashapp"]');if(c)c.checked=true;}if(pay)$("stripe-pay").href=pay;$("cash-pay").href=CASH;
   const pending=["awaiting","claimed"].includes(o.status)&&!["expired","rejected"].includes(data.state);$("payment-section").hidden=!pending;$("renew-btn").hidden=data.state!=="active"||pending;
-  if(!pending&&data.state==="active")set("renew-note","Extend your placement by 30 days for "+money(kinds[data.kind].price/2)+" before expiration.");
+  if(!pending&&data.state==="active")set("renew-note","Extend your placement by 30 days for "+money(kinds[data.placement==="cloud"?"cloud":data.kind].price/2)+" before expiration.");
   else set("renew-note","");
   $("review-info").hidden=false;
   if(o.status==="claimed"){$("claim-paid").textContent="Resend review request"; $("paid-confirm").checked=true; }
