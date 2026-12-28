@@ -36,13 +36,11 @@ export function nextHoliday(date=new Date()){
 }
 function mount(){
  const scene=document.querySelector(".street-scene");if(!scene)return;
- const badge=document.createElement("div");badge.className="radio-season-badge";scene.append(badge);
  let current="";
  function update(){
   const t=nextHoliday();if(!t)return;
   const key=t.key+":"+t.label;if(current===key)return;current=key;
   scene.dataset.season=t.key;scene.style.setProperty("--season-color",t.color);scene.style.setProperty("--season-secondary",t.secondary);
-  badge.textContent=t.label+" · "+new Intl.DateTimeFormat("en-US",{timeZone:"UTC",month:"short",day:"numeric"}).format(new Date(t.day));
  }
  update();setInterval(update,60000);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)update();});
