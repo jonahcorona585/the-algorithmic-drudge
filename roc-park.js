@@ -14,6 +14,32 @@ const layers=buffers.map(c=>c.getContext("2d",{alpha:false}));
 const load=src=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src;});
 let images=null,weather=null,weatherAt=0,visible=true,raf=0,last=0;
 const sky=new Path2D("M760 0 H1671 V345 L1400 395 L1200 402 L1080 410 L950 345 L850 330 L760 320 Z");
+// The water mask stops above the foreground railing in both source images.
+const water=new Path2D("M1142 544 Q1200 543 1255 546 Q1310 545 1360 541 L1358 589 L1144 589 Z");
+function atmosphere(c,night){
+ const seconds=Date.now()/1000;
+ if(night&&(!weather||weather.kind==="clear")){
+  for(let i=0;i<72;i++){
+   const x=785+(i*173.37)%860,y=15+(i*67.19)%218;
+   const brightness=.18+.19*(.5+.5*Math.sin(seconds*(.45+(i%5)*.11)+i*2.4));
+   c.fillStyle="rgba(218,227,245,"+brightness+")";c.beginPath();c.arc(x,y,.55+(i%3)*.22,0,TAU);c.fill();
+  }
+  const flight=seconds%150;
+  if(flight<32){
+   const p=flight/32,x=780+p*860,y=112+Math.sin(p*Math.PI)*-24;
+   c.fillStyle="rgba(236,236,220,.75)";c.beginPath();c.arc(x,y,1.25,0,TAU);c.fill();
+   if(Math.sin(seconds*4)>0){c.fillStyle="rgba(255,82,62,.8)";c.fillRect(x-3,y+1,1.6,1.6);c.fillStyle="rgba(85,220,142,.8)";c.fillRect(x+3,y+1,1.6,1.6);}
+  }
+ }
+ if(!reduced.matches)clipped(c,water,()=>{
+  for(let i=0;i<65;i++){
+   const x=1143+(i*43.13)%214,phase=(seconds*.72+(i*.618)%1)%1;
+   const y=545+phase*45,dx=(x<1280?5:-2)*phase;
+   c.strokeStyle=night?"rgba(255,214,153,.10)":"rgba(235,249,255,.17)";
+   c.lineWidth=.8+(i%3)*.35;c.beginPath();c.moveTo(x+dx,y);c.lineTo(x+dx+1,y+5);c.stroke();
+  }
+ });
+}
 // The photograph is partitioned into fixed scenery and tightly masked people.
 function clipped(c,path,fn){c.save();c.clip(path);fn();c.restore();}
 function solarLight(date){
@@ -63,7 +89,7 @@ function paintScene(c,base,t,night){
    c.drawImage(base,-4+shift,0,W+8,H);
   });
  }
- // The waterfall remains part of the fixed original artwork.
+ atmosphere(c,night);
  if(weather?.kind==="fog"){c.fillStyle="rgba(165,180,190,.12)";c.fillRect(0,0,W,H);}
  if(!reduced.matches&&(weather?.kind==="rain"||weather?.kind==="snow")){
   const snow=weather.kind==="snow",wind=weather.wind;
