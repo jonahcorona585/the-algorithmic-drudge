@@ -405,8 +405,16 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
        stopVoice();
        update("Shared live broadcast · artist introduction","Virtual DJ introducing "+clean(row.artist,75));
        if(voiceEnabled&&live.musicStart-clock()>3500){
-        (async()=>{const ok=djAudio?await announceClip(row,token):false;
-          if(!ok&&token===epoch&&live&&phase==="announcing"&&live.musicStart-clock()>3000)await speak(intro(row),token);
+        (async()=>{
+          if(canAnnounce()&&speech&&typeof Utterance==="function"){
+            update("Rook & Switch · on air","Rook introducing "+clean(row.artist,75));
+            await speak("Rook here. Next, "+clean(row.artist,38)+".",token,0);
+            if(token===epoch&&live&&phase==="announcing"&&live.musicStart-clock()>1700)
+              await speak("Switch. "+clean(row.title,48)+". Five eight five Radio.",token,1);
+          }else{
+            const ok=djAudio?await announceClip(row,token):false;
+            if(!ok&&token===epoch&&live&&phase==="announcing"&&live.musicStart-clock()>3000)await speak(intro(row),token);
+          }
         })().catch(()=>{});
        }
       };
