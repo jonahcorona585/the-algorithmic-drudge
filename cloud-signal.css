@@ -1,11 +1,11 @@
 .cloud-signal[hidden],.cloud-projection img[hidden]{display:none!important}
 .cloud-signal{position:absolute;inset:0;z-index:5;pointer-events:none}
 .cloud-beam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.cloud-projection{position:absolute;left:68%;top:10%;width:25%;height:11%;display:flex;align-items:center;justify-content:center;overflow:hidden;clip-path:ellipse(48% 45% at 50% 50%);pointer-events:auto;color:#fff0c5;text-align:center;text-decoration:none}
+.cloud-projection{position:absolute;left:57.5%;top:10%;width:25%;height:11%;display:flex;align-items:center;justify-content:center;overflow:hidden;clip-path:ellipse(48% 45% at 50% 50%);pointer-events:auto;color:#fff0c5;text-align:center;text-decoration:none}
 .cloud-projection img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.76;mask-image:radial-gradient(ellipse,#000 35%,transparent 76%)}
 .cloud-copy{position:relative;font:800 clamp(10px,1.3vw,21px)/1.15 Arial,sans-serif;text-shadow:0 1px 5px #101525,0 0 9px #111;max-width:85%;overflow-wrap:anywhere}
 .cloud-projection:focus-visible{outline:2px solid white;outline-offset:-3px}
 .cloud-changing{animation:cloud-project 30s linear both;animation-delay:var(--slot-offset,0ms)}
 @keyframes cloud-project{0%{opacity:0;filter:brightness(1.7)}4%{opacity:1;filter:brightness(1.2)}8%,95%{opacity:1;filter:brightness(1)}100%{opacity:0;filter:brightness(1.5)}}
-@media(max-width:760px){.cloud-projection{left:67%;top:9%;width:27%;height:13%}.cloud-copy{font-size:8px}}
+@media(max-width:760px){.cloud-projection{left:54%;top:9%;width:29%;height:13%}.cloud-copy{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.cloud-changing{animation:none}}
