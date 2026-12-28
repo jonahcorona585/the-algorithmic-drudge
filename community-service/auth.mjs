@@ -38,7 +38,7 @@ export async function authRoute(req,env){
  if(!m||req.method!=="GET")return answer({error:"Not found"},404);
  const [,name,action]=m,p=providers[name];
  if(!enabled(env,p))return answer({error:"Provider not configured"},503);
- const callback=url.origin+"/auth/"+name+"/callback";
+ const callback=(env.PUBLIC_API_BASE||url.origin)+"/auth/"+name+"/callback";
  const site=env.PUBLIC_SITE||"https://585radio.pages.dev/";
  if(!["https://585radio.pages.dev/","https://jonahcorona585.github.io/the-algorithmic-drudge/"].includes(site))return answer({error:"Invalid site configuration"},503);
  if(action==="start"){
