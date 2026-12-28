@@ -127,3 +127,23 @@ body#top .bar{display:none!important;visibility:hidden!important}
 }
 /* The top navigation is the chart shortcut; keep the route card unobstructed. */
 .street-wall{display:none!important}
+
+
+/* Header actions now map directly to station listening and community actions. */
+body#top>header .radio-actions{margin-left:auto;display:flex!important;align-items:center;gap:7px;white-space:nowrap}
+body#top>header .radio-action,body#top>header .radio-actions button{height:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;border:1px solid #49443b;border-radius:5px;background:#11151b;color:#f4f0e7;font:800 10px/1 Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+body#top>header .radio-actions a:hover,body#top>header .radio-actions button:hover{background:#242a31;color:#ffc24b;transform:translateY(-1px)}
+body#top>header .radio-actions .radio-action-listen{background:#efaa19;border-color:#efaa19;color:#17130b}
+body#top>header .radio-actions .radio-action-listen:hover{background:#ffc03a;color:#17130b}
+body#top>header .radio-actions .radio-action-submit{border-color:#d9a032;color:#ffd27c}
+@media(max-width:850px){
+ body#top>header{width:100%;padding-inline:16px}
+ body#top>header .radio-actions{display:flex!important;gap:5px;max-width:calc(100vw - 150px)}
+ body#top>header .radio-action,body#top>header .radio-actions button{height:36px;min-height:36px;padding:0 9px;font-size:9px;letter-spacing:.035em}
+}
+@media(max-width:620px){
+ body#top>header{height:auto;min-height:62px;flex-wrap:wrap;row-gap:7px;padding:8px 12px}
+ body#top>header .radio-actions{order:3;flex:1 1 100%;max-width:100%;overflow-x:auto;justify-content:flex-start;padding-bottom:2px;scrollbar-width:none}
+ body#top>header .radio-actions::-webkit-scrollbar{display:none}
+ body#top>header .radio-action,body#top>header .radio-actions button{flex:0 0 auto}
+}
