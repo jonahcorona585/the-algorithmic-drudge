@@ -17,8 +17,8 @@
   const key=ad===null?"available":ad?.id||"";
   if(!key){layer.hidden=true;current="";return;}
   layer.hidden=false;
-  if(key!==current){
-   current=key;layer.classList.remove("cloud-changing");
+  if(key+":"+slot!==current){
+   current=key+":"+slot;layer.classList.remove("cloud-changing");
    if(ad){
     const media=safe(ad.media_url);
     if(!media||!media.startsWith(api+"/file/")){layer.hidden=true;return;}
