@@ -94,3 +94,21 @@ body#top .station-console .street-controls{grid-column:1!important}
 
 /* Keep track and artist together in the compact player. */
 body#top .station-console .street-artist{grid-column:1!important;grid-row:3!important;text-align:left!important;max-width:calc(100% - 48px)!important;justify-self:start!important}
+
+/* Final player layout: keep the metadata in one vertical reading order. */
+body#top .station-console .street-deck{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important}
+body#top .station-console .street-deck-top{display:flex!important;align-items:center!important;justify-content:space-between!important;flex:0 0 auto!important;width:100%!important}
+body#top .station-console .street-track{display:block!important;width:100%!important;max-width:calc(100% - 54px)!important;text-align:left!important;margin:0!important}
+body#top .station-console .street-artist{display:block!important;align-self:flex-start!important;width:100%!important;max-width:calc(100% - 54px)!important;grid-column:auto!important;grid-row:auto!important;text-align:left!important;margin:0!important}
+body#top .station-console .street-artist[hidden]{display:none!important}
+body#top .station-console .street-state{display:block!important;width:100%!important;max-width:100%!important;grid-column:auto!important;grid-row:auto!important;text-align:left!important;margin:0!important}
+body#top .station-console .street-wave{flex:0 0 auto!important;width:100%!important;box-sizing:border-box!important;grid-column:auto!important;grid-row:auto!important}
+body#top .station-console .street-controls{flex:0 0 auto!important;width:100%!important;box-sizing:border-box!important;grid-column:auto!important;grid-row:auto!important}
+@media(max-width:760px){
+ body#top .station-console .street-deck{gap:4px!important}
+ body#top .station-console .street-deck::before{width:37px!important;height:37px!important;top:9px!important;right:9px!important}
+ body#top .station-console .street-deck-top{padding-right:42px!important;box-sizing:border-box!important}
+ body#top .station-console .street-track,body#top .station-console .street-artist{max-width:calc(100% - 42px)!important}
+ body#top .station-console .street-wave{height:19px!important;margin:3px 0!important}
+ body#top .station-console .street-controls{padding-top:7px!important;margin-top:0!important;gap:6px!important}
+}
