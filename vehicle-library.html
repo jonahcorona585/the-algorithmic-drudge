@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vehicle library · 585 Radio</title>
+<style>body{margin:0;background:#101820;color:#edf2f5;font:16px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:20px}a{color:#91caff}#vehicles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}article{background:#1c2933;border:1px solid #3a4b59;border-radius:12px;padding:14px}img{width:100%;height:auto;border-radius:6px;background:#25313b}details{margin-top:8px}p{color:#cbd6dd;line-height:1.5}</style></head><body><main><a href="./?v=downtown5">← Downtown World</a><h1>Vehicle reference library</h1><p>These CC0 models are used for simulated traffic. The images show the corresponding models from several angles.</p><section id="vehicles"></section><p><a href="vehicle-library/manifest.json">Source and license manifest</a></p></main>
+<script>
+fetch("vehicle-library/manifest.json").then(r=>r.json()).then(d=>{
+ const root=document.querySelector("#vehicles");
+ for(const v of d.vehicles){
+  const a=document.createElement("article"),h=document.createElement("h2"),img=document.createElement("img"),details=document.createElement("details"),summary=document.createElement("summary"),rear=document.createElement("img"),links=document.createElement("p");
+  h.textContent=v.id.replaceAll("-"," ");img.src="vehicle-library/"+v["sprite-sheet"];img.alt=h.textContent+" multiple views";
+  summary.textContent="Rear view";rear.src="vehicle-library/"+v["three-quarter-rear"];rear.alt=h.textContent+" rear";rear.loading="lazy";details.append(summary,rear);
+  for(const [title,href] of [["Source",v.source],["3D model",v.runtimeModel],["CC0","https://creativecommons.org/publicdomain/zero/1.0/"]]){
+   const l=document.createElement("a");l.href=href;l.textContent=title;links.append(l,document.createTextNode(" · "));
+  }
+  a.append(h,img,details,links);root.append(a);
+ }
+}).catch(()=>document.querySelector("#vehicles").textContent="Library unavailable.");
+</script></body></html>

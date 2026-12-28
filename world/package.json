@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --format=iife --minify --legal-comments=inline --outfile=../downtown-world.js",
+    "build": "esbuild src/main.js --bundle --format=iife --minify --legal-comments=inline --outfile=../downtown-world.js && esbuild src/human-viewer.js --bundle --format=iife --minify --outfile=../human-viewer.js",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {

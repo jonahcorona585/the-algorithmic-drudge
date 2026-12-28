@@ -6,10 +6,10 @@ export function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^
 export function random(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};}
 const foot=new Set(["footway","path","pedestrian","steps","cycleway"]);
 const noWalk=new Set(["primary_link","secondary_link","busway"]);
-export function makeGraph(roads,terrain=flatTerrain){
+export function makeGraph(roads,terrain=flatTerrain,collision=null){
  const nodes=[], shared=new Map();
  function add(x,z,y=terrain.height(x,z)+.20){const n={x,y,z,links:[]};nodes.push(n);return nodes.length-1;}
- function link(a,b){if(a===b)return;const A=nodes[a],B=nodes[b],d=Math.hypot(A.x-B.x,A.z-B.z);if(d<.08)return;A.links.push([b,d]);B.links.push([a,d]);}
+ function link(a,b){if(a===b)return;const A=nodes[a],B=nodes[b],d=Math.hypot(A.x-B.x,A.z-B.z);if(d<.08||collision&&!collision.clear(A,B))return;A.links.push([b,d]);B.links.push([a,d]);}
  for(const [wayId,[type,width,pts,bridge]] of roads.entries()){
   if(noWalk.has(type)||pts.length<2)continue;
   const profile=roadProfile(pts,bridge,terrain);
@@ -60,7 +60,7 @@ export function makeGraph(roads,terrain=flatTerrain){
   }
   for(const n of component)nodes[n].componentLength=length;
  }
- return nodes;
+ nodes.collision=collision;return nodes;
 }
 export function routeNear(graph,x,z,seed){
  const rng=random(seed);
@@ -103,7 +103,9 @@ export function routeNear(graph,x,z,seed){
   for(let j=1;j<=4;j++){const t=j/4,u=1-t;out.push({x:u*u*A.x+2*u*t*b.x+t*t*B.x,y:u*u*A.y+2*u*t*b.y+t*t*B.y,z:u*u*A.z+2*u*t*b.z+t*t*B.z});}
  }
  if(raw.length>1)out.push(raw[raw.length-1]);
- const points=out.concat(out.slice(0,-1).reverse());
+ // Corner smoothing must not cut through a building, trunk or water edge.
+ const rounded=graph.collision&&out.some((p,i)=>i>0&&!graph.collision.clear(out[i-1],p))?raw:out;
+ const points=rounded.concat(rounded.slice(0,-1).reverse());
  const lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].z-points[i-1].z));
  return {points,lengths,total:lengths[lengths.length-1]||0};
 }
@@ -128,7 +130,8 @@ export function sampleRoute(route,d){
  }
  return {x:a.x+(b.x-a.x)*t,y:(a.y||0)+((b.y||0)-(a.y||0))*t,z:a.z+(b.z-a.z)*t,yaw};
 }
-export function gaitFoot(distance,offset,stride=1.20,stance=.62){
+export const WALK_STRIDE=1.30;
+export function gaitFoot(distance,offset,stride=WALK_STRIDE,stance=.56){
  const cycle=Math.floor(distance/stride+offset),phase=distance/stride+offset-cycle;
  const start=(cycle-offset)*stride+stance*stride*.5;
  if(phase<stance)return {from:start,to:start,t:0,lift:0,phase};

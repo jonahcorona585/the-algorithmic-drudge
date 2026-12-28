@@ -4,7 +4,9 @@ import * as T from "three";
 const files={
  asphalt:"asphalt_02", asphaltAlt:"asphalt_04", paving:"concrete_pavement_02",
  brick:"brick_wall_02", concrete:"concrete", grass:"leafy_grass",
- bark:"bark_brown_02", wood:"wood_planks_grey", metal:"blue_metal_plate", leaves:"forest_leaves_03"
+ bark:"bark_brown_02", wood:"wood_planks_grey", metal:"blue_metal_plate", leaves:"forest_leaves_03",
+ worn:"worn_asphalt", wornBrick:"worn_brick_wall", plaza:"concrete_pavement_03",
+ litter:"forest_leaves_04", barkAlt:"bark_platanus", dormant:"withered_grass", oldMetal:"metal_plate_02"
 };
 const basis=`
 mat3 cityTangentFrame(vec3 p,vec3 n,vec2 uv){
@@ -24,12 +26,12 @@ export function cityMaterials(){
  const maps={};
  for(const [kind,file] of Object.entries(files)){
   maps[kind]={};
-  for(const channel of ["color","normal"]){
+  for(const channel of ["color","normal","roughness"]){
    const tex=loader.load(new URL("downtown-materials/"+file+"-"+channel+".webp",document.baseURI).href);
    tex.wrapS=tex.wrapT=T.RepeatWrapping;
    tex.colorSpace=channel==="color"?T.SRGBColorSpace:T.NoColorSpace;
    tex.anisotropy=4;
-   maps[kind][channel]=tex;
+   maps[kind][channel==="roughness"?"rough":channel]=tex;
   }
  }
  const grime=loader.load(new URL("downtown-materials/glass-grime.webp",document.baseURI).href);
@@ -57,27 +59,39 @@ export function groundMaterial(material,maps,kind="earth",ribbon=false){
   earth:["asphaltAlt","concrete",12.0,0.65]
  };
  const [key,alt,scale,strength]=settings[kind]||settings.earth;
+ const detail=({asphalt:"worn",parking:"worn",paving:"plaza",grass:"dormant"})[kind]||key;
+ const wet={value:0};material.userData.wet=wet;
  material.onBeforeCompile=sh=>{
   bind(sh,maps,key,alt);
+  sh.uniforms.detailColor={value:maps[detail].color};sh.uniforms.detailNormal={value:maps[detail].normal};
+  sh.uniforms.cityRough={value:maps[key].rough};sh.uniforms.detailRough={value:maps[detail].rough};sh.uniforms.uWet=wet;
   sh.vertexShader="varying vec3 vPave;"+(ribbon?"attribute vec2 paveUv;varying vec2 vRibbon;":"")+"\n"+
    sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n vPave=position;"+(ribbon?"vRibbon=paveUv;":""));
   const coord=ribbon?"vRibbon":"vPave.xz";
-  sh.fragmentShader=uniforms+"varying vec3 vPave;"+(ribbon?"varying vec2 vRibbon;":"")+"\n"+basis+sh.fragmentShader
+  sh.fragmentShader=uniforms+"uniform sampler2D detailColor,detailNormal,cityRough,detailRough;uniform float uWet;varying vec3 vPave;"+(ribbon?"varying vec2 vRibbon;":"")+"\n"+basis+sh.fragmentShader
    .replace("#include <color_fragment>",`#include <color_fragment>
  vec2 matUv=${coord}/${scale.toFixed(2)};
  vec3 baseTex=texture2D(cityColor,matUv).rgb;
  vec2 rotated=mat2(.80,-.60,.60,.80)*vPave.xz;
  float broad=texture2D(cityAlt,rotated/37.0+vec2(.21,.63)).g;
  float stain=smoothstep(.025,.23,broad);
- vec3 matN=texture2D(cityNormal,matUv).xyz*2.0-1.0;
+ float patchNoise=texture2D(cityAlt,rotated/21.0+vec2(.18,.44)).g;
+ float wear=smoothstep(.09,.23,patchNoise)*${kind==="grass"?"0.85":kind==="paving"?"0.38":"0.65"};
+ vec2 detailUv=mat2(.94,-.342,.342,.94)*matUv*.83+vec2(.27,.41);
+ baseTex=mix(baseTex,texture2D(detailColor,detailUv).rgb,wear);
+ vec3 matN=mix(texture2D(cityNormal,matUv).xyz,texture2D(detailNormal,detailUv).xyz,wear)*2.0-1.0;
+ float damp=uWet*smoothstep(.36,.65,texture2D(cityAlt,rotated/19.0).r);
  ${kind==="grass"?
- `diffuseColor.rgb=mix(diffuseColor.rgb,baseTex*vec3(.78,.86,.69),.86)*mix(.70,1.24,stain);`:
+ `diffuseColor.rgb=mix(diffuseColor.rgb,baseTex*mix(vec3(.78,.86,.69),vec3(.95,.87,.70),wear),.86)*mix(.70,1.24,stain);`:
  `vec3 texGain=clamp(baseTex/vec3(.18),vec3(.36),vec3(1.95));
  diffuseColor.rgb*=mix(vec3(1.0),texGain,.78)*mix(.78,1.16,stain);`}
  ${kind==="paving"&&ribbon?`float joint=abs(fract(vRibbon.x/1.65+.5)-.5);
  float jw=max(fwidth(vRibbon.x/1.65),.002);
  float seam=1.0-smoothstep(.005,.012+jw,joint);
  diffuseColor.rgb*=1.0-.28*seam;`:""}
+ `).replace("#include <roughnessmap_fragment>",`#include <roughnessmap_fragment>
+ float grainR=mix(texture2D(cityRough,matUv).r,texture2D(detailRough,detailUv).r,wear);
+ roughnessFactor=mix(roughnessFactor*mix(.72,1.08,grainR),.24,damp*.85);
  `).replace("#include <normal_fragment_maps>",normalChunk(strength));
  };
  material.customProgramCacheKey=()=> "city-ground-"+kind+"-"+ribbon;
@@ -87,21 +101,25 @@ export function facadeMaterial(material,maps,night){
  material.onBeforeCompile=sh=>{
   bind(sh,maps,"brick","concrete");
   sh.uniforms.cityGrime={value:maps.grime};
+  sh.uniforms.wornColor={value:maps.wornBrick.color};sh.uniforms.wornNormal={value:maps.wornBrick.normal};
+  sh.uniforms.brickRough={value:maps.brick.rough};
   sh.uniforms.cityConcrete={value:maps.concrete.color};
   sh.uniforms.cityConcreteNormal={value:maps.concrete.normal};
   sh.uniforms.uNight=night;
   sh.vertexShader="attribute vec4 cityFacade;varying vec4 vFacade;varying vec3 vCityP;varying vec3 vCityN;\n"+
    sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n vFacade=cityFacade;vCityP=position;vCityN=normal;");
-  sh.fragmentShader=uniforms+"uniform sampler2D cityGrime;uniform sampler2D cityConcrete;uniform sampler2D cityConcreteNormal;uniform float uNight;varying vec4 vFacade;varying vec3 vCityP;varying vec3 vCityN;\n"+basis+sh.fragmentShader
+  sh.fragmentShader=uniforms+"uniform sampler2D wornColor,wornNormal,brickRough;uniform sampler2D cityGrime;uniform sampler2D cityConcrete;uniform sampler2D cityConcreteNormal;uniform float uNight;varying vec4 vFacade;varying vec3 vCityP;varying vec3 vCityN;\n"+basis+sh.fragmentShader
    .replace("#include <color_fragment>",`#include <color_fragment>
  float wall=1.0-step(.5,abs(vCityN.y));
  float style=floor(vFacade.w),seed=fract(vFacade.w)*37.0;
  float brick=wall*(1.0-step(.5,style));
  vec2 wallUv=vec2(vFacade.x,vFacade.y);
  vec2 matUv=mix(vCityP.xz/6.0,wallUv/mix(5.0,2.7,brick),wall);
- vec3 masonry=texture2D(cityColor,matUv).rgb;
+ float age=step(.66,fract(seed*.713))*brick*.70;
+ vec3 masonry=mix(texture2D(cityColor,matUv).rgb,texture2D(wornColor,matUv*1.13).rgb,age);
  vec3 concrete=texture2D(cityConcrete,matUv).rgb;
- vec3 matN=mix(texture2D(cityConcreteNormal,matUv).xyz,texture2D(cityNormal,matUv).xyz,brick)*2.0-1.0;
+ vec3 brickN=mix(texture2D(cityNormal,matUv).xyz,texture2D(wornNormal,matUv*1.13).xyz,age);
+ vec3 matN=mix(texture2D(cityConcreteNormal,matUv).xyz,brickN,brick)*2.0-1.0;
  vec3 tex=mix(concrete,masonry,brick);
  vec3 gain=clamp(tex/vec3(.18),vec3(.35),vec3(1.95));
  diffuseColor.rgb*=mix(vec3(1.0),gain,.75);
@@ -136,7 +154,7 @@ export function facadeMaterial(material,maps,night){
  totalEmissiveRadiance+=vec3(1.0,.60,.25)*inset*uNight*step(.72,rnd)*.52;
  matN.xy*=mix(.65,.9,brick)*(1.0-inset*.88);
  `).replace("#include <roughnessmap_fragment>",`#include <roughnessmap_fragment>
- roughnessFactor=mix(roughnessFactor,.28,inset);`)
+ roughnessFactor=mix(roughnessFactor*mix(.72,1.1,texture2D(brickRough,matUv).r),.22+grime*.18,inset);`)
     .replace("#include <normal_fragment_maps>",normalChunk("1.0"));
  };
  material.customProgramCacheKey=()=> "city-facades-photo-v2";
@@ -146,7 +164,7 @@ export function facadeMaterial(material,maps,night){
 // Shared maps for small instanced props. Tint is supplied by instance colors.
 export function propMaterial(maps,key,options={}){
  const m=new T.MeshStandardMaterial({color:0xffffff,roughness:.85,map:maps[key].color,normalMap:maps[key].normal,
-  normalScale:new T.Vector2(.65,.65),...options});
+  roughnessMap:maps[key].rough,normalScale:new T.Vector2(.65,.65),...options});
  m.onBeforeCompile=sh=>{
   sh.fragmentShader=sh.fragmentShader.replace("#include <map_fragment>","#ifdef USE_MAP\n vec3 sampleColor=texture2D(map,vMapUv).rgb; vec3 gain=clamp(sampleColor/vec3(.18),vec3(.40),vec3(1.85)); diffuseColor.rgb*=mix(vec3(1.0),gain,.80);\n#endif");
  };

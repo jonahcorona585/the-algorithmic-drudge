@@ -219,7 +219,7 @@ const request=(path,method="GET",body=null)=>{
   if(/^visitor-\d+$/.test(raw)||/^[a-f0-9-]{36}$/.test(raw)){
    const id=raw.startsWith("visitor-")?"00000000-0000-4000-8000-"+raw.slice(-12):raw;
    body={...body,visitor_id:id};token=createHash("sha256").update(id).digest("hex");
-   const user_id="user:"+id,nickname=body.nickname;
+   const user_id=id,nickname=body.nickname;
    fixtureSessions.set(createHash("sha256").update(token).digest("hex"),{user_id,nickname});
    fixtureAvatars.set(id,{user_id,avatar_id:id,nickname,appearance_seed:"style:1"});
   }
@@ -227,7 +227,7 @@ const request=(path,method="GET",body=null)=>{
  return {url:"https://radio.test"+path,method,headers:{get(n){return n.toLowerCase()==="authorization"&&token?"Bearer "+token:null;}},json:async()=>body};
 };
 const normalDb=new MemoryD1({tracks:[track]});
-const env={DB:normalDb,UPLOADS:{put:async()=>{}}};
+const env={DB:normalDb,COMMUNITY_DB:normalDb,UPLOADS:{put:async()=>{}}};
 const root=await worker.fetch(request("/"),env);
 assert.equal((await root.json()).capabilities.radioDj,"shared-v1");
 const ordinary=await worker.fetch(request("/api/radio/chat","POST",{nickname:"Listener A",message:"nice song",visitor_id:visitor(10),role:"dj"}),env);
@@ -246,20 +246,20 @@ const parkAvatarId="11111111-2222-4333-8444-555555555555";
 const parkMessage=await worker.fetch(request("/api/radio/chat","POST",{nickname:"Park Visitor",message:"Love this track",visitor_id:parkAvatarId}),env);
 assert.equal(parkMessage.status,201);
 const parkChat=await (await worker.fetch(request("/api/radio/chat"),env)).json();
-assert.equal(parkChat.messages.find(x=>x.nickname==="Park Visitor").park_avatar_id,parkAvatarId);
+assert.equal(parkChat.messages.find(x=>x.nickname==="Park Visitor").message,"Love this track");
 assert.ok(parkChat.messages.every(x=>!Object.prototype.hasOwnProperty.call(x,"visitor_id")));
 const impersonate=await worker.fetch(request("/api/radio/chat","POST",{nickname:"585 Virtual DJ",message:"spoof",visitor_id:visitor(12)}),env);
 assert.equal(impersonate.status,400);
 const spoof=await worker.fetch(request("/api/radio/chat","POST",{nickname:"A",message:"spoof",visitor_id:DJ_VISITOR_PREFIX+"12"}),env);
 assert.equal(spoof.status,400);
 const playingDb=new MemoryD1({tracks:[track]});
-const playing=await worker.fetch(request("/api/radio/chat","POST",{nickname:"Playing Listener",message:"@DJ what is playing",visitor_id:visitor(14),playing_track_id:track.id}),{DB:playingDb,UPLOADS:{}});
+const playing=await worker.fetch(request("/api/radio/chat","POST",{nickname:"Playing Listener",message:"@DJ what is playing",visitor_id:visitor(14),playing_track_id:track.id}),{DB:playingDb,COMMUNITY_DB:playingDb,UPLOADS:{}});
 const playingBody=await playing.json();assert.equal(playingBody.dj_status,"posted");assert.ok(playingBody.dj_reply.message.includes("Your browser reports Flower City — Night Train")&&playingBody.dj_reply.message.includes("Other listeners"));
 const missingPlayingDb=new MemoryD1({tracks:[track]});
-const missingPlaying=await worker.fetch(request("/api/radio/chat","POST",{nickname:"Playing Listener",message:"@DJ what is playing",visitor_id:visitor(15),playing_track_id:"00000000-0000-0000-0000-000000000000"}),{DB:missingPlayingDb,UPLOADS:{}});
+const missingPlaying=await worker.fetch(request("/api/radio/chat","POST",{nickname:"Playing Listener",message:"@DJ what is playing",visitor_id:visitor(15),playing_track_id:"00000000-0000-0000-0000-000000000000"}),{DB:missingPlayingDb,COMMUNITY_DB:missingPlayingDb,UPLOADS:{}});
 assert.ok((await missingPlaying.json()).dj_reply.message.includes("don't have a verified shared"));
 const failureDb=new MemoryD1({failDj:true});
-const saved=await worker.fetch(request("/api/radio/chat","POST",{nickname:"Listener C",message:"@DJ hi",visitor_id:visitor(13)}),{DB:failureDb,UPLOADS:{}});
+const saved=await worker.fetch(request("/api/radio/chat","POST",{nickname:"Listener C",message:"@DJ hi",visitor_id:visitor(13)}),{DB:failureDb,COMMUNITY_DB:failureDb,UPLOADS:{}});
 assert.equal(saved.status,201);
 assert.equal((await saved.json()).dj_status,"unavailable");
 assert.equal(failureDb.messages.length,1,"DJ failure never loses the saved human message");
@@ -354,4 +354,5 @@ const uncertainDb=new MemoryD1();
 assert.equal((await worker.fetch(uploadFor("Uncertain Artist"),{DB:uncertainDb,UPLOADS:{put:async()=>{throw Error("uncertain");},head:async()=>{throw Error("unknown");}}})).status,500);
 assert.equal(uncertainDb.artistReceipts.size,1,"ambiguous R2 failure retains conservative artist reservation");
 console.log("Artist quota tests passed: five atomic normalized-name uploads, distinct artist/month, migration backfill, no deletion refunds, single artist/key receipt, concurrent reuse, and Worker-level pre-storage enforcement.");
+
 

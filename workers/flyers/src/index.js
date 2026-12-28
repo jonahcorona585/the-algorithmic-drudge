@@ -1,3 +1,4 @@
+import {accountUser} from "./radio-accounts.mjs";
 import {eventsRoute} from "./radio-events.mjs";
 import {friendsRoute} from "./radio-friends.mjs";
 import {flexRoute} from "./radio-flex.mjs";
@@ -239,8 +240,9 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(maintainBattle
   const nickname=clean(typeof d?.nickname==="string"?d.nickname:"",22),message=clean(typeof d?.message==="string"?d.message:"",320),visitorId=clean(typeof d?.visitor_id==="string"?d.visitor_id:"",80);
   if(!/^[a-zA-Z0-9-]{20,80}$/.test(visitorId)||nickname.length<1||message.length<1)return json({error:"Enter a display name and a message."},400);
   if(isReservedDjIdentity(nickname,visitorId))return json({error:"That display name is reserved for the station DJ. Choose a listener name."},400);
+  const account=env.COMMUNITY_DB?await accountUser(request,env.COMMUNITY_DB):null;
+  if(!account||account.user_id!==visitorId||account.nickname!==nickname)return json({error:"Sign in to chat."},401);
   const member=await resolveMember(request,env.DB,visitorId);
-  if(!member||member.nickname!==nickname)return json({error:"Sign in and enter the park to chat."},401);
   if(/https?:\/\//i.test(message))return json({error:"Links aren't allowed in listener chat."},400);
   const ip=request.headers.get("CF-Connecting-IP")||"",digest=ip?await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip)):null,ipHash=digest?Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join(""):"";
   const previous=await env.DB.prepare("SELECT created_at FROM radio_chat_messages WHERE visitor_id=? OR (?<>'' AND ip_hash=?) ORDER BY id DESC LIMIT 1").bind(visitorId,ipHash,ipHash).first();
@@ -351,6 +353,7 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(maintainBattle
  }
  return json({error:"Not found"},404);
  }catch(e){return json({error:e.message||"Unexpected server error"},e.status||500);}}};
+
 
 
 

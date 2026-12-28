@@ -117,5 +117,9 @@ export function addDetails(group,data,night,terrain=flatTerrain,maps){
   inst(new T.BoxGeometry(1,1,1),propMaterial(maps,"wood"),grounded(wood)),inst(new T.BoxGeometry(1,1,1),propMaterial(maps,"metal",{roughness:.48,metalness:.25}),grounded(doors)));
  const lm=new T.MeshStandardMaterial({color:0xe2d0a2,emissive:0xffc675,emissiveIntensity:0});
  const lights=inst(new T.BoxGeometry(1,1,1),lm,grounded(lamps));group.add(lights);
- return ()=>{lm.emissiveIntensity=night.value*1.6;};
+ const update=()=>{lm.emissiveIntensity=night.value*1.6;};
+ // Poles and benches use the same coordinates as their rendered geometry.
+ update.obstacles=[...poles.map(([x,,z])=>[x,z,.13]),
+  ...wood.map(([x,,z,sx,,sz])=>[x,z,Math.max(sx,sz)/2])];
+ return update;
 }

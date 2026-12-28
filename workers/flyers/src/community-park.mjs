@@ -84,6 +84,7 @@ export async function parkRoute(req,env){
  if(rate.hits>20)return json({error:"Please wait before trying again"},429);
  if(Number(req.headers.get("Content-Length")||0)>1024)return json({error:"Request too large"},413);
  let body;try{const text=await req.text();if(text.length>1024)throw Error();body=JSON.parse(text);}catch{return json({error:"Invalid request"},400);}
+ if(body.action==="join"||body.action==="heartbeat")return json({error:"Simulation players are managed by the station."},410);
  if(body.action==="remove"){
   await db.batch([db.prepare("DELETE FROM park_avatars WHERE user_id=?").bind(user.user_id),db.prepare("DELETE FROM park_pending WHERE user_id=?").bind(user.user_id)]);
   return json({ok:true});
@@ -105,5 +106,6 @@ export async function parkRoute(req,env){
  const saved=await db.prepare("SELECT avatar_id,personality,ability,appearance_seed FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
  return json({ok:true,avatar_id:saved.avatar_id,personality:saved.personality,ability:saved.ability,appearance_seed:saved.appearance_seed});
 }
+
 
 

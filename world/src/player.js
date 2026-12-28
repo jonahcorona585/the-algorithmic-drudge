@@ -1,7 +1,7 @@
 import * as T from "three";
-import {gaitFoot,sampleRoute,hash,random} from "./navigation.js";
+import {gaitFoot,sampleRoute,hash,random,WALK_STRIDE} from "./navigation.js";
 import {characterMaterial} from "./character-materials.js";
-import {armDirections} from "./character-motion.js";
+import {capturedArms,usesPhone} from "./mocap.js";
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), down=V(0,-1,0);
 const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.88});
 const ball=new T.SphereGeometry(1,16,12);
@@ -99,7 +99,7 @@ export function makePlayer(id,image,npc=null){
  const head=group(torso);head.position.y=.56;
  const headMat=skin;
  sphere(head,headMat,0,.135,.005,.114,.151,.115);
- if(npc){
+ if(npc&&!npc.mask){
   // Individually varied fictional faces and hair, built in the same 3D rig.
   const hair=mat(npc.hair),eyeWhite=mat(0xd9c9b5),iris=mat(0x29201b);
   for(const s of [-1,1]){
@@ -152,6 +152,15 @@ export function makePlayer(id,image,npc=null){
   const mask=new T.MeshStandardMaterial({map:clothTex,alphaMap:alpha,alphaTest:.5,roughness:1,side:T.DoubleSide});
   sphere(head,mask,0,.135,.005,.123,.16,.126);
   segment(torso,mat(0x292c32),.535,.11,.077,.079);
+ }
+ if(npc?.giants){
+  const hat=mat(0xb6915a),stitch=mat(0x263e62);
+  sphere(head,hat,0,.247,-.008,.125,.067,.126);
+  sphere(head,hat,0,.225,.107,.095,.012,.091);
+  // Embroidered NY mark on the wheat cap.
+  for(const [x,y,angle] of [[-.024,.252,0],[-.007,.252,0],[-.015,.252,.55],[.011,.262,-.55],[.025,.262,.55],[.018,.241,0]]){
+   const m=mesh(head,new T.BoxGeometry(.004,.022,.004),stitch,x,y,.113);m.rotation.z=angle;
+  }
  }
  const arms=[];
  for(const s of [-1,1]){
@@ -206,6 +215,23 @@ export function makePlayer(id,image,npc=null){
  }
  const q=new T.Quaternion(),axis=new T.Vector3(),hip=V(),ankle=V(),dir=V(),pole=V(),knee=V(),upper=V(),lower=V();
  const motionUpper=V(),motionLower=V(),motionQ=new T.Quaternion(),elbowQ=new T.Quaternion(),inverse=new T.Quaternion();
+ // Snapshot root-relative joint rotations for retargeting scanned meshes.
+ function poseRotations(){
+  const result={},mul=(...qs)=>qs.reduce((q,v)=>q.multiply(v),new T.Quaternion());
+  result.torso=torso.quaternion.clone();result.head=mul(torso.quaternion,head.quaternion);
+  for(const {s,shoulder,elbow} of arms){
+   const side=s>0?"L":"R";
+   result["upper"+side]=mul(torso.quaternion,shoulder.quaternion);
+   result["lower"+side]=mul(torso.quaternion,shoulder.quaternion,elbow.quaternion);
+  }
+  for(const {s,thigh,shin,foot} of legs){
+   const side=s>0?"L":"R";
+   result["thigh"+side]=thigh.quaternion.clone();
+   result["shin"+side]=shin.quaternion.clone();
+   result["foot"+side]=foot.quaternion.clone();
+  }
+  return result;
+ }
  let lastYaw=0,initialized=false;
  function update(route,dist,seconds,activity=1,turn=null,effect="",clock=0){
   const at=sampleRoute(route,dist);
@@ -214,9 +240,9 @@ export function makePlayer(id,image,npc=null){
   const diff=Math.atan2(Math.sin(at.yaw-lastYaw),Math.cos(at.yaw-lastYaw));
   lastYaw+=diff*Math.min(1,seconds*14);
   root.position.set(at.x,at.y??.20,at.z);root.rotation.y=lastYaw;
-  const phase=dist/1.20*Math.PI*2;
+  const phase=dist/WALK_STRIDE*Math.PI*2;
   const bob=(.016*Math.cos(2*phase)-.005)*activity;
-  const pelvis=.915+bob,shift=-.022*Math.sin(phase)*activity;
+  const pelvis=.860+bob,shift=-.022*Math.sin(phase)*activity;
   torso.position.set(shift,pelvis,0);
   torso.rotation.set(.065*activity+.012*Math.sin(clock*1.5),
    -.13*Math.cos(phase-.25)*activity,.045*Math.sin(phase)*activity);
@@ -230,11 +256,11 @@ export function makePlayer(id,image,npc=null){
     shoulder.rotation.z+=s*.12*(.5+.5*Math.sin(clock*1.4));
    }
    elbow.rotation.set(-.35-.15*(1-s*Math.cos(phase-.25))*activity,0,0);
-   if(npc&&!effect&&activity<.98){
+   if(npc&&!effect){
     // Blend captured idle gestures into the procedural walking rig during pauses.
-    armDirections(npc.temperament,clock+(npc.seed%17),s,motionUpper,motionLower);
+    capturedArms(npc.seed,dist/WALK_STRIDE,clock+(npc.seed%17),activity,s,motionUpper,motionLower);
     motionQ.setFromUnitVectors(down,motionUpper);
-    const blend=Math.min(1,(1-activity)*.85);
+    const blend=.88;
     shoulder.quaternion.slerp(motionQ,blend);
     inverse.copy(shoulder.quaternion).invert();motionLower.applyQuaternion(inverse);
     elbowQ.setFromUnitVectors(down,motionLower);
@@ -267,5 +293,5 @@ export function makePlayer(id,image,npc=null){
   }
   shadow.position.y=.015;
  }
- return {root,update,equip,dispose(){root.traverse(o=>{if(o.isMesh){if(o.material?.map&&!o.material.map.userData.sharedCharacter)o.material.map.dispose();o.material?.dispose();}});}};
+ return {root,update,equip,poseRotations,dispose(){root.traverse(o=>{if(o.isMesh){if(o.material?.map&&!o.material.map.userData.sharedCharacter)o.material.map.dispose();o.material?.dispose();}});}};
 }

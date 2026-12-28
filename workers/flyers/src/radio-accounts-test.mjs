@@ -31,27 +31,21 @@ r=await authRoute(req("/auth/battle-mode",{enabled:true},reg.token),env);assert.
 r=await authRoute(req("/auth/battle-mode",null,reg.token),env);assert.equal((await r.json()).enabled,true);
 r=await authRoute(req("/auth/battle-mode",{enabled:true},"b".repeat(64)),env);assert.equal(r.status,401);
 r=await userAvatarRoute(req("/api/radio/user-avatar",null,"b".repeat(64)),env);assert.equal(r.status,401);
-r=await userAvatarRoute(req("/api/radio/user-avatar",{action:"visibility",enabled:true},reg.token),env);assert.equal(r.status,409);
+r=await userAvatarRoute(req("/api/radio/user-avatar",{action:"visibility",enabled:true},reg.token),env);assert.equal(r.status,410);
 r=await linkTicket(req("/auth/link/ticket",{provider:"google"},reg.token),env);const ticket=(await r.json()).ticket;
 const linked=await consumeLink(db,ticket,"google");assert.equal(linked.user_id,user.user_id);assert.equal(await consumeLink(db,ticket,"google"),null);
 const social=await socialUser(db,"google","subject","Other",linked.user_id);assert.equal(social.user_id,user.user_id);
 assert.equal((await socialUser(db,"google","subject","Other")).user_id,user.user_id);
-// Source photos remain private even when the player is enabled.
-sql.exec("CREATE TABLE upload_quota(id INTEGER PRIMARY KEY,stored_bytes INTEGER NOT NULL DEFAULT 0,write_count INTEGER NOT NULL DEFAULT 0,blocked_until TEXT,limit_reached_at TEXT,month_key TEXT,monthly_uploaded_bytes INTEGER NOT NULL DEFAULT 0)");
+// Legacy photos remain private; new public player uploads are disabled.
+sql.exec("CREATE TABLE IF NOT EXISTS upload_quota(id INTEGER PRIMARY KEY,stored_bytes INTEGER NOT NULL DEFAULT 0,write_count INTEGER NOT NULL DEFAULT 0,blocked_until TEXT,limit_reached_at TEXT,month_key TEXT,monthly_uploaded_bytes INTEGER NOT NULL DEFAULT 0)");
 const objects=new Map();
 env.UPLOADS={put:async(k,v)=>objects.set(k,new Uint8Array(v)),delete:async k=>objects.delete(k),get:async k=>objects.has(k)?{body:objects.get(k)}:null};
-const png=Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aX10AAAAASUVORK5CYII="),c=>c.charCodeAt(0));
-// Use an actual 16x16 canvas-compatible PNG header for the size validation fixture.
-new DataView(png.buffer).setUint32(16,16);new DataView(png.buffer).setUint32(20,16);
-const f=new FormData();f.set("view","stand-front");f.set("image",new Blob([png],{type:"image/png"}),"photo.png");
-r=await userAvatarRoute(new Request("https://example.test/api/radio/user-avatar",{method:"POST",headers:{Authorization:"Bearer "+reg.token},body:f}),env);assert.equal(r.status,200,await r.clone().text());
+const f=new FormData();f.set("view","stand-front");f.set("image",new Blob([new Uint8Array(16)],{type:"image/png"}),"photo.png");
+r=await userAvatarRoute(new Request("https://example.test/api/radio/user-avatar",{method:"POST",headers:{Authorization:"Bearer "+reg.token},body:f}),env);assert.equal(r.status,410);
 r=await userAvatarRoute(req("/api/radio/user-avatar?member="+id+"&view=stand-front"),env);assert.equal(r.status,403);
-r=await userAvatarRoute(req("/api/radio/user-avatar",{action:"visibility",enabled:true},reg.token),env);assert.equal(r.status,200);
-r=await userAvatarRoute(req("/api/radio/user-avatar?member="+id+"&view=stand-front"),env);assert.equal(r.status,403);
-r=await userAvatarRoute(req("/api/radio/user-avatar?view=stand-front",null,reg.token),env);assert.equal(r.status,200);
+r=await userAvatarRoute(req("/api/radio/user-avatar",{action:"visibility",enabled:true},reg.token),env);assert.equal(r.status,410);
 r=await userAvatarRoute(req("/api/radio/user-avatar?view=stand-front",null,"b".repeat(64)),env);assert.equal(r.status,401);
-r=await userAvatarRoute(req("/api/radio/user-avatar",{action:"delete"},reg.token),env);assert.equal(r.status,200);assert.equal(objects.size,0);
-r=await userAvatarRoute(req("/api/radio/user-avatar?member="+id+"&view=stand-front"),env);assert.equal(r.status,403);
+r=await userAvatarRoute(req("/api/radio/user-avatar",{action:"delete"},reg.token),env);assert.equal(r.status,200);
 r=await authRoute(req("/auth/email/reset",{email:"listener@example.test",password:"another long password",recovery_code:reg.recovery_code}),env);assert.equal(r.status,200);
 assert.equal(await accountUser(req("/",null,reg.token),db),null);
 console.log("Account registration, login, recovery, linking, ownership, points and battle mode passed.");

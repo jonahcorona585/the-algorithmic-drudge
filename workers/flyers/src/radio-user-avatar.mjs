@@ -43,6 +43,7 @@ export async function userAvatarRoute(req,env){
  if(req.method!=="POST")return json({error:"Method not allowed"},405);
  if(Number(req.headers.get("Content-Length")||0)>MAX+65536)return json({error:"Image too large"},413);
  const content=req.headers.get("Content-Type")||"";
+ if(content.startsWith("multipart/form-data"))return json({error:"Simulation player creation is managed by the station."},410);
  if(content.startsWith("multipart/form-data")){
   let f;try{const bytes=await boundedBody(req,MAX+65536);f=await new Request("https://upload.invalid",{method:"POST",headers:{"Content-Type":content},body:bytes}).formData();}catch{return json({error:"Invalid or oversized upload"},400);}
   const view=f.get("view"),file=f.get("image");
@@ -65,6 +66,7 @@ export async function userAvatarRoute(req,env){
   return json(await list(db,uid));
  }
  let b;try{const s=await req.text();if(s.length>1024)throw Error();b=JSON.parse(s);}catch{return json({error:"Invalid request"},400);}
+ if(b.action==="visibility"&&b.enabled)return json({error:"Simulation player creation is managed by the station."},410);
  if(b.action==="visibility"&&typeof b.enabled==="boolean"){
   const front=await db.prepare("SELECT 1 FROM radio_user_avatar_views WHERE user_id=? AND view='stand-front'").bind(uid).first();
   if(b.enabled&&!front)return json({error:"Save a front view first"},409);
@@ -87,3 +89,4 @@ export async function userAvatarRoute(req,env){
  }
  return json({error:"Unknown action"},400);
 }
+

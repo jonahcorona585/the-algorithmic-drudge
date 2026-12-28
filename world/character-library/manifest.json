@@ -9,6 +9,19 @@
     "clipCount": 35,
     "sampledClips": "src/character-motion.json"
   },
-  "materials": ["denim_fabric_06", "fabric_leather_01", "fabric_pattern_05"],
-  "profiles": "src/character-profiles.js"
+  "materials": [
+    "denim_fabric_06",
+    "fabric_leather_01",
+    "fabric_pattern_05"
+  ],
+  "profiles": "src/character-profiles.js",
+  "capturedMotion": {
+    "file": "100style-selected.zip",
+    "sha256": "261f479716f9d8ad41625e001698cb32be4bb63094ff3077f25fc03cffbb7719",
+    "source": "https://zenodo.org/records/8127870",
+    "credit": "The 100STYLE Dataset - Ian Mason",
+    "license": "CC-BY-4.0",
+    "derived": "src/mocap-directions.json",
+    "changes": "Resampled arm directions and retargeted to walking and idle rigs."
+  }
 }

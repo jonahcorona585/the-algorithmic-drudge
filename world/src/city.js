@@ -4,6 +4,8 @@ import {addDetails} from "./city-detail.js";
 import {addPhotoFacades} from "./photo-facades.js";
 import {flatTerrain,roadProfile} from "./terrain.js";
 import {hash,random,sampleRoute} from "./navigation.js";
+import {createTraffic} from "./traffic.js";
+import {createVegetation,worldTrees} from "./vegetation.js";
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 const col=n=>new T.Color(n);
 const palettes={
@@ -173,7 +175,8 @@ export function createCity(data,terrain=flatTerrain,photos={}){
  const dryColor=asphalt.material.color.clone();
  function setWeather(w){
   const wet=!!w&&/(RA|DZ|SN|PL|FZ)/.test(w.phenomena||"");
-  asphalt.material.roughness=wet?.30:.96;
+  asphalt.material.roughness=wet?.55:.96;
+  asphalt.material.userData.wet.value=wet?1:0;
   asphalt.material.color.copy(dryColor).multiplyScalar(wet?.72:1);
  }
  group.add(ribbons(streets,0x909088,.13,4.2,terrain,maps,"paving"),asphalt,ribbons(paths,0x959286,.20,0,terrain,maps,"paving"));
@@ -192,66 +195,16 @@ export function createCity(data,terrain=flatTerrain,photos={}){
   }
  }
  group.add(instances(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({color:0xb5aa79}),marks));
- const trees=[...data.trees],rng=random(585);
- for(const poly of by("green")){
-  const xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minZ=Math.min(...zs),maxZ=Math.max(...zs);
-  for(let i=0;i<Math.min(60,(maxX-minX)*(maxZ-minZ)/100);i++){
-   const x=minX+rng()*(maxX-minX),z=minZ+rng()*(maxZ-minZ);
-   if(inside(x,z,poly)&&!data.buildings.some(([p])=>inside(x,z,p)))trees.push([x,z]);
-  }
- }
- const trunks=[],crowns=[],tips=[],litter=[],branches=[];
- for(const [x,z] of trees.slice(0,550)){
-  const size=.72+rng()*.65,y=terrain.height(x,z),turn=rng()*Math.PI*2;
-  trunks.push([x,y+1.4*size,z,.16*size,2.8*size,.16*size,turn]);
-  const tint=[0x526b42,0x66794a,0x566b40,0x718153][Math.floor(rng()*4)];
-  crowns.push([x,y+3.8*size,z,1.13*size,1.65*size,1.13*size,turn,tint]);
-  for(let j=0;j<6;j++){
-   const a=turn+j*Math.PI/3,r=(.85+rng()*.38)*size;
-   const xx=x+Math.cos(a)*r,zz=z+Math.sin(a)*r,yy=y+(3.15+rng()*1.08)*size;
-   tips.push([xx,yy,zz,(.56+rng()*.30)*size,(.7+rng()*.48)*size,(.56+rng()*.30)*size,a,tint]);
-   branches.push([[x,y+2.0*size,z],[xx,yy,zz],.07*size]);
-  }
-  if(rng()<.55)for(let j=0;j<3;j++){
-   const a=rng()*6.28,r=(.4+rng()*1.3)*size,xx=x+Math.cos(a)*r,zz=z+Math.sin(a)*r;
-   litter.push([xx,terrain.height(xx,zz)+.105,zz,.25+rng()*.4,.025,.23+rng()*.35,a,0x85704e]);
-  }
- }
- group.add(instances(new T.CylinderGeometry(1,1,1,8),propMaterial(maps,"bark"),trunks));
- group.add(instances(new T.IcosahedronGeometry(1,1),propMaterial(maps,"grass",{roughness:1}),crowns));
- group.add(instances(new T.IcosahedronGeometry(1,0),propMaterial(maps,"grass",{roughness:1,flatShading:true}),tips));
- group.add(instances(new T.IcosahedronGeometry(1,0),propMaterial(maps,"leaves",{roughness:1}),litter));
- const branchMesh=new T.InstancedMesh(new T.CylinderGeometry(.48,1,1,6),propMaterial(maps,"bark"),branches.length);
- const temp=new T.Object3D(),up=new T.Vector3(0,1,0);
- branches.forEach(([a,b,r],i)=>{
-  const p=new T.Vector3(...a),q=new T.Vector3(...b),d=q.clone().sub(p);
-  temp.position.copy(p).addScaledVector(d,.5);temp.quaternion.setFromUnitVectors(up,d.clone().normalize());
-  temp.scale.set(r,d.length(),r);temp.updateMatrix();branchMesh.setMatrixAt(i,temp.matrix);
- });
- group.add(branchMesh);
- // Traffic uses mapped street centerlines and fades at the ends of each route.
- const drives=streets.filter(r=>["primary","secondary","tertiary","residential"].includes(r[0])).map(r=>{
-  const profile=roadProfile(r[2],r[3],terrain);
-  const pts=r[2].map(([x,z],i)=>({x,z,y:profile(x,z,Math.min(i,r[2].length-2),i===r[2].length-1?1:0)})),lengths=[0];
-  for(let i=1;i<pts.length;i++)lengths.push(lengths[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].z-pts[i-1].z));
-  return {points:pts,lengths,total:lengths[lengths.length-1]};
- }).filter(r=>r.total>85&&r.total<550);
- const cars=[],carColors=[0x626975,0x5d3e35,0x3d5465,0x8d8b80,0x3d424a];
- for(let i=0;i<32&&drives.length;i++){
-  const route=drives[Math.floor(rng()*drives.length)],car=new T.Group(),color=carColors[i%carColors.length];
-  const body=new T.Mesh(new T.BoxGeometry(1.7,.55,3.6),new T.MeshStandardMaterial({color,roughness:.45}));body.position.y=.58;car.add(body);
-  const cab=new T.Mesh(new T.BoxGeometry(1.45,.58,1.75),new T.MeshStandardMaterial({color:0x293940,roughness:.3}));cab.position.set(0,1.08,-.12);car.add(cab);
-  cars.push({car,route,offset:rng()*route.total,speed:3+rng()*3,side:i%2?1:-1});group.add(car);
- }
+ const trees=worldTrees(data);
+ const month=Number(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"numeric"}).format(new Date()));
+ const vegetation=createVegetation(trees,terrain,maps,month);group.add(vegetation.group);
+ const traffic=createTraffic(streets,terrain,night);group.add(traffic.group);
  const detailLight=addDetails(group,data,night,terrain,maps);
  const photoLight=addPhotoFacades(group,data.buildings,photos,terrain,night);
- function animate(t){
-  detailLight();photoLight();
-  time.value=t;shade.material.opacity=.16*(1-night.value);for(const c of cars){
-   const d=(t*c.speed+c.offset)%c.route.total,a=sampleRoute(c.route,d),yaw=a.yaw;
-   c.car.position.set(a.x+Math.cos(yaw)*c.side*1.8,(a.y||0)+.16,a.z-Math.sin(yaw)*c.side*1.8);
-   c.car.rotation.y=yaw;const fade=Math.min(1,d/5,(c.route.total-d)/5);c.car.scale.setScalar(Math.max(.001,fade));
-  }
+ function animate(t,pedestrians=[]){
+  detailLight();photoLight();time.value=t;
+  shade.material.opacity=.16*(1-night.value);
+  vegetation.update(t);traffic.update(t,pedestrians);
  }
- return {group,night,animate,setWeather,setInterior(active){if(shell)shell.visible=!active;}};
+ return {group,night,animate,setWeather,obstacles:detailLight.obstacles,setInterior(active){if(shell)shell.visible=!active;}};
 }
