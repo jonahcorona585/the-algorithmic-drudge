@@ -1,9 +1,18 @@
 {
-  "generated_at": "2026-12-28T20:40:29.785236+00:00",
+  "generated_at": "2026-12-28T21:14:38.563719+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "Five juveniles arrested after fleeing Greece police, crashing stolen vehicle",
+      "url": "https://www.rochesterfirst.com/greece/five-juveniles-arrested-after-fleeing-greece-police-crashing-stolen-vehicle/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-28T20:50:58+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — A 13-year-old is among five juveniles arrested after police say a group of teens stole two vehicles, fled from officers and crashed one of the cars during an overnight pursuit in Greece. According to the Greece Police Department, officers responded to",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/07/Greece-Police-Department-GPD-cops-Greece-PD.jpg?w=900"
+    },
     {
       "category": "Rochester NY",
       "title": "Ontario County sheriff’s deputies looking for missing woman believed to be in Rochester",
@@ -264,18 +273,29 @@
       "published_at": "2026-12-25T22:10:54+00:00",
       "summary": "ROCHESTER, N.Y. (WROC) — Christmas morning brought worshippers together at Holy Apostles Church in Rochester for a holiday tradition centered on song, prayer and celebration. The 10 a.m. Mass celebrated the birth of Jesus, with churchgoers gathering to mark the religious",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-25-170026.png?w=561"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Last-minute Rochester Christmas shoppers put \"bow\" on shopping",
-      "url": "https://www.rochesterfirst.com/news/local-news/last-minute-rochester-christmas-shoppers-put-bow-on-shopping/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-25T04:14:30+00:00",
-      "summary": "VICTOR, N.Y. (WROC) — As Christmas approaches, shoppers at the Eastview Mall in Victor made last-minute trips to wrap up their Christmas shopping. \"It doesn't seem like a nightmare to shop here at all or anything like that. It seems really doable,\" Saif Ahmed, who's visiting",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Eastview-Mall-holiday-shopping-malls-retail-stores-holidays.jpg?w=900"
     }
   ],
   "articles": [
+    {
+      "id": "1e287336ef858160",
+      "category": "Rochester NY",
+      "title": "Five juveniles arrested after fleeing Greece police, crashing stolen vehicle",
+      "dek": "ROCHESTER, N.Y. (WROC) — A 13-year-old is among five juveniles arrested after police say a group of teens stole two vehicles, fled from officers and crashed one of the cars during an overnight pursuit in Greece. According to the Greece Police Department, officers responded to",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Five juveniles arrested after fleeing Greece police, crashing stolen vehicle. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — A 13-year-old is among five juveniles arrested after police say a group of teens stole two vehicles, fled from officers and crashed one of the cars during an overnight pursuit in Greece. According to the Greece Police Department, officers responded to\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Five juveniles arrested after fleeing Greece police, crashing stolen vehicle",
+          "url": "https://www.rochesterfirst.com/greece/five-juveniles-arrested-after-fleeing-greece-police-crashing-stolen-vehicle/",
+          "published_at": "2026-12-28T20:50:58+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-28T20:50:58+00:00",
+      "published_at": "2026-12-28T21:14:38.660264+00:00",
+      "created_at": "2026-12-28T21:14:38.660264+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/07/Greece-Police-Department-GPD-cops-Greece-PD.jpg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "ea642ae4064abc03",
       "category": "Rochester NY",
@@ -331,8 +351,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-28T17:57:30+00:00",
-      "published_at": "2026-12-28T20:40:29.857006+00:00",
-      "created_at": "2026-12-28T20:40:29.857006+00:00",
+      "published_at": "2026-12-28T21:14:38.660264+00:00",
+      "created_at": "2026-12-28T21:14:38.660264+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Ashley-Lathey.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -391,8 +411,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-28T16:53:46+00:00",
-      "published_at": "2026-12-28T20:40:29.857006+00:00",
-      "created_at": "2026-12-28T20:40:29.857006+00:00",
+      "published_at": "2026-12-28T21:14:38.660264+00:00",
+      "created_at": "2026-12-28T21:14:38.660264+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-24-171055.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -411,8 +431,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-28T14:25:46+00:00",
-      "published_at": "2026-12-28T20:40:29.857006+00:00",
-      "created_at": "2026-12-28T20:40:29.857006+00:00",
+      "published_at": "2026-12-28T21:14:38.660264+00:00",
+      "created_at": "2026-12-28T21:14:38.660264+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Pavilion-house-fire.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -431,8 +451,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-28T13:44:10+00:00",
-      "published_at": "2026-12-28T20:40:29.857006+00:00",
-      "created_at": "2026-12-28T20:40:29.857006+00:00",
+      "published_at": "2026-12-28T21:14:38.660264+00:00",
+      "created_at": "2026-12-28T21:14:38.660264+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Untitled-December-28-2026-at-08.38.14.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -451,29 +471,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-28T12:43:45+00:00",
-      "published_at": "2026-12-28T20:40:29.857006+00:00",
-      "created_at": "2026-12-28T20:40:29.857006+00:00",
+      "published_at": "2026-12-28T21:14:38.660264+00:00",
+      "created_at": "2026-12-28T21:14:38.660264+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/WHEC-Earth-Design-8.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "5e37a4c419d69948",
-      "category": "Rochester NY",
-      "title": "Sunrise Smart Start: Cuba airstrikes, Lux lounge open",
-      "dek": "ROCHESTER, N.Y. (WROC) — Stay up to date on the latest headlines in today's Sunrise Smart Start for Monday, December 28, 2026. Weather forecast: Winter Weather Advisory for some into Tuesday A large nor’easter is moving into New England and will create a complex forecast for our",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Sunrise Smart Start: Cuba airstrikes, Lux lounge open. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — Stay up to date on the latest headlines in today's Sunrise Smart Start for Monday, December 28, 2026. Weather forecast: Winter Weather Advisory for some into Tuesday A large nor’easter is moving into New England and will create a complex forecast for our\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "Sunrise Smart Start: Cuba airstrikes, Lux lounge open",
-          "url": "https://www.rochesterfirst.com/sunrise-smart-start/sunrise-smart-start-cuba-airstrikes-lux-lounge-open/",
-          "published_at": "2026-12-28T12:07:56+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-28T12:07:56+00:00",
-      "published_at": "2026-12-28T20:40:29.857006+00:00",
-      "created_at": "2026-12-28T20:40:29.857006+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/09/sunrise-smart-start-9-30-26-e1790766431986.png?w=900",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -868,7 +868,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-28T20:40:29.857152+00:00",
+    "last_attempt_at": "2026-12-28T21:14:38.660480+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
