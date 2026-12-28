@@ -11,7 +11,7 @@ import {directorOffset,nextResident,followOffset,followPathClear} from "./direct
 import {createInterior} from "./interiors.js";
 import {worldTrees} from "./vegetation.js";
 import {makeWorldCollision} from "./collisions.js";
-import {loadScan,makeScanPlayer,makePersonalFallback} from "./scan-player.js";
+import {loadScan,makeScanPlayer} from "./scan-player.js";
 const sceneEl=document.querySelector(".street-scene");
 if(!sceneEl)throw Error("World viewport missing");
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
@@ -241,11 +241,8 @@ async function initResidents(){
  await Promise.all([...new Set(entries.map(e=>e.profile.scan).filter(Boolean))].map(async id=>{
   try{scans.set(id,await loadScan(id));}catch(e){console.warn("Scan fallback",id,e.message);}
  }));
- const personalFallback=entries.some(e=>e.profile.scan==="jonah-original")&&!scans.has("jonah-original")
-  ?await makePersonalFallback("DW-0001",entries.find(e=>e.profile.id==="DW-0001").profile):null;
  residents=entries.map(({profile,route})=>{
-  const rig=scans.has(profile.scan)?makeScanPlayer(profile.id,profile,scans.get(profile.scan)):
-   profile.id==="DW-0001"&&personalFallback?personalFallback:makePlayer(profile.id,null,profile);
+  const rig=scans.has(profile.scan)?makeScanPlayer(profile.id,profile,scans.get(profile.scan)):makePlayer(profile.id,null,profile);
   const label=el("div","world-player-label world-resident-label");
   label.append(el("span","world-player-name",profile.name+" · "+profile.id));labels.append(label);world.add(rig.root);
   // Place each rig on its route before any follow camera is initialized.
@@ -295,7 +292,7 @@ function loop(ms){
   p.rig.update(p.route,m.d,dt,m.speed,m.turn,"",elapsed+p.profile.seed%100);
  }
  const pedestrians=residents.map(p=>p.rig.root.position);
- city.animate(elapsed,pedestrians);
+ city.animate(elapsed,pedestrians,camera.position);
  if(followOn){
   const p=residents.find(p=>p.profile.id===tracked);
   if(p){prevTarget.copy(p.rig.root.position).add(new T.Vector3(0,1,0));

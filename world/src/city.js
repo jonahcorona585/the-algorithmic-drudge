@@ -5,6 +5,9 @@ import {addPhotoFacades} from "./photo-facades.js";
 import {flatTerrain,roadProfile} from "./terrain.js";
 import {hash,random,sampleRoute} from "./navigation.js";
 import {createTraffic} from "./traffic.js";
+import {facadeStyle} from "./building-style.js";
+import {streetSurfaces} from "./street-surfaces.js";
+import {facadeRelief} from "./facade-relief.js";
 import {createVegetation,worldTrees} from "./vegetation.js";
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 const col=n=>new T.Color(n);
@@ -94,7 +97,7 @@ function buildings(data,night,terrain,maps){
   base=terrain.height(cx,cz);
   const modern=type==="office"||type==="commercial";
   const stone=type==="church"||type==="parking";
-  style=(modern&&rng()<.76?2:stone?1:rng()<.30?1:0)+rng()*.90;
+  style=facadeStyle(type,rng);
   const color=col(pal[Math.floor(rng()*pal.length)]),roof=color.clone().multiplyScalar(.72);
   let area=0;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];area+=a[0]*b[1]-b[0]*a[1];}
   for(let i=0;i<poly.length;i++){
@@ -179,7 +182,8 @@ export function createCity(data,terrain=flatTerrain,photos={}){
   asphalt.material.userData.wet.value=wet?1:0;
   asphalt.material.color.copy(dryColor).multiplyScalar(wet?.72:1);
  }
- group.add(ribbons(streets,0x909088,.13,4.2,terrain,maps,"paving"),asphalt,ribbons(paths,0x959286,.20,0,terrain,maps,"paving"));
+ const sidewalks=streetSurfaces(streets,terrain,maps);
+ group.add(ribbons(streets,0x909088,.13,4.2,terrain,maps,"paving"),sidewalks,asphalt,ribbons(paths,0x959286,.33,0,terrain,maps,"paving"));
  const interiorIndex=data.buildings.findIndex(([p])=>inside(189.1,81.5,p));
  const shell=interiorIndex<0?null:buildings([data.buildings[interiorIndex]],night,terrain,maps);
  group.add(buildings(data.buildings.filter((_,i)=>i!==interiorIndex),night,terrain,maps));
@@ -201,7 +205,9 @@ export function createCity(data,terrain=flatTerrain,photos={}){
  const traffic=createTraffic(streets,terrain,night);group.add(traffic.group);
  const detailLight=addDetails(group,data,night,terrain,maps);
  const photoLight=addPhotoFacades(group,data.buildings,photos,terrain,night);
- function animate(t,pedestrians=[]){
+ const relief=facadeRelief(data.buildings,terrain,photos,maps);group.add(relief.group);
+ function animate(t,pedestrians=[],eye){
+  relief.update(eye);sidewalks.userData.update(eye);
   detailLight();photoLight();time.value=t;
   shade.material.opacity=.16*(1-night.value);
   vegetation.update(t);traffic.update(t,pedestrians);

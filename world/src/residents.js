@@ -2,7 +2,7 @@ import {hash,random,routeNear,simulationAt,smooth} from "./navigation.js";
 import {skinTones,bodyProfiles} from "./character-profiles.js";
 // IDs and names are maintained in source control. No account can create a player.
 const roster=[
- ["DW-0001","Jonah",385,80,"jonah-original"],["DW-0002","Avery Vale",450,-145,"HSR0015-Body-023"],
+ ["DW-0001","Jonah",385,80],["DW-0002","Avery Vale",450,-145,"HSR0015-Body-023"],
  ["DW-0003","Mika Reed",-70,190,"HSR0042-Body-018"],["DW-0004","Jordan Lane",-270,-35],
  ["DW-0005","Devin Cole",560,200],["DW-0006","Riley Park",450,200],
  ["DW-0007","Nico Brooks",155,70],["DW-0008","Sam West",-160,-430],
@@ -21,7 +21,7 @@ export function residentProfile(index){
  const p={id,name,seed,scan,body:body.name,height:body.height,skin:pick(skinTones),shirt:pick(shirts),
   pants:pick(pants),shoe:pick(shoes),hair:pick([0x211a18,0x2d211b,0x40302a,0x4a3930,0x252426]),
   hairStyle:index%4,coat:index%3,glasses:index%5===2,cap:index%4===1,build:body.build,temperament:index%3};
- if(index===0)Object.assign(p,{mask:true,giants:true,shirt:0xc49a5e,pants:0x31547c,shoe:0xad8249,skin:0x795039,cap:true,coat:1});
+ if(index===0)Object.assign(p,{personal:true,mask:false,giants:true,shirt:0xb98545,pants:0x45617a,shoe:0xba8540,skin:0x956548,cap:true,coat:1});
  return p;
 }
 export function residentRoutes(graph,anchor,count=roster.length){

@@ -2,6 +2,8 @@ import * as T from "three";
 import {gaitFoot,sampleRoute,hash,random,WALK_STRIDE} from "./navigation.js";
 import {characterMaterial} from "./character-materials.js";
 import {capturedArms,usesPhone} from "./mocap.js";
+import {walkingPitch,turnBlend} from "./personal-gait.js";
+import {personalTorso,personalHead,personalArm,personalBoot,personalTrouserLeg,personalFabric} from "./personal-body.js";
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), down=V(0,-1,0);
 const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.88});
 const ball=new T.SphereGeometry(1,16,12);
@@ -78,9 +80,13 @@ function fabricPanel(parent,texture,y0,y1,r0,r1,depth,spread){
 export function makePlayer(id,image,npc=null){
  const c=npc||colorsFor(image,id),root=new T.Group();
  if(npc?.height)root.scale.setScalar(npc.height);
- const soleMat=mat(0x28282a);
- const skin=characterMaterial(c.skin,"skin"),cloth=characterMaterial(c.shirt,"fabric"),denim=characterMaterial(c.pants,"denim"),shoe=characterMaterial(c.shoe,"leather");
+ const soleMat=mat(0x28282a),trim=mat(new T.Color(c.shirt).multiplyScalar(.72));
+ const personal=!!npc?.personal;
+ const skin=characterMaterial(c.skin,"skin"),cloth=personal?personalFabric(c.shirt,"hoodie"):characterMaterial(c.shirt,"fabric"),
+  denim=personal?personalFabric(c.pants,"denim"):characterMaterial(c.pants,"denim"),shoe=characterMaterial(c.shoe,"leather");
  const torso=group(root);torso.position.y=.88;if(npc)torso.scale.x=npc.build;
+ if(personal)personalTorso(torso,{cloth,denim});
+ else{
  const shirtPhoto=fabricTexture(image,.25,.46,.22,.78);
  fabricPanel(torso,shirtPhoto,.09,.43,.161,.207,.62,1.08);
  sphere(torso,denim,0,.015,0,.165,.13,.12);
@@ -88,18 +94,19 @@ export function makePlayer(id,image,npc=null){
  sphere(torso,cloth,0,.45,0,.215,.095,.13);
  // The garment has a collar, hem and a subtle front seam.
  sphere(torso,cloth,0,.48,-.075,.14,.09,.095);
- const trim=mat(new T.Color(c.shirt).multiplyScalar(.72));
  const hem=mesh(torso,new T.TorusGeometry(.151,.012,8,24),trim,0,.053,0,1,1,.66);hem.rotation.x=Math.PI/2;
  mesh(torso,new T.BoxGeometry(.009,.32,.008),trim,0,.26,.125);
  for(const side of [-1,1]){
   const pocket=mesh(torso,new T.BoxGeometry(.065,.065,.012),trim,side*.09,.19,.105);
   pocket.rotation.z=side*.13;
  }
+ }
  segment(torso,skin,.52,.11,.065,.07);
  const head=group(torso);head.position.y=.56;
  const headMat=skin;
- sphere(head,headMat,0,.135,.005,.114,.151,.115);
- if(npc&&!npc.mask){
+ if(!personal)sphere(head,headMat,0,.135,.005,.114,.151,.115);
+ if(personal){personalHead(head,{skin,cloth});}
+ else if(npc&&!npc.mask){
   // Individually varied fictional faces and hair, built in the same 3D rig.
   const hair=mat(npc.hair),eyeWhite=mat(0xd9c9b5),iris=mat(0x29201b);
   for(const s of [-1,1]){
@@ -153,7 +160,7 @@ export function makePlayer(id,image,npc=null){
   sphere(head,mask,0,.135,.005,.123,.16,.126);
   segment(torso,mat(0x292c32),.535,.11,.077,.079);
  }
- if(npc?.giants){
+ if(npc?.giants&&!personal){
   const hat=mat(0xb6915a),stitch=mat(0x263e62);
   sphere(head,hat,0,.247,-.008,.125,.067,.126);
   sphere(head,hat,0,.225,.107,.095,.012,.091);
@@ -165,18 +172,24 @@ export function makePlayer(id,image,npc=null){
  const arms=[];
  for(const s of [-1,1]){
   const shoulder=group(torso);shoulder.position.set(s*.188,.433,0);
+  const elbow=group(shoulder);elbow.position.y=-.295;
+  if(personal)personalArm(shoulder,elbow,s,{cloth,skin});
+  else{
   sphere(shoulder,cloth,0,-.015,0,.081,.083,.081);
   segment(shoulder,cloth,-.155,.28,.075,.057);
-  const elbow=group(shoulder);elbow.position.y=-.295;
   sphere(elbow,cloth,0,0,0,.058,.059,.058);
   segment(elbow,cloth,-.125,.24,.058,.042);
   sphere(elbow,skin,0,-.264,0,.041,.065,.033);
   sphere(elbow,skin,-s*.032,-.250,.012,.018,.033,.018);
+  }
   arms.push({s,shoulder,elbow});
  }
  const legs=[];
  for(const s of [-1,1]){
   const thigh=group(root),shin=group(root),foot=group(root);
+  let deform=null;
+  if(personal){personalBoot(foot,{shoe});deform=personalTrouserLeg(root,denim,s);}
+  else{
   segment(thigh,denim,-.215,.43,.094,.072);
   sphere(shin,denim,0,0,0,.074,.074,.074);
   segment(shin,denim,-.215,.43,.071,.05);
@@ -185,7 +198,8 @@ export function makePlayer(id,image,npc=null){
   const pantsPhoto=fabricTexture(image,.54,.80,s<0?.20:.52,s<0?.48:.80);
   fabricPanel(thigh,pantsPhoto,-.39,-.025,.076,.096,1,1.0);
   fabricPanel(shin,pantsPhoto,-.39,-.025,.054,.073,1,1.0);
-  legs.push({s,thigh,shin,foot});
+  }
+  legs.push({s,thigh,shin,foot,deform});
  }
  const shadow=new T.Mesh(new T.CircleGeometry(1,24),new T.MeshBasicMaterial({color:0x101720,transparent:true,opacity:.24,depthWrite:false}));
  shadow.rotation.x=-Math.PI/2;shadow.scale.set(.37,.28,1);root.add(shadow);
@@ -240,9 +254,9 @@ export function makePlayer(id,image,npc=null){
   const diff=Math.atan2(Math.sin(at.yaw-lastYaw),Math.cos(at.yaw-lastYaw));
   lastYaw+=diff*Math.min(1,seconds*14);
   root.position.set(at.x,at.y??.20,at.z);root.rotation.y=lastYaw;
-  const phase=dist/WALK_STRIDE*Math.PI*2;
-  const bob=(.016*Math.cos(2*phase)-.005)*activity;
-  const pelvis=.860+bob,shift=-.022*Math.sin(phase)*activity;
+  const stride=personal?1.22:WALK_STRIDE,phase=dist/stride*Math.PI*2;
+  const bob=(personal?-.012*Math.cos(2*(phase-.19)):.016*Math.cos(2*phase)-.005)*activity;
+  const pelvis=(personal ? .935 : .860)+bob,shift=-.019*Math.sin(phase)*activity;
   torso.position.set(shift,pelvis,0);
   torso.rotation.set(.065*activity+.012*Math.sin(clock*1.5),
    -.13*Math.cos(phase-.25)*activity,.045*Math.sin(phase)*activity);
@@ -258,7 +272,7 @@ export function makePlayer(id,image,npc=null){
    elbow.rotation.set(-.35-.15*(1-s*Math.cos(phase-.25))*activity,0,0);
    if(npc&&!effect){
     // Blend captured idle gestures into the procedural walking rig during pauses.
-    capturedArms(npc.seed,dist/WALK_STRIDE,clock+(npc.seed%17),activity,s,motionUpper,motionLower);
+    capturedArms(npc.seed,dist/stride,clock+(npc.seed%17),activity,s,motionUpper,motionLower);
     motionQ.setFromUnitVectors(down,motionUpper);
     const blend=.88;
     shoulder.quaternion.slerp(motionQ,blend);
@@ -268,28 +282,39 @@ export function makePlayer(id,image,npc=null){
    }
   }
   for(let j=0;j<2;j++){
-   const {s,thigh,shin,foot}=legs[j],f=gaitFoot(dist,j*.5);
+   const {s,thigh,shin,foot,deform}=legs[j],f=gaitFoot(dist,j*.5,stride);
    const a=sampleRoute(route,f.from),b=sampleRoute(route,f.to);
    const fx=(a.x+Math.cos(a.yaw)*s*.105)*(1-f.t)+(b.x+Math.cos(b.yaw)*s*.105)*f.t;
    const fz=(a.z-Math.sin(a.yaw)*s*.105)*(1-f.t)+(b.z-Math.sin(b.yaw)*s*.105)*f.t;
    const dx=fx-at.x,dz=fz-at.z,cy=Math.cos(lastYaw),sy=Math.sin(lastYaw);
-   hip.set(s*.098+shift,pelvis,0);
-   ankle.set(dx*cy-dz*sy,.083+f.lift+(a.y||0)*(1-f.t)+(b.y||0)*f.t-(at.y||0),dx*sy+dz*cy);
+   hip.set(s*.098+shift,pelvis+(personal?s*.010*Math.sin(phase)*activity:0),0);
+   ankle.set(dx*cy-dz*sy,.083+f.lift*(personal?activity:1)+(a.y||0)*(1-f.t)+(b.y||0)*f.t-(at.y||0),dx*sy+dz*cy);
    if(turn){
     const step=Math.sin(turn.phase*Math.PI*4+j*Math.PI);
-    ankle.set(s*.105,.083+Math.max(0,step)*Math.sin(turn.phase*Math.PI)*.055,s*Math.sin(turn.phase*Math.PI*4)*.025);
+    const turnFoot=new T.Vector3(s*.105,.083+Math.max(0,step)*Math.sin(turn.phase*Math.PI)*.055,s*Math.sin(turn.phase*Math.PI*4)*.025);
+    if(personal)ankle.lerp(turnFoot,turnBlend(turn.phase));else ankle.copy(turnFoot);
    }
-   const roll=f.phase<.62?(-.17+.43*f.phase/.62):(.26-.43*((f.phase-.62)/.38));
+   const roll=personal?walkingPitch(f.phase):
+    (f.phase<.62?(-.17+.43*f.phase/.62):(.26-.43*((f.phase-.62)/.38)));
    const pitch=turn?0:roll*activity;
-   ankle.y+=Math.max(0,Math.sin(pitch)*.18,-Math.sin(pitch)*.075);
-   dir.subVectors(ankle,hip);const len=Math.max(.01,Math.min(.859,dir.length()));dir.normalize();
-   const along=(.43*.43-.43*.43+len*len)/(2*len);
-   const height=Math.sqrt(Math.max(0,.43*.43-along*along));
+   ankle.y+=Math.max(0,Math.sin(pitch)*(personal ? .193 : .18),-Math.sin(pitch)*(personal ? .079 : .075));
+   const routeFootYaw=Math.atan2(Math.sin(a.yaw-lastYaw)*(1-f.t)+Math.sin(b.yaw-lastYaw)*f.t,Math.cos(a.yaw-lastYaw)*(1-f.t)+Math.cos(b.yaw-lastYaw)*f.t);
+   const turnYaw=turn&&personal?s*.10*Math.sin(turn.phase*Math.PI*2):0;
+   const footYaw=turn&&personal?routeFootYaw+Math.atan2(Math.sin(turnYaw-routeFootYaw),Math.cos(turnYaw-routeFootYaw))*turnBlend(turn.phase):routeFootYaw;
+   if(personal&&!turn){
+    const contact=pitch>=0 ? .193 : -.079,advance=contact*(1-Math.cos(pitch))+.082*Math.sin(pitch);
+    ankle.x+=Math.sin(footYaw)*advance;ankle.z+=Math.cos(footYaw)*advance;
+   }
+   const bone=personal ? .46 : .43;
+   dir.subVectors(ankle,hip);const len=Math.max(.01,Math.min(bone*2-.001,dir.length()));dir.normalize();
+   const along=len*.5;
+   const height=Math.sqrt(Math.max(0,bone*bone-along*along));
    pole.set(0,0,1).addScaledVector(dir,-dir.z).normalize();
    knee.copy(hip).addScaledVector(dir,along).addScaledVector(pole,height);
    thigh.position.copy(hip);upper.subVectors(knee,hip).normalize();thigh.quaternion.setFromUnitVectors(down,upper);
    shin.position.copy(knee);lower.subVectors(ankle,knee).normalize();shin.quaternion.setFromUnitVectors(down,lower);
-   foot.position.copy(ankle);foot.rotation.set(pitch,Math.atan2(Math.sin(a.yaw-lastYaw)*(1-f.t)+Math.sin(b.yaw-lastYaw)*f.t,Math.cos(a.yaw-lastYaw)*(1-f.t)+Math.cos(b.yaw-lastYaw)*f.t),0);
+   if(deform)deform(hip,knee,ankle);
+   foot.position.copy(ankle);foot.rotation.set(pitch,footYaw,0);
   }
   shadow.position.y=.015;
  }

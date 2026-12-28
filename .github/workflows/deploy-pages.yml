@@ -31,6 +31,8 @@ jobs:
         run: |
           git fetch origin main
           git checkout --detach origin/main
+      - name: Install world test dependencies
+        run: npm ci --prefix world
       - name: Validate application and article data
         run: |
           node --check app.js

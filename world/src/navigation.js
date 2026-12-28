@@ -22,7 +22,7 @@ export function makeGraph(roads,terrain=flatTerrain,collision=null){
     const off=side*(width/2+1.05);
     const x=p[0]-dz/len*off,z=p[1]+dx/len*off;
     if(Math.abs(x)>608||Math.abs(z)>713){prev=-1;continue;}
-    const id=add(x,z,profile(x,z,Math.min(i,pts.length-2),i===pts.length-1?1:0)+.20);
+    const id=add(x,z,profile(x,z,Math.min(i,pts.length-2),i===pts.length-1?1:0)+.33);
     if(prev>=0){
      const A=nodes[prev],B=nodes[id],count=Math.ceil(Math.hypot(B.x-A.x,B.z-A.z)/5);
      let last=prev;
