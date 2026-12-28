@@ -12,6 +12,8 @@
   ".park-chat-bubble{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);width:max-content;max-width:min(260px,45vw);padding:6px 9px;border:1px solid #e6d7b7;border-radius:10px;background:rgba(19,22,27,.96);color:#fff5df;font:600 11px/1.25 system-ui,sans-serif;box-shadow:0 3px 12px #0009;overflow-wrap:anywhere;z-index:8;animation:park-bubble-in .22s ease-out both}",
   ".park-chat-bubble::after{content:\"\";position:absolute;bottom:-5px;left:calc(50% - 4px);width:8px;height:8px;background:#13161b;border-right:1px solid #e6d7b7;border-bottom:1px solid #e6d7b7;transform:rotate(45deg)}",
   "@keyframes park-bubble-in{from{opacity:0;transform:translate(-50%,5px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}",
+  ".park-person[data-bubble-side=right] .park-chat-bubble{left:auto;right:0;transform:none;animation:none}",
+  ".park-person[data-bubble-side=right] .park-chat-bubble::after{left:auto;right:6px}",
   ".park-person .park-face{position:absolute;left:29%;top:1%;width:42%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:1px solid #dec08c;background:#333}",
   ".park-join{position:absolute;top:76px;right:12px;z-index:7;border:1px solid #bd9c60;background:#17191ded;color:#ffe1a1;border-radius:8px;padding:9px 12px;font:700 12px Arial}",
   ".park-chat-panel{max-width:560px;margin:12px 0 0;border:1px solid #675b48;border-radius:9px;background:#0f1114;padding:10px}",
@@ -22,7 +24,7 @@
   "@media(max-width:760px){.park-join{top:4px;right:4px;font-size:10px;padding:5px 8px}}"
  ].join("");
  document.head.append(style);
- const layer=make("div");layer.className="park-people";layer.setAttribute("aria-hidden","true");scene.append(layer);
+ const layer=make("div");layer.className="park-people";scene.append(layer);
  const open=make("button","Join the park");open.type="button";open.className="park-join";scene.append(open);
  const dialog=make("dialog");dialog.className="park-dialog";
  const title=make("h2","MLK Park live chat"),info=make("p","Sign in with a social account to create your saved park character. Your profile photo is used as its likeness.");
@@ -100,6 +102,7 @@
   try{
    const r=await fetch(stationApi+"/api/radio/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nickname:user.nickname,message,visitor_id:activeAvatarId})});
    const d=await r.json();if(!r.ok)throw Error(d.error||"Message could not be sent.");
+   window.dispatchEvent(new CustomEvent("585:park-chat-sent",{detail:{avatarId:activeAvatarId,nickname:user.nickname,message,id:d.message?.id||d.id}}));
    chatInput.value="";status.textContent="Message sent. Your character will show it in the park.";await loadChat();
   }catch(err){status.textContent=err.message;}
   finally{chatSend.disabled=false;}
@@ -126,7 +129,7 @@
    if(p.node.dataset.placed==="true"){index++;continue;}
    const seed=hash(id),slot=index++;
    const left=54+(seed%36),top=69+(Math.floor(seed/36)%4)*3.1;
-   p.node.style.left=left+"%";p.node.style.top=top+"%";
+   p.node.style.left=left+"%";p.node.style.top=top+"%";p.node.dataset.bubbleSide=left>78?"right":left<20?"left":"center";
    p.node.style.width=(20+(top-69)*1.05)+"px";
    p.node.dataset.placed="true";
    p.node.style.transform="translate(-50%,-100%)";
