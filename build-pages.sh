@@ -7,7 +7,7 @@ for file in track-comments.js noonans-ad.css noonans-night.webp noonans-food.web
 done
 
 # MLK Park scene and social avatar controls.
-for file in radio-seasonal.mjs radio-seasonal.css park-people.js roc-park.js roc-park.css park-clean.webp park-day.webp park-day-clean.webp station-layout.css noonans-ad.css noonans-photos.js track-comments.js radio-community.js radio-community-config.js; do
+for file in cloud-signal.js cloud-signal.css radio-seasonal.mjs radio-seasonal.css park-people.js roc-park.js roc-park.css park-clean.webp park-day.webp park-day-clean.webp station-layout.css noonans-ad.css noonans-photos.js track-comments.js radio-community.js radio-community-config.js; do
   test -s "$file" || { echo "Missing park asset: $file" >&2; exit 1; }
   cp "$file" _site/
 done
