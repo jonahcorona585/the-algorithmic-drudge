@@ -80,6 +80,7 @@ class MemoryD1{
    throw Error("Unhandled mock run: "+sql);
  }
  first(sql,a){
+   if(sql.startsWith("SELECT token_hash,nickname,expires FROM park_guests"))return null;
    if(sql.startsWith("INSERT INTO talent_artist_uploads")){
      assert.ok(sql.includes("SELECT COUNT(*)")&&sql.includes("artist_key=? AND month_key=?")&&sql.includes("RETURNING"),"artist cap is one conditional atomic reservation");
      const [key,receipt,name,artist,month,created,matchArtist,matchMonth,max]=a;
