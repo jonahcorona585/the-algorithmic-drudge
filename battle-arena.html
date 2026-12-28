@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>585 Radio · Battle Rap Arena</title>
+<link rel="stylesheet" href="battle-arena.css?v=1">
+<script src="battle-arena.js?v=1" defer></script>
+</head>
+<body>
+<main class="arena">
+ <header class="arena-head"><div><p class="eyebrow">585 RADIO · MLK PARK</p><h1>Battle Rap Arena</h1></div><button id="refresh" class="quiet" type="button">Refresh</button></header>
+ <section class="faceoff" aria-label="Battle faceoff">
+  <div class="stage-art" aria-hidden="true"></div>
+  <div class="stage-fighter fighter-a"><img alt="" id="fighter-a" src="park-cast/battle-01.webp"></div>
+  <div class="versus" aria-hidden="true">VS</div>
+  <div class="stage-fighter fighter-b"><img alt="" id="fighter-b" src="park-cast/battle-04.webp"></div>
+  <div class="ready-cue" aria-hidden="true">READY</div>
+  <div class="stage-labels"><strong id="name-a">Challenger</strong><strong id="name-b">Opponent</strong></div>
+ </section>
+ <section class="match-info" aria-live="polite"><p class="eyebrow" id="match-state">Faceoff preview</p><h2 id="match-title">Step into the arena</h2><p id="timer">Two one-minute tracks. Visitors decide the winner.</p></section>
+ <section id="match-actions" hidden>
+  <div class="audio-grid">
+   <div><label for="audio-a">Challenger audio</label><audio id="audio-a" controls preload="none"></audio><button id="vote-a" type="button">Vote for challenger</button></div>
+   <div id="side-b"><label for="audio-b">Opponent audio</label><audio id="audio-b" controls preload="none"></audio><button id="vote-b" type="button">Vote for opponent</button></div>
+  </div>
+  <p id="votes" class="muted"></p>
+  <button id="accept" type="button" hidden>Accept with a track</button>
+  <button id="cancel" class="quiet" type="button" hidden>Cancel my open challenge</button>
+  <button id="share" class="quiet" type="button" hidden>Copy battle link</button>
+ </section>
+ <section class="box">
+  <div class="section-head"><h2>Battle board</h2><span id="board-count" class="muted"></span></div>
+  <div id="board" class="board"><p class="muted">Loading battles…</p></div>
+ </section>
+ <section class="box">
+  <h2>Start a challenge</h2>
+  <p class="muted">Join MLK Park chat to use your avatar. Pick an opponent or open the challenge to anyone.</p>
+  <button id="join" class="quiet" type="button">Open park chat</button>
+  <form id="entry-form">
+   <label for="target">Opponent</label><select id="target"><option value="">Open challenge</option></select>
+   <label for="file">Your diss track</label><input id="file" type="file" accept="audio/*" required>
+   <label for="offset">Start of your 60-second excerpt, in seconds</label><input id="offset" type="number" min="0" step="1" value="0" required>
+   <p class="muted">Choose audio you have permission to share. The selected minute becomes public when you submit. A tie starts a fresh one-hour vote using the same tracks.</p>
+   <button id="submit" type="submit">Post challenge</button>
+   <button id="reset-entry" class="quiet" type="button" hidden>Start a new challenge instead</button>
+  </form>
+ </section>
+ <p id="notice" role="status" aria-live="polite"></p>
+</main>
+</body></html>

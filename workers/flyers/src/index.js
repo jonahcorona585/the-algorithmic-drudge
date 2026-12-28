@@ -1,3 +1,4 @@
+import {battleRoute,maintainBattles} from "./battle-rap.mjs";
 import {communityRoute} from "./community-route.mjs";
 import {parkGuestRoute,verifyParkGuest} from "./park-guests.mjs";
 import {prepareRadioShow,readyShow,showProgress,showManifest,showAudio} from "./radio-show.mjs";
@@ -97,7 +98,8 @@ async function radioIntro(env,id,role="rook"){
  return new Response(bytes,{headers});
 }
 
-export default {async scheduled(controller,env,ctx){ctx.waitUntil(prepareRadioShow(env,reserveDJ,fullMp3Duration).catch(()=>console.warn("Radio show preparation unavailable")));ctx.waitUntil(purgeInactiveTalentTracks(env));ctx.waitUntil(maintainMediaAds(env).catch(()=>console.warn('Ad maintenance unavailable')));},async fetch(request,env){const url=new URL(request.url);if(url.pathname.startsWith("/auth/")||url.pathname.startsWith("/park/"))return await communityRoute(request,env);if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});if(url.pathname==="/"&&request.method==="GET")return json({ok:true,service:"585 Radio API",database:!!env.DB,storage:!!env.UPLOADS,capabilities:{...radioDjCapabilities(),uploadQuota:"monthly-v1",artistUploadQuota:ARTIST_QUOTA_CAPABILITY,liveStation:LIVE_CAPABILITY,radioShow:"cached-duo-v1",mediaAds:MEDIA_AD_CAPABILITY},endpoints:["POST /api/upload","GET /api/radio/upload-quota","GET /api/radio/live","GET /api/radio/chat","POST /api/radio/chat","GET /api/talent/tracks","POST /api/talent/tracks","GET /files/:key"]});try{
+export default {async scheduled(controller,env,ctx){ctx.waitUntil(maintainBattles(env).catch(()=>console.warn("Battle maintenance unavailable")));ctx.waitUntil(prepareRadioShow(env,reserveDJ,fullMp3Duration).catch(()=>console.warn("Radio show preparation unavailable")));ctx.waitUntil(purgeInactiveTalentTracks(env));ctx.waitUntil(maintainMediaAds(env).catch(()=>console.warn('Ad maintenance unavailable')));},async fetch(request,env){const url=new URL(request.url);if(url.pathname.startsWith("/auth/")||url.pathname.startsWith("/park/"))return await communityRoute(request,env);if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});if(url.pathname==="/"&&request.method==="GET")return json({ok:true,service:"585 Radio API",database:!!env.DB,storage:!!env.UPLOADS,capabilities:{...radioDjCapabilities(),uploadQuota:"monthly-v1",artistUploadQuota:ARTIST_QUOTA_CAPABILITY,liveStation:LIVE_CAPABILITY,radioShow:"cached-duo-v1",mediaAds:MEDIA_AD_CAPABILITY,battleArena:"v1"},endpoints:["POST /api/upload","GET /api/radio/upload-quota","GET /api/radio/live","GET /api/radio/chat","POST /api/radio/chat","GET /api/talent/tracks","POST /api/talent/tracks","GET /files/:key"]});try{
+ if(url.pathname.startsWith("/api/radio/battles"))return await battleRoute(request,env);
  if(url.pathname==="/api/park/guests")return await parkGuestRoute(request,env);
  if(url.pathname.startsWith("/api/radio/media-ads"))return await handleMediaAds(request,env,url);
  if(url.pathname.startsWith("/files/")&&request.method==="GET"){const key=decodeURIComponent(url.pathname.slice(7));if(!/^(flyers|talent|reports\/[a-z0-9-]+|classifieds\/(jobs|for-sale|lost-found|services|housing|community))\/[a-zA-Z0-9._-]+$/.test(key))return json({error:"Not found"},404);const requestedRange=request.headers.get("Range");let range=null,total=null;
@@ -322,5 +324,7 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(prepareRadioSh
  }
  return json({error:"Not found"},404);
  }catch(e){return json({error:e.message||"Unexpected server error"},e.status||500);}}};
+
+
 
 

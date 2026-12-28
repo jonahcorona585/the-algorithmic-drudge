@@ -12,36 +12,7 @@ const ctx=canvas.getContext("2d",{alpha:false});
 const buffers=[0,1].map(()=>{const c=document.createElement("canvas");c.width=canvas.width;c.height=canvas.height;return c;});
 const layers=buffers.map(c=>c.getContext("2d",{alpha:false}));
 const load=src=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src;});
-let images=null,weather=null,weatherAt=0,visible=true,raf=0,last=0;
-const sky=new Path2D("M760 0 H1671 V345 L1400 395 L1200 402 L1080 410 L950 345 L850 330 L760 320 Z");
-// The water mask stops above the foreground railing in both source images.
-const water=new Path2D("M1142 544 Q1200 543 1255 546 Q1310 545 1360 541 L1358 589 L1144 589 Z");
-function atmosphere(c,night){
- const seconds=Date.now()/1000;
- if(night&&(!weather||weather.kind==="clear")){
-  for(let i=0;i<72;i++){
-   const x=785+(i*173.37)%860,y=15+(i*67.19)%218;
-   const brightness=.18+.19*(.5+.5*Math.sin(seconds*(.45+(i%5)*.11)+i*2.4));
-   c.fillStyle="rgba(218,227,245,"+brightness+")";c.beginPath();c.arc(x,y,.55+(i%3)*.22,0,TAU);c.fill();
-  }
-  const flight=seconds%150;
-  if(flight<32){
-   const p=flight/32,x=780+p*860,y=112+Math.sin(p*Math.PI)*-24;
-   c.fillStyle="rgba(236,236,220,.75)";c.beginPath();c.arc(x,y,1.25,0,TAU);c.fill();
-   if(Math.sin(seconds*4)>0){c.fillStyle="rgba(255,82,62,.8)";c.fillRect(x-3,y+1,1.6,1.6);c.fillStyle="rgba(85,220,142,.8)";c.fillRect(x+3,y+1,1.6,1.6);}
-  }
- }
- if(!reduced.matches)clipped(c,water,()=>{
-  for(let i=0;i<65;i++){
-   const x=1143+(i*43.13)%214,phase=(seconds*.72+(i*.618)%1)%1;
-   const y=545+phase*45,dx=(x<1280?5:-2)*phase;
-   c.strokeStyle=night?"rgba(255,214,153,.10)":"rgba(235,249,255,.17)";
-   c.lineWidth=.8+(i%3)*.35;c.beginPath();c.moveTo(x+dx,y);c.lineTo(x+dx+1,y+5);c.stroke();
-  }
- });
-}
-// The photograph is partitioned into fixed scenery and tightly masked people.
-function clipped(c,path,fn){c.save();c.clip(path);fn();c.restore();}
+let images=null,weather=null,weatherAt=0,visible=true,raf=0,last=0,lastDay=-1;
 function solarLight(date){
  // Solar elevation at Rochester, including the seasonal change in day length.
  const rad=Math.PI/180,year=date.getUTCFullYear(),start=Date.UTC(year,0,1);
@@ -82,14 +53,6 @@ function paintScene(c,base,t,night){
    c.globalAlpha=dim*.72;c.drawImage(m,730,330);
   });c.globalAlpha=1;
  }
- // Sky movement is clipped above the skyline, with no displacement of people.
- if(!reduced.matches){
-  clipped(c,sky,()=>{
-   const shift=Math.sin(TAU*t)*3;
-   c.drawImage(base,-4+shift,0,W+8,H);
-  });
- }
- atmosphere(c,night);
  if(weather?.kind==="fog"){c.fillStyle="rgba(165,180,190,.12)";c.fillRect(0,0,W,H);}
  if(!reduced.matches&&(weather?.kind==="rain"||weather?.kind==="snow")){
   const snow=weather.kind==="snow",wind=weather.wind;
@@ -107,6 +70,7 @@ function draw(now=0){
  raf=0;if(!images||!visible||document.hidden)return;
  if(last&&now-last<40&&!reduced.matches){schedule();return;}last=now;
  const t=((now/1000)%30)/30,day=solarLight(new Date());
+ if(Math.abs(day-lastDay)>.002){scene.style.setProperty("--park-daylight",day.toFixed(3));lastDay=day;}
  if(day<.999)paintScene(layers[0],images[0],t,true);
  if(day>.001)paintScene(layers[1],images[1],t,false);
  ctx.globalAlpha=1;
@@ -115,7 +79,7 @@ function draw(now=0){
  if(!reduced.matches)schedule();
 }
 function schedule(){if(!raf&&images&&visible&&!document.hidden)raf=requestAnimationFrame(draw);}
-Promise.all(["night-rochester.webp","park-day.webp"].map(load)).then(a=>{
+Promise.all(["park-cast/scene-night.webp","park-cast/scene-day.webp"].map(load)).then(a=>{
  images=a;makeWindowMasks(a[0]);scene.classList.add("park-active");schedule();
 }).catch(()=>{scene.classList.remove("park-active");});
 if("IntersectionObserver" in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible)schedule();}).observe(scene);
@@ -138,14 +102,15 @@ updateWeather();setInterval(updateWeather,1800000);
 "use strict";
 const media=matchMedia("all");
 const main=document.querySelector("body#top>main");if(!main)return;
-const tabs=[["rotation","Rotation"],["chart","Top 5"],["upload","Upload"],["live","Streams"],["ads","Ads"]];
+const tabs=[["rotation","Rotation"],["chart","Top 5"],["upload","Upload"],["battles","Battles"],["live","Streams"],["ads","Ads"]];
 let shell=null,nav=null,places=[],buttons=[],active="rotation";
 function select(id,changeHash=true){
  if(!shell||!tabs.some(t=>t[0]===id))return;
  active=id;
  for(const {id:key,wrap} of places)wrap.hidden=key!==id;
  buttons.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});
- const ad=shell.querySelector("iframe");if(id==="ads"&&ad&&!ad.src)ad.src="advertise.html?v=mobile";
+ const ad=shell.querySelector(".mobile-ads-view iframe");if(id==="ads"&&ad&&!ad.src)ad.src="advertise.html?v=mobile";
+ const battle=shell.querySelector(".mobile-battles-view iframe");if(id==="battles"&&battle&&!battle.src)battle.src="battle-arena.html?v=1";
  shell.scrollTop=0;
  if(changeHash&&id!=="ads")history.replaceState(null,"","#"+id);
 }
@@ -183,3 +148,5 @@ media.addEventListener?.("change",update);
 window.addEventListener("hashchange",()=>{if(shell)select(location.hash.slice(1),false);});
 update();
 })();
+
+

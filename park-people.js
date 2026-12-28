@@ -1,190 +1,188 @@
-/* Opt-in public photo avatars for the MLK Park scene. */
 (()=>{
- "use strict";
- const scene=document.querySelector(".street-scene"),api="https://585-radio-api.jonahsanchez83.workers.dev";
- if(!scene||!api)return;
- const make=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n;};
- const style=make("style");
- style.textContent=[
-  ".park-people{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}",
-  ".park-person{position:absolute;width:clamp(16px,2.1vw,34px);height:auto;aspect-ratio:.55;transform:translate(-50%,-100%);filter:drop-shadow(1px 3px 3px #000a)}",
-  ".park-person svg{width:100%;height:100%;overflow:visible}",
-  ".park-chat-bubble{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);width:max-content;max-width:min(260px,45vw);padding:6px 9px;border:1px solid #e6d7b7;border-radius:10px;background:rgba(19,22,27,.96);color:#fff5df;font:600 11px/1.25 system-ui,sans-serif;box-shadow:0 3px 12px #0009;overflow-wrap:anywhere;z-index:8;animation:park-bubble-in .22s ease-out both}",
-  ".park-chat-bubble::after{content:\"\";position:absolute;bottom:-5px;left:calc(50% - 4px);width:8px;height:8px;background:#13161b;border-right:1px solid #e6d7b7;border-bottom:1px solid #e6d7b7;transform:rotate(45deg)}",
-  "@keyframes park-bubble-in{from{opacity:0;transform:translate(-50%,5px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}",
-  ".park-person[data-bubble-side=right] .park-chat-bubble{left:auto;right:0;transform:none;animation:none}",
-  ".park-person[data-bubble-side=right] .park-chat-bubble::after{left:auto;right:6px}",
-  ".park-person .park-face{position:absolute;left:29%;top:1%;width:42%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:1px solid #dec08c;background:#333}",
-  ".park-join{position:absolute;top:76px;right:12px;z-index:7;border:1px solid #bd9c60;background:#17191ded;color:#ffe1a1;border-radius:8px;padding:9px 12px;font:700 12px Arial}",
-  ".park-chat-panel{max-width:560px;margin:12px 0 0;border:1px solid #675b48;border-radius:9px;background:#0f1114;padding:10px}",
-  ".park-chat-list{height:180px;overflow:auto;display:flex;flex-direction:column;gap:7px;padding:4px}",
-  ".park-chat-row{font-size:13px;line-height:1.35;overflow-wrap:anywhere}.park-chat-row strong{color:#e9c37c}.park-chat-form{display:flex;gap:6px;margin-top:8px}.park-chat-form input{flex:1;min-width:0;background:#191b20;color:#fff;border:1px solid #57534d;border-radius:6px;padding:9px}.park-chat-form button{margin:0!important}.park-dialog .park-chat-panel[hidden]{display:none!important}",
-  ".park-dialog{max-width:min(430px,92vw);background:#15171b;color:#f8f0df;border:1px solid #856d43;border-radius:12px;padding:20px;z-index:30}",
-  ".park-dialog::backdrop{background:#000a}.park-dialog button{margin:4px;padding:9px 13px}.park-dialog label{display:flex;gap:8px;align-items:start;margin:12px 0}.park-dialog p{font-size:14px}.park-dialog [hidden]{display:none!important}",
-  "@media(max-width:760px){.park-join{top:4px;right:4px;font-size:10px;padding:5px 8px}}"
- ].join("");
- document.head.append(style);
- const layer=make("div");layer.className="park-people";scene.append(layer);
- const open=make("button","Join the park");open.type="button";open.className="park-join";scene.append(open);
- const dialog=make("dialog");dialog.className="park-dialog";
- const title=make("h2","MLK Park live chat"),info=make("p","Sign in with a social account to create your saved park character. Your profile photo is used as its likeness.");
- const providers=make("div"),consentLabel=make("label"),consent=make("input");consent.type="checkbox";
- consentLabel.append(consent,make("span","I agree to show my profile photo and display name publicly in the park."));
- const join=make("button","Enter live chat and create character"),leave=make("button","Leave live chat"),remove=make("button","Remove character"),logout=make("button","Sign out"),close=make("button","Close"),status=make("p");
- const chatPanel=make("section");chatPanel.className="park-chat-panel";chatPanel.hidden=true;const chatTitle=make("h3","Live chat");const chatList=make("div");chatList.className="park-chat-list";chatList.setAttribute("aria-live","polite");const chatForm=make("form");chatForm.className="park-chat-form";const chatInput=make("input");chatInput.maxLength=320;chatInput.placeholder="Message the 585 Radio chat";chatInput.setAttribute("aria-label","Live chat message");chatInput.required=true;const chatSend=make("button","Send");chatSend.type="submit";chatForm.append(chatInput,chatSend);chatPanel.append(chatTitle,chatList,chatForm);
- for(const b of [join,leave,remove,logout,close])b.type="button";
- status.setAttribute("role","status");
- const guestForm=make("form"),guestName=make("input"),guestConsent=make("input"),guestLabel=make("label"),guestSubmit=make("button","Join as guest");
- guestName.placeholder="Display name";guestName.setAttribute("aria-label","Guest display name");guestName.maxLength=22;guestName.required=true;
- guestConsent.type="checkbox";guestConsent.required=true;guestLabel.append(guestConsent,make("span","Show my name and illustrated character publicly in the park."));
- guestSubmit.type="submit";guestForm.append(guestName,guestLabel,guestSubmit);
- const guestApi="https://585-radio-api.jonahsanchez83.workers.dev/api/park/guests";
- async function guestCall(action,extra={}){
-  const r=await fetch(guestApi,{method:"POST",headers:{"Content-Type":"application/json",...(guest?{Authorization:"Bearer "+guest.token}:{})},body:JSON.stringify({action,...extra})});
-  const d=await r.json();if(!r.ok)throw Error(d.error||"Park unavailable");return d;
+"use strict";
+const scene=document.querySelector(".street-scene"),consoleEl=document.querySelector(".station-console");
+if(!scene||!consoleEl)return;
+const api="https://585-radio-api.jonahsanchez83.workers.dev",guestApi=api+"/api/park/guests";
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
+const layer=el("div","park-cast-layer");scene.append(layer);
+const slots=[
+ {kind:"dj",x:315,y:490,w:190,h:214,f:"DJ Rook",art:1},
+ {kind:"rear",x:118,y:601,w:357,h:340,f:"Malik",art:2},
+ {kind:"rear",x:440,y:751,w:241,h:190,f:"Jules",art:3},
+ {kind:"rear",x:1060,y:638,w:325,h:303,f:"Dez",art:4},
+ {kind:"rear",x:1330,y:691,w:285,h:250,f:"Nia",art:5},
+ {kind:"rear",x:1530,y:670,w:285,h:271,f:"Andre",art:6},
+ ...[[760,759,90,1,"Kade"],[860,715,80,2,"Imani"],[960,650,62,3,"Micah"],
+     [1050,647,58,4,"Tess"],[1385,655,65,7,"Rae"],[1510,662,65,8,"Eli"]]
+   .map(([x,foot,h,art,f])=>({kind:"seat",x,foot,h,art,f}))
+];
+const ratios=[0,340/323,274/400,288/400,340/363,171/400,173/400,267/395,234/400];
+const nodes=slots.map((s,i)=>{
+ const n=el("div","park-cast-person");n.dataset.kind=s.kind;n.style.zIndex=String(s.kind==="rear"?20+i:s.kind==="dj"?12:5+i);
+ const night=el("img","cast-night"),day=el("img","cast-day");for(const im of [night,day]){im.alt="";im.draggable=false;im.decoding="async";n.append(im);}
+ const label=el("span","cast-name"),bubble=el("span","cast-bubble");bubble.hidden=true;n.append(label,bubble);layer.append(n);
+ return {n,night,day,label,bubble,owner:null};
+});
+const join=el("button","park-join","Enter MLK Park");join.type="button";scene.append(join);
+const dialog=el("dialog","park-dialog");document.body.append(dialog);
+const heading=el("h2","","Join MLK Park"),description=el("p","","Choose a park name and join the scene."),providers=el("div","park-providers");
+const guestForm=el("form","park-guest-form"),guestName=el("input"),consent=el("input"),consentText=el("label"),guestButton=el("button","","Join as guest");
+guestName.placeholder="Your park name";guestName.maxLength=22;guestName.required=true;consent.type="checkbox";consent.required=true;
+consentText.append(consent,el("span","","Show my name and character publicly in the park."));guestButton.type="submit";guestForm.append(guestName,consentText,guestButton);
+const status=el("p","park-status");status.setAttribute("role","status");
+const close=el("button","park-close","Close");close.type="button";
+dialog.append(heading,description,providers,guestForm,status,close);
+const composer=el("form","park-composer"),who=el("span","park-composer-name"),input=el("input"),send=el("button","","Send"),leave=el("button","park-leave","Leave");
+input.placeholder="Message the park";input.maxLength=320;input.required=true;input.setAttribute("aria-label","Message the park");send.type="submit";leave.type="button";
+composer.append(who,input,send,leave);composer.hidden=true;consoleEl.prepend(composer);
+let guest=null,token="",user=null,avatar=null,active=false,visitors=[],messages=[],lastPoll=0,polling=false;
+try{token=sessionStorage.getItem("585-community-token")||"";guest=JSON.parse(sessionStorage.getItem("585-park-guest")||"null");}catch{}
+function save(){
+ try{
+  if(token)sessionStorage.setItem("585-community-token",token);else sessionStorage.removeItem("585-community-token");
+  if(guest)sessionStorage.setItem("585-park-guest",JSON.stringify(guest));else sessionStorage.removeItem("585-park-guest");
+  if(active&&avatar)sessionStorage.setItem("585-park-avatar-id",avatar);else sessionStorage.removeItem("585-park-avatar-id");
+ }catch{}
+ join.hidden=active;composer.hidden=!active;who.textContent=user?.nickname||guest?.nickname||"";
  }
- function applyGuest(g){guest=g;user={nickname:g.nickname};active=true;activeAvatarId=g.avatar_id;character={personality:"park visitor",ability:"stationary"};try{sessionStorage.setItem("585-park-guest",JSON.stringify(g));}catch{}paint();}
- guestForm.onsubmit=async e=>{e.preventDefault();guestSubmit.disabled=true;try{const g=await guestCall("join",{nickname:guestName.value,consent:guestConsent.checked});applyGuest(g);guestForm.reset();await poll();await loadChat();}catch(err){status.textContent=err.message;}finally{guestSubmit.disabled=false;}};
- dialog.append(title,info,providers,guestForm,consentLabel,join,leave,remove,logout,status,chatPanel,close);document.body.append(dialog);
- let guest=null,token="",user=null,active=false,activeAvatarId="",character=null,people=new Map(),pollTimer=0,chatBusy=false,lastChatKey="";
- try{token=sessionStorage.getItem("585-community-token")||"";}catch{}
- async function call(path,body){
-  const headers={};if(token)headers.Authorization="Bearer "+token;
-  if(body)headers["Content-Type"]="application/json";
-  const r=await fetch(api+path,body?{method:"POST",headers,body:JSON.stringify(body)}:{headers});
-  const data=await r.json();if(!r.ok)throw Error(data.error||"Park unavailable");return data;
+async function call(path,body,bearer=token){
+ const h={};if(bearer)h.Authorization="Bearer "+bearer;if(body)h["Content-Type"]="application/json";
+ const r=await fetch(api+path,{method:body?"POST":"GET",headers:h,...(body?{body:JSON.stringify(body)}:{}),cache:"no-store"});
+ const d=await r.json();if(!r.ok)throw Error(d.error||"Park unavailable.");return d;
+}
+function open(){
+ status.textContent="";consent.checked=false;social.hidden=!token;guestForm.hidden=!!token;dialog.showModal();providers.replaceChildren();
+ if(!token)call("/auth/providers").then(d=>{
+  for(const p of d.providers||[]){const b=el("button","park-provider","Continue with "+p);b.type="button";b.onclick=()=>location.assign(api+"/auth/"+encodeURIComponent(p)+"/start");providers.append(b);}
+ }).catch(()=>{});
  }
- function saveToken(t){token=t;try{if(t)sessionStorage.setItem("585-community-token",t);else sessionStorage.removeItem("585-community-token");}catch{}}
- function paint(){
-  guestForm.hidden=!!user;providers.hidden=!!user;consentLabel.hidden=join.hidden=!user||active;
-  leave.hidden=!user||!active;remove.hidden=logout.hidden=!user;chatPanel.hidden=false;chatForm.hidden=!user||!active;
-  join.disabled=!consent.checked;
-  info.textContent=guest?"Guest character active. Your messages appear above it in the park.":user?(character?"Saved character · "+character.personality+". Ability · "+character.ability+". Your profile photo is its likeness.":"Signed in as "+user.nickname+". Enter live chat and consent to create a saved park character from your profile photo."):"Sign in with a social account to create a saved park character from your profile photo.";
-  open.textContent=active?"Park live chat · online":"Enter MLK Park live chat";
- }
- async function refreshUser(){
-  if(!token){user=null;active=false;character=null;activeAvatarId="";paint();return;}
-  try{const d=await call("/auth/me");user=d.user;const s=await call("/park/status");activeAvatarId=s.avatar_id||"";character=s.created?{personality:s.personality,ability:s.ability,appearance_seed:s.appearance_seed}:null;active=s.active;if(s.created&&!s.active){const joined=await call("/park/avatar",{action:"join",consent:true});activeAvatarId=joined.avatar_id||activeAvatarId;character=joined;active=true;}}
-  catch{saveToken("");user=null;active=false;}
-  paint();
- }
- async function providersList(){
-  providers.replaceChildren();
-  try{
-   const d=await call("/auth/providers");
-   if(!d.providers?.length){providers.append(make("p","Social sign-in is not configured yet. You can join as a guest below."));return;}
-   for(const name of d.providers){
-    const b=make("button","Continue with "+({google:"Google",facebook:"Facebook",x:"X"}[name]||name));b.type="button";
-    b.onclick=()=>location.assign(api+"/auth/"+encodeURIComponent(name)+"/start");providers.append(b);
-   }
-  }catch{providers.append(make("p","Social sign-in is currently unavailable."));}
- }
- open.onclick=async()=>{status.textContent="";consent.checked=false;paint();dialog.showModal();await Promise.all([!user?providersList():Promise.resolve(),loadChat()]);};
- close.onclick=()=>dialog.close();consent.onchange=paint;
- async function action(action){
-  status.textContent="Working…";
-  if(guest&&(action==="leave"||action==="remove")){await endGuest();return;}
-  try{
-   await call("/park/avatar",{action,consent:action==="join"&&consent.checked});
-   if(action==="join"){active=true;const s=await call("/park/status");activeAvatarId=s.avatar_id||activeAvatarId;character={personality:s.personality,ability:s.ability,appearance_seed:s.appearance_seed};}
-   if(action==="leave"||action==="remove"){active=false;if(action==="remove"){activeAvatarId="";character=null;}}
-   if(action==="join")await loadChat();
-   consent.checked=false;status.textContent=action==="remove"?"Saved character removed.":action==="leave"?"You left live chat.":"Your saved character is now in MLK Park live chat.";
-   paint();await poll();
-  }catch(e){status.textContent=e.message;}
- }
- join.onclick=()=>action("join");leave.onclick=()=>action("leave");remove.onclick=()=>action("remove");
- const stationApi="https://585-radio-api.jonahsanchez83.workers.dev";
- async function loadChat(){
-  if(!dialog.open||chatBusy)return;chatBusy=true;
-  try{
-   const r=await fetch(stationApi+"/api/radio/chat",{cache:"no-store"});if(!r.ok)throw Error("Live chat is unavailable.");
-   const d=await r.json();const messages=d.messages||[],key=messages.map(m=>m.id+":"+m.message).join("|");if(key===lastChatKey&&chatList.childElementCount)return;const atBottom=chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<35;lastChatKey=key;chatList.replaceChildren();
-   if(!messages.length)chatList.append(make("p","No messages yet."));
-   for(const m of messages){
-    const row=make("div");row.className="park-chat-row";const name=make("strong",m.nickname+": ");row.append(name,document.createTextNode(m.message));chatList.append(row);
-   }
-   if(atBottom)chatList.scrollTop=chatList.scrollHeight;
-  }catch(e){if(!chatList.childElementCount)chatList.append(make("p",e.message));}
-  finally{chatBusy=false;}
- }
- chatForm.onsubmit=async e=>{
-  e.preventDefault();const message=chatInput.value.trim();if(!message||!active||!activeAvatarId)return;
-  chatSend.disabled=true;
-  try{
-   const r=await fetch(stationApi+"/api/radio/chat",{method:"POST",headers:{"Content-Type":"application/json",...(guest?{Authorization:"Bearer "+guest.token}:token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify({nickname:user.nickname,message,visitor_id:activeAvatarId})});
-   const d=await r.json();if(!r.ok)throw Error(d.error||"Message could not be sent.");
-   window.dispatchEvent(new CustomEvent("585:park-chat-sent",{detail:{avatarId:activeAvatarId,nickname:user.nickname,message,id:d.message?.id||d.id}}));
-   chatInput.value="";status.textContent="Message sent. Your character will show it in the park.";await loadChat();
-  }catch(err){status.textContent=err.message;}
-  finally{chatSend.disabled=false;}
- };
- setInterval(()=>{if(dialog.open)loadChat();},6000);
- async function endGuest(){try{await guestCall("leave");}catch{}guest=null;user=null;active=false;character=null;activeAvatarId="";try{sessionStorage.removeItem("585-park-guest");}catch{}paint();await poll();}
- logout.onclick=async()=>{
-  if(guest){await endGuest();return;}
-  try{if(active)await call("/park/avatar",{action:"leave"});await call("/auth/logout",{});}catch{}
-  saveToken("");user=null;active=false;activeAvatarId="";character=null;consent.checked=false;status.textContent="Signed out.";paint();await providersList();
- };
- function sprite(a){
-  const node=make("div");node.className="park-person";node.title=a.nickname+" · "+(a.personality||"park visitor")+" · "+(a.ability||"");
-  // Original illustrated body, with the consented photo used for the head.
-  node.innerHTML='<svg viewBox="0 0 40 72" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="69" rx="15" ry="3" fill="#101014" opacity=".6"/><g class="park-illustrated-head"><circle cx="20" cy="12" r="8" fill="#ac7855" stroke="#362a25" stroke-width="1.5"/><path d="M12 11 Q13 2 20 3 Q28 3 28 11 Q20 7 12 11" fill="#25262b"/><path d="M17 14h1m4 0h1" stroke="#33251e" stroke-width="1.5" stroke-linecap="round"/></g><g class="legs" stroke="#26364a" stroke-width="7" stroke-linecap="round"><path d="M16 43 L13 64"/><path d="M24 43 L27 64"/></g><path d="M9 65h9m6 0h9" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M12 22 Q20 18 28 22 L29 44 Q20 49 11 44Z" fill="var(--shirt)"/><g class="arms" stroke="var(--shirt)" stroke-width="6" stroke-linecap="round"><path d="M12 25 L6 41"/><path d="M28 25 L34 41"/></g></svg>';
-  node.dataset.avatarId=a.avatar_id;node.dataset.personality=a.personality||"listener";node.dataset.ability=a.ability||"follows the live beat";node.dataset.appearanceSeed=a.appearance_seed||a.avatar_id;
-  node.style.setProperty("--shirt",["#b45b3c","#57788c","#b39755","#695b82","#53785b"][hash(a.appearance_seed||a.avatar_id)%5]);
-  const img=make("img");img.className="park-face";img.alt="";
-  if(/^data:image\/(jpeg|png|webp);base64,/.test(a.photo))img.src=a.photo;
-  if(!a.guest)node.append(img);return node;
- }
- function hash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;}
- function placePeople(){
-  const slots=[[55,70],[69,72],[81,77],[92,81],[52,84],[68,86],[82,88],[6,98],[29,99],[59,99],[78,98],[94,97]];
-  const ordered=[...people.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
-  ordered.forEach(([id,p],index)=>{
-   const [left,top]=slots[index%slots.length];
-   p.node.style.left=left+"%";p.node.style.top=top+"%";
-   p.node.style.width="clamp(22px,2.1vw,34px)";
-   p.node.dataset.bubbleSide=left>82?"right":left<14?"left":"center";
-   p.node.dataset.placed="true";p.node.style.transform="translate(-50%,-100%)";
-  });
- }
- async function poll(){
-  try{
-   const [g,s]=await Promise.allSettled([
-    fetch(guestApi,{cache:"no-store"}).then(r=>r.ok?r.json():{avatars:[]}),
-    api.startsWith("https://")?call("/park/avatars"):Promise.resolve({avatars:[]})
-   ]);
-   const d={avatars:[...(g.value?.avatars||[]).map(a=>({...a,guest:true})),...(s.value?.avatars||[])]},seen=new Set();
-   for(const a of d.avatars||[]){
-    seen.add(a.avatar_id);
-    if(!people.has(a.avatar_id)){
-     const node=sprite(a);layer.append(node);people.set(a.avatar_id,{node});
-     if(!a.guest)call("/park/photo/"+a.avatar_id).then(d=>{const img=node.querySelector("img");if(/^data:image\/(jpeg|png|webp);base64,/.test(d.photo))img.src=d.photo;}).catch(()=>{});
-    }else{
-     const node=people.get(a.avatar_id).node;node.dataset.personality=a.personality||"listener";node.dataset.ability=a.ability||"follows the live beat";node.dataset.appearanceSeed=a.appearance_seed||a.avatar_id;
-    }
-   }
-   for(const [id,p] of people)if(!seen.has(id)){p.node.remove();people.delete(id);}
-   placePeople();
-  }catch{}
- }
- async function tick(){
-  if(document.hidden)return;
-  if(guest){try{await guestCall("heartbeat");}catch{await endGuest();}}
-  else if(active&&token){try{await call("/park/avatar",{action:"heartbeat"});}catch{}}
-  await poll();
- }
- document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick();});
- (async()=>{
+join.onclick=open;close.onclick=()=>dialog.close();
+window.addEventListener("585:open-park-chat",()=>{if(!active&&!dialog.open)open();else if(active)input.focus();});
+guestForm.onsubmit=async e=>{
+ e.preventDefault();guestButton.disabled=true;
+ try{
+  guest=await call("/api/park/guests",{action:"join",nickname:guestName.value,consent:consent.checked},"");
+  user={nickname:guest.nickname};avatar=guest.avatar_id;active=true;save();dialog.close();await poll();input.focus();
+ }catch(err){guest=null;status.textContent=err.message;}finally{guestButton.disabled=false;}
+};
+async function restore(){
+ try{
   const m=location.hash.match(/^#radio-login=([a-f0-9]{64})$/);
-  if(m){
-   history.replaceState(null,"",location.pathname+location.search);
-   try{const d=await call("/auth/exchange",{code:m[1]});saveToken(d.token);}
-   catch(e){status.textContent=e.message;dialog.showModal();}
+  if(m){history.replaceState(null,"",location.pathname+location.search);const d=await call("/auth/exchange",{code:m[1]},"");token=d.token;}
+  if(guest?.token){const g=await call("/api/park/guests",{action:"heartbeat"},guest.token);guest={...guest,...g};user={nickname:g.nickname};avatar=g.avatar_id;active=true;}
+  else if(token){
+   user=(await call("/auth/me")).user;const st=await call("/park/status");
+   if(st.created){const j=await call("/park/avatar",{action:"join",consent:true});avatar=j.avatar_id;active=!!avatar;}
   }
-  await refreshUser();
-  try{const saved=JSON.parse(sessionStorage.getItem("585-park-guest")||"null");if(saved?.token){guest=saved;await guestCall("heartbeat");applyGuest(saved);}}catch{guest=null;try{sessionStorage.removeItem("585-park-guest");}catch{}}
-  await poll();pollTimer=setInterval(tick,25000);
-  if(m&&!dialog.open){consent.checked=false;paint();dialog.showModal();}
- })();
+ }catch{guest=null;active=false;avatar=null;}
+ save();if(new URLSearchParams(location.search).has("joinPark")&&!active)open();
+ }
+// Social users explicitly consent before their saved character enters.
+const social=el("div","park-social"),socialConsent=el("input"),socialLabel=el("label"),socialJoin=el("button","","Enter with saved account");
+socialConsent.type="checkbox";socialLabel.append(socialConsent,el("span","","Show my name and character publicly in the park."));socialJoin.type="button";social.append(socialLabel,socialJoin);dialog.insertBefore(social,status);
+socialJoin.onclick=async()=>{
+ if(!socialConsent.checked){status.textContent="Please agree to show your character.";return;}
+ try{const j=await call("/park/avatar",{action:"join",consent:true});user=await call("/auth/me").then(d=>d.user);avatar=j.avatar_id;active=!!avatar;save();dialog.close();await poll();input.focus();}
+ catch(err){status.textContent=err.message;}
+};
+dialog.addEventListener("toggle",()=>{social.hidden=!token;guestForm.hidden=!!token;});
+join.addEventListener("click",()=>{social.hidden=!token;guestForm.hidden=!!token;});
+leave.onclick=async()=>{
+ try{if(guest)await call("/api/park/guests",{action:"leave"},guest.token);else if(token)await call("/park/avatar",{action:"leave"});}
+ catch{}
+ guest=null;active=false;avatar=null;user=null;save();await poll();
+};
+composer.onsubmit=async e=>{
+ e.preventDefault();const message=input.value.trim();if(!message||!active||!avatar)return;
+ send.disabled=true;
+ try{
+  const d=await call("/api/radio/chat",{nickname:user.nickname,message,visitor_id:avatar},guest?.token||token);
+  messages.unshift({id:d.id,park_avatar_id:avatar,nickname:user.nickname,message,created_at:d.created_at,role:"listener"});
+  if(d.dj_reply)messages.unshift(d.dj_reply);input.value="";render();
+  input.setCustomValidity("");
+ }catch(err){input.setCustomValidity(err.message);input.reportValidity();}
+ finally{send.disabled=false;}
+};
+input.oninput=()=>input.setCustomValidity("");
+function geometry(n,s,kind,art,live){
+ let x=s.x,y=s.y,w=s.w,h=s.h;
+ if(kind==="seat"){
+  h=s.h*((art===5||art===6)?1.38:1);w=h*ratios[art];y=s.foot-h;
+ }
+ n.style.left=(x/1671*100)+"%";n.style.top=(y/941*100)+"%";n.style.width=(w/1671*100)+"%";n.style.height=(h/941*100)+"%";
+ n.classList.toggle("cast-live-dj",kind==="dj"&&live);
+ }
+function render(){
+ const recent=new Map();for(const m of messages.slice(0,20)){
+  const id=m.park_avatar_id||m.visitor_id;if(id){if(!recent.has(id))recent.set(id,[]);recent.get(id).push(m);}
+ }
+ const list=[...visitors];list.sort((a,b)=>{
+  const am=recent.get(a.avatar_id)?.[0]?.id||0,bm=recent.get(b.avatar_id)?.[0]?.id||0;
+  return bm-am||a.avatar_id.localeCompare(b.avatar_id);
+ });
+ const assignment=new Map(),free=new Set(slots.map((_,i)=>i));
+ for(const v of list.slice(0,slots.length)){
+  const start=hash(v.avatar_id)%slots.length;
+  let i=Array.from({length:slots.length},(_,j)=>(start+j)%slots.length).find(k=>free.has(k));
+  if(i==null)break;free.delete(i);assignment.set(i,v);
+ }
+ nodes.forEach((p,i)=>{
+  const s=slots[i],v=assignment.get(i),live=!!v;
+  let art=s.art,base="fallback-",name=s.f;
+  if(live){
+   name=v.nickname;
+   if(s.kind==="rear"){art=2+hash(v.avatar_id)%5;base="fallback-";}
+   else if(s.kind==="dj"){art=5+hash(v.avatar_id)%2;base="";}
+   else{art=1+hash(v.avatar_id)%8;base="";}
+  }else if(s.kind==="seat")base="";
+  const id=String(art).padStart(2,"0");
+  const night=base?"park-cast/"+base+"night-"+id+".webp":"park-cast/night-"+id+".webp";
+  const day=base?"park-cast/"+base+"day-"+id+".webp":"park-cast/day-"+id+".webp";
+  if(p.night.getAttribute("src")!==night){p.night.src=night;p.day.src=day;}
+  geometry(p.n,s,s.kind,art,live);p.label.textContent=name;p.n.title=name;p.owner=v?.avatar_id||null;
+  const queue=live?recent.get(v.avatar_id)||[]:[];
+  const m=queue.length?queue[Math.floor(Date.now()/8000)%queue.length]:null;
+  p.bubble.hidden=!m;p.bubble.textContent=m?.message||"";
+  p.n.classList.toggle("has-bubble",!!m);
+ });
+ const dj=messages.find(m=>m.role==="dj");
+ if(dj){djBubble.hidden=false;djBubble.textContent="DJ Rook · "+dj.message;}else djBubble.hidden=true;
+ requestAnimationFrame(layoutLabels);
+}
+function layoutLabels(){
+ const bounds=scene.getBoundingClientRect();if(!bounds.width)return;
+ const occupied=[];
+ for(const p of nodes){
+  p.n.style.setProperty("--label-x","0px");p.n.style.setProperty("--label-up","0px");
+  let r=p.label.getBoundingClientRect(),dx=Math.max(bounds.left+2-r.left,Math.min(0,bounds.right-2-r.right)),up=0;
+  const overlaps=(a,b)=>a.left<b.right+2&&a.right>b.left-2&&a.top<b.bottom+2&&a.bottom>b.top-2;
+  while(occupied.some(o=>overlaps({left:r.left+dx,right:r.right+dx,top:r.top-up,bottom:r.bottom-up},o))&&up<48)up+=Math.max(10,r.height+2);
+  p.n.style.setProperty("--label-x",dx+"px");p.n.style.setProperty("--label-up",up+"px");
+  occupied.push({left:r.left+dx,right:r.right+dx,top:r.top-up,bottom:r.bottom-up});
+ }
+}
+window.addEventListener("resize",()=>requestAnimationFrame(layoutLabels));
+const djBubble=el("span","park-dj-bubble");djBubble.hidden=true;layer.append(djBubble);
+async function poll(){
+ if(polling||document.hidden)return;polling=true;
+ try{
+  const [g,s,c]=await Promise.allSettled([call("/api/park/guests",null,""),call("/park/avatars",null,""),call("/api/radio/chat",null,"")]);
+  visitors=[...(g.value?.avatars||[]),...(s.value?.avatars||[])];messages=(c.value?.messages||[]).slice().reverse().slice(0,20);
+  if(active&&avatar&&!visitors.some(v=>v.avatar_id===avatar))visitors.unshift({avatar_id:avatar,nickname:user.nickname});
+  render();lastPoll=Date.now();
+ }catch{}finally{polling=false;}
+}
+async function tick(){
+ if(document.hidden)return;
+ if(active)try{
+  if(guest)await call("/api/park/guests",{action:"heartbeat"},guest.token);
+  else if(token)await call("/park/avatar",{action:"heartbeat"});
+ }catch{guest=null;active=false;avatar=null;user=null;save();}
+ await poll();
+}
+save();restore().then(poll);setInterval(()=>{if(!document.hidden)poll();},6000);setInterval(tick,25000);
+setInterval(()=>{if(!document.hidden&&messages.length)render();},8000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick();});
 })();
+
