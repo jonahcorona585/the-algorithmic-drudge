@@ -695,7 +695,7 @@ let chartEpoch=-1,chartSnapshot=[],lastPlaylistSuccess=0,chartRefreshing=false;
 const chartHour=()=>Math.floor(Date.now()/3600000);
 function renderTopTracks(){
  const target=document.getElementById("top-voted-list");if(!target)return;
- if(tracks.length&&chartEpoch!==chartHour()&&lastPlaylistSuccess>=chartHour()*3600000){
+ if(chartEpoch!==chartHour()&&lastPlaylistSuccess>=chartHour()*3600000){
   chartEpoch=chartHour();
   chartSnapshot=[...tracks].sort((a,b)=>Number(b.up_votes||0)-Number(a.up_votes||0)||Number(b.play_count||0)-Number(a.play_count||0)||String(a.title||"").localeCompare(String(b.title||""))).slice(0,5).map(t=>({...t}));
  }
