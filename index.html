@@ -59,6 +59,24 @@
 #chart .cosmic-rank button{grid-column:3;grid-row:1/4;background:#262e30;border:1px solid #788581;color:#fff;border-radius:8px;padding:9px 12px}
 .chart-note{font-size:12px;color:#b9c2c0;margin:8px 0 0}
 @media(max-width:400px){#chart .top-voted-track.cosmic-rank{grid-template-columns:36px minmax(0,1fr) auto;gap:4px 7px}#chart .cosmic-rank .rank{width:34px;height:34px}#chart .cosmic-rank button{padding:8px}}
+</style><style id="chart-scene-style">
+#chart .chart-banner{min-height:clamp(210px,22vw,310px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;background:#142525;padding:18px;isolation:isolate}
+.chart-scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+#chart .chart-banner:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#10151ce8 0%,#10151c9c 33%,transparent 68%),linear-gradient(0deg,#10151c99,transparent 50%)}
+.chart-rift{transform-box:fill-box;transform-origin:center;animation:chart-rift 20s linear infinite}
+.chart-glow{transform-box:fill-box;transform-origin:center;animation:chart-glow 7s ease-in-out infinite}
+.chart-dust{animation:chart-dust 12s ease-in-out infinite}
+@keyframes chart-rift{to{transform:rotate(360deg)}}
+@keyframes chart-glow{50%{opacity:.68;transform:scale(1.09)}}
+@keyframes chart-dust{50%{transform:translate(7px,-9px);opacity:.35}}
+#chart .chart-banner .chart-event{margin:8px 0 3px;color:#d3e5ba}
+#chart .chart-banner h2{font-size:clamp(29px,3vw,44px);text-shadow:0 2px 10px #000}
+#chart-motion{margin-top:10px;padding:7px 11px;min-height:32px;font-size:11px;border-radius:6px;background:#172225e8;color:#e0ece4;border:1px solid #70897d}
+#chart .chart-links{text-align:right;margin:8px 0;font:600 11px Arial;color:#c0d5c7}
+#chart .chart-links a{text-decoration:underline}
+#chart .chart-banner.motion-paused *{animation-play-state:paused!important}
+#chart :focus-visible{outline:2px solid #b4ebc8;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#chart .chart-scene *{animation:none!important}#chart-motion{display:none}}
 </style></head>
 <body id="top"><header><a href="#top" class="logo">585 <b>RADIO</b></a><nav><a href="#rotation">Music</a><a href="#chart">Top 5</a><a href="#chat">Chat</a><a href="#live">Live streams</a></nav><a href="#upload" class="cta">↑ Upload music</a></header>
 <main><div class="hero"><div class="disc" aria-hidden="true"><div class="label">585<small>RADIO • NY</small></div></div>
@@ -128,7 +146,27 @@
   <a class="noonans-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Noonans+Bar+and+Grill+3170+Lake+Ave+Rochester+NY" target="_blank" rel="noopener noreferrer">Directions ↗</a>
 </aside>
 <div class="grid"><section id="rotation"><div class="tag">01 &nbsp; / &nbsp; Station playlist</div><h2>In rotation</h2><div id="talent-list">Loading playlist…</div></section>
-<section id="chart" class="doomsday-chart"><div class="chart-banner"><div class="chart-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="tag">02 / Listener votes</div><p class="chart-event">Avengers: Doomsday inspired</p><h2>Top 5 tracks</h2><p class="chart-clock" id="chart-clock">Hourly rankings</p></div><div id="top-voted-list">Loading chart…</div><p class="chart-note">Ranked by upvotes, then plays. Rankings refresh each hour.</p></section></div>
+<section id="chart" class="doomsday-chart"><div class="chart-banner"><svg class="chart-scene" viewBox="0 0 720 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="chart-sky" x2=".8" y2="1"><stop stop-color="#101520"/><stop offset=".53" stop-color="#183635"/><stop offset="1" stop-color="#162028"/></linearGradient>
+ <radialGradient id="chart-glow"><stop stop-color="#a4f9d3" stop-opacity=".85"/><stop offset=".28" stop-color="#3cb58e" stop-opacity=".55"/><stop offset="1" stop-color="#1d6c62" stop-opacity="0"/></radialGradient>
+ <linearGradient id="chart-floor" x2="0" y2="1"><stop stop-color="#344641"/><stop offset="1" stop-color="#0b1118"/></linearGradient>
+</defs>
+<path fill="url(#chart-sky)" d="M0 0h720v300H0z"/>
+<ellipse class="chart-glow" cx="549" cy="128" rx="164" ry="150" fill="url(#chart-glow)"/>
+<path d="M-15 228v-39h17v39Z" fill="#253d3c"/><path d="M-10 198v24" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M18 228v-86h20v86Z" fill="#172b31"/><path d="M23 151v71" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M51 228v-48h23v48Z" fill="#172b31"/><path d="M56 189v33" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M84 228v-95h26v95Z" fill="#253d3c"/><path d="M89 142v80" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M117 228v-57h17v57Z" fill="#172b31"/><path d="M122 180v42" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M150 228v-104h20v104Z" fill="#172b31"/><path d="M155 133v89" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M183 228v-66h23v66Z" fill="#253d3c"/><path d="M188 171v51" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M216 228v-28h26v28Z" fill="#172b31"/><path d="M221 209v13" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M249 228v-75h17v75Z" fill="#172b31"/><path d="M254 162v60" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M282 228v-37h20v37Z" fill="#253d3c"/><path d="M287 200v22" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M315 228v-84h23v84Z" fill="#172b31"/><path d="M320 153v69" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M348 228v-46h26v46Z" fill="#172b31"/><path d="M353 191v31" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M381 228v-93h17v93Z" fill="#253d3c"/><path d="M386 144v78" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M414 228v-55h20v55Z" fill="#172b31"/><path d="M419 182v40" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M447 228v-102h23v102Z" fill="#172b31"/><path d="M452 135v87" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M480 228v-64h26v64Z" fill="#253d3c"/><path d="M485 173v49" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M513 228v-26h17v26Z" fill="#172b31"/><path d="M518 211v11" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M546 228v-73h20v73Z" fill="#172b31"/><path d="M551 164v58" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M579 228v-35h23v35Z" fill="#253d3c"/><path d="M584 202v20" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M612 228v-82h26v82Z" fill="#172b31"/><path d="M617 155v67" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M645 228v-44h17v44Z" fill="#172b31"/><path d="M650 193v29" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M678 228v-91h20v91Z" fill="#253d3c"/><path d="M683 146v76" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/><path d="M711 228v-53h23v53Z" fill="#172b31"/><path d="M716 184v38" stroke="#749e8c" stroke-opacity=".38" stroke-width="2" stroke-dasharray="3 6"/>
+<g class="chart-rift" fill="none" stroke-linecap="round">
+ <ellipse cx="550" cy="120" rx="59" ry="81" stroke="#96f2cb" stroke-width="2" stroke-opacity=".9"/>
+ <ellipse cx="550" cy="120" rx="66" ry="88" stroke="#65cead" stroke-width="5" stroke-dasharray="27 7 8 6 39 11" stroke-opacity=".75"/>
+ <ellipse cx="550" cy="120" rx="74" ry="96" stroke="#c7e4a6" stroke-width="2" stroke-dasharray="12 8 3 12 42 7" stroke-opacity=".68"/>
+ <ellipse cx="550" cy="120" rx="83" ry="104" stroke="#4baf9d" stroke-width="3" stroke-dasharray="2 9 18 12" stroke-opacity=".5"/>
+ <path d="M507 53l-9 20 3 13-12 19 5 23-8 16 9 22 1 19 20 20M595 51l12 18-3 17 12 19-5 16 7 18-10 18 2 17-15 22" stroke="#aaf4cb" stroke-width="2"/>
+</g>
+<path d="M0 228h720v72H0z" fill="url(#chart-floor)"/>
+<g stroke="#82998b" stroke-opacity=".45" fill="none"><path d="M0 285L550 226 720 265M0 299L550 228 720 282"/><path d="M0 240h720M0 255h720M0 277h720" stroke-opacity=".24"/></g>
+<path d="M0 0h720v12L0 38z" fill="#11181d"/><path d="M0 32L720 9" stroke="#bca47d" stroke-opacity=".5" stroke-width="2"/>
+<g class="chart-dust" fill="#c1e5ce" opacity=".65"><circle cx="486" cy="38" r="2"/><circle cx="620" cy="58" r="1.8"/><circle cx="643" cy="150" r="2"/><circle cx="477" cy="176" r="1.5"/><circle cx="590" cy="25" r="1.5"/><circle cx="631" cy="207" r="1.4"/></g>
+</svg><div class="tag">02 / Listener votes</div><p class="chart-event">Avengers: Doomsday inspired</p><h2>Top 5 tracks</h2><p class="chart-clock" id="chart-clock">Hourly rankings</p><button type="button" id="chart-motion" aria-pressed="false">Pause visuals</button></div><div class="chart-links"><a href="https://movies.disney.com/avengers-doomsday" target="_blank" rel="noopener noreferrer">Official film gallery ↗</a></div><div id="top-voted-list">Loading chart…</div><p class="chart-note">Ranked by upvotes, then plays. Rankings refresh each hour.</p></section></div>
 <div class="grid"><section class="panel" id="chat"><div class="tag">03 &nbsp; / &nbsp; Community</div><h2>Listener chat</h2><div class="chatbar"><span id="radio-chat-status">Connecting…</span><span id="radio-chat-online"></span></div><div id="radio-chat-messages" role="log"></div><form class="radio-chat-form" id="radio-chat-form">
           <label class="radio-chat-name-label" for="radio-chat-name">YOUR NAME</label>
           <input id="radio-chat-name" name="nickname" maxlength="22" placeholder="Rochester Listener" autocomplete="nickname">
@@ -857,4 +895,9 @@ setInterval(()=>{load(player.getState().phase==="waiting"&&!tracks.length);refre
 initRadioChat();
 
 })();
-</script><script src="radio-community-config.js"></script><script src="radio-community.js"></script></body></html>
+</script><script src="radio-community-config.js"></script><script src="radio-community.js"></script><script>
+(()=>{const button=document.getElementById("chart-motion"),banner=document.querySelector("#chart .chart-banner");if(!button||!banner)return;
+let paused=false;try{paused=localStorage.getItem("585-chart-motion")==="paused";}catch{}
+function apply(){banner.classList.toggle("motion-paused",paused);button.textContent=paused?"Play visuals":"Pause visuals";button.setAttribute("aria-pressed",String(paused));}
+button.addEventListener("click",()=>{paused=!paused;try{localStorage.setItem("585-chart-motion",paused?"paused":"playing");}catch{}apply();});apply();})();
+</script></body></html>
