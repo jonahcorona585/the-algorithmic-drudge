@@ -130,6 +130,7 @@ jobs:
           cp -R downtown-materials _site/downtown-materials
           cp human-library.html human-viewer.js vehicle-library.html downtown-credits.html _site/
           cp -R human-library vehicle-library vehicle-models player-assets _site/
+          cp cloud-schedule.mjs downtown.webp _site/
           for file in human-library/manifest.json human-library/HSR0015-Body-023.mesh human-library/HSR0042-Body-018.mesh player-assets/jonah-original.mesh player-assets/jonah-original.webp vehicle-library/manifest.json vehicle-models/blue-sedan-car.glb; do
             test -s "_site/$file" || exit 1
           done
@@ -161,7 +162,7 @@ jobs:
           artifact_name: github-pages-${{ github.run_id }}
       - name: Verify the deployed park artwork
         run: |
-          for asset in player-assets/jonah-original.mesh player-assets/jonah-original.webp human-library.html human-viewer.js human-library/manifest.json vehicle-library.html vehicle-library/manifest.json downtown-credits.html downtown-interiors.json character-materials/denim_fabric_06-color.webp downtown-world.js downtown-world.css downtown-map.json downtown-presence.js night-rochester.webp park-day.webp park-cast.css radio-park-theme.css park-cast/scene-night.webp scene-ecosystem.js scene-cast/jonah-stand.webp battle-arena.html battle-arena.js; do
+          for asset in cloud-schedule.mjs downtown.webp player-assets/jonah-original.mesh player-assets/jonah-original.webp human-library.html human-viewer.js human-library/manifest.json vehicle-library.html vehicle-library/manifest.json downtown-credits.html downtown-interiors.json character-materials/denim_fabric_06-color.webp downtown-world.js downtown-world.css downtown-map.json downtown-presence.js night-rochester.webp park-day.webp park-cast.css radio-park-theme.css park-cast/scene-night.webp scene-ecosystem.js scene-cast/jonah-stand.webp battle-arena.html battle-arena.js; do
             code=$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "${{ steps.deployment.outputs.page_url }}$asset")
             test "$code" = 200 || { echo "Deployed park asset $asset returned HTTP $code"; exit 1; }
           done
