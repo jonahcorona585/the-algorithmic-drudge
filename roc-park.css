@@ -67,3 +67,5 @@
  body#top>.mobile-radio-nav button{flex:1;min-width:0;max-width:220px;margin:auto;padding:8px 12px;border:1px solid #ffffff12;border-radius:8px;background:#23262b;color:#f2e8d7;font:700 12px/1.2 system-ui;white-space:nowrap}
  body#top>.mobile-radio-nav button[aria-selected=true]{background:#f5b638;color:#17120b;border-color:#f5b638}
 }
+
+.mobile-radio-panel{scrollbar-width:none;-ms-overflow-style:none}.mobile-radio-panel::-webkit-scrollbar{display:none;width:0;height:0}
