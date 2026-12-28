@@ -86,6 +86,7 @@
   try{
    const r=await fetch(stationApi+"/api/radio/chat",{cache:"no-store"});if(!r.ok)throw Error("Live chat is unavailable.");
    const d=await r.json();const messages=d.messages||[],key=messages.map(m=>m.id+":"+m.message).join("|");if(key===lastChatKey&&chatList.childElementCount)return;const atBottom=chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<35;lastChatKey=key;chatList.replaceChildren();
+   if(!messages.length)chatList.append(make("p","No messages yet."));
    for(const m of messages){
     const row=make("div");row.className="park-chat-row";const name=make("strong",m.nickname+": ");row.append(name,document.createTextNode(m.message));chatList.append(row);
    }
