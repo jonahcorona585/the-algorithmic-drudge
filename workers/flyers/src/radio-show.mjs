@@ -91,8 +91,9 @@ export async function prepareRadioShow(env,reserve,durationOf){
    await db.prepare("UPDATE radio_shows SET script_json=? WHERE id=?").bind(JSON.stringify(script),id).run();
   }
   for(let batch=0;batch<4&&clips.length<script.length;batch++){
-  stage="voice";
+  stage="voice-budget";
   if(!await reserve(db,"voice",40))throw Error("Daily voice budget reached");
+  stage="voice-provider";
   const line=script[clips.length],speaker=line.host==="Rook"?"orion":"arcas";
   const stream=await env.AI.run("@cf/deepgram/aura-2-en",{text:line.text,speaker,encoding:"mp3",container:"none"});
   const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
