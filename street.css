@@ -211,3 +211,22 @@ body#top>header{position:sticky;top:0;margin-bottom:-68px;backdrop-filter:blur(7
  .street-mobile-ad{top:90px;height:185px}
  .street-route{bottom:194px}
 }
+
+
+/* Night Subway radio direction */
+:root{color-scheme:dark}
+body{--ink:#090d14;--paper:#f2ede1;--hot:#e8ad61;background:radial-gradient(ellipse at 50% 0%,#18263a 0,#0b1018 54%,#07090e 100%);color:var(--paper)}
+header{position:sticky;top:0;z-index:20;background:#0a1018e8;border-bottom:1px solid #d8aa6240;backdrop-filter:blur(14px)}
+.logo b{color:#e8ad61}
+.hero{isolation:isolate;position:relative;overflow:hidden;min-height:500px;color:#f4eee2;background:linear-gradient(90deg,#141c29 0%,#1a2028 48%,#0a1019 100%);border:1px solid #b58c5848;box-shadow:0 26px 70px #0008}
+.hero:before{content:"";position:absolute;inset:0 0 0 38%;z-index:-1;opacity:.88;background:radial-gradient(ellipse at 63% 16%,#f3c67a99 0 1%,transparent 11%),linear-gradient(180deg,transparent 0 67%,#090c12 67.5% 100%),linear-gradient(90deg,#252a2e 0 3%,#111922 3.2% 7%,#283039 7.2% 8%,transparent 8.2% 92%,#273039 92.2% 93%,#111922 93.2% 97%,#252a2e 97.2% 100%),repeating-linear-gradient(0deg,transparent 0 48px,#c6b39122 49px 50px,transparent 51px 82px),linear-gradient(135deg,#26303b,#101720 70%);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);animation:subway-lights 12s ease-in-out infinite alternate}
+.hero:after{background:repeating-linear-gradient(0deg,transparent 0 31px,#d9dce20b 32px 33px),linear-gradient(180deg,transparent 0 72%,#080a0e99 72% 100%);mix-blend-mode:screen;opacity:.55}
+.hero .tag,.hero h1,.hero p,.hero button,.hero a{position:relative;z-index:2}.hero .tag{color:#f1bd73}.hero .dot{color:#70e6c4}.hero p{color:#ded9d0}.hero button{background:#efb765;color:#15131a}.hero button:hover{background:#ffd38a}.hero a{color:#f4eee2}
+.hero h1{width:43%;line-height:0}.hero .disc{z-index:1;width:48%;aspect-ratio:1.48;right:4%;top:50%;border-radius:20px;border:2px solid #b7a17d;background:linear-gradient(180deg,#29323b,#10161d 55%,#080b11);box-shadow:0 28px 55px #000b,inset 0 2px #ffffff36;transform:translateY(-50%);animation:boombox-glow 5s ease-in-out infinite alternate}
+.hero .disc:before{inset:10px;border:1px solid #667078;border-radius:13px;background:radial-gradient(circle at 15% 50%,#05070a 0 10%,#38414a 10.5% 11%,#151b22 12% 19%,#080b0e 19.5% 22%,transparent 22.5%),radial-gradient(circle at 85% 50%,#05070a 0 10%,#38414a 10.5% 11%,#151b22 12% 19%,#080b0e 19.5% 22%,transparent 22.5%),linear-gradient(180deg,transparent 0 77%,#05080c 77% 88%,transparent 88%)}
+.hero .label{inset:29% 35%;display:grid;place-content:center;border:1px solid #758795;border-radius:8px;background:linear-gradient(145deg,#1b373c,#101b20);color:#f5ce8e;box-shadow:inset 0 0 18px #000c,0 0 0 2px #080b10;transform:none;animation:none;font:900 clamp(18px,3vw,42px)/.95 Arial,sans-serif;letter-spacing:-.07em}.hero .label small{margin-top:8px;color:#8edcc3;font:700 clamp(7px,.8vw,11px)/1.3 'Courier New',monospace;letter-spacing:.09em}.hero .label:after{display:none}
+.editorial{background:linear-gradient(130deg,#101722,#0a1018);border:1px solid #b58c5833;border-radius:18px;padding:clamp(18px,3vw,36px)}.ed-kicker{color:#e8ad61}.ed-feature,.ed-card{background:#141d29;border:1px solid #53606b;border-radius:12px}.ed-art{filter:saturate(.7) brightness(.65)}.ed-links a{border-color:#4c5661;color:#e8ded0}
+.grid>.panel,#chat.panel{background:linear-gradient(155deg,#17212d,#0d131c);border:1px solid #a985554d;box-shadow:0 16px 38px #0005}#chat.panel{border:7px solid #10141b;box-shadow:0 0 0 1px #667078,0 18px 44px #0009,inset 0 0 28px #6ea99712}.panel input,.panel select{background:#080e15;border-color:#4d5966;color:#f5f1e8}.bar{background:#090e16f2;border-color:#b58c5848}.controls button{background:#e8ad61;color:#111721}.controls button:hover{background:#ffce82}
+@keyframes subway-lights{from{filter:brightness(.78)}to{filter:brightness(1.12)}}@keyframes boombox-glow{from{box-shadow:0 24px 48px #000a,inset 0 2px #ffffff25}to{box-shadow:0 30px 60px #000b,0 0 32px #d2a05c24,inset 0 2px #ffffff44}}
+@media(max-width:620px){.hero{min-height:430px}.hero .disc{width:73%;right:-5%;top:auto;bottom:-7%;transform:none;opacity:.82}.hero h1{width:74%}.hero p{max-width:61%}}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero .disc{animation:none!important}}
