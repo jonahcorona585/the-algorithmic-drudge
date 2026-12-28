@@ -33,7 +33,7 @@
  for(const b of [join,leave,remove,logout,close])b.type="button";
  status.setAttribute("role","status");
  dialog.append(title,info,providers,consentLabel,join,leave,remove,logout,status,chatPanel,close);document.body.append(dialog);
- let token="",user=null,active=false,activeAvatarId="",people=new Map(),pollTimer=0,chatTimer=0,chatBusy=false;
+ let token="",user=null,active=false,activeAvatarId="",character=null,people=new Map(),pollTimer=0,chatTimer=0,chatBusy=false;
  try{token=sessionStorage.getItem("585-community-token")||"";}catch{}
  async function call(path,body){
   const headers={};if(token)headers.Authorization="Bearer "+token;
@@ -46,12 +46,12 @@
   providers.hidden=!!user;consentLabel.hidden=join.hidden=!user||active;
   leave.hidden=!user||!active;remove.hidden=logout.hidden=!user;chatPanel.hidden=!user||!active;
   join.disabled=!consent.checked;
-  info.textContent=user?"Signed in as "+user.nickname+". Your saved character appears in MLK Park while you are in live chat. Its profile photo is visible to other park visitors.":"Sign in with a social account to create a saved park character from your profile photo.";
+  info.textContent=user?(character?"Saved character · "+character.personality+". Ability · "+character.ability+". Your profile photo is its likeness.":"Signed in as "+user.nickname+". Enter live chat and consent to create a saved park character from your profile photo."):"Sign in with a social account to create a saved park character from your profile photo.";
   open.textContent=active?"Park live chat · online":"Enter MLK Park live chat";
  }
  async function refreshUser(){
-  if(!token){user=null;active=false;paint();return;}
-  try{const d=await call("/auth/me");user=d.user;const s=await call("/park/status");activeAvatarId=s.avatar_id||"";active=s.active;if(s.created&&!s.active){const joined=await call("/park/avatar",{action:"join",consent:true});activeAvatarId=joined.avatar_id||activeAvatarId;active=true;}}
+  if(!token){user=null;active=false;character=null;activeAvatarId="";paint();return;}
+  try{const d=await call("/auth/me");user=d.user;const s=await call("/park/status");activeAvatarId=s.avatar_id||"";character=s.created?{personality:s.personality,ability:s.ability,appearance_seed:s.appearance_seed}:null;active=s.active;if(s.created&&!s.active){const joined=await call("/park/avatar",{action:"join",consent:true});activeAvatarId=joined.avatar_id||activeAvatarId;character=joined;active=true;}}
   catch{saveToken("");user=null;active=false;}
   paint();
  }
@@ -72,8 +72,8 @@
   status.textContent="Working…";
   try{
    await call("/park/avatar",{action,consent:action==="join"&&consent.checked});
-   if(action==="join"){active=true;const s=await call("/park/status");activeAvatarId=s.avatar_id||activeAvatarId;}
-   if(action==="leave"||action==="remove"){active=false;if(action==="remove")activeAvatarId="";}
+   if(action==="join"){active=true;const s=await call("/park/status");activeAvatarId=s.avatar_id||activeAvatarId;character={personality:s.personality,ability:s.ability,appearance_seed:s.appearance_seed};}
+   if(action==="leave"||action==="remove"){active=false;if(action==="remove"){activeAvatarId="";character=null;}}
    if(action==="join")await loadChat();
    consent.checked=false;status.textContent=action==="remove"?"Saved character removed.":action==="leave"?"You left live chat.":"Your saved character is now in MLK Park live chat.";
    paint();await poll();
@@ -106,10 +106,10 @@
  setInterval(()=>{if(dialog.open&&active)loadChat();},6000);
  logout.onclick=async()=>{
   try{if(active)await call("/park/avatar",{action:"leave"});await call("/auth/logout",{});}catch{}
-  saveToken("");user=null;active=false;consent.checked=false;status.textContent="Signed out.";paint();await providersList();
+  saveToken("");user=null;active=false;activeAvatarId="";character=null;consent.checked=false;status.textContent="Signed out.";paint();await providersList();
  };
  function sprite(a){
-  const node=make("div");node.className="park-person";node.title=a.nickname;
+  const node=make("div");node.className="park-person";node.title=a.nickname+" · "+(a.personality||"park visitor")+" · "+(a.ability||"");
   // Original illustrated body, with the consented photo used for the head.
   node.innerHTML='<svg viewBox="0 0 40 72" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="69" rx="15" ry="3" fill="#101014" opacity=".6"/><g class="legs" stroke="#26364a" stroke-width="7" stroke-linecap="round"><path d="M16 43 L13 64"/><path d="M24 43 L27 64"/></g><path d="M9 65h9m6 0h9" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M12 22 Q20 18 28 22 L29 44 Q20 49 11 44Z" fill="var(--shirt)"/><g class="arms" stroke="var(--shirt)" stroke-width="6" stroke-linecap="round"><path d="M12 25 L6 41"/><path d="M28 25 L34 41"/></g></svg>';
   node.dataset.avatarId=a.avatar_id;node.dataset.personality=a.personality||"listener";node.dataset.ability=a.ability||"follows the live beat";node.dataset.appearanceSeed=a.appearance_seed||a.avatar_id;
