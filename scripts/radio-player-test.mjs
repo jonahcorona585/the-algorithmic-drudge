@@ -6,9 +6,9 @@ const inline=[...html.matchAll(/<script([^>]*)>(.*?)<\/script>/gs)].filter(m=>!m
 if(!inline.length)throw new Error("Station inline JavaScript missing");
 for(const m of inline)new Function(m[2]);
 const playerStart=html.indexOf("function createRadioPlayer"),playerEnd=html.indexOf("\n(()=> {",playerStart);
-const chatStart=html.indexOf("function initRadioChat(){"),chatEnd=html.indexOf("const el=id=>",chatStart);
-if(playerStart<0||playerEnd<0||chatStart<0||chatEnd<0)throw new Error("Station DJ implementation or chat block missing");
-const factory=html.slice(playerStart,playerEnd),chatCode=html.slice(chatStart,chatEnd);
+if(playerStart<0||playerEnd<0)throw new Error("Station player implementation missing");
+if(/id="chat"|href="#chat"|Meet the DJs|function initRadioChat\(|id="ask-dj"/i.test(html))throw new Error("Removed chat or DJ introduction UI remains");
+const factory=html.slice(playerStart,playerEnd);
 const createRadioPlayer=new Function(factory+"\nreturn createRadioPlayer;")();
 // Verify a trusted ordinary click starts playback once ready, and a
 // successful start/manual pause disarms the entry hook permanently.
@@ -75,48 +75,6 @@ live.p.skip();await flush();assert(!live.state.live,"manual skip switches to on-
 return {fixtures:["allowed catalog only","male voice intro metadata","pause/resume counts","shuffle across refresh","no repeat at rotation boundary","removed active track","bounded all-track failures","autoplay blocked and retry","skip cancels stale speech","paid sponsor approval and frequency","rejected unapproved ad","speech unavailable fallback","2.5s no-start watchdog","onstart full utterance deadline","shared late join and drift correction","scheduled intro and manual exit"],passed:16};
 
 })();
-const chatResult=await (async()=>{
-
-const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
-const t={id:"11111111-1111-4111-8111-111111111111",artist:"Artist A",title:"Song A"},state={phase:"playing",current:t,tracks:[t]};
-function initialize(shared){
- const elems={},events={},posts=[],played=[],sharedRows=[];
- const ids=["radio-chat-form","radio-chat-messages","radio-chat-name","radio-chat-message","radio-chat-send","radio-chat-status","radio-chat-online"];
- for(const id of ids)elems[id]={value:"",textContent:"",innerHTML:"",scrollHeight:100,scrollTop:100,clientHeight:80,disabled:false,focus(){},addEventListener(name,fn){events[id+"|"+name]=fn}};
- const document={getElementById:id=>elems[id]},localStorage={getItem:()=>"",setItem(){}},ready=()=>true,voterId="visitor",setInterval=()=>0;
- const esc=x=>String(x??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
- const player={getState:()=>state,peek:()=>null};
- const startTrack=row=>played.push(row.id);
- const request=async(path,opt)=>{
-  if(opt?.method==="POST"){
-   posts.push(JSON.parse(opt.body));
-   const msg=posts.at(-1).message;sharedRows.push({id:"human",nickname:"Listener",message:msg,created_at:"2026-12-27T18:00:00Z",role:"listener",is_dj:false});
-   if(/^@DJ/i.test(msg)&&shared){sharedRows.push({id:"bot",nickname:"585 Virtual DJ",message:"Found Song A.",created_at:"2026-12-27T18:00:01Z",role:"dj",is_dj:true,suggested_track_id:"11111111-1111-4111-8111-111111111111"});}
-   return {capabilities:shared?{radioDj:"shared-v1"}:{},dj_status:"posted"};
-  }
-  return {online:1,capabilities:shared?{radioDj:"shared-v1"}:{},messages:[...sharedRows]};
- };
- const run=new Function("document","localStorage","ready","voterId","setInterval","esc","player","startTrack","request",chatCode+"\ninitRadioChat();");
- run(document,localStorage,ready,voterId,setInterval,esc,player,startTrack,request);
- return {elems,events,posts,played};
-}
-async function flush(){for(let i=0;i<10;i++)await Promise.resolve();}
-let shared=initialize(true);await flush();assert(shared.elems["radio-chat-messages"].innerHTML.includes("Rochester, the mic is yours"),"empty chat requested branding");
-shared.elems["radio-chat-name"].value="Listener";shared.elems["radio-chat-message"].value="@DJ request Song A";
-await shared.events["radio-chat-form|submit"]({preventDefault(){}});await flush();
-assert(shared.posts.length===1&&shared.posts[0].message.includes("@DJ")&&shared.posts[0].playing_track_id==="11111111-1111-4111-8111-111111111111","shared DJ request posted as human once with optional active catalog context");
-assert(shared.elems["radio-chat-messages"].innerHTML.includes("radio-chat-dj")&&shared.elems["radio-chat-messages"].innerHTML.includes('data-dj-play="11111111-1111-4111-8111-111111111111"'),"server-owned DJ distinct and play opt-in");
-assert(shared.played.length===0&&!shared.elems["radio-chat-messages"].innerHTML.includes("YOU · LOCAL"),"shared response no local impersonation or auto play");
-shared.events["radio-chat-messages|click"]({target:{closest:()=>({dataset:{djPlay:"11111111-1111-4111-8111-111111111111"}})}});assert(shared.played.length===1,"explicit play action");
-let local=initialize(false);await flush();local.elems["radio-chat-name"].value="Listener";local.elems["radio-chat-message"].value="@DJ request Song A";
-await local.events["radio-chat-form|submit"]({preventDefault(){}});await flush();
-assert(local.posts.length===0,"local fallback does not post");
-assert(local.elems["radio-chat-messages"].innerHTML.includes("VIRTUAL DJ · LOCAL")&&local.elems["radio-chat-messages"].innerHTML.includes('data-dj-play="11111111-1111-4111-8111-111111111111"'),"local marked clearly and play opt-in");
-local.elems["radio-chat-name"].value="Listener";local.elems["radio-chat-message"].value="Good song!";
-await local.events["radio-chat-form|submit"]({preventDefault(){}});await flush();assert(local.posts.length===1&&local.posts[0].message==="Good song!","ordinary public chat unchanged");
-return {passed:7,checks:["requested empty copy","shared DJ uses human POST","server bot identity rendering","no autoplay or duplicate local reply","explicit Play","local fallback private","ordinary shared chat"]};
-
-})();
-console.log(JSON.stringify({inlineSyntaxValidated:inline.length,player:playerResult,chat:chatResult},null,2));
+console.log(JSON.stringify({inlineSyntaxValidated:inline.length,player:playerResult,removedSectionsVerified:true},null,2));
 
 
