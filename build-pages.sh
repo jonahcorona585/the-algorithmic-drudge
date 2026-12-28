@@ -6,6 +6,12 @@ for file in track-comments.js noonans-ad.css noonans-night.webp noonans-food.web
   cp "$file" _site/
 done
 
+# MLK Park scene and social avatar controls.
+for file in park-people.js roc-park.js roc-park.css park-clean.webp park-day.webp park-day-clean.webp station-layout.css noonans-ad.css noonans-photos.js track-comments.js radio-community.js radio-community-config.js; do
+  test -s "$file" || { echo "Missing park asset: $file" >&2; exit 1; }
+  cp "$file" _site/
+done
+
 # Optional browser-restricted Google Maps key. Unset means no Places calls.
 if [ -n "${NOONANS_PLACES_KEY:-}" ]; then
   node <<'NODE'
