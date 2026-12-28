@@ -48,3 +48,15 @@ body#top .hero button{box-shadow:0 3px 15px #0006}
 @media(max-width:850px){.transit-hub{grid-template-columns:1fr}.transit-console{max-width:350px}.transit-hub .poster-rail{gap:10px}body#top .hero h1{width:min(62%,360px)}}
 @media(max-width:560px){.transit-plate{left:66%;width:max(100vw,177.74vh)}.transit-hub .poster-rail{grid-template-columns:1fr 1fr}.transit-hub .network-poster{display:none}.noonans-art{width:100%}body#top .hero{min-height:220px}body#top .hero h1{width:70%}}
 @media(prefers-reduced-motion:reduce){.scene-bus{animation:none;transform:translateX(44%)}}
+
+/* Weathered enamel lettering on the chart wall. */
+body#top #chart .paint-artist{
+ font:italic 700 clamp(26px,2.9vw,46px)/1.06 StreetBlock,Impact,Arial,sans-serif;
+ text-transform:uppercase;letter-spacing:.02em;
+ background-image:radial-gradient(circle at 20% 40%,#292b29 0 .45px,transparent 1.05px),linear-gradient(175deg,#f6e7bc 0%,var(--ink-color) 25%,var(--ink-color) 68%,#a79672 100%);
+ background-size:7px 9px,100% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;
+ -webkit-text-stroke:.55px #202523;text-shadow:none;
+ filter:drop-shadow(1px 2px 0 #171b1c) drop-shadow(2px 3px 0 #121718);
+}
+body#top #chart .paint-track{font-family:StreetBlock,Arial,sans-serif;letter-spacing:.045em}
+@media(forced-colors:active){body#top #chart .paint-artist{background:none;color:CanvasText;filter:none;-webkit-text-stroke:0}}
