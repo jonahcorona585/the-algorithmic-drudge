@@ -1,0 +1,57 @@
+{
+  "Xerox Tower": {
+    "front": {
+      "file": "xerox-front.webp",
+      "bottom": 0.24,
+      "top": 0.99
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Xerox_Tower,_Clinton_Avenue_and_Broad_Street,_Rochester,_NY_(54420882373).jpg"
+  },
+  "Sibley Square": {
+    "left": {
+      "file": "sibley-left.webp",
+      "bottom": 0.02,
+      "top": 0.98
+    },
+    "right": {
+      "file": "sibley-right.webp",
+      "bottom": 0.02,
+      "top": 0.98
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Sibley%27s,_Lindsay_and_Curr_Building_(Sibley_Square),_Main_Street_and_Clinton_Avenue,_Rochester,_NY_(54420834214).jpg"
+  },
+  "Rochester City Hall": {
+    "left": {
+      "file": "hall-left.webp",
+      "bottom": 0.02,
+      "top": 0.96
+    },
+    "right": {
+      "file": "hall-right.webp",
+      "bottom": 0.02,
+      "top": 0.96
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Rochester_City_Hall_(Old_Post_Office),_Church_Street_and_Fitzhugh_Street,_Rochester,_NY_(54420645956).jpg"
+  },
+  "Times Square Building": {
+    "left": {
+      "file": "times2-left.webp",
+      "bottom": 0.015,
+      "top": 0.3
+    },
+    "right": {
+      "file": "times2-right.webp",
+      "bottom": 0.015,
+      "top": 0.3
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Times_Square_Building,_Exchange_Boulevard_and_Broad_Street,_Rochester,_NY_(54420897293).jpg"
+  },
+  "Legacy Tower": {
+    "front": {
+      "file": "legacy2-front.webp",
+      "bottom": 0.12,
+      "top": 0.86
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Legacy_Tower,_Bausch_and_Lomb_Place,_Rochester,_NY_(54420897823).jpg"
+  }
+}

@@ -1,5 +1,6 @@
 import * as T from "three";
 import {hash,random} from "./navigation.js";
+import {flatTerrain} from "./terrain.js";
 const color=c=>new T.Color(c);
 function inst(geometry,material,items){
  const m=new T.InstancedMesh(geometry,material,items.length),d=new T.Object3D();
@@ -12,7 +13,7 @@ function contains(p,x,z){
   const a=p[i],c=p[j];if((a[1]>z)!==(c[1]>z)&&x<(c[0]-a[0])*(z-a[1])/(c[1]-a[1])+a[0])b=!b;
  }return b;
 }
-export function addDetails(group,data,night){
+export function addDetails(group,data,night,terrain=flatTerrain){
  const boxes=[],poles=[],lamps=[],wood=[],doors=[],rng=random(58522),grid=new Map();
  const cell=35,key=(x,z)=>Math.floor(x/cell)+":"+Math.floor(z/cell);
  const obstacles=[...data.buildings.map(([p])=>p),...data.areas.filter(([k])=>k==="water").map(([,p])=>p)];
@@ -26,13 +27,14 @@ export function addDetails(group,data,night){
  const free=(x,z)=>!(grid.get(key(x,z))||[]).some(p=>contains(p,x,z));
  for(const [p,h,type,name] of data.buildings){
   if(p.length<3)continue;
+  const cx0=p.reduce((s,a)=>s+a[0],0)/p.length,cz0=p.reduce((s,a)=>s+a[1],0)/p.length,base=terrain.height(cx0,cz0);
   let area=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];area+=a[0]*b[1]-b[0]*a[1];}
   let longest=null;
   for(let i=0;i<p.length;i++){
    const a=p[i],b=p[(i+1)%p.length],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
    if(len<1||len>250)continue;
    const yaw=Math.atan2(dx,dz),mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;
-   boxes.push([mx,h+.16,mz,.19,.32,len+.12,yaw,0x53504b]);
+   boxes.push([mx,base-terrain.height(mx,mz)+h+.16,mz,.19,.32,len+.12,yaw,0x53504b]);
    if(!longest||len>longest.len)longest={a,b,dx,dz,len,mx,mz};
   }
   if(!longest)continue;
@@ -46,8 +48,8 @@ export function addDetails(group,data,night){
   if(h>8&&len>10){
    const cx=p.reduce((s,a)=>s+a[0],0)/p.length,cz=p.reduce((s,a)=>s+a[1],0)/p.length;
    if(contains(p,cx,cz)){
-    boxes.push([cx,h+.55,cz,2.7,1.05,3.4,0,0x626362]);
-    if(h>25)boxes.push([cx+2.2,h+.4,cz,1.1,.75,1.8,0,0x777570]);
+    boxes.push([cx,base-terrain.height(cx,cz)+h+.55,cz,2.7,1.05,3.4,0,0x626362]);
+    if(h>25)boxes.push([cx+2.2,base-terrain.height(cx+2.2,cz)+h+.4,cz,1.1,.75,1.8,0,0x777570]);
    }
   }
   if((type==="retail"||type==="commercial")&&len>8&&rng()<.55){
@@ -108,10 +110,11 @@ export function addDetails(group,data,night){
    wood.push([x-Math.sin(a)*.23,.74,z-Math.cos(a)*.23,1.65,.32,.07,a,0x78634a]);
   }
  }
+ const grounded=items=>items.map(([x,y,z,...rest])=>[x,y+terrain.height(x,z),z,...rest]);
  const standard=new T.MeshStandardMaterial({color:0xffffff,roughness:.9});
- group.add(inst(new T.BoxGeometry(1,1,1),standard,boxes),inst(new T.CylinderGeometry(1,1,1,7),standard,poles),
-  inst(new T.BoxGeometry(1,1,1),standard,wood),inst(new T.BoxGeometry(1,1,1),standard,doors));
+ group.add(inst(new T.BoxGeometry(1,1,1),standard,grounded(boxes)),inst(new T.CylinderGeometry(1,1,1,7),standard,grounded(poles)),
+  inst(new T.BoxGeometry(1,1,1),standard,grounded(wood)),inst(new T.BoxGeometry(1,1,1),standard,grounded(doors)));
  const lm=new T.MeshStandardMaterial({color:0xe2d0a2,emissive:0xffc675,emissiveIntensity:0});
- const lights=inst(new T.BoxGeometry(1,1,1),lm,lamps);group.add(lights);
+ const lights=inst(new T.BoxGeometry(1,1,1),lm,grounded(lamps));group.add(lights);
  return ()=>{lm.emissiveIntensity=night.value*1.6;};
 }

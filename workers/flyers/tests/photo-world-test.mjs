@@ -22,10 +22,15 @@ let r=await parkRoute(req("/park/avatar",{action:"join",consent:true,appearance:
 sql.prepare("INSERT INTO radio_user_avatars VALUES(?,1)").run("alice");
 sql.prepare("INSERT INTO radio_user_avatar_views VALUES(?,?,?,?,?,?,?)").run("alice","stand-front","test-key","v1",240,660,100);
 r=await parkRoute(req("/park/avatar",{action:"join",consent:true}),env);assert.equal(r.status,200);const joined=await r.json();assert(joined.avatar_id);
-r=await parkRoute(req("/park/avatars?scene=mlk"),env);let d=await r.json();assert.equal(d.avatars.length,1);assert.equal(d.avatars[0].photo_views["stand-front"].width,240);
+r=await parkRoute(req("/park/avatars?scene=mlk"),env);let d=await r.json();assert.equal(d.avatars.length,0);
+r=await parkRoute(req("/park/self"),env);assert.equal(r.status,200);d=await r.json();assert.equal(d.player.avatar_id,joined.avatar_id);assert.equal(d.player.photo_views["stand-front"].version,"v1");
+assert.equal((await parkRoute(req("/park/self",null,"b".repeat(64)),env)).status,401);
+assert.equal((await userAvatarRoute(req("/api/radio/user-avatar?member="+joined.avatar_id+"&view=stand-front"),env)).status,403);
+assert.equal((await userAvatarRoute(req("/api/radio/user-avatar?view=stand-front",null,"b".repeat(64)),env)).status,401);
 r=await userAvatarRoute(req("/api/radio/user-avatar",{action:"visibility",enabled:false}),env);assert.equal(r.status,200);
 r=await parkRoute(req("/park/avatar",{action:"heartbeat"}),env);assert.equal(r.status,409);
 d=await (await parkRoute(req("/park/avatars?scene=mlk"),env)).json();assert.equal(d.avatars.length,0);
+d=await (await parkRoute(req("/park/self"),env)).json();assert.equal(d.player,null);
 r=await eventsRoute(req("/api/radio/events",{action:"create",title:"Test show",description:"",scene:"mlk",starts_at:Date.now()+60000,minutes:30,tracks:[]}),env);
 assert.equal(r.status,201,await r.clone().text());const ev=await r.json();
 r=await eventsRoute(req("/api/radio/events",{action:"rsvp",id:ev.id,attending:true}),env);assert.equal(r.status,200);

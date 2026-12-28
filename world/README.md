@@ -13,3 +13,9 @@ To refresh the extract, from this directory run `python3 tools/download-map.py` 
 Player appearance uses the account's published front photo for face and clothing colors on a 3D rig. A single view cannot recover exact side and back geometry. Walks use a shared clock, rounded pedestrian routes, two-bone leg IK, planted feet, heel/toe roll, counter-rotating shoulders and timed turns. No private photo is embedded in the code or map. A local-only `?world-test=1` fixture can test the rig on localhost.
 
 Three.js is distributed under the MIT license in `THREE-LICENSE.txt`.
+
+## Terrain and photo façades
+
+The terrain grid is derived from public USGS 3DEP elevation data. Street routes, building foundations, and player foot targets follow the same grid. River boundaries are cut out of the terrain. The five named building façades use cropped photographs by Warren LeMay under CC BY-SA 2.0. See `../downtown-photos/credits.html` for sources and license. The façades are approximate placements on mapped footprints.
+
+The camera automatically follows the signed-in account's own player. Source photos are authenticated and never served through the public member endpoint. An opaque 3D ski mask covers the player's head. A single photo supplies approximate clothing colors, not an exact 3D reconstruction.

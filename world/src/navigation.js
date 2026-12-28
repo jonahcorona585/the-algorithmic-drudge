@@ -1,3 +1,4 @@
+import {flatTerrain,roadProfile} from "./terrain.js";
 // Navigation follows mapped pedestrian paths and the sidewalks of walkable streets.
 export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export const smooth=x=>x*x*(3-2*x);
@@ -5,12 +6,13 @@ export function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^
 export function random(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};}
 const foot=new Set(["footway","path","pedestrian","steps","cycleway"]);
 const noWalk=new Set(["primary_link","secondary_link","busway"]);
-export function makeGraph(roads){
+export function makeGraph(roads,terrain=flatTerrain){
  const nodes=[], shared=new Map();
- function add(x,z){const n={x,z,links:[]};nodes.push(n);return nodes.length-1;}
+ function add(x,z,y=terrain.height(x,z)+.20){const n={x,y,z,links:[]};nodes.push(n);return nodes.length-1;}
  function link(a,b){if(a===b)return;const A=nodes[a],B=nodes[b],d=Math.hypot(A.x-B.x,A.z-B.z);if(d<.08)return;A.links.push([b,d]);B.links.push([a,d]);}
  for(const [wayId,[type,width,pts,bridge]] of roads.entries()){
   if(noWalk.has(type)||pts.length<2)continue;
+  const profile=roadProfile(pts,bridge,terrain);
   const isFoot=foot.has(type), sides=isFoot?[0]:[-1,1];
   for(const side of sides){
    let prev=-1;
@@ -20,12 +22,12 @@ export function makeGraph(roads){
     const off=side*(width/2+1.05);
     const x=p[0]-dz/len*off,z=p[1]+dx/len*off;
     if(Math.abs(x)>608||Math.abs(z)>713){prev=-1;continue;}
-    const id=add(x,z);
+    const id=add(x,z,profile(x,z,Math.min(i,pts.length-2),i===pts.length-1?1:0)+.20);
     if(prev>=0){
      const A=nodes[prev],B=nodes[id],count=Math.ceil(Math.hypot(B.x-A.x,B.z-A.z)/5);
      let last=prev;
      for(let j=1;j<count;j++){
-      const t=j/count,next=add(A.x+(B.x-A.x)*t,A.z+(B.z-A.z)*t);link(last,next);last=next;
+      const t=j/count,next=add(A.x+(B.x-A.x)*t,A.z+(B.z-A.z)*t,A.y+(B.y-A.y)*t);link(last,next);last=next;
      }
      link(last,id);
     }
@@ -89,16 +91,16 @@ export function routeNear(graph,x,z,seed){
  }
  // Out and back, with a smooth stop at each end.
  // Round mapped corners before measuring distance so the body can turn continuously.
- const raw=path.map(i=>({x:graph[i].x,z:graph[i].z})),out=[raw[0]];
+ const raw=path.map(i=>({x:graph[i].x,y:graph[i].y,z:graph[i].z})),out=[raw[0]];
  for(let i=1;i<raw.length-1;i++){
   const a=raw[i-1],b=raw[i],c=raw[i+1],la=Math.hypot(b.x-a.x,b.z-a.z),lb=Math.hypot(c.x-b.x,c.z-b.z);
   if(la<.03||lb<.03)continue;
   const dot=((b.x-a.x)*(c.x-b.x)+(b.z-a.z)*(c.z-b.z))/(la*lb);
   if(dot>.995||dot<-.92){out.push(b);continue;}
   const r=Math.min(1.5,la*.32,lb*.32);
-  const A={x:b.x+(a.x-b.x)*r/la,z:b.z+(a.z-b.z)*r/la},B={x:b.x+(c.x-b.x)*r/lb,z:b.z+(c.z-b.z)*r/lb};
+  const A={x:b.x+(a.x-b.x)*r/la,y:b.y+(a.y-b.y)*r/la,z:b.z+(a.z-b.z)*r/la},B={x:b.x+(c.x-b.x)*r/lb,y:b.y+(c.y-b.y)*r/lb,z:b.z+(c.z-b.z)*r/lb};
   out.push(A);
-  for(let j=1;j<=4;j++){const t=j/4,u=1-t;out.push({x:u*u*A.x+2*u*t*b.x+t*t*B.x,z:u*u*A.z+2*u*t*b.z+t*t*B.z});}
+  for(let j=1;j<=4;j++){const t=j/4,u=1-t;out.push({x:u*u*A.x+2*u*t*b.x+t*t*B.x,y:u*u*A.y+2*u*t*b.y+t*t*B.y,z:u*u*A.z+2*u*t*b.z+t*t*B.z});}
  }
  if(raw.length>1)out.push(raw[raw.length-1]);
  const points=out.concat(out.slice(0,-1).reverse());
@@ -124,7 +126,7 @@ export function sampleRoute(route,d){
   const delta=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw));
   if(Math.abs(delta)<2.75)yaw=blend(yaw,angle,.5*smooth(1-(l[hi]-d)/span));
  }
- return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,yaw};
+ return {x:a.x+(b.x-a.x)*t,y:(a.y||0)+((b.y||0)-(a.y||0))*t,z:a.z+(b.z-a.z)*t,yaw};
 }
 export function gaitFoot(distance,offset,stride=1.20,stance=.62){
  const cycle=Math.floor(distance/stride+offset),phase=distance/stride+offset-cycle;

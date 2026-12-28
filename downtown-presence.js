@@ -7,11 +7,6 @@ const presence=el("div","park-presence"),join=el("button","park-join-action","Si
  who=el("span","park-composer-name"),form=el("form","park-composer"),input=el("input"),send=el("button","","Send"),status=el("span","teleport-status");
 join.type=leave.type="button";send.type="submit";input.required=true;input.maxLength=320;input.placeholder="Message downtown";input.setAttribute("aria-label","Message downtown");
 form.append(who,input,send,leave);presence.append(join,form,status);consoleEl.append(presence);status.setAttribute("role","status");form.hidden=true;
-async function call(path,body=null,bearer=token){
- const h={};if(bearer)h.Authorization="Bearer "+bearer;if(body)h["Content-Type"]="application/json";
- const r=await fetch(api+path,{method:body?"POST":"GET",headers:h,cache:"no-store",...(body?{body:JSON.stringify(body)}:{})});
- const d=await r.json();if(!r.ok)throw Error(d.error||"Downtown unavailable.");return d;
-}
 let token="",user=null,avatar=null,active=false;
 try{token=sessionStorage.getItem("585-community-token")||localStorage.getItem("585-community-token")||"";}catch{}
 async function call(path,body=null,bearer=token){
@@ -80,8 +75,10 @@ let inFlight=false;
 async function poll(){
  if(inFlight||document.hidden||(["localhost","127.0.0.1"].includes(location.hostname)&&new URLSearchParams(location.search).has("world-test")))return;inFlight=true;
  try{
-  const [a,c]=await Promise.all([call("/park/avatars?scene=mlk",null,""),call("/api/radio/chat",null,"")]);
-  window.__585World?.setPlayers((a.avatars||[]).filter(v=>Number(v.scene_slot)>=1), (c.messages||[]).slice().reverse(),a.server_time);
+  const current=active&&token?avatar:"";
+  const [a,c]=await Promise.all([current?call("/park/self"):Promise.resolve({player:null,server_time:Date.now()}),call("/api/radio/chat",null,"")]);
+  const own=current&&active&&avatar===current&&a.player?.avatar_id===current?a.player:null;
+  window.__585World?.setPlayers(own?[own]:[],(c.messages||[]).slice().reverse(),a.server_time);
  }catch{}finally{inFlight=false;}
 }
 window.addEventListener("585:photo-changed",async()=>{

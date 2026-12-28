@@ -1,6 +1,7 @@
 import * as T from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {createCity} from "./city.js";
+import {createTerrain,flatTerrain} from "./terrain.js";
 import {makeGraph,routeNear,simulationAt,hash,clamp} from "./navigation.js";
 import {makePlayer} from "./player.js";
 const sceneEl=document.querySelector(".street-scene");
@@ -8,6 +9,10 @@ if(!sceneEl)throw Error("World viewport missing");
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const landmarks={
  downtown:{name:"Downtown",lat:43.1566,lon:-77.6096},
+ sibley:{name:"Sibley Square",lat:43.1579,lon:-77.60585},
+ cityhall:{name:"City Hall",lat:43.15695,lon:-77.61505},
+ times:{name:"Times Square Building",lat:43.15468,lon:-77.61244},
+ legacy:{name:"Legacy Tower",lat:43.15469,lon:-77.60563},
  mlk:{name:"MLK Memorial Park",lat:43.1517,lon:-77.6052},
  highfalls:{name:"High Falls",lat:43.1613,lon:-77.6134},
  river:{name:"Genesee River",lat:43.1577,lon:-77.6122},
@@ -26,14 +31,15 @@ const canvas=el("canvas","downtown-canvas"),labels=el("div","downtown-labels"),h
  notice=el("div","downtown-notice","Loading downtown…");
 canvas.setAttribute("aria-label","3D city. Drag to orbit, scroll or pinch to zoom.");
 hud.append(title,sub);sceneEl.append(canvas,labels,hud,notice);
-const bar=el("div","downtown-toolbar"),select=el("select"),playerSelect=el("select"),watch=el("button","","Watch player"),reset=el("button","","Overview"),follow=el("button","","Follow my player"),mapLink=el("a","","Google Maps ↗"),credit=el("a","","© OpenStreetMap contributors · ODbL");
+const bar=el("div","downtown-toolbar"),select=el("select"),photoCredit=el("a","","Photo credits ↗"),reset=el("button","","Overview"),follow=el("button","","Follow my player"),mapLink=el("a","","Google Maps ↗"),credit=el("a","","© OpenStreetMap contributors · ODbL");
 select.setAttribute("aria-label","Downtown landmark");
 for(const [k,v] of Object.entries(landmarks)){const o=el("option","",v.name);o.value=k;select.append(o);}
-reset.type=follow.type=watch.type="button";follow.disabled=watch.disabled=true;playerSelect.setAttribute("aria-label","Online players");playerSelect.append(el("option","","Online players"));follow.setAttribute("aria-pressed","false");
+reset.type=follow.type="button";follow.disabled=true;follow.setAttribute("aria-pressed","false");
 mapLink.target=credit.target="_blank";mapLink.rel=credit.rel="noopener noreferrer";
 credit.href="https://www.openstreetmap.org/copyright";
 function mapRef(){const l=landmarks[select.value];mapLink.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(l.name+", Rochester, NY");}
-mapRef();bar.append(select,reset,follow,playerSelect,watch,mapLink,credit);sceneEl.after(bar);
+photoCredit.href="downtown-photos/credits.html";photoCredit.target="_blank";photoCredit.rel="noopener noreferrer";
+mapRef();bar.append(select,reset,follow,mapLink,credit,photoCredit);sceneEl.after(bar);
 let renderer;
 try{renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});}
 catch{notice.textContent="3D requires WebGL. Enable WebGL in your browser to enter downtown.";throw Error("WebGL unavailable");}
@@ -45,19 +51,19 @@ const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;cont
 controls.minDistance=4;controls.maxDistance=1000;controls.maxPolarAngle=Math.PI*.475;controls.minPolarAngle=.12;
 const hemi=new T.HemisphereLight(0xbdd9ed,0x817568,1.4),sun=new T.DirectionalLight(0xffe3bd,2.1);
 sun.position.set(-180,350,100);world.add(hemi,sun);
-let city=null,graph=[],players=new Map(),incoming=[],effects=[],mySlot=0,followId="",followOn=false,ready=false,offset=0,autoFollow=false,tracked="";
+let terrain=flatTerrain,city=null,graph=[],players=new Map(),incoming=[],effects=[],mySlot=0,followId="",followOn=false,ready=false,offset=0,autoFollow=false,tracked="";
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 function setCamera(k,wide=true){
  const at=focusOf(k);followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow my player";
- const delta=wide?new T.Vector3(120,145,180):camera.position.clone().sub(controls.target);
- controls.target.set(at.x,1,at.z);camera.position.copy(controls.target).add(delta);controls.update();
+ const delta=wide?(k==="downtown"?new T.Vector3(120,145,180):new T.Vector3(52,38,65)):camera.position.clone().sub(controls.target);
+ controls.target.set(at.x,terrain.height(at.x,at.z)+(k==="xerox"?48:k==="legacy"?38:k==="times"?26:k==="sibley"?15:1),at.z);camera.position.copy(controls.target).add(delta);controls.update();
 }
 select.onchange=()=>{mapRef();setCamera(select.value);};
 reset.onclick=()=>{select.value="downtown";mapRef();setCamera("downtown");};
 follow.onclick=()=>{
  if(!followId)return;
  followOn=!(followOn&&tracked===followId);follow.setAttribute("aria-pressed",String(followOn));follow.textContent=followOn?"Stop following":"Follow my player";
- if(followOn){tracked=followId;const p=players.get(tracked);if(p){const at=p.rig.root.position;controls.target.copy(at).add(new T.Vector3(0,1,0));camera.position.copy(controls.target).add(new T.Vector3(4,2.5,6));controls.update();}}
+ if(followOn){tracked=followId;const p=players.get(tracked);if(p){const at=p.rig.root.position;controls.target.copy(at).add(new T.Vector3(0,1,0));camera.position.copy(controls.target).add(new T.Vector3(3,1.65,4.2));controls.update();}}
 };
 setCamera("downtown");
 controls.addEventListener("start",()=>{if(followOn){followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow my player";}});
@@ -87,20 +93,22 @@ function addPlayer(v){
  if(id===followId&&autoFollow){autoFollow=false;follow.click();}
  return p;
 }
-function loadPhoto(p){
- if(p.loading||!p.version)return;p.loading=true;
- const version=p.version,src=api+"/api/radio/user-avatar?member="+encodeURIComponent(p.id)+"&view=stand-front&v="+encodeURIComponent(version);
- const image=new Image();image.crossOrigin="anonymous";
- image.onload=()=>{
-  p.loading=false;if(players.get(p.id)!==p||p.version!==version)return;
-  const next=makePlayer(p.id,image);next.root.visible=true;world.remove(p.rig.root);p.rig.dispose();p.rig=next;world.add(next.root);
- };
- image.onerror=()=>{p.loading=false;};image.src=src;
+async function loadPhoto(p){
+ if(p.loading||!p.version)return;const token=window.__585ParkAccount?.token();if(!token)return;
+ p.loading=true;const version=p.version;
+ try{
+  const r=await fetch(api+"/api/radio/user-avatar?view=stand-front&v="+encodeURIComponent(version),{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+  if(!r.ok)throw Error("Photo unavailable");
+  const blob=await r.blob(),url=URL.createObjectURL(blob);
+  try{
+   const image=new Image();image.src=url;await image.decode();
+   if(players.get(p.id)!==p||p.id!==followId||p.version!==version)return;
+   const next=makePlayer(p.id,image);next.root.visible=true;world.remove(p.rig.root);p.rig.dispose();p.rig=next;world.add(next.root);
+  }finally{URL.revokeObjectURL(url);}
+ }catch{}finally{p.loading=false;}
 }
-let chatMessages=[],rosterKey="";
+let chatMessages=[];
 const overflow=el("div","downtown-overflow");overflow.hidden=true;sceneEl.append(overflow);
-playerSelect.onchange=()=>{watch.disabled=!playerSelect.value;};
-watch.onclick=()=>window.__585World.watchPlayer(playerSelect.value);
 function refreshPlayers(){
  if(!ready)return;
  const ids=new Set(incoming.map(v=>v.avatar_id));
@@ -117,29 +125,23 @@ function refreshPlayers(){
   p.bubble.textContent=msg?.message||"";p.bubble.hidden=!msg;
   p.label.classList.toggle("battle-ready",!!v.battle_ready);p.battle=!!v.battle_ready;
  }
- const signature=incoming.map(v=>v.avatar_id+":"+v.nickname).sort().join("|");
- if(signature!==rosterKey){
-  rosterKey=signature;const selected=playerSelect.value;
-  playerSelect.replaceChildren(new Option("Online players ("+incoming.length+")",""));
-  for(const v of incoming)playerSelect.add(new Option(v.nickname,v.avatar_id));
-  playerSelect.value=incoming.some(v=>v.avatar_id===selected)?selected:"";watch.disabled=!playerSelect.value;
- }
  const unplaced=chatMessages.filter(m=>!m.park_avatar_id&&Date.now()-Date.parse(m.created_at)<45000).slice(0,4).reverse();
  overflow.replaceChildren(...unplaced.map(m=>el("div","",m.nickname+": "+m.message)));overflow.hidden=!unplaced.length;
 }
 window.__585World={
- setPlayers(v,m,serverTime){incoming=Array.isArray(v)?v:[];chatMessages=Array.isArray(m)?m:[];if(Number.isFinite(serverTime))offset=serverTime-Date.now();refreshPlayers();},
+ setPlayers(v,m,serverTime){incoming=Array.isArray(v)?v.filter(p=>followId&&p.avatar_id===followId):[];chatMessages=Array.isArray(m)?m:[];if(Number.isFinite(serverTime))offset=serverTime-Date.now();refreshPlayers();},
  setEffects(v){effects=Array.isArray(v)?v:[];},
- position(id){const p=players.get(id);return p?{x:p.rig.root.position.x,z:p.rig.root.position.z}:null;},
- focusPlayer(id){const p=players.get(id);if(p)window.__585World.focusSlot(p.slot);},
+ position(id){const p=id===followId?players.get(id):null;return p?{x:p.rig.root.position.x,z:p.rig.root.position.z}:null;},
+ focusPlayer(id){const p=id===followId?players.get(id):null;if(p)window.__585World.focusSlot(p.slot);},
  watchPlayer(id){
-  const p=players.get(id);if(!p)return;
+  const p=id===followId?players.get(id):null;if(!p)return;
   tracked=id;followOn=true;follow.setAttribute("aria-pressed",String(id===followId));follow.textContent=id===followId?"Stop following":"Follow my player";
-  controls.target.copy(p.rig.root.position).add(new T.Vector3(0,1,0));camera.position.copy(controls.target).add(new T.Vector3(4,2.5,6));controls.update();
+  controls.target.copy(p.rig.root.position).add(new T.Vector3(0,1,0));camera.position.copy(controls.target).add(new T.Vector3(3,1.65,4.2));controls.update();
  },
  overview(){select.value="downtown";mapRef();setCamera("downtown");},
  setOwn(id){
   const previous=followId;followId=id||"";follow.disabled=!followId;
+  if(previous!==followId){incoming=incoming.filter(v=>v.avatar_id===followId);refreshPlayers();}
   if(!followId&&followOn&&tracked===previous){followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow my player";}
   if(followId&&followId!==previous){autoFollow=true;if(players.has(followId)){autoFollow=false;follow.click();}}
  },
@@ -193,11 +195,11 @@ function loop(ms){
 function start(){if(!frame&&!document.hidden&&visible){last=0;frame=requestAnimationFrame(loop);}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;}else start();});
 if("IntersectionObserver" in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(!visible){cancelAnimationFrame(frame);frame=0;}else start();}).observe(sceneEl);
-fetch(new URL("downtown-map.json",document.baseURI)).then(r=>{if(!r.ok)throw Error("Map unavailable");return r.json();}).then(data=>{
- graph=makeGraph(data.roads);city=createCity(data);world.add(city.group);ready=true;notice.hidden=true;refreshPlayers();start();
+Promise.all(["downtown-map.json","downtown-terrain.json","downtown-photos.json"].map(name=>fetch(new URL(name,document.baseURI)).then(r=>{if(!r.ok)throw Error(name+" unavailable");return r.json();}))).then(([data,elevation,photos])=>{
+ terrain=createTerrain(elevation);graph=makeGraph(data.roads,terrain);city=createCity(data,terrain,photos);if(!followOn)setCamera(select.value);world.add(city.group);ready=true;notice.hidden=true;refreshPlayers();start();
  // A local-only fixture exercises the rig and navigation without publishing a fake player.
  if(["localhost","127.0.0.1"].includes(location.hostname)&&new URLSearchParams(location.search).has("world-test")){
-  incoming=[{avatar_id:"local-rig-test",nickname:"Local rig test",scene_slot:1}];refreshPlayers();const p=players.get("local-rig-test");if(p)p.rig.root.visible=true;
+  followId="local-rig-test";incoming=[{avatar_id:"local-rig-test",nickname:"Local rig test",scene_slot:1}];refreshPlayers();const p=players.get("local-rig-test");if(p)p.rig.root.visible=true;
   followId="local-rig-test";follow.disabled=false;follow.click();
  }
 }).catch(e=>{notice.hidden=false;notice.textContent="Downtown could not load. Please refresh to try again.";console.error(e);});

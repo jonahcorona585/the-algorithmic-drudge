@@ -26,13 +26,8 @@ export async function userAvatarRoute(req,env){
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
  const db=env.DB,bucket=env.UPLOADS;if(!db||!bucket)return json({error:"Avatar storage unavailable"},503);
  const url=new URL(req.url),publicId=url.searchParams.get("member");
- if(publicId){
-  const view=url.searchParams.get("view");
-  if(req.method!=="GET"||!views.has(view)||!/^[a-f0-9-]{36}$/.test(publicId))return json({error:"Invalid view"},400);
-  const row=await db.prepare("SELECT v.object_key FROM radio_user_avatar_views v JOIN radio_user_avatars a ON a.user_id=v.user_id AND a.enabled=1 JOIN park_avatars p ON p.user_id=v.user_id WHERE p.avatar_id=? AND p.last_seen>? AND v.view=?").bind(publicId,Date.now()-90000,view).first();
-  if(!row)return json({error:"View unavailable"},404);
-  const o=await bucket.get(row.object_key);return o?new Response(o.body,{headers:{...headers,"Content-Type":"image/png"}}):json({error:"View unavailable"},404);
- }
+ // Uploaded source photos are always private, including while the player is active.
+ if(publicId)return json({error:"Player photos are private"},403);
  const user=await accountUser(req,db);if(!user)return json({error:"Sign in first"},401);
  const uid=user.user_id;
  if(req.method==="GET"){

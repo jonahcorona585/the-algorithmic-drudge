@@ -65,16 +65,14 @@ export async function parkRoute(req,env){
  const db=env.COMMUNITY_DB;if(!db)return json({error:"Park unavailable"},503);
  await tables(db);
  const path=new URL(req.url).pathname;
- if(path==="/park/avatars"&&req.method==="GET"){
-  const requested=new URL(req.url).searchParams.get("scene")||"mlk";
-  if(!["mlk","highfalls","market","ontario","genesee","kodak","subway"].includes(requested))return json({error:"Unknown scene"},400);
-  const {results}=await db.prepare("SELECT p.avatar_id,p.nickname,p.personality,p.ability,p.appearance_seed,sp.scene_id,sp.slot AS scene_slot,sp.pose AS scene_pose,e.frame,e.bubble,e.badge,pub.variant AS custom_variant,pub.pose AS custom_pose,pub.version AS custom_version,COALESCE(br.enabled,0) AS battle_ready,COALESCE(ua.enabled,0) AS photo_avatar FROM park_avatars p LEFT JOIN radio_scene_placements sp ON sp.user_id=p.user_id AND sp.seen_at>? LEFT JOIN radio_avatar_publications pub ON pub.owner_key='u:'||p.user_id LEFT JOIN radio_battle_ready br ON br.user_id=p.user_id LEFT JOIN radio_user_avatars ua ON ua.user_id=p.user_id LEFT JOIN radio_reward_equips e ON e.actor_key='u:'||p.user_id WHERE p.last_seen>? AND COALESCE(sp.scene_id,'mlk')=? AND NOT EXISTS(SELECT 1 FROM radio_scene_watchers w WHERE w.user_id=p.user_id) AND EXISTS(SELECT 1 FROM radio_user_avatars a JOIN radio_user_avatar_views v ON v.user_id=a.user_id AND v.view='stand-front' WHERE a.user_id=p.user_id AND a.enabled=1) ORDER BY p.last_seen DESC LIMIT 12").bind(Date.now()-90000,Date.now()-90000,requested).all();
-  const photos=await db.prepare("SELECT p.avatar_id,v.view,v.version,v.width,v.height FROM park_avatars p JOIN radio_user_avatars a ON a.user_id=p.user_id AND a.enabled=1 JOIN radio_user_avatar_views v ON v.user_id=p.user_id WHERE p.last_seen>?").bind(Date.now()-90000).all();
-  const byId=new Map();for(const v of photos.results||[]){if(!byId.has(v.avatar_id))byId.set(v.avatar_id,{});byId.get(v.avatar_id)[v.view]={version:v.version,width:v.width,height:v.height};}
-  for(const p of results||[])if(byId.has(p.avatar_id))p.photo_views=byId.get(p.avatar_id);
-  return json({avatars:results,server_time:Date.now()});
- }
+ // Downtown is in solo-follow preview. Do not expose other players or photo metadata.
+ if(path==="/park/avatars"&&req.method==="GET")return json({avatars:[],server_time:Date.now()});
  const user=await sessionUser(req,env);if(!user)return json({error:"Sign in to join the park"},401);
+ if(path==="/park/self"&&req.method==="GET"){
+  const row=await db.prepare("SELECT p.avatar_id,p.nickname,COALESCE(sp.slot,1) AS scene_slot,v.version,COALESCE(br.enabled,0) AS battle_ready FROM park_avatars p JOIN radio_user_avatars a ON a.user_id=p.user_id AND a.enabled=1 JOIN radio_user_avatar_views v ON v.user_id=p.user_id AND v.view='stand-front' LEFT JOIN radio_scene_placements sp ON sp.user_id=p.user_id AND sp.seen_at>? LEFT JOIN radio_battle_ready br ON br.user_id=p.user_id WHERE p.user_id=? AND p.last_seen>?").bind(Date.now()-90000,user.user_id,Date.now()-90000).first();
+  const player=row?{avatar_id:row.avatar_id,nickname:row.nickname,scene_id:"mlk",scene_slot:row.scene_slot,photo_views:{"stand-front":{version:row.version}},battle_ready:row.battle_ready}:null;
+  return json({player,server_time:Date.now()});
+ }
  if(path==="/park/status"&&req.method==="GET"){
   const row=await db.prepare("SELECT avatar_id,last_seen,personality,ability,appearance_seed FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
   const photo=await db.prepare("SELECT 1 FROM radio_user_avatars a JOIN radio_user_avatar_views v ON v.user_id=a.user_id AND v.view='stand-front' WHERE a.user_id=? AND a.enabled=1").bind(user.user_id).first();

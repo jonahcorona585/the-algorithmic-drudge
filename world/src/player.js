@@ -13,7 +13,7 @@ function segment(p,m,y,len,r1,r2,depth=1){
  const g=new T.CylinderGeometry(r1,r2,len,14);return mesh(p,g,m,0,y,0,1,1,depth);
 }
 function colorsFor(image,id){
- const r=random(hash(id)),fallback={skin:0x966a50,shirt:[0x454b58,0x6b4d3b,0x35464e,0x604746][Math.floor(r()*4)],pants:0x303d50,shoe:0x443d38,hair:0x28221f,face:null};
+ const r=random(hash(id)),fallback={skin:0x966a50,shirt:[0x454b58,0x6b4d3b,0x35464e,0x604746][Math.floor(r()*4)],pants:0x303d50,shoe:0x443d38,};
  if(!image)return fallback;
  try{
   const c=document.createElement("canvas");c.width=160;c.height=360;
@@ -33,25 +33,53 @@ function colorsFor(image,id){
   };
   fallback.skin=sample(.08,.16)||fallback.skin;fallback.shirt=sample(.24,.46)||fallback.shirt;
   fallback.pants=sample(.53,.79)||fallback.pants;fallback.shoe=sample(.91,.99)||fallback.shoe;
-  fallback.hair=sample(.01,.065)||fallback.hair;
-  // Wrap the uploaded face onto the curved head. The rear remains modeled geometry.
-  const atlas=document.createElement("canvas");atlas.width=512;atlas.height=256;
-  const ac=atlas.getContext("2d");ac.fillStyle="#"+fallback.skin.toString(16).padStart(6,"0");ac.fillRect(0,0,512,256);
-  const face=document.createElement("canvas");face.width=96;face.height=128;
-  const fc=face.getContext("2d"),w=maxX-minX,h=maxY-minY;
-  fc.drawImage(c,minX+w*.2,minY+h*.025,w*.6,h*.17,0,0,96,128);
-  fc.globalCompositeOperation="destination-in";
-  const grad=fc.createRadialGradient(48,64,32,48,64,76);grad.addColorStop(0,"white");grad.addColorStop(1,"transparent");
-  fc.fillStyle=grad;fc.fillRect(0,0,96,128);ac.drawImage(face,91,46,74,155);
-  const tex=new T.CanvasTexture(atlas);tex.colorSpace=T.SRGBColorSpace;fallback.face=tex;
   return fallback;
  }catch{return fallback;}
+}
+// Only cropped clothing pixels are used. The head and the source photo are
+// never attached to the model or sent to the renderer as textures.
+function fabricTexture(image,top,bottom,left=0,right=1){
+ if(!image)return null;
+ try{
+  const src=document.createElement("canvas");src.width=160;src.height=360;
+  const c=src.getContext("2d",{willReadFrequently:true});c.drawImage(image,0,0,160,360);
+  const data=c.getImageData(0,0,160,360).data;let x0=160,x1=0,y0=360,y1=0,transparent=0;
+  for(let y=0;y<360;y++)for(let x=0;x<160;x++){
+   if(data[(y*160+x)*4+3]>100){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+   else transparent++;
+  }
+  if(y1-y0<100||x1-x0<18||transparent<1200)return null;
+  const w=x1-x0,h=y1-y0,cut=document.createElement("canvas");cut.width=cut.height=256;
+  const ctx=cut.getContext("2d");
+  ctx.drawImage(src,x0+w*left,y0+h*top,w*(right-left),h*(bottom-top),0,0,256,256);
+  ctx.globalCompositeOperation="destination-in";
+  const fade=ctx.createLinearGradient(0,0,256,0);
+  fade.addColorStop(0,"transparent");fade.addColorStop(.13,"white");fade.addColorStop(.87,"white");fade.addColorStop(1,"transparent");
+  ctx.fillStyle=fade;ctx.fillRect(0,0,256,256);
+  const vertical=ctx.createLinearGradient(0,0,0,256);
+  vertical.addColorStop(0,"transparent");vertical.addColorStop(.06,"white");vertical.addColorStop(.94,"white");vertical.addColorStop(1,"transparent");
+  ctx.fillStyle=vertical;ctx.fillRect(0,0,256,256);
+  const tex=new T.CanvasTexture(cut);tex.colorSpace=T.SRGBColorSpace;return tex;
+ }catch{return null;}
+}
+function fabricPanel(parent,texture,y0,y1,r0,r1,depth,spread){
+ if(!texture)return;
+ const p=[],uv=[],idx=[],steps=16;
+ for(let j=0;j<=4;j++)for(let i=0;i<=steps;i++){
+  const v=j/4,u=i/steps,a=(u*2-1)*spread,r=r0+(r1-r0)*v;
+  p.push(Math.sin(a)*r,y0+(y1-y0)*v,Math.cos(a)*r*depth);uv.push(u,v);
+  if(j<4&&i<steps){const k=j*(steps+1)+i;idx.push(k,k+1,k+steps+1,k+1,k+steps+2,k+steps+1);}
+ }
+ const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+ parent.add(new T.Mesh(g,new T.MeshStandardMaterial({map:texture,transparent:true,depthWrite:false,roughness:1,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1})));
 }
 export function makePlayer(id,image){
  const c=colorsFor(image,id),root=new T.Group();
  const soleMat=mat(0x28282a);
- const skin=mat(c.skin),cloth=mat(c.shirt),denim=mat(c.pants),shoe=mat(c.shoe),hair=mat(c.hair);
+ const skin=mat(c.skin),cloth=mat(c.shirt),denim=mat(c.pants),shoe=mat(c.shoe);
  const torso=group(root);torso.position.y=.88;
+ const shirtPhoto=fabricTexture(image,.25,.46,.22,.78);
+ fabricPanel(torso,shirtPhoto,.09,.43,.161,.207,.62,1.08);
  sphere(torso,denim,0,.015,0,.165,.13,.12);
  segment(torso,cloth,.255,.43,.205,.15,.62);
  sphere(torso,cloth,0,.45,0,.215,.095,.13);
@@ -66,19 +94,22 @@ export function makePlayer(id,image){
  }
  segment(torso,skin,.52,.11,.065,.07);
  const head=group(torso);head.position.y=.56;
- const headMat=c.face?new T.MeshStandardMaterial({map:c.face,roughness:.9}):skin;
+ const headMat=skin;
  sphere(head,headMat,0,.135,.005,.114,.151,.115);
- sphere(head,skin,-.113,.13,0,.025,.042,.028);sphere(head,skin,.113,.13,0,.025,.042,.028);
- sphere(head,skin,0,.12,.112,.026,.034,.034);
- const eyes=mat(0x26211f);
- for(const s of [-1,1])sphere(head,eyes,s*.043,.151,.107,.017,.009,.009);
- sphere(head,hair,0,.231,-.021,.117,.070,.112);
- sphere(head,hair,0,.165,-.079,.105,.089,.052);
- const lip=mat(0x705049);
- sphere(head,lip,0,.087,.106,.032,.006,.009);
- for(const side of [-1,1]){
-  const brow=sphere(head,hair,side*.045,.175,.105,.028,.007,.008);brow.rotation.z=side*.09;
- }
+ // An opaque balaclava covers the entire head. Only modeled eyes show through.
+ const eyes=mat(0x25211d);
+ for(const s of [-1,1])sphere(head,eyes,s*.043,.151,.107,.015,.007,.009);
+ const weave=document.createElement("canvas");weave.width=128;weave.height=128;
+ const wc=weave.getContext("2d");wc.fillStyle="#292c32";wc.fillRect(0,0,128,128);
+ for(let x=0;x<128;x+=4){wc.fillStyle=x%8?"#24272d":"#33363c";wc.fillRect(x,0,1,128);}
+ const clothTex=new T.CanvasTexture(weave);clothTex.colorSpace=T.SRGBColorSpace;clothTex.wrapS=clothTex.wrapT=T.RepeatWrapping;clothTex.repeat.set(3,2);
+ const aperture=document.createElement("canvas");aperture.width=512;aperture.height=256;
+ const ac=aperture.getContext("2d");ac.fillStyle="white";ac.fillRect(0,0,512,256);
+ ac.fillStyle="black";ac.beginPath();ac.ellipse(128,113,46,14,0,0,Math.PI*2);ac.fill();
+ const alpha=new T.CanvasTexture(aperture);
+ const mask=new T.MeshStandardMaterial({map:clothTex,alphaMap:alpha,alphaTest:.5,roughness:1,side:T.DoubleSide});
+ sphere(head,mask,0,.135,.005,.123,.16,.126);
+ segment(torso,mat(0x292c32),.535,.11,.077,.079);
  const arms=[];
  for(const s of [-1,1]){
   const shoulder=group(torso);shoulder.position.set(s*.188,.433,0);
@@ -99,6 +130,9 @@ export function makePlayer(id,image){
   segment(shin,denim,-.215,.43,.071,.05);
   sphere(foot,shoe,0,-.022,.062,.063,.052,.137);
   const sole=mesh(foot,new T.SphereGeometry(1,16,8),soleMat,0,-.059,.06,.065,.023,.14);
+  const pantsPhoto=fabricTexture(image,.54,.80,s<0?.20:.52,s<0?.48:.80);
+  fabricPanel(thigh,pantsPhoto,-.39,-.025,.076,.096,1,1.0);
+  fabricPanel(shin,pantsPhoto,-.39,-.025,.054,.073,1,1.0);
   legs.push({s,thigh,shin,foot});
  }
  const shadow=new T.Mesh(new T.CircleGeometry(1,24),new T.MeshBasicMaterial({color:0x101720,transparent:true,opacity:.24,depthWrite:false}));
@@ -135,10 +169,10 @@ export function makePlayer(id,image){
   if(!initialized){lastYaw=at.yaw;initialized=true;}
   const diff=Math.atan2(Math.sin(at.yaw-lastYaw),Math.cos(at.yaw-lastYaw));
   lastYaw+=diff*Math.min(1,seconds*14);
-  root.position.set(at.x,.15,at.z);root.rotation.y=lastYaw;
+  root.position.set(at.x,at.y??.20,at.z);root.rotation.y=lastYaw;
   const phase=dist/1.20*Math.PI*2;
   const bob=(.016*Math.cos(2*phase)-.005)*activity;
-  const pelvis=.848+bob,shift=-.022*Math.sin(phase)*activity;
+  const pelvis=.915+bob,shift=-.022*Math.sin(phase)*activity;
   torso.position.set(shift,pelvis,0);
   torso.rotation.set(.065*activity+.012*Math.sin(clock*1.5),
    -.13*Math.cos(phase-.25)*activity,.045*Math.sin(phase)*activity);
@@ -156,7 +190,7 @@ export function makePlayer(id,image){
    const fz=(a.z-Math.sin(a.yaw)*s*.105)*(1-f.t)+(b.z-Math.sin(b.yaw)*s*.105)*f.t;
    const dx=fx-at.x,dz=fz-at.z,cy=Math.cos(lastYaw),sy=Math.sin(lastYaw);
    hip.set(s*.098+shift,pelvis,0);
-   ankle.set(dx*cy-dz*sy,.083+f.lift,dx*sy+dz*cy);
+   ankle.set(dx*cy-dz*sy,.083+f.lift+(a.y||0)*(1-f.t)+(b.y||0)*f.t-(at.y||0),dx*sy+dz*cy);
    if(turn){
     const step=Math.sin(turn.phase*Math.PI*4+j*Math.PI);
     ankle.set(s*.105,.083+Math.max(0,step)*Math.sin(turn.phase*Math.PI)*.055,s*Math.sin(turn.phase*Math.PI*4)*.025);
