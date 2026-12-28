@@ -33,6 +33,8 @@ jobs:
           node --check src/index.js
           node --check src/radio-dj.mjs
           node --check src/radio-live.mjs
+          node --check src/radio-show.mjs
+          node tests/radio-show-test.mjs
           node --check src/radio-media-ads.mjs
           node tests/radio-media-ads-test.mjs
           node tests/radio-live-test.mjs
@@ -116,4 +118,5 @@ jobs:
           curl -fsS --retry 5 --retry-delay 3 --retry-all-errors "https://585-radio-api.jonahsanchez83.workers.dev/api/radio/upload-quota" -o "$response"
           node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); if(d.monthly_limit_bytes!==10000000000||d.stored_limit_bytes!==8589934592||d.account_wide!==false||d.monthly_remaining_bytes<0||d.artist_upload_limit_per_month!==5||d.artist_identity!=="normalized-display-name"||d.artist_identity_verified!==false) process.exit(1); console.log("Radio upload quota verified:", JSON.stringify({utc_month:d.utc_month,monthly_uploaded_bytes:d.monthly_uploaded_bytes,monthly_remaining_bytes:d.monthly_remaining_bytes,stored_bytes:d.stored_bytes,artist_upload_limit_per_month:d.artist_upload_limit_per_month,artist_identity_verified:d.artist_identity_verified}));' "$response"
           rm -f "$response"
+
 

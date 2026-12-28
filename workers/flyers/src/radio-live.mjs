@@ -1,3 +1,4 @@
+import {readyShow} from "./radio-show.mjs";
 import ownerApprovedAds from "../../../radio-approved-ads.json" with {type:"json"};
 // An authoritative shared rotation using durable D1 state and R2 audio metadata.
 // No listener votes, play counts, audio bytes or upload receipts are modified.
@@ -108,7 +109,20 @@ function approvedAds(value,now){
  return list.filter(safe).slice(0,30).map(a=>({id:a.id,sponsor:a.sponsor,script:a.script,startsAt:a.startsAt,endsAt:a.endsAt}));
 }
 const adDuration=t=>Array.isArray(t.ads)&&t.ads.length?SPONSOR_MS:0;
-const slotLength=t=>INTRO_MS+t.durationMs+adDuration(t);
+const showDuration=t=>Number(t.show?.durationMs)||0;
+const slotLength=t=>INTRO_MS+t.durationMs+adDuration(t)+showDuration(t);
+// Repeat the catalog to a whole number of five-track blocks, preserving
+// every submission while keeping the show cadence consistent across wraps.
+export function withRadioShow(base,show){
+ if(!show||!base.length)return base;
+ const repeat=base.length%5===0?1:5,tracks=[];
+ for(let i=0;i<base.length*repeat;i++){
+  const t={...base[i%base.length]};
+  if(i%5===0)t.show={id:show.id,durationMs:show.durationMs};
+  tracks.push(t);
+ }
+ return tracks;
+}
 export function buildLineup(base,manifest,now){
  const ads=approvedAds(manifest,now);
  if(!ads.length||!base.length)return base;
@@ -130,7 +144,10 @@ export function segmentAt(schedule,now){
  const cycleNumber=Math.floor((now-schedule.epochMs)/cycle);
  let cursor=schedule.epochMs+cycleNumber*cycle;
  for(const t of schedule.tracks){
-  const introStart=cursor+adDuration(t),musicStart=introStart+INTRO_MS,end=musicStart+t.durationMs;
+  const showStart=cursor,showEnd=cursor+showDuration(t);
+  const introStart=showEnd+adDuration(t),musicStart=introStart+INTRO_MS,end=musicStart+t.durationMs;
+  if(now<showEnd&&t.show)return {live:true,trackId:t.id,segment:"show",segmentKey:cursor+":show:"+t.show.id,
+   showId:t.show.id,showStart,showEnd,positionSeconds:0,serverTime:now,introStart,musicStart,trackEnd:end};
   if(now<end){
    const sponsor=now<introStart, intro=now<musicStart;
    const ad=sponsor?t.ads[cycleNumber%t.ads.length]:null;
@@ -147,7 +164,7 @@ function parseSchedule(row){
  try{
   if(!row)return null;
   const tracks=JSON.parse(row.tracks_json);
-  if(!Array.isArray(tracks)||!tracks.length||tracks.length>500||tracks.some(t=>typeof t.id!=="string"||!Number.isInteger(t.durationMs)||!validSeconds(t.durationMs/1000)))return null;
+  if(!Array.isArray(tracks)||!tracks.length||tracks.length>2500||tracks.some(t=>typeof t.id!=="string"||!Number.isInteger(t.durationMs)||!validSeconds(t.durationMs/1000)))return null;
   return {epochMs:Number(row.epoch_ms),tracks,revision:Number(row.revision)};
  }catch{return null;}
 }
@@ -171,7 +188,7 @@ export async function getLive(env,origin,now=Date.now(),manifest=ownerApprovedAd
   if(validSeconds(seconds))await env.DB.prepare("UPDATE radio_track_durations SET duration_seconds=? WHERE track_id=? AND checked_at=?").bind(seconds,row.id,now).run();
  }
  if(probes)rows=await readCatalog(env.DB);
- const eligible=buildLineup(durationList(rows),manifest,Date.now());
+ const eligible=withRadioShow(buildLineup(durationList(rows),manifest,Date.now()),await readyShow(env.DB));
  if(!eligible.length)return {live:false,serverTime:Date.now(),reason:"No submitted tracks with supported duration metadata yet"};
  const db=env.DB;
  for(let attempt=0;attempt<3;attempt++){
@@ -181,7 +198,7 @@ export async function getLive(env,origin,now=Date.now(),manifest=ownerApprovedAd
   if(changed){
    const playing=segmentAt(current,ts),index=eligible.findIndex(t=>t.id===playing?.trackId);
    const prior=index>=0?eligible.slice(0,index).reduce((sum,t)=>sum+slotLength(t),0):0;
-   const epoch=index>=0?playing.musicStart-INTRO_MS-adDuration(eligible[index])-prior:ts;
+   const epoch=index>=0?playing.musicStart-INTRO_MS-adDuration(eligible[index])-showDuration(eligible[index])-prior:ts;
    const result=await db.prepare("INSERT INTO radio_live_schedule(id,epoch_ms,tracks_json,revision) VALUES(1,?,?,1) ON CONFLICT(id) DO UPDATE SET epoch_ms=excluded.epoch_ms,tracks_json=excluded.tracks_json,revision=radio_live_schedule.revision+1 WHERE radio_live_schedule.revision=? RETURNING revision").bind(epoch,JSON.stringify(eligible),current?.revision??0).first();
    if(result)return segmentAt({epochMs:epoch,tracks:eligible},ts)??{live:false,serverTime:ts};
    continue;
@@ -190,3 +207,4 @@ export async function getLive(env,origin,now=Date.now(),manifest=ownerApprovedAd
  }
  return {live:false,serverTime:Date.now(),reason:"Schedule is being updated"};
 }
+

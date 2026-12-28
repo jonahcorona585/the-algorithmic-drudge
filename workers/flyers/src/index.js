@@ -1,3 +1,5 @@
+import {prepareRadioShow,readyShow,showManifest,showAudio} from "./radio-show.mjs";
+import {otherDuration} from "./radio-live.mjs";
 import {handleMediaAds,maintainMediaAds,MEDIA_AD_CAPABILITY} from "./radio-media-ads.mjs";
 import { getLive, LIVE_CAPABILITY } from "./radio-live.mjs";
 import { ARTIST_MONTH_LIMIT, ARTIST_QUOTA_CAPABILITY, artistDisplay, reserveArtistUpload, releaseArtistReservation, markArtistUploaded, parseTalentPublicUrl, publishArtistTrack } from "./artist-quota.mjs";
@@ -93,7 +95,7 @@ async function radioIntro(env,id,role="rook"){
  return new Response(bytes,{headers});
 }
 
-export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveTalentTracks(env));ctx.waitUntil(maintainMediaAds(env).catch(()=>console.warn('Ad maintenance unavailable')));},async fetch(request,env){const url=new URL(request.url);if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});if(url.pathname==="/"&&request.method==="GET")return json({ok:true,service:"585 Radio API",database:!!env.DB,storage:!!env.UPLOADS,capabilities:{...radioDjCapabilities(),uploadQuota:"monthly-v1",artistUploadQuota:ARTIST_QUOTA_CAPABILITY,liveStation:LIVE_CAPABILITY,mediaAds:MEDIA_AD_CAPABILITY},endpoints:["POST /api/upload","GET /api/radio/upload-quota","GET /api/radio/live","GET /api/radio/chat","POST /api/radio/chat","GET /api/talent/tracks","POST /api/talent/tracks","GET /files/:key"]});try{
+export default {async scheduled(controller,env,ctx){ctx.waitUntil(prepareRadioShow(env,reserveDJ,otherDuration).catch(()=>console.warn("Radio show preparation unavailable")));ctx.waitUntil(purgeInactiveTalentTracks(env));ctx.waitUntil(maintainMediaAds(env).catch(()=>console.warn('Ad maintenance unavailable')));},async fetch(request,env){const url=new URL(request.url);if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});if(url.pathname==="/"&&request.method==="GET")return json({ok:true,service:"585 Radio API",database:!!env.DB,storage:!!env.UPLOADS,capabilities:{...radioDjCapabilities(),uploadQuota:"monthly-v1",artistUploadQuota:ARTIST_QUOTA_CAPABILITY,liveStation:LIVE_CAPABILITY,radioShow:"cached-duo-v1",mediaAds:MEDIA_AD_CAPABILITY},endpoints:["POST /api/upload","GET /api/radio/upload-quota","GET /api/radio/live","GET /api/radio/chat","POST /api/radio/chat","GET /api/talent/tracks","POST /api/talent/tracks","GET /files/:key"]});try{
  if(url.pathname.startsWith("/api/radio/media-ads"))return await handleMediaAds(request,env,url);
  if(url.pathname.startsWith("/files/")&&request.method==="GET"){const key=decodeURIComponent(url.pathname.slice(7));if(!/^(flyers|talent|reports\/[a-z0-9-]+|classifieds\/(jobs|for-sale|lost-found|services|housing|community))\/[a-zA-Z0-9._-]+$/.test(key))return json({error:"Not found"},404);const requestedRange=request.headers.get("Range");let range=null,total=null;
    if(requestedRange){const match=/^bytes=(\d*)-(\d*)$/.exec(requestedRange);
@@ -152,6 +154,22 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveT
   }
  }
 
+ if(url.pathname==="/api/radio/show-status"&&request.method==="GET"){
+  const show=env.DB?await readyShow(env.DB):null;
+  return json({ready:!!show,...(show?{id:show.id,durationMs:show.durationMs}:{})});
+ }
+ const showPath=url.pathname.match(/^\/api\/radio\/show\/(\d{4}-\d{2}-\d{2}-[01])(?:\/(\d{1,2})\.wav)?$/);
+ if(showPath&&request.method==="GET"){
+  if(!env.DB||!env.UPLOADS)return json({error:"Station unavailable"},503);
+  try{
+   if(showPath[2]!==undefined){
+    const object=await showAudio(env,showPath[1],showPath[2]);
+    return object?new Response(object.body,{headers:{...cors,"Content-Type":"audio/wav","Cache-Control":"public,max-age=86400"}}):json({error:"Clip unavailable"},404);
+   }
+   const clips=await showManifest(env,showPath[1]);
+   return clips?json({id:showPath[1],clips}):json({error:"Show unavailable"},404);
+  }catch{return json({error:"Show unavailable"},503);}
+ }
  if(url.pathname==="/api/radio/live"&&request.method==="GET"){
   if(!env.DB||!env.UPLOADS)return json({live:false,error:"Station storage unavailable"},503);
   try{return json(await getLive(env,url.origin));}catch{return json({live:false,error:"Station timeline unavailable"},503);}

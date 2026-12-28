@@ -23,7 +23,7 @@
 @media(max-width:850px){nav{display:none}.grid{grid-template-columns:1fr;gap:34px;margin:32px 0}.hero{padding:26px;min-height:0}.hero a{display:none}.hero p{font-size:16px}.hero button{font-size:15px}.controls{gap:10px}.controls #volume{display:none}.controls button{width:42px;height:42px}}
 @media(max-width:620px){header{height:68px}.logo{font-size:24px}.cta{font-size:13px;padding:11px 15px}.hero{padding:24px 20px 30px}.hero h1{width:84%;margin:24px 0 14px}.disc{width:min(75%,288px);top:auto;bottom:-22%;right:max(-30%,-112px);transform:none}.hero p{max-width:55%;margin-bottom:30px}.tag{font-size:10px}.label{font-size:34px}.hero button{padding:14px 20px}.talent-track-head{align-items:start;flex-direction:column}.controls #seek{position:absolute;top:-12px;left:0;width:100%}.controls{height:76px}#now-playing{font-size:15px}.chatbar{flex-wrap:wrap;gap:4px}.top-voted-track{grid-template-columns:26px 1fr auto;gap:5px}strong{font-size:17px}footer{flex-wrap:wrap}.hero .tag{letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.dj-control{background:#211f20!important;color:#fff!important;border:1px solid #ffffff70!important;font-size:12px!important;padding:10px 13px!important;margin-left:9px;vertical-align:middle;white-space:nowrap}.dj-control[aria-pressed=false]{background:#f6f2e9!important;color:#151415!important}.dj-live-status{display:block;color:#ff966c;font:600 11px/1.2 Arial,sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:3px}.radio-chat-dj{border-left:2px solid #ff572c;padding-left:9px;background:#24201f}.radio-chat-local{border-left:2px dashed #a8a0a0;padding-left:9px}.radio-dj-badge{font:700 10px/1.2 'Courier New',monospace;color:#ff966c;letter-spacing:.05em}.radio-chat-play{background:#ff572c;color:#171316;border-radius:9px;padding:7px 10px;font-size:12px;margin:4px 0 8px}.radio-chat-help{margin:8px 0 0;font-size:12px!important;color:#b8b7b8}.upload-quota-live{margin:0;color:#b8b7b8;font-size:13px}.upload-quota-live:empty{display:none}@media(max-width:620px){.dj-control{margin:10px 0 0;display:flex}.dj-live-status{font-size:10px}.controls .info{flex:1 1 75px}}
-</style><link rel="stylesheet" href="radio-ad-studio.css?v=2"><link rel="stylesheet" href="street.css?v=4"><link rel="stylesheet" href="noonans-ad.css?v=1"><script src="street.js?v=3" defer></script><style id="noonans-style">
+</style><link rel="stylesheet" href="radio-ad-studio.css?v=2"><link rel="stylesheet" href="street.css?v=4"><link rel="stylesheet" href="noonans-ad.css?v=2"><script src="street.js?v=4" defer></script><style id="noonans-style">
 .noonans-poster .poster-house-link{background:linear-gradient(130deg,#243b35,#142620 68%,#101c19);color:#f8e8c3!important;padding:clamp(10px,1.8vw,24px);border:1px solid #997b4d;letter-spacing:-.065em}
 .noonans-poster .poster-house-link span{font:900 clamp(17px,3vw,43px)/.95 Arial,sans-serif;letter-spacing:-.07em}
 .noonans-poster .poster-house-link small{font:700 clamp(7px,.85vw,12px)/1.3 Arial,sans-serif;color:#e1ba78!important;letter-spacing:.05em;margin-top:10px}
@@ -137,7 +137,7 @@
 </aside>
 <div class="grid"><section id="rotation"><div class="tag">01 &nbsp; / &nbsp; Station playlist</div><h2>In rotation</h2><div id="talent-list">Loading playlist…</div></section>
 <section id="chart" class="street-chart"><div class="wall-heading"><div class="wall-kicker">585 RADIO / ROCHESTER</div><h2>Street Chart <span>Top 5</span></h2><p class="wall-caption">The listener-voted wall</p><div class="wall-controls"><span id="chart-clock" class="chart-clock">Hourly rankings</span><button type="button" id="chart-motion" aria-pressed="false">Hold finished wall</button></div><div class="wall-progress" aria-hidden="true"><i></i></div></div><div id="top-voted-list">Loading chart…</div><p class="wall-foot">Upvotes, then plays · 45s paint / 15s hold · Hourly rankings</p></section></div>
-<section class="duo-panel" aria-label="585 Radio DJ duo"><div><div class="tag">On air · 585 Radio</div><h2>Meet the DJs</h2><p><b>Rook</b> · Low, laid-back delivery &nbsp; / &nbsp; <b>Switch</b> · Quick, bright delivery</p><small>Original station characters · AI voices when available</small></div><button type="button" id="duo-preview">▶ Preview the duo</button><span id="duo-status" role="status"></span></section>
+<section class="duo-panel" aria-label="585 Radio DJ duo"><div><div class="tag">On air · 585 Radio</div><h2>Meet the DJs</h2><p><b>Rook</b> · Low, laid-back delivery &nbsp; / &nbsp; <b>Switch</b> · Quick, bright delivery</p><small>Original hosts · Shared show after five tracks, when an episode is ready</small></div><button type="button" id="duo-preview">▶ Preview the duo</button><span id="duo-status" role="status"></span></section>
 <div class="grid"><section class="panel" id="chat"><div class="tag">03 &nbsp; / &nbsp; Community</div><h2>Listener chat</h2><div class="chatbar"><span id="radio-chat-status">Connecting…</span><span id="radio-chat-online"></span></div><div id="radio-chat-messages" role="log"></div><form class="radio-chat-form" id="radio-chat-form">
           <label class="radio-chat-name-label" for="radio-chat-name">YOUR NAME</label>
           <input id="radio-chat-name" name="nickname" maxlength="22" placeholder="Rochester Listener" autocomplete="nickname">
@@ -637,7 +637,51 @@ let djVoiceInitially=true;try{djVoiceInitially=localStorage.getItem("585-radio-d
 // Shared station clock corrected for request latency. Manual track choice
 // leaves the shared station and starts independent on-demand playback.
 let liveStation=null,lastLiveStation=null,liveStationTimer=null,liveRequested=false,livePollVersion=0;
+const showAudio=new Audio(),showManifests=new Map();
+let showActive=false,showKey=null,showGeneration=0,showClip=-1;
+showAudio.preload="auto";
+function stopRadioShow(){
+ showActive=false;showKey=null;showClip=-1;showGeneration++;
+ showAudio.onended=showAudio.onerror=showAudio.onloadedmetadata=null;
+ showAudio.pause();showAudio.removeAttribute("src");
+}
+async function playRadioShow(station){
+ if(showActive&&showKey===station.segmentKey)return true;
+ stopRadioShow();showActive=true;showKey=station.segmentKey;const generation=showGeneration;
+ player.pause();
+ const status=el("player-status");
+ const paint=host=>{
+  el("now-playing").textContent="585 Radio · Rook & Switch";
+  status.textContent="Live show · "+host;
+  el("dj-live-status").textContent="Rook & Switch · on air";
+  el("play-random").hidden=true;el("pause-music").hidden=false;
+  el("listen").textContent="Ⅱ  Pause";document.body.classList.add("playing");
+ };
+ async function playCurrent(){
+  if(!showActive||generation!==showGeneration)return;
+  let clips=showManifests.get(station.showId);
+  if(!clips){
+   const data=await request("/api/radio/show/"+encodeURIComponent(station.showId));
+   clips=data.clips;showManifests.set(station.showId,clips);
+  }
+  if(!showActive||generation!==showGeneration)return;
+  let elapsed=Math.max(0,Date.now()-station.showStart),offset=0,index=0;
+  for(;index<clips.length;index++){if(elapsed<offset+clips[index].durationMs)break;offset+=clips[index].durationMs;}
+  if(index>=clips.length||Date.now()>=station.showEnd){stopRadioShow();joinLiveStation(false,true);return;}
+  if(index===showClip&&!showAudio.paused)return;
+  showClip=index;paint(clips[index].host);
+  showAudio.muted=audio.muted;showAudio.volume=audio.volume;
+  showAudio.onloadedmetadata=()=>{try{showAudio.currentTime=Math.max(0,(Date.now()-station.showStart-offset)/1000);}catch{}};
+  showAudio.onended=()=>{showClip=-1;playCurrent().catch(failed);};
+  showAudio.onerror=()=>{showClip=-1;refreshLiveAt(Date.now()+12000);status.textContent="Show audio reconnecting…";};
+  showAudio.src=apiBase+"/api/radio/show/"+encodeURIComponent(station.showId)+"/"+index+".wav";
+  try{await showAudio.play();}catch{if(generation===showGeneration){status.textContent="Tap Listen to start the live show.";el("play-random").hidden=false;el("pause-music").hidden=true;}}
+ }
+ function failed(){if(generation===showGeneration){status.textContent="Show unavailable · reconnecting";refreshLiveAt(Date.now()+12000);}}
+ try{await playCurrent();return true;}catch{failed();return false;}
+}
 function leaveLiveStation(){
+ stopRadioShow();
  liveRequested=false;liveStation=null;livePollVersion++;
  if(liveStationTimer!==null)clearTimeout(liveStationTimer);liveStationTimer=null;
 }
@@ -657,7 +701,7 @@ async function getLiveStation(){
      !Number.isFinite(value.serverTime)||!Number.isFinite(value.musicStart)||!Number.isFinite(value.trackEnd)||
      value.trackEnd<=value.musicStart||value.trackEnd<=value.serverTime)return null;
   const delta=localServer-value.serverTime;
-  return {...value,introStart:Number.isFinite(value.introStart)?value.introStart+delta:undefined,musicStart:value.musicStart+delta,trackEnd:value.trackEnd+delta};
+  return {...value,showStart:Number.isFinite(value.showStart)?value.showStart+delta:undefined,showEnd:Number.isFinite(value.showEnd)?value.showEnd+delta:undefined,introStart:Number.isFinite(value.introStart)?value.introStart+delta:undefined,musicStart:value.musicStart+delta,trackEnd:value.trackEnd+delta};
  }catch{return null;}
 }
 async function joinLiveStation(user=false,retry=false){
@@ -668,6 +712,13 @@ async function joinLiveStation(user=false,retry=false){
   if(retry){refreshLiveAt(Date.now()+12000);return false;}
   leaveLiveStation();return false;
  }
+ if(station.segment==="show"&&station.showId&&Number.isFinite(station.showStart)&&Number.isFinite(station.showEnd)){
+  liveStation=lastLiveStation=station;
+  await playRadioShow(station);
+  if(liveRequested)refreshLiveAt(Math.min(station.showEnd,Date.now()+12000));
+  return true;
+ }
+ if(showActive)stopRadioShow();
  let row=tracks.find(track=>String(track.id)===station.trackId);
  if(!row){await load(false);if(version!==livePollVersion||!liveRequested)return true;row=tracks.find(track=>String(track.id)===station.trackId);}
  if(!row){if(retry)refreshLiveAt(Date.now()+12000);else leaveLiveStation();return false;}
@@ -712,10 +763,10 @@ const player=createRadioPlayer({audio,djAudio,apiBase,voiceInitially:djVoiceInit
  if(state.dj!==undefined&&djStatus){djStatus.textContent=state.dj;djStatus.title=state.dj+" · AI voice with device speech backup.";}
  document.body.classList.toggle("playing",state.phase==="playing");
  if(state.phase==="playing"||state.phase==="paused")entryAutoplay.disarm();
- if(state.phase==="blocked"||state.phase==="paused")leaveLiveStation();
+ if((state.phase==="blocked"||state.phase==="paused")&&!showActive)leaveLiveStation();
  if(seek){seek.disabled=state.live&&state.wantPlay;seek.title=seek.disabled?"Shared broadcast position follows the station clock":"Track position";}
- el("play-random").hidden=state.wantPlay;el("pause-music").hidden=!state.wantPlay;
- el("listen").textContent=state.wantPlay?"Ⅱ  Pause":state.current&&state.phase==="paused"?"▶  Resume":"▶  Listen now";
+ el("play-random").hidden=state.wantPlay||showActive;el("pause-music").hidden=!(state.wantPlay||showActive);
+ el("listen").textContent=(state.wantPlay||showActive)?"Ⅱ  Pause":state.current&&state.phase==="paused"?"▶  Resume":"▶  Listen now";
  if(djToggle){djToggle.textContent=state.voiceEnabled?"DJ voice on":"DJ voice off";djToggle.setAttribute("aria-pressed",String(state.voiceEnabled));}
  try{
    if("mediaSession" in navigator){
@@ -806,6 +857,10 @@ function beginStationPlayback(){
  const cached=lastLiveStation,now=Date.now(),row=tracks.find(t=>String(t.id)===cached?.trackId);
  // A cached authoritative segment allows play() to run inside the actual
  // click gesture, which is important for Safari's autoplay permission.
+ if(cached?.segment==="show"&&cached.showEnd>now&&Number.isFinite(cached.showStart)){
+  liveRequested=true;livePollVersion++;liveStation=cached;
+  playRadioShow(cached).then(()=>refreshLiveAt(Math.min(cached.showEnd,Date.now()+12000)));return;
+ }
  if(row&&cached.trackEnd>now&&(cached.introStart??cached.musicStart)-30000<=now){
   liveRequested=true;livePollVersion++;liveStation=cached;
   if(player.followLive(row,cached,{user:true})){refreshLiveAt(Math.min(cached.trackEnd,now+1000));return;}
@@ -818,7 +873,7 @@ el("pause-music").addEventListener("click",pauseStation);
 const unmute=el("unmute-station");
 function syncUnmute(){if(unmute)unmute.hidden=!audio.muted;}
 audio.addEventListener("volumechange",syncUnmute);
-unmute?.addEventListener("click",()=>{enableDjBroadcastSound();audio.muted=false;djAudio.muted=false;syncUnmute();if(!player.getState().wantPlay)beginStationPlayback();});
+unmute?.addEventListener("click",()=>{enableDjBroadcastSound();audio.muted=false;djAudio.muted=false;showAudio.muted=false;syncUnmute();if(!player.getState().wantPlay&&!showActive)beginStationPlayback();});
 el("duo-preview")?.addEventListener("click",()=>{entryAutoplay.disarm();leaveLiveStation();player.previewDuo(msg=>{el("duo-status").textContent=msg;});});
 audio.addEventListener("playing",syncUnmute);
 audio.addEventListener("ended",player.ended);
@@ -886,10 +941,10 @@ form.addEventListener("submit",async e=>{
 document.querySelectorAll('main>details').forEach(d=>d.ontoggle=()=>{const f=d.querySelector('iframe');if(d.open&&!f.src)f.src=f.dataset.src});
 document.querySelectorAll('footer a').forEach(a=>a.onclick=()=>{let d=document.querySelector(a.hash);if(d?.tagName==="DETAILS")d.open=true});
 
-el("listen").onclick=()=>{if(player.getState().wantPlay)pauseStation();else {audio.muted=false;el("play-random").click();}};
+el("listen").onclick=()=>{if(player.getState().wantPlay||showActive)pauseStation();else {audio.muted=false;el("play-random").click();}};
 el("next").onclick=()=>{entryAutoplay.disarm();leaveLiveStation();if(tracks.length)player.skip();else load(true,true);};
-if(djToggle)djToggle.onclick=()=>{const enabled=player.toggleVoice();try{localStorage.setItem("585-radio-dj-voice",enabled?"on":"off");}catch{}};
-el("volume").oninput=e=>djAudio.volume=audio.volume=+e.target.value;
+if(djToggle)djToggle.onclick=()=>{const enabled=player.toggleVoice();if(!enabled&&showActive){leaveLiveStation();player.play({user:true});}try{localStorage.setItem("585-radio-dj-voice",enabled?"on":"off");}catch{}};
+el("volume").oninput=e=>showAudio.volume=djAudio.volume=audio.volume=+e.target.value;
 seek.oninput=()=>{if(Number.isFinite(audio.duration)){if(liveRequested){seek.value=1000*audio.currentTime/audio.duration;return;}audio.currentTime=audio.duration*seek.value/1000;}};
 audio.ontimeupdate=()=>seek.value=audio.duration?1000*audio.currentTime/audio.duration:0;
 try{if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>el("play-random").click());navigator.mediaSession.setActionHandler("pause",pauseStation);navigator.mediaSession.setActionHandler("nexttrack",()=>{entryAutoplay.disarm();leaveLiveStation();player.skip();});}}catch{}
@@ -902,11 +957,14 @@ el("ask-dj").onsubmit=async event=>{
  catch{out.textContent="AI is busy. Station picks: "+tracks.slice(0,3).map(t=>t.title+" by "+t.artist).join(" · ");}
  finally{button.disabled=false;}
 };
+request("/api/radio/show-status").then(s=>{
+ const out=el("duo-status");if(out)out.textContent=s.ready?"Shared show ready · after every five tracks":"First shared episode is being prepared.";
+}).catch(()=>{});
 loadTalentStreams();
 refreshRadioAds();
 refreshUploadQuota();
 load(true,false,true);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&liveRequested&&player.getState().wantPlay)joinLiveStation(false,true);});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&liveRequested&&(player.getState().wantPlay||showActive))joinLiveStation(false,true);});
 setInterval(()=>{load(player.getState().phase==="waiting"&&!tracks.length);refreshRadioAds();refreshUploadQuota();},5*60*1000);
 initRadioChat();
 
