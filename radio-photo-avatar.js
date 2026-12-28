@@ -3,9 +3,9 @@
 const api="https://585-radio-api.jonahsanchez83.workers.dev/api/radio/user-avatar";
 const el=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e;};
 const root=document.querySelector(".park-presence");if(!root)return;
-const open=el("button","Create / edit photo avatar");open.type="button";open.className="radio-small-action";root.append(open);
+const open=el("button","Create / edit player");open.type="button";open.className="radio-small-action";root.append(open);
 const dlg=el("dialog");dlg.className="park-dialog radio-account-dialog photo-avatar-dialog";document.body.append(dlg);
-const title=el("h2","Your photo avatar"),note=el("p","Upload a full-body photo of yourself. Save the front standing view, then publish it to enter downtown. Add seated or side views for more poses.");
+const title=el("h2","Your player"),note=el("p","Upload a full-body photo of yourself. Save the front standing view, then publish it to enter downtown. Add seated or side views for more poses.");
 const pose=el("select"),angle=el("select"),file=el("input"),canvas=el("canvas"),preview=el("div"),controls=el("div"),status=el("p");
 const angles=["front","front-right","right","back-right","back","back-left","left","front-left"];
 for(const [v,t] of [["stand","Standing"],["seat","Seated"]]){const o=el("option",t);o.value=v;pose.append(o);}
@@ -17,7 +17,7 @@ const outline=el("button","Outline person"),finish=el("button","Keep outlined ar
 outline.type=finish.type="button";finish.disabled=true;
 const brush=el("select");for(const [v,t] of [["erase","Erase background"],["restore","Restore pixels"]]){const o=el("option",t);o.value=v;brush.append(o);}
 const tol=el("input");tol.type="range";tol.min="8";tol.max="85";tol.value="30";tol.setAttribute("aria-label","Background removal tolerance");
-const publicLabel=el("label"),visible=el("input");visible.type="checkbox";publicLabel.append(visible,el("span","Publish my photo avatar to everyone downtown"));
+const publicLabel=el("label"),visible=el("input");visible.type="checkbox";publicLabel.append(visible,el("span","Publish my player to everyone downtown"));
 const rotation=el("input");rotation.type="range";rotation.min="0";rotation.max="7";rotation.value="0";rotation.setAttribute("aria-label","Rotate through saved angles");
 const rotateLabel=el("label","View saved angles");rotateLabel.append(rotation);
 for(const b of [remove,undo,save,viewSaved,del,clear,close])b.type="button";
@@ -32,7 +32,7 @@ async function req(body,query=""){
  const headers={Authorization:"Bearer "+token};
  if(body&&!(body instanceof FormData))headers["Content-Type"]="application/json";
  const r=await fetch(api+query,{method:body?"POST":"GET",headers,cache:"no-store",...(body?{body:body instanceof FormData?body:JSON.stringify(body)}:{})});
- if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(d.error||"Photo avatar unavailable.");}
+ if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(d.error||"Player unavailable.");}
  return query?r.blob():r.json();
 }
 function draw(){

@@ -5,7 +5,7 @@ const scene=document.querySelector(".street-scene"),consoleEl=document.querySele
 if(!scene||!consoleEl||!presence)return;
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 const teleport=el("button","Teleport","scene-teleport"),teleportStatus=el("span","","teleport-status");
-teleport.type="button";teleport.title="Travel to a random Rochester scene and spot";teleportStatus.setAttribute("role","status");
+teleport.type="button";teleport.title="Move your player to a random downtown spot";teleportStatus.setAttribute("role","status");
 presence.append(teleport,teleportStatus);
 teleport.onclick=async()=>{
  if(window.__585Watching)await window.__585StopWatching?.();
@@ -20,7 +20,7 @@ teleport.onclick=async()=>{
   if(d.scene!==sceneId())window.addEventListener("585:scene-change",focus,{once:true});
   window.__585SelectScene?.(d.scene);
   const name=window.__585SceneLayouts?.names[d.scene]||d.scene;
-  teleportStatus.textContent=name+" · "+(d.pose==="seat"?"Seated":"Standing");
+  teleportStatus.textContent=name+" · New route";
   scene.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});
   window.dispatchEvent(new Event("585:photo-changed"));
   setTimeout(()=>sync(true),100);
@@ -28,10 +28,10 @@ teleport.onclick=async()=>{
  finally{traveling=false;teleport.disabled=false;sync(true);}
 };
 const box=el("details",null,"flex-wallet"),summary=el("summary","Flex Points · Scene effects"),panel=el("div",null,"flex-panel"),balance=el("strong","Sign in to see your balance"),catalog=el("div",null,"flex-catalog"),status=el("p"),label=el("label"),allow=el("input"),target=el("select");
-allow.type="checkbox";label.append(allow,document.createTextNode(" Allow other avatars to use a comic slap on me"));
+allow.type="checkbox";label.append(allow,document.createTextNode(" Allow other players to use a comic slap on me"));
 target.setAttribute("aria-label","Consenting avatar for comic slap");status.setAttribute("role","status");
 panel.append(balance,el("p","Win a battle to earn 25 Flex Points. Spend them on temporary scene effects."),label,target,catalog,status);box.append(summary,panel);consoleEl.append(box);
-const fx=el("div",null,"flex-stage-fx");fx.setAttribute("aria-hidden","true");(scene.querySelector(".scene-world")||scene).append(fx);
+
 const identity=()=>window.__585ParkIdentity?.get(),token=()=>window.__585ParkAccount?.token()||"";
 const sceneId=()=>window.__585SceneId||"mlk";
 let events=[],catalogData=[],seen=new Set(),sceneKey="",lastPresence=0,loading=false,walletBusy=false,traveling=false;
@@ -40,9 +40,9 @@ async function req(body,query=""){
  const r=await fetch(api+query,{method:body?"POST":"GET",headers:h,cache:"no-store",...(body?{body:JSON.stringify(body)}:{})});
  const d=await r.json();if(!r.ok)throw Error(d.error||"Flex unavailable.");return d;
 }
-function people(){return Array.from(scene.querySelectorAll(".park-cast-person[data-avatar-id]"));}
+function people(){return Array.from(scene.querySelectorAll(".world-player-label[data-avatar-id]"));}
 function targets(){
- const old=target.value;target.replaceChildren(new Option("Choose a consenting avatar",""));
+ const old=target.value;target.replaceChildren(new Option("Choose a consenting player",""));
  for(const p of people())if(p.dataset.avatarId!==identity()?.avatar_id)target.add(new Option(p.title,p.dataset.avatarId));
  if(Array.from(target.options).some(o=>o.value===old))target.value=old;
 }
@@ -56,7 +56,7 @@ async function wallet(){
    copy.append(el("strong",item.name),el("small",item.description));b.disabled=d.balance==null||d.balance<item.cost||!identity();
    b.onclick=async()=>{
     const i=identity();if(!i)return;const chosen=item.id==="comic-tap"?target.value:null;
-    if(item.id==="comic-tap"&&!chosen){status.textContent="Choose an avatar first.";return;}
+    if(item.id==="comic-tap"&&!chosen){status.textContent="Choose a player first.";return;}
     b.disabled=true;
     try{await req({action:"activate",avatar_id:i.avatar_id,scene:sceneId(),effect:item.id,target:chosen,request_id:crypto.randomUUID()});status.textContent=item.name+" activated.";await sync(true);await walletAfter();}
     catch(e){status.textContent=e.message;b.disabled=false;}
@@ -83,41 +83,7 @@ function car(){
  return '<svg viewBox="0 0 240 95"><path d="M8 65l6-17 29-8 '+roof+'-26 65 2 37 24 54 11 27 13-2 16-12 5H17z" fill="'+color+'" stroke="#211e22" stroke-width="3"/><path d="M57 39l23-20 48 1 29 21z" fill="#26323d" stroke="#a99a80" stroke-width="2"/><path d="M91 20l-3 20m41-18 7 20" stroke="#8b806b" stroke-width="2"/><path d="M15 55q75-12 207 0" fill="none" stroke="#e3c48c" stroke-width="2"/><path d="M213 48l15 6-3 5-17-4z" fill="#ffe0a0"/><g fill="#16171a" stroke="#363238" stroke-width="3"><circle cx="50" cy="73" r="15"/><circle cx="185" cy="73" r="15"/></g><g fill="#b9a98c"><circle cx="50" cy="73" r="7"/><circle cx="185" cy="73" r="7"/></g></svg>';
 }
 const art={"gold-chain":chain,crown,shades,"cash-fan":cash,"mic-flourish":mic};
-function paint(){
- const nodes=people(),now=Date.now(),active=events.filter(e=>e.ends_at>now-3000);
- let motionChanged=false;
- for(const p of nodes){
-  const motion=active.find(e=>e.avatar_id===p.dataset.avatarId&&["scene-strut","scene-dance"].includes(e.effect)&&e.ends_at>now)?.effect||"";
-  if((p.dataset.flexMotion||"")!==motion){
-   if(motion)p.dataset.flexMotion=motion;else delete p.dataset.flexMotion;
-   motionChanged=true;
-  }
-  const applicable=active.filter(e=>e.avatar_id===p.dataset.avatarId&&!["comic-tap","luxury-ride","scene-strut","scene-dance"].includes(e.effect)&&e.ends_at>now);
-  const keys=new Set(applicable.map(e=>e.id));
-  for(const n of p.querySelectorAll(".flex-wear"))if(!keys.has(n.dataset.id))n.remove();
-  for(const e of applicable){
-   if(Array.from(p.querySelectorAll(".flex-wear")).some(n=>n.dataset.id===e.id))continue;
-   const w=el("span",null,"flex-wear flex-"+e.effect);w.dataset.id=e.id;w.innerHTML=art[e.effect]||"";p.append(w);
-  }
- }
- if(motionChanged)window.dispatchEvent(new Event("585:flex-motion"));
-
- for(const e of active){
-  if(e.effect==="comic-tap"&&!seen.has(e.id)){
-   const a=nodes.find(p=>p.dataset.avatarId===e.avatar_id),b=nodes.find(p=>p.dataset.avatarId===e.target_avatar);
-   if(!a||!b)continue;
-   seen.add(e.id);const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),sr=fx.getBoundingClientRect();
-   const hand=el("span","🖐","flex-slap");hand.style.setProperty("--ax",(ar.left+ar.width*.8-sr.left)+"px");hand.style.setProperty("--ay",(ar.top+ar.height*.45-sr.top)+"px");
-   hand.style.setProperty("--dx",(br.left+br.width*.5-ar.left-ar.width*.8)+"px");hand.style.setProperty("--dy",(br.top+br.height*.2-ar.top-ar.height*.45)+"px");
-   fx.append(hand);setTimeout(()=>hand.remove(),1800);
-  }
-  if(e.effect==="luxury-ride"&&e.ends_at>now&&!Array.from(fx.children).some(n=>n.dataset.id===e.id)){
-   const c=el("span",null,"flex-car scene-"+sceneId());c.dataset.id=e.id;c.innerHTML=car();fx.append(c);setTimeout(()=>c.remove(),Math.max(500,e.ends_at-now));
-  }
- }
- for(const c of fx.querySelectorAll(".flex-car"))if(!active.some(e=>e.id===c.dataset.id))c.remove();
- if(seen.size>500)seen.clear();
-}
+function paint(){window.__585World?.setEffects(events.filter(e=>e.ends_at>Date.now()));}
 async function sync(force=false){
  if(loading||traveling||document.hidden)return;loading=true;
  try{

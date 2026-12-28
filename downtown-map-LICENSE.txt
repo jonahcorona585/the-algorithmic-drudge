@@ -1,0 +1,11 @@
+Downtown Rochester map data
+
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+downtown-map.json is a derived database under the Open Database License 1.0.
+It contains a clipped, simplified, local-meter representation of OpenStreetMap
+building footprints, heights, roads, paths, parks, water and trees. Some
+building heights are estimated. Geographic data and extraction tools are
+available in this repository. No Google Maps tiles or imagery are included.

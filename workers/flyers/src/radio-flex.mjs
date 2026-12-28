@@ -28,10 +28,10 @@ async function place(db,user,scene,teleport,now){
   if(keep)return keep;
  }
  const occupied=new Set((await db.prepare("SELECT scene_id,slot FROM radio_scene_placements WHERE user_id<>? AND seen_at>?").bind(user,now-90000).all()).results.map(r=>r.scene_id+":"+r.slot));
- const candidates=teleport?shuffle([...scenes].filter(s=>s!==scene)):[scene];
+ const candidates=scene==="mlk"?[scene]:teleport?shuffle([...scenes].filter(s=>s!==scene)):[scene];
  for(const s of candidates){
   for(const slot of shuffle(Array.from({length:12},(_,i)=>i+1))){
-   if(occupied.has(s+":"+slot))continue;
+   if(occupied.has(s+":"+slot)||(teleport&&s===old?.scene_id&&slot===old.slot))continue;
    const row=await db.prepare("INSERT INTO radio_scene_placements(user_id,scene_id,slot,pose,seen_at) SELECT ?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM radio_scene_placements WHERE scene_id=? AND slot=? AND user_id<>? AND seen_at>?) ON CONFLICT(user_id) DO UPDATE SET scene_id=excluded.scene_id,slot=excluded.slot,pose=excluded.pose,seen_at=excluded.seen_at RETURNING scene_id,slot,pose")
     .bind(user,s,slot,poseFor(s,slot),now,s,slot,user,now-90000).first();
    if(row)return row;

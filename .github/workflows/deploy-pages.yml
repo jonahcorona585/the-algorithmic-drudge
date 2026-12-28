@@ -88,6 +88,7 @@ jobs:
             test -s "$file" || { echo "Missing radio asset: $file"; exit 1; }
           done
           cp scene-ecosystem.js radio-events.js radio-photo-avatar.js radio-friends.js radio-flex.js radio-flex.css radio-photo-avatar.js radio-account.js radio-account.css park-scenes.js radio-private-avatar.js radio-rewards.js radio-avatar-rewards.css park-cast.css radio-park-theme.css battle-arena.html battle-arena.css battle-arena.js _site/
+          cp downtown-world.js downtown-world.css downtown-map.json downtown-map-LICENSE.txt downtown-presence.js _site/
           cp -R park-cast _site/park-cast
           cp -R scene-cast _site/scene-cast
           mkdir -p _site/park-cast/scenes
@@ -115,7 +116,7 @@ jobs:
           artifact_name: github-pages-${{ github.run_id }}
       - name: Verify the deployed park artwork
         run: |
-          for asset in night-rochester.webp park-day.webp park-cast.css radio-park-theme.css park-cast/scene-night.webp scene-ecosystem.js scene-cast/jonah-stand.webp battle-arena.html battle-arena.js; do
+          for asset in downtown-world.js downtown-world.css downtown-map.json downtown-presence.js night-rochester.webp park-day.webp park-cast.css radio-park-theme.css park-cast/scene-night.webp scene-ecosystem.js scene-cast/jonah-stand.webp battle-arena.html battle-arena.js; do
             code=$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "${{ steps.deployment.outputs.page_url }}$asset")
             test "$code" = 200 || { echo "Deployed park asset $asset returned HTTP $code"; exit 1; }
           done

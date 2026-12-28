@@ -72,7 +72,7 @@ export async function parkRoute(req,env){
   const photos=await db.prepare("SELECT p.avatar_id,v.view,v.version,v.width,v.height FROM park_avatars p JOIN radio_user_avatars a ON a.user_id=p.user_id AND a.enabled=1 JOIN radio_user_avatar_views v ON v.user_id=p.user_id WHERE p.last_seen>?").bind(Date.now()-90000).all();
   const byId=new Map();for(const v of photos.results||[]){if(!byId.has(v.avatar_id))byId.set(v.avatar_id,{});byId.get(v.avatar_id)[v.view]={version:v.version,width:v.width,height:v.height};}
   for(const p of results||[])if(byId.has(p.avatar_id))p.photo_views=byId.get(p.avatar_id);
-  return json({avatars:results});
+  return json({avatars:results,server_time:Date.now()});
  }
  const user=await sessionUser(req,env);if(!user)return json({error:"Sign in to join the park"},401);
  if(path==="/park/status"&&req.method==="GET"){

@@ -22,31 +22,14 @@ async function req(path,body){
  const r=await fetch(api+path,{method:body?"POST":"GET",headers:h,cache:"no-store",...(body?{body:JSON.stringify(body)}:{})});
  const d=await r.json();if(!r.ok)throw Error(d.error||"Events unavailable.");return d;
 }
-let watching=false,prior="mlk";
 function go(id,slot){
- if(!names[id])return;
- const focus=()=>{if(slot)window.__585FocusSlot?.(slot);};
- if(id!==window.__585SceneId)window.addEventListener("585:scene-change",focus,{once:true});else focus();
- window.__585SelectScene?.(id);scene.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+ if(!names[id]){status.textContent="This event's previous scene is unavailable in the downtown world.";return;}
+ if(slot)window.__585FocusSlot?.(slot);else window.__585World?.overview();
+ scene.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
 }
-async function watch(id,slot){
- if(window.__585Preview)return;
- try{
-  if(!watching){
-   prior=window.__585SceneId||"mlk";const i=identity();
-   if(i)await req("/api/radio/flex",{action:"watch",enabled:true,avatar_id:i.avatar_id,scene:prior});
-   watching=window.__585Watching=true;stop.hidden=false;
-  }
-  go(id,slot);status.textContent="Watching "+names[id]+".";
- }catch(e){status.textContent=e.message;}
-}
-window.__585StopWatching=async()=>{
- if(!watching)return;
- const i=identity();
- if(i)try{await req("/api/radio/flex",{action:"watch",enabled:false,avatar_id:i.avatar_id,scene:window.__585SceneId||"mlk"});}catch{}
- watching=window.__585Watching=false;stop.hidden=true;window.dispatchEvent(new Event("585:park-identity"));go(prior);status.textContent="Returned to your spot.";
-};
-random.onclick=()=>{const choices=Object.keys(names).filter(n=>n!==window.__585SceneId);watch(choices[Math.floor(Math.random()*choices.length)]);};
+async function watch(id,slot){go(id,slot);if(names[id])status.textContent="Viewing "+names[id]+".";}
+window.__585StopWatching=async()=>{window.__585World?.overview();};
+random.textContent="Explore downtown";random.onclick=()=>watch("mlk");
 stop.onclick=()=>window.__585StopWatching();
 login.onclick=()=>window.dispatchEvent(new Event("585:account-open"));
 window.addEventListener("585:watch-scene",e=>watch(e.detail.scene,e.detail.slot));
@@ -54,7 +37,7 @@ function render(d){
  login.hidden=!!token();form.hidden=!token();list.replaceChildren();
  if(!d.events?.length){list.append(el("p","No upcoming events yet."));return;}
  for(const e of d.events){
-  const row=el("article",null,"event-row"),when=new Date(e.starts_at).toLocaleString(),head=el("strong",e.title),meta=el("small",names[e.scene_id]+" · "+when+" · "+e.attendees+" attending · Hosted by "+e.host_name);
+  const row=el("article",null,"event-row"),when=new Date(e.starts_at).toLocaleString(),head=el("strong",e.title),meta=el("small",(names[e.scene_id]||"Previous scene")+" · "+when+" · "+e.attendees+" attending · Hosted by "+e.host_name);
   const attend=el("button",e.attending?"Cancel RSVP":"Attend"),view=el("button","Watch scene");
   attend.type=view.type="button";view.onclick=()=>watch(e.scene_id);
   attend.onclick=async()=>{if(!token()){login.click();return;}try{await req("/api/radio/events",{action:"rsvp",id:e.id,attending:!e.attending});await load();if(!e.attending)await watch(e.scene_id);}catch(err){status.textContent=err.message;}};

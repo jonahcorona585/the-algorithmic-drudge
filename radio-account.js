@@ -14,7 +14,7 @@ recovery.type="password";recovery.placeholder="Recovery code";recovery.autocompl
 for(const [v,t] of [["login","Sign in with email"],["register","Create an account"],["reset","Reset password with recovery code"],["link","Link email login"]]){const o=el("option",t);o.value=v;mode.append(o);}
 mode.setAttribute("aria-label","Account action");name.setAttribute("aria-label","Park name");email.setAttribute("aria-label","Email address");password.setAttribute("aria-label","Password");recovery.setAttribute("aria-label","Recovery code");
 form.append(mode,name,email,password,recovery,submit);
-const manage=el("div"),logout=el("button","Sign out"),change=el("button","Choose park avatar"),ack=el("button","I saved my recovery code"),codebox=el("code");
+const manage=el("div"),logout=el("button","Sign out"),change=el("button","Create / edit player"),ack=el("button","I saved my recovery code"),codebox=el("code");
 for(const b of [logout,change,ack])b.type="button";
 ack.hidden=true;codebox.hidden=true;manage.append(change,logout);
 dialog.append(title,intro,providers,form,manage,codebox,ack,status,close);
@@ -37,7 +37,7 @@ function fields(){
 }
 async function open(){
  status.textContent="";codebox.hidden=ack.hidden=true;mode.value=account()?.token()?"link":"login";fields();
- intro.textContent=account()?.token()?"Signed in as "+(account().name()||"your account")+". Manage your sign-in methods here.":"Create an account or sign in to chat, save your avatar and keep your points wallet.";
+ intro.textContent=account()?.token()?"Signed in as "+(account().name()||"your account")+". Manage your sign-in methods here.":"Create an account or sign in to chat, save your player and keep your points wallet.";
  providers.replaceChildren();dialog.showModal();
  try{
   const d=await req("/auth/providers",null,false);
@@ -84,3 +84,4 @@ window.addEventListener("585:park-identity",update);
 window.addEventListener("585:account-warning",e=>{if(!dialog.open)open();status.textContent=e.detail;});
 update();
 })();
+
