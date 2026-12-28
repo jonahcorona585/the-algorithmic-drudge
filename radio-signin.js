@@ -20,7 +20,7 @@ form.onsubmit=async e=>{
  try{
   const d=await request("/auth/email/login",{email:by("email").value,password:by("password").value});
   if(!d.token)throw Error("Sign-in could not be completed.");
-  save(d.token);by("password").value="";location.replace("./?joinPark=1");
+  save(d.token);by("password").value="";location.replace("./");
  }catch(e){status.textContent=e.message;}finally{by("submit").disabled=false;}
 };
 const token=read();
@@ -30,3 +30,4 @@ if(token)request("/auth/me",null,token).then(async d=>{
  status.textContent="Signed in as "+(d.user?.nickname||"your account")+".";
 }).catch(e=>{if(e.status!==401)status.textContent="Could not verify your saved session. Try again when connected.";});
 })();
+
