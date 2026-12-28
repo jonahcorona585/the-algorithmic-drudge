@@ -67,7 +67,18 @@ const train=$("radio-train");
 if(train){
  const stops=["RTS Transit Center","Portland & Clifford","Clinton & Goodman","Clinton & Upper Falls","Clinton & Central","Clinton & Norton","Clinton & Clifford","Portland & St. Anns","Clinton & Elmwood","Ridge & Perrin"];
  const screens=[$("train-ad-1"),$("train-ad-2")],fallbacks=screens.map(el=>el.firstElementChild.cloneNode(true));
- let approved=[],slot=0,cycle=-1,paused=false,freezeTime=0,started=performance.now();
+ let approved=[],slot=0,cycle=-1,paused=false,freezeTime=0,started=performance.now(),holdRequested=false,held=false;
+ const hold=document.createElement("button");hold.type="button";hold.className="cinema-hold";hold.textContent="Hold at platform";hold.setAttribute("aria-pressed","false");train.parentElement.append(hold);
+ const motion=$("train-motion-toggle");
+ function syncHold(){hold.textContent=held?"Dispatch train":holdRequested?"Cancel hold":"Hold at platform";hold.setAttribute("aria-pressed",String(held||holdRequested));}
+ hold.onclick=()=>{
+  if(held){
+   const target=cycle*60000+51000,animation=train.getAnimations().find(a=>a.animationName==="cinema-route");
+   if(animation)animation.currentTime=target;
+   started=performance.now()-target;paused=false;held=false;holdRequested=false;train.style.animationPlayState="running";motion.textContent="Pause train motion";motion.setAttribute("aria-pressed","false");
+  }else{holdRequested=!holdRequested;if(paused&&holdRequested){holdRequested=false;}}
+  syncHold();
+ };
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
  function fillScreen(el,ad,fallback){
   el.replaceChildren();
@@ -81,11 +92,14 @@ if(train){
  function showTrainAds(){const available=approved.filter(a=>a.expires_at>Date.now());screens.forEach((el,i)=>{const ad=available.length?available[(slot+i)%available.length]:null;fillScreen(el,ad,fallbacks[i])});if(available.length)slot+=2}
  function update(){const elapsed=paused?freezeTime:performance.now()-started;const number=Math.floor(elapsed/60000),sec=(elapsed%60000)/1000;
   if(number!==cycle){cycle=number;const dest=stops[number%stops.length];set("train-destination",dest);set("train-led",dest.toUpperCase());showTrainAds()}
+  if(holdRequested&&!paused&&sec>=7.2&&sec<50){
+   freezeTime=elapsed;paused=true;held=true;holdRequested=false;train.style.animationPlayState="paused";motion.textContent="Resume train motion";motion.setAttribute("aria-pressed","true");syncHold();
+  }
   const phase=reduced?"At platform":sec<7?"Arriving":sec<51?"At platform":"Departing";set("train-phase",phase);
   for(const v of train.querySelectorAll("video")){if(phase==="At platform"&&!document.hidden){if(v.paused&&!v.ended)v.play().catch(()=>{})}else if(!v.paused)v.pause()}
  }
- $("train-motion-toggle").addEventListener("click",()=>{if(paused){started=performance.now()-freezeTime;paused=false;train.style.animationPlayState="running";$("train-motion-toggle").textContent="Pause train motion"}else{freezeTime=performance.now()-started;paused=true;train.style.animationPlayState="paused";$("train-motion-toggle").textContent="Resume train motion"}$("train-motion-toggle").setAttribute("aria-pressed",String(paused))});
- if(reduced){train.classList.add("train-reduced");$("train-motion-toggle").hidden=true}
+ $("train-motion-toggle").addEventListener("click",()=>{if(paused){started=performance.now()-freezeTime;paused=false;held=false;holdRequested=false;syncHold();train.style.animationPlayState="running";$("train-motion-toggle").textContent="Pause train motion"}else{freezeTime=performance.now()-started;paused=true;train.style.animationPlayState="paused";$("train-motion-toggle").textContent="Resume train motion"}$("train-motion-toggle").setAttribute("aria-pressed",String(paused))});
+ if(reduced){train.classList.add("train-reduced");$("train-motion-toggle").hidden=true;hold.hidden=true}
  update();reloadAds();setInterval(reloadAds,60000);setInterval(update,350);document.addEventListener("visibilitychange",update);
 }
 const review=$("ad-review");

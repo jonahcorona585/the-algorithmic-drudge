@@ -1,0 +1,67 @@
+/* Cinematic platform. The original train artwork remains the clickable ad surface. */
+.radio-platform .platform-wall{
+ min-height:clamp(360px,48vw,700px);
+ background:#161a19 url("radio-cinema-platform.webp") center 62% / cover no-repeat;
+ isolation:isolate;
+}
+.radio-platform .platform-wall:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ background:radial-gradient(ellipse at 52% 43%,transparent 38%,#03090b72 100%);
+}
+.radio-platform .platform-wall:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+ background:linear-gradient(108deg,transparent 26%,#ffdf9f16 40%,transparent 54%);
+ mix-blend-mode:screen;animation:cinema-light 13s ease-in-out infinite;
+}
+@keyframes cinema-light{0%,100%{transform:translateX(-35%);opacity:.25}42%{transform:translateX(10%);opacity:.8}70%{transform:translateX(22%);opacity:.35}}
+.radio-platform .station-sign,.radio-platform .poster-rail{position:relative;z-index:3}
+.radio-platform .train-status{z-index:7}
+.radio-platform .radio-train{
+ animation:cinema-route 60s linear infinite;
+ transform-origin:50% 85%;backface-visibility:hidden;
+}
+@keyframes cinema-route{
+ 0%{transform:translate3d(-124%,0,0) perspective(1100px) rotateY(6deg) scale(.98);filter:blur(2px) drop-shadow(0 15px 12px #000b);animation-timing-function:cubic-bezier(.09,.62,.22,1)}
+ 9%{transform:translate3d(-2px,0,0) perspective(1100px) rotateY(0) scale(1);filter:blur(0) drop-shadow(0 16px 12px #000b)}
+ 10%{transform:translate3d(1px,1px,0);filter:drop-shadow(0 16px 12px #000b)}
+ 12%,85%{transform:translate3d(0,0,0);filter:drop-shadow(0 16px 12px #000b);animation-timing-function:cubic-bezier(.55,0,.92,.46)}
+ 100%{transform:translate3d(124%,0,0) perspective(1100px) rotateY(-5deg) scale(.98);filter:blur(2px) drop-shadow(0 15px 12px #000b)}
+}
+.radio-train .train-shine{z-index:2;opacity:.18;animation:cinema-reflection 7s linear infinite;pointer-events:none}
+@keyframes cinema-reflection{0%,100%{transform:translateX(-30%);opacity:.05}55%{transform:translateX(25%);opacity:.22}}
+.radio-train .train-ad,.radio-train .train-led{z-index:4}
+.cinema-door{
+ position:absolute;z-index:3;overflow:hidden;pointer-events:none;
+ background:linear-gradient(90deg,#111817,#40382a 22%,#b69a63 49%,#292a22 72%,#111817);
+ box-shadow:inset 0 0 12px #050808;
+}
+.cinema-door:before{
+ content:"";position:absolute;inset:8% 8% 15%;
+ background:repeating-linear-gradient(90deg,transparent 0 23%,#c5b08e90 24% 26%,transparent 27% 45%),linear-gradient(#e5c78d 0 4%,#534a37 5% 60%,#243633 61% 76%,#161d1b 77%);
+ box-shadow:inset 0 0 9px #121714;
+}
+.cinema-door-panel{
+ position:absolute;top:0;bottom:0;width:50%;
+ background-image:url("radio-train.webp");background-repeat:no-repeat;
+ transition:transform 1.15s cubic-bezier(.25,.65,.25,1);
+ will-change:transform;
+}
+.cinema-door-panel.left{left:0}.cinema-door-panel.right{right:0}
+.radio-train.cinema-doors-open .cinema-door-panel.left{transform:translateX(-101%)}
+.radio-train.cinema-doors-open .cinema-door-panel.right{transform:translateX(101%)}
+.cinema-hold{
+ position:absolute;z-index:9;right:150px;bottom:12px;
+ background:#141a1bea;color:#f4e9d4;border:1px solid #8e8065;
+ font:700 10px/1.2 Arial;padding:8px 11px;border-radius:5px;
+}
+.cinema-hold:hover{background:#343b36;color:white;transform:none}
+.cinema-hold[aria-pressed="true"]{border-color:#ffbd76;color:#ffca89}
+@media(max-width:720px){
+ .radio-platform .platform-wall{min-height:270px;background-position:57% 62%}
+ .cinema-hold{right:112px;bottom:5px;font-size:9px;padding:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .radio-platform .platform-wall:after,.radio-platform .radio-train,.radio-train .train-shine{animation:none!important}
+ .cinema-door-panel{transition:none;will-change:auto}
+ .cinema-hold{display:none}
+}
