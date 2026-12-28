@@ -41,3 +41,29 @@
 
 .park-ai-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:block}
 .park-ai-status{position:absolute;z-index:6;left:clamp(10px,2vw,28px);bottom:clamp(10px,2vw,24px);padding:6px 9px;border:1px solid #ffffff33;border-radius:999px;background:#111820b8;color:#f5ead7;font:700 clamp(7px,.7vw,10px)/1.1 system-ui,sans-serif;letter-spacing:.1em;text-shadow:0 1px 4px #000;pointer-events:none}
+
+/* Fixed one-screen radio layout across desktop and mobile. */
+@media(min-width:761px){
+ html,body#top{height:100%;overflow:hidden!important;overscroll-behavior:none}
+ body#top{height:100vh;height:100dvh;min-height:0!important;display:flex!important;flex-direction:column;overflow:hidden!important}
+ body#top>header{position:absolute!important;z-index:10;top:0;left:0;width:100%;height:62px!important;min-height:62px!important;padding:0 24px!important;background:linear-gradient(180deg,#101319e8,#10131980 74%,transparent)!important;display:flex!important;align-items:center!important}
+ body#top>header .radio-actions{display:flex!important;gap:8px!important}
+ body#top>header .radio-actions a:not(#header-listen){display:none!important}
+ body#top>header .radio-action-listen{min-height:36px!important;padding:8px 12px!important}
+ body#top>footer,body#top>.bar{display:none!important}
+ body#top>main{position:relative!important;display:block!important;flex:1 1 0;min-height:0!important;max-height:none!important;width:100%!important;max-width:none!important;padding:0!important;margin:0!important;overflow:hidden!important}
+ body#top>main>*:not(.street-scene):not(.station-console):not(.mobile-radio-panel){display:none!important}
+ body#top>main>.street-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important}
+ body#top>main>.station-console{position:absolute!important;left:clamp(14px,3vw,48px)!important;right:auto!important;bottom:14px!important;z-index:7!important;width:min(520px,54vw)!important;max-width:calc(100% - 28px)!important;margin:0!important;display:block!important}
+ body#top>main>.station-console .street-deck{padding:12px!important;gap:7px!important;background:#10141be8!important;backdrop-filter:blur(10px);border-radius:12px!important}
+ body#top>main>.station-console .street-track{font-size:clamp(16px,1.5vw,22px)!important}
+ body#top>main>.station-console .street-wave{height:24px!important;overflow:hidden!important}
+ body#top>main>.station-console .station-links{display:none!important}
+ body#top>main>.mobile-radio-panel{position:absolute!important;top:72px!important;right:clamp(12px,2.4vw,36px)!important;bottom:12px!important;z-index:6!important;width:min(420px,36vw)!important;height:auto!important;min-height:0!important;display:block!important;overflow:auto!important;overscroll-behavior:contain;padding:16px!important;border:1px solid #d8aa6255;border-radius:14px;background:#0b1018e8;backdrop-filter:blur(14px);box-shadow:0 16px 48px #0008}
+ body#top .mobile-radio-panel>[hidden]{display:none!important}
+ body#top .mobile-radio-panel>section{width:100%!important;max-width:none!important;min-height:0!important;margin:0!important}
+ body#top .mobile-radio-panel iframe{width:100%;height:100%;min-height:320px;border:0}
+ body#top>.mobile-radio-nav{position:relative!important;z-index:12;display:flex!important;flex:none!important;min-height:48px!important;gap:6px;padding:5px 12px max(5px,env(safe-area-inset-bottom))!important;background:#11151ceF!important;border-top:1px solid #594b37}
+ body#top>.mobile-radio-nav button{flex:1;min-width:0;max-width:220px;margin:auto;padding:8px 12px;border:1px solid #ffffff12;border-radius:8px;background:#23262b;color:#f2e8d7;font:700 12px/1.2 system-ui;white-space:nowrap}
+ body#top>.mobile-radio-nav button[aria-selected=true]{background:#f5b638;color:#17120b;border-color:#f5b638}
+}
