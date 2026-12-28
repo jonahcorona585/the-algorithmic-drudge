@@ -64,3 +64,22 @@ body#top .mobile-radio-panel .station-console .street-deck{grid-template-columns
  body#top .station-console .street-volume{width:55px!important}
 }
 @media(prefers-reduced-motion:reduce){body#top .station-console .street-deck.is-playing .street-wave i{animation:none!important}}
+
+/* Compact park-console arrangement. */
+body#top .station-console .street-deck{position:relative!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto auto!important}
+body#top .station-console .street-deck::before{position:absolute!important;top:13px!important;right:14px!important;left:auto!important;grid-column:auto!important;grid-row:auto!important;width:47px!important;height:47px!important;opacity:.84!important;pointer-events:none!important}
+body#top .station-console .street-deck-top{display:flex!important;grid-column:1!important;grid-row:1!important;align-items:center!important;min-height:23px!important;padding-right:54px!important}
+body#top .station-console .street-label{grid-column:auto!important;grid-row:auto!important}
+body#top .station-console .street-onair{display:inline-flex!important;background:#21282b!important;color:#dfc49d!important;border:1px solid #604c3b!important;border-radius:3px!important;padding:3px 7px!important;font:700 9px/1.2 system-ui,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+body#top .station-console .street-track{grid-column:1!important;grid-row:2!important;max-width:calc(100% - 52px)!important;font:760 clamp(23px,2.5vw,36px)/1.08 system-ui,sans-serif!important;letter-spacing:-.035em!important}
+body#top .station-console .street-state{grid-column:1!important;grid-row:3!important;max-width:100%!important;text-align:left!important;font:600 14px/1.35 system-ui,sans-serif!important;color:#d5c5af!important}
+body#top .station-console .street-wave{display:flex!important;grid-column:1!important;grid-row:4!important;height:23px!important;margin:5px 0 1px!important;opacity:.92!important}
+body#top .station-console .street-controls{grid-column:1!important;grid-row:5!important}
+@media(max-width:760px){
+ body#top .station-console .street-deck{grid-template-columns:minmax(0,1fr)!important}
+ body#top .station-console .street-deck::before{width:37px!important;height:37px!important;top:9px!important;right:9px!important}
+ body#top .station-console .street-deck-top{padding-right:42px!important}
+ body#top .station-console .street-track{grid-column:1!important;max-width:calc(100% - 38px)!important}
+ body#top .station-console .street-wave{grid-row:4!important}
+ body#top .station-console .street-controls{grid-row:5!important}
+}
