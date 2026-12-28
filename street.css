@@ -26,14 +26,12 @@ body#top .bar{display:none!important}
 .street-poster small{font:700 clamp(6px,.65vw,11px)/1.25 Arial,sans-serif;color:#f3d7ad;margin-top:5px}
 .street-poster:hover,.street-poster:focus-visible{outline:2px solid #ffbc66;outline-offset:3px}
 .street-intro{position:absolute;top:clamp(95px,15vh,170px);left:clamp(18px,4vw,68px);max-width:min(420px,43%);text-shadow:0 2px 12px #17100c}
-.street-kicker,.street-label,.street-route-title{font:700 11px/1.3 'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase}
 .street-kicker{color:#f3bd75;display:flex;align-items:center;gap:8px}
 .street-kicker::before,.street-onair::before{content:"";width:8px;height:8px;background:#ff643b;border-radius:50%;box-shadow:0 0 10px #ff623b9c;display:inline-block;flex:none}
 .street-intro h1{font:italic 700 clamp(44px,6.4vw,105px)/.88 StreetBlock,Impact,Arial,sans-serif;letter-spacing:-.045em;text-transform:uppercase;margin:12px 0 10px;color:#f5e8cd}
 .street-intro p{font:600 clamp(13px,1.2vw,19px)/1.4 Arial,sans-serif;color:#f1dcc2;margin:0}
 .street-deck{position:absolute;bottom:clamp(16px,3.5vh,42px);left:clamp(18px,4vw,68px);width:min(420px,43%);background:linear-gradient(140deg,#292620f5,#171715f5);border:1px solid #79634a;border-top:3px solid #e6a75f;border-radius:4px;box-shadow:0 10px 30px #0007;padding:14px 16px}
 .street-deck-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.street-label,.street-route-title{color:#edb871;font-size:10px}
 .street-onair{display:flex;align-items:center;gap:6px;font:700 10px 'Courier New',monospace;letter-spacing:.1em;color:#f5dbaf}
 .street-onair::before{width:6px;height:6px}
 .street-track{font:700 clamp(17px,1.75vw,27px)/1.15 Arial,sans-serif;letter-spacing:-.035em;margin:8px 0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -43,21 +41,12 @@ body#top .bar{display:none!important}
 .street-deck.is-playing .street-wave i{animation:street-meter .8s ease-in-out infinite alternate;animation-delay:var(--d)}
 @keyframes street-meter{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
 .street-controls{display:flex;align-items:center;gap:8px}
-.street-controls button,.street-route button,.street-mobile-ad{border:1px solid #816e55;background:#292720;color:#f3e7d3;border-radius:3px;cursor:pointer;font:700 12px Arial,sans-serif;padding:9px 12px}
 .street-controls .street-play{background:#eab06a;color:#23190f;border-color:#eab06a;min-width:86px}
 .street-controls input{width:65px;accent-color:#e5a65e;margin-left:auto}
-.street-route{position:absolute;right:clamp(18px,4vw,68px);bottom:clamp(16px,3.5vh,42px);background:#1b1712e8;border:1px solid #6d5842;border-radius:4px;padding:12px 14px;box-shadow:0 7px 25px #0006;min-width:245px}
-.street-route-line{display:flex;align-items:center;gap:7px;margin-top:7px}
-.street-route button{padding:7px 10px;font-size:11px}
-.street-route .street-stop{flex:1;text-align:center;background:transparent;border:0;color:#ead4b6;font-size:14px}
-.street-route-dots{display:flex;gap:4px;margin-top:8px}
-.street-route-dots button{height:4px;padding:0;border:0;background:#685641;flex:1;border-radius:1px}
-.street-route-dots button[aria-current=true]{background:#edb871}
 .street-mobile-ad{display:none}
 .street-wall{position:absolute;left:55%;top:48%;display:flex;flex-direction:column;align-items:start;gap:2px;transform:rotate(-3deg);background:#231b13e8;border:1px solid #d69a57;box-shadow:0 3px 12px #0008;padding:8px 12px;color:#f5d4a0;text-decoration:none;border-radius:2px}
 .street-wall span{font:700 9px 'Courier New',monospace;text-transform:uppercase;letter-spacing:.12em}
 .street-wall b{font:italic 700 23px/.95 StreetBlock,Impact,Arial,sans-serif;text-transform:uppercase}
-.street-stop-count{font:700 9px 'Courier New',monospace;color:#c6aa85;text-transform:uppercase;letter-spacing:.1em;text-align:center;margin-top:5px}
 aside#noonans-feature{display:none!important}
 dialog.street-chart-dialog{width:min(740px,94vw);max-height:88svh;overflow:auto;background:#24211c;color:#f3e7d2;border:1px solid #92724e;border-radius:5px;padding:16px}
 dialog.street-chart-dialog::backdrop{background:#100c08bb}
@@ -80,11 +69,6 @@ body#top>main>.grid{margin-top:24px}
  .street-intro{top:85px;left:16px;max-width:65%}
  .street-intro h1{font-size:clamp(40px,10vw,72px)}
  .street-deck{left:14px;right:14px;bottom:14px;width:auto;padding:12px}
- .street-route{bottom:205px;right:14px;min-width:0;padding:7px 10px}
- .street-route-title{display:none}
- .street-route-line{margin-top:0}
- .street-route-dots{margin-top:5px}
- .street-route .street-stop{font-size:12px}
  .street-poster{display:none}
  .street-wall{left:auto;right:14px;top:22%;padding:6px 9px}
  .street-wall b{font-size:18px}
@@ -149,7 +133,6 @@ body#top>main>.grid>section{min-width:0;padding:clamp(17px,2vw,26px);background:
 .street-wall{left:52%;top:50%;background:#15130fe8;border-color:#ecab58;box-shadow:0 5px 19px #000b}
 .street-wall b{font-size:clamp(23px,2.6vw,42px);text-shadow:2px 2px #000,-1px -1px #f1bd7e}
 .street-deck{background:linear-gradient(145deg,#171716f5,#211c16f5);border-color:#8a6b43;box-shadow:0 16px 40px #0009}
-.street-route{background:#171613ed;border-color:#9d784b}
 #chart.street-chart{background-color:#242522!important;background-image:linear-gradient(130deg,#141716e8,#292822de 45%,#151615ee),url("roc-night.webp");background-position:center;background-size:cover!important;border-color:#625b4d;box-shadow:inset 0 0 48px #050606a8,0 18px 40px #0006}
 body#top #chart .paint-artist{font:italic 700 clamp(28px,3.4vw,48px)/.94 StreetBlock,Impact,Arial,sans-serif;letter-spacing:.01em;color:#f0e6cc;background:none;-webkit-text-fill-color:#eae0c8;-webkit-text-stroke:.6px #f5c477;text-shadow:1px 1px #15110c,2px 3px #080706,0 0 7px #ed9f4c55;filter:drop-shadow(0 0 4px #ed9f4c50)}
 body#top #chart .paint-artist:after{content:"";position:absolute;inset:-4px -10px;pointer-events:none;background:radial-gradient(ellipse at 18% 50%,#f0a84d65 0 2%,transparent 20%),radial-gradient(ellipse at 72% 64%,#f0a84d35 0 1%,transparent 19%);mix-blend-mode:screen}
@@ -158,7 +141,6 @@ body#top #chart .spray-row{min-height:88px;border-bottom-color:#c1a77935}
 body#top #chart .spray-play{border-radius:2px;border-color:#806548;background:#262017;color:#f7deb2}
 body#top #chart .wall-heading h2{font-size:clamp(27px,3vw,43px);color:#f0e5cb;text-shadow:2px 3px #070706}
 body#top #chart .wall-caption,body#top #chart .wall-foot,body#top #chart .paint-votes{color:#d1c4ad}
-.street-route .street-motion{font-size:10px}
 @media(max-width:760px){
  body#top::before{background-image:linear-gradient(180deg,#11100fda,#171513e6),var(--roc-route-image,url("downtown.webp"))}
  body#top>main>.grid{gap:14px}
@@ -188,7 +170,6 @@ body#top>header{position:sticky;top:0;margin-bottom:-68px;backdrop-filter:blur(7
  .street-mobile-ad .sponsor-address,.street-mobile-ad .sponsor-shift,.street-mobile-ad .sponsor-action{font-size:9px}
  .street-wall{left:auto;right:14px;top:38%;padding:6px 9px}
  .street-wall b{font-size:21px}
- .street-route{bottom:205px;right:12px}
  .street-deck{left:12px;right:12px;bottom:12px;width:auto}
  .street-controls button{min-height:44px}
  body#top>main>.grid,body#top>main>.duo-panel,body#top>main>section:not(.street-scene):not(.transit-hub),body#top>main>.panel,body#top>main>details{width:calc(100% - 24px)}
@@ -203,13 +184,11 @@ body#top>header{position:sticky;top:0;margin-bottom:-68px;backdrop-filter:blur(7
  .street-mobile-ad{width:128px;height:192px}
  .street-mobile-ad .sponsor-name{font-size:18px}
  .street-mobile-ad .sponsor-shift{font-size:8px}
- .street-route{min-width:0}
 }
 @media (max-height:780px) and (max-width:430px) {
  .street-scene{min-height:700px}
  .street-intro{top:76px}
  .street-mobile-ad{top:90px;height:185px}
- .street-route{bottom:194px}
 }
 
 
