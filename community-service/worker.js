@@ -1,4 +1,5 @@
 import {authRoute,sessionUser} from "./auth.mjs";
+import {parkRoute} from "./park-avatar.mjs";
 // 585 Radio community service. Bind D1 as COMMUNITY_DB and set COMMUNITY_SALT as a secret.
 const STATION = "https://585-radio-api.jonahsanchez83.workers.dev";
 const origins = new Set(["https://585radio.pages.dev","https://jonahcorona585.github.io","http://localhost:8788","http://localhost:8080"]);
@@ -25,6 +26,7 @@ export default {
   if(!env.COMMUNITY_DB || !env.COMMUNITY_SALT) return respond(json({error:"Community service is not configured"},503));
   const db=env.COMMUNITY_DB, path=url.pathname;
   try {
+   if(path.startsWith("/park/"))return respond(await parkRoute(req,env));
    if(path.startsWith("/auth/")){const response=await authRoute(req,env);return respond(response||json({error:"Not found"},404));}
    if(req.method==="GET" && path==="/health") return respond(json({ok:true}));
    if(req.method==="GET" && path==="/posts") {
