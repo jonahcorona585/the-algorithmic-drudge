@@ -138,7 +138,7 @@ body#top{position:relative;isolation:isolate;background:#171615;color:#f4efe3}
 body#top::before{display:block!important;content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(180deg,#11100fed 0%,#171513df 32%,#171615e6 100%),var(--roc-route-image,url("downtown.webp"));background-size:cover;background-position:center;background-repeat:no-repeat;opacity:.92}
 body#top>main>.grid{gap:18px;margin-top:30px}
 body#top>main>.grid>section{min-width:0;padding:clamp(17px,2vw,26px);background:linear-gradient(145deg,#1e1d1af2,#151514f5);border:1px solid #62523d;border-radius:8px;box-shadow:0 14px 40px #0005;backdrop-filter:blur(8px)}
-.street-poster{left:76%;top:17%;width:15%;max-width:300px;height:48%;padding:clamp(8px,.9vw,14px);border:1px solid #e0b273;background-color:#181511;box-shadow:0 18px 36px #090705a8,inset 0 0 22px #0009;transform:rotate(-1.2deg)}
+.street-poster{left:71%;top:17%;width:15%;max-width:300px;height:48%;padding:clamp(8px,.9vw,14px);border:1px solid #e0b273;background-color:#181511;box-shadow:0 18px 36px #090705a8,inset 0 0 22px #0009;transform:rotate(-1.2deg)}
 .street-poster.local{background-image:linear-gradient(0deg,#17120df7 0%,#1c150dd9 37%,#16120d38 100%),url("noonans-illustration.webp");background-position:center;background-size:cover}
 .street-poster .sponsor-tag{font:700 clamp(8px,.7vw,11px)/1.1 "Courier New",monospace;letter-spacing:.13em;color:#f0bb72}
 .street-poster .sponsor-name{font:italic 700 clamp(22px,2.2vw,36px)/.95 StreetBlock,Impact,Arial,sans-serif;color:#fff0d0;text-shadow:1px 2px #160f09;letter-spacing:-.02em}
