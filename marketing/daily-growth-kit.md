@@ -1,6 +1,6 @@
 # The Grudge Report — organic growth desk
 
-Generated: 2026-12-27T13:11:15.503212+00:00
+Generated: 2026-12-28T13:28:50.367417+00:00
 
 Drafts only — review and publish manually. No social account is connected and nothing is auto-posted.
 
