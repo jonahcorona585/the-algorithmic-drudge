@@ -12,10 +12,10 @@ try{token=sessionStorage.getItem("585-community-token")||localStorage.getItem("5
 async function call(path,body=null,bearer=token){
  const h={};if(bearer)h.Authorization="Bearer "+bearer;if(body&&!(body instanceof FormData))h["Content-Type"]="application/json";
  const r=await fetch(api+path,{method:body?"POST":"GET",headers:h,cache:"no-store",...(body?{body:body instanceof FormData?body:JSON.stringify(body)}:{})});
- const d=await r.json();if(!r.ok)throw Error(d.error||"Downtown unavailable.");return d;
+ const d=await r.json();if(!r.ok){const e=Error(d.error||"Downtown unavailable.");e.status=r.status;throw e;}return d;
 }
 function save(){
- try{for(const storage of [sessionStorage,localStorage]){if(token)storage.setItem("585-community-token",token);else storage.removeItem("585-community-token");}}catch{}
+ for(const storage of [localStorage,sessionStorage])try{if(token)storage.setItem("585-community-token",token);else storage.removeItem("585-community-token");}catch{}
  if(!preview){join.hidden=active;form.hidden=!active;form.style.setProperty("display",active?"flex":"none","important");who.textContent=user?.nickname||"";
   join.textContent=token?"Enter downtown":"Sign in to enter";window.dispatchEvent(new Event("585:park-identity"));}
 }
@@ -25,7 +25,7 @@ async function ready(){
 }
 async function enter(){
  if(preview)return;
- if(!token){window.dispatchEvent(new Event("585:account-open"));return;}
+ if(!token){location.assign("radio-signin.html");return;}
  join.disabled=true;
  try{
   if(!await ready()){status.textContent="Create and publish your player to enter.";window.__585PhotoAvatar?.open();return;}
@@ -41,7 +41,8 @@ leave.onclick=async()=>{
  active=false;avatar=null;window.__585World?.setOwn("");save();render();await poll();
 };
 async function accept(d){
- token=d.token;active=false;avatar=null;user=await call("/auth/me").then(x=>x.user);save();
+ token=d.token;active=false;avatar=null;user=d.user||null;save();
+ try{user=await call("/auth/me").then(x=>x.user);save();}catch{}
  if(!preview)status.textContent="Create or publish your player, then enter downtown.";
 }
 async function signout(){
@@ -54,11 +55,17 @@ async function restore(){
  try{
   if(match){history.replaceState(null,"",location.pathname+location.search);await accept(await call("/auth/exchange",{code:match[1]},""));return;}
   if(token){
-   user=await call("/auth/me").then(d=>d.user);const s=await call("/park/status");
+   user=await call("/auth/me").then(d=>d.user);
+   try{await call("/auth/refresh",{});}catch{}
+   const s=await call("/park/status");
    if(s.active&&await ready()){const d=await call("/park/avatar",{action:"join",consent:true});avatar=d.avatar_id;active=true;window.__585World?.setOwn(avatar);}
   }
- }catch{token="";user=null;active=false;avatar=null;}
+ }catch(e){if(e.status===401){token="";user=null;active=false;avatar=null;}}
  save();await poll();
+ const url=new URL(location.href);
+ if(url.searchParams.get("joinPark")==="1"&&token&&user&&!active){
+  url.searchParams.delete("joinPark");history.replaceState(null,"",url);await enter();
+ }
 }
 window.__585ParkAccount={accept,signout,token:()=>token,name:()=>user?.nickname||"",openPark:enter,
  setBattle:async enabled=>{if(!active)throw Error("Enter downtown first.");return (await call("/auth/battle-mode",{enabled})).enabled;},
@@ -88,5 +95,6 @@ window.addEventListener("585:photo-changed",async()=>{
 function render(){poll();}
 restore();setInterval(poll,6000);
 const heartbeat=async()=>{if(!active||document.hidden)return;try{await call("/park/avatar",{action:"heartbeat"});}catch{active=false;avatar=null;window.__585World?.setOwn("");save();window.__585World?.setPlayers([],[]);}};
-setInterval(heartbeat,25000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){heartbeat();poll();}});
+setInterval(heartbeat,25000);
+setInterval(()=>{if(token&&!document.hidden)call("/auth/refresh",{}).catch(()=>{});},86400000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){heartbeat();poll();}});
 })();

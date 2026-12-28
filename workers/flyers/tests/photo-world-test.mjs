@@ -1,3 +1,4 @@
+import {authRoute} from "../src/community-auth.mjs";
 import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
@@ -18,6 +19,9 @@ function req(path,body,token="a".repeat(64)){
 const hash=t=>createHash("sha256").update(t).digest("hex");
 sql.prepare("INSERT INTO community_sessions VALUES(?,?,?,?)").run(hash("a".repeat(64)),"alice","Alice",Date.now()+600000);
 await parkRoute(req("/park/status"),env);
+let refresh=await authRoute(req("/auth/refresh",{}),env);assert.equal(refresh.status,200);
+assert.ok(sql.prepare("SELECT expires_at FROM community_sessions WHERE token_hash=?").get(hash("a".repeat(64))).expires_at>Date.now()+29*86400000);
+assert.equal((await authRoute(req("/auth/refresh",{},"b".repeat(64)),env)).status,401);
 let r=await parkRoute(req("/park/avatar",{action:"join",consent:true,appearance:1}),env);assert.equal(r.status,409);
 sql.prepare("INSERT INTO radio_user_avatars VALUES(?,1)").run("alice");
 sql.prepare("INSERT INTO radio_user_avatar_views VALUES(?,?,?,?,?,?,?)").run("alice","stand-front","test-key","v1",240,660,100);

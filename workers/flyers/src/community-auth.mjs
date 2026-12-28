@@ -29,6 +29,13 @@ export async function authRoute(req,env){
  if(path==="/auth/adopt-guest")return adoptGuest(req,env);
  if(path==="/auth/providers"&&req.method==="GET")return reply({providers:Object.keys(providers).filter(n=>enabled(env,n)),email:true});
  if(path==="/auth/me"&&req.method==="GET"){const user=await sessionUser(req,env);return reply({user},user?200:401);}
+ if(path==="/auth/refresh"&&req.method==="POST"){
+  const t=(req.headers.get("Authorization")||"").match(/^Bearer ([a-f0-9]{64})$/)?.[1];
+  if(!t)return reply({error:"Sign in first"},401);
+  const now=Date.now(),expires=now+30*86400000;
+  const row=await db.prepare("UPDATE community_sessions SET expires_at=? WHERE token_hash=? AND expires_at>? RETURNING user_id").bind(expires,await digest(t),now).first();
+  return row?reply({ok:true,expires_at:expires}):reply({error:"Sign in first"},401);
+ }
  if(path==="/auth/logout"&&req.method==="POST"){
   const t=(req.headers.get("Authorization")||"").match(/^Bearer ([a-f0-9]{64})$/)?.[1];
   if(t)await db.prepare("DELETE FROM community_sessions WHERE token_hash=?").bind(await digest(t)).run();return reply({ok:true});
