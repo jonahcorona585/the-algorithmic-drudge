@@ -131,3 +131,40 @@ body#top #chart .spray-paint.paint-4{animation-name:weathered-paint-4}
 @keyframes weathered-paint-5{0%,60%{clip-path:polygon(0 0,0% 0,0% 19%,0% 39%,0% 61%,0% 82%,0% 100%,0 100%)}64%{clip-path:polygon(0 0,28% 0,25% 19%,28% 39%,23.8% 61%,28% 82%,28% 100%,0 100%)}68%{clip-path:polygon(0 0,56% 0,52% 19%,56% 39%,50.4% 61%,56% 82%,56% 100%,0 100%)}72%{clip-path:polygon(0 0,82% 0,79% 19%,82% 39%,77.8% 61%,82% 82%,82% 100%,0 100%)}75%,100%{clip-path:inset(0)}}
 body#top #chart .spray-paint.paint-5{animation-name:weathered-paint-5}
 @media(prefers-reduced-motion:reduce){body#top #chart .spray-paint{animation:none!important;clip-path:none!important}}
+
+
+/* The journey remains the setting as the listener moves through the station. */
+body#top{position:relative;isolation:isolate;background:#171615;color:#f4efe3}
+body#top::before{display:block!important;content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(180deg,#11100fed 0%,#171513df 32%,#171615e6 100%),var(--roc-route-image,url("downtown.webp"));background-size:cover;background-position:center;background-repeat:no-repeat;opacity:.92}
+body#top>main>.grid{gap:18px;margin-top:30px}
+body#top>main>.grid>section{min-width:0;padding:clamp(17px,2vw,26px);background:linear-gradient(145deg,#1e1d1af2,#151514f5);border:1px solid #62523d;border-radius:8px;box-shadow:0 14px 40px #0005;backdrop-filter:blur(8px)}
+.street-poster{left:76%;top:17%;width:15%;max-width:300px;height:48%;padding:clamp(8px,.9vw,14px);border:1px solid #e0b273;background-color:#181511;box-shadow:0 18px 36px #090705a8,inset 0 0 22px #0009;transform:rotate(-1.2deg)}
+.street-poster.local{background-image:linear-gradient(0deg,#17120df7 0%,#1c150dd9 37%,#16120d38 100%),url("noonans-illustration.webp");background-position:center;background-size:cover}
+.street-poster .sponsor-tag{font:700 clamp(8px,.7vw,11px)/1.1 "Courier New",monospace;letter-spacing:.13em;color:#f0bb72}
+.street-poster .sponsor-name{font:italic 700 clamp(22px,2.2vw,36px)/.95 StreetBlock,Impact,Arial,sans-serif;color:#fff0d0;text-shadow:1px 2px #160f09;letter-spacing:-.02em}
+.street-poster .sponsor-type{font:700 clamp(8px,.75vw,12px)/1.2 Arial,sans-serif;letter-spacing:.15em;color:#e8b768}
+.street-poster .sponsor-address,.street-poster .sponsor-shift,.street-poster .sponsor-action{font:600 clamp(8px,.76vw,12px)/1.35 Arial,sans-serif;color:#f4ead7}
+.street-poster .sponsor-rule{width:42%;height:1px;background:#dfaa68;margin:10px 0}
+.street-poster .sponsor-shift{color:#ffc777;font-weight:700;margin-top:8px}
+.street-wall{left:52%;top:50%;background:#15130fe8;border-color:#ecab58;box-shadow:0 5px 19px #000b}
+.street-wall b{font-size:clamp(23px,2.6vw,42px);text-shadow:2px 2px #000,-1px -1px #f1bd7e}
+.street-deck{background:linear-gradient(145deg,#171716f5,#211c16f5);border-color:#8a6b43;box-shadow:0 16px 40px #0009}
+.street-route{background:#171613ed;border-color:#9d784b}
+#chart.street-chart{background-color:#242522!important;background-image:linear-gradient(130deg,#141716e8,#292822de 45%,#151615ee),url("roc-night.webp");background-position:center;background-size:cover!important;border-color:#625b4d;box-shadow:inset 0 0 48px #050606a8,0 18px 40px #0006}
+body#top #chart .paint-artist{font:italic 700 clamp(28px,3.4vw,48px)/.94 StreetBlock,Impact,Arial,sans-serif;letter-spacing:.01em;color:#f0e6cc;background:none;-webkit-text-fill-color:#eae0c8;-webkit-text-stroke:.6px #f5c477;text-shadow:1px 1px #15110c,2px 3px #080706,0 0 7px #ed9f4c55;filter:drop-shadow(0 0 4px #ed9f4c50)}
+body#top #chart .paint-artist:after{content:"";position:absolute;inset:-4px -10px;pointer-events:none;background:radial-gradient(ellipse at 18% 50%,#f0a84d65 0 2%,transparent 20%),radial-gradient(ellipse at 72% 64%,#f0a84d35 0 1%,transparent 19%);mix-blend-mode:screen}
+body#top #chart .spray-rank{font:700 12px "Courier New",monospace;color:#efb767}
+body#top #chart .spray-row{min-height:88px;border-bottom-color:#c1a77935}
+body#top #chart .spray-play{border-radius:2px;border-color:#806548;background:#262017;color:#f7deb2}
+body#top #chart .wall-heading h2{font-size:clamp(27px,3vw,43px);color:#f0e5cb;text-shadow:2px 3px #070706}
+body#top #chart .wall-caption,body#top #chart .wall-foot,body#top #chart .paint-votes{color:#d1c4ad}
+.street-route .street-motion{font-size:10px}
+@media(max-width:760px){
+ body#top::before{background-image:linear-gradient(180deg,#11100fda,#171513e6),var(--roc-route-image,url("downtown.webp"))}
+ body#top>main>.grid{gap:14px}
+ body#top>main>.grid>section{padding:15px}
+ .street-poster{display:none}
+ .street-scene .street-wall{left:55%;top:42%}
+}
+body#top>header{position:sticky;top:0;margin-bottom:-68px;backdrop-filter:blur(7px)}
+@media(max-width:760px){body#top>header{height:60px;margin-bottom:-60px}.street-mobile-ad{position:absolute;top:108px;right:14px;left:auto;bottom:auto;display:flex;align-items:stretch;text-align:left;width:min(39vw,184px);height:clamp(180px,27vh,235px);padding:10px;background:linear-gradient(0deg,#17120df5,#1c150d85 75%,#16120d42),url("noonans-illustration.webp") center/cover;border:1px solid #e0b273;box-shadow:0 10px 26px #000a;transform:rotate(-1deg)}.street-mobile-ad .sponsor-poster{display:flex;flex-direction:column;justify-content:end;gap:4px;color:#f4ead7}.street-mobile-ad .sponsor-tag{font:700 8px "Courier New",monospace;letter-spacing:.1em;color:#f0bb72}.street-mobile-ad .sponsor-name{font:italic 700 23px/.95 StreetBlock,Impact,Arial,sans-serif;color:#fff0d0}.street-mobile-ad .sponsor-type,.street-mobile-ad .sponsor-address,.street-mobile-ad .sponsor-shift,.street-mobile-ad .sponsor-action{font:700 9px/1.25 Arial,sans-serif;color:#f4ead7}.street-mobile-ad .sponsor-shift{color:#ffc777}}

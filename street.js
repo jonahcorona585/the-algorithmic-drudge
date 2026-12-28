@@ -2,7 +2,7 @@
  const scene=document.querySelector(".street-scene");
  if(!scene)return;
  const frames=[...scene.querySelectorAll(".street-frame")],dots=[...scene.querySelectorAll(".street-route-dots button")];
- const names=["Downtown Rochester","Main Street","East End","High Falls"];
+ const names=["Downtown Rochester","Main Street","High Falls"];
  let current=0;
  const mobilePoster=scene.querySelector(".street-mobile-ad").innerHTML;
  const chatButton=scene.querySelector(".street-scene-chat"),adSlot=scene.querySelector(".street-ad-slot"),motion=scene.querySelector(".street-motion");
@@ -21,7 +21,9 @@
   frames.forEach((f,i)=>{f.classList.toggle("active",i===current);f.inert=i!==current;f.setAttribute("aria-hidden",String(i!==current));});
   dots.forEach((d,i)=>d.setAttribute("aria-current",String(i===current)));
   scene.querySelector(".street-stop").textContent=names[current];
-  scene.querySelector(".street-stop-count").textContent="Stop "+String(current+1).padStart(2,"0")+" / 04";
+  scene.querySelector(".street-stop-count").textContent="Stop "+String(current+1).padStart(2,"0")+" / "+String(frames.length).padStart(2,"0");
+  const image=frames[current].querySelector(".street-canvas>img");
+  if(image)document.body.style.setProperty("--roc-route-image",'url("'+image.getAttribute("src")+'")');
   adSlot.hidden=current!==0;
   const mobile=scene.querySelector(".street-mobile-ad");
   mobile.hidden=current===0&&!matchMedia("(max-width:760px)").matches;
