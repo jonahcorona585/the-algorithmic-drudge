@@ -25,7 +25,7 @@ function solarLight(date){
  const elevation=Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(ha*rad))/rad;
  const x=Math.max(0,Math.min(1,(elevation+8)/24));return x*x*(3-2*x);
 }
-let windowMasks=[];
+let windowMasks=[],activeScene="mlk",sceneVersion=0;
 function makeWindowMasks(base){
  const scratch=document.createElement("canvas");scratch.width=950;scratch.height=205;
  const c=scratch.getContext("2d",{willReadFrequently:true});c.drawImage(base,730,330,950,205,0,0,950,205);
@@ -47,7 +47,7 @@ function makeWindowMasks(base){
 function paintScene(c,base,t,night){
  c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
  c.drawImage(base,0,0,W,H);
- if(night){
+ if(night&&activeScene==="mlk"){
   windowMasks.forEach((m,i)=>{
    const dim=Math.pow((1+Math.cos(TAU*t*(i%3+1)+i*1.73))/2,12);
    c.globalAlpha=dim*.72;c.drawImage(m,730,330);
@@ -82,6 +82,19 @@ function schedule(){if(!raf&&images&&visible&&!document.hidden)raf=requestAnimat
 Promise.all(["park-cast/scene-night.webp","park-cast/scene-day.webp"].map(load)).then(a=>{
  images=a;makeWindowMasks(a[0]);scene.classList.add("park-active");schedule();
 }).catch(()=>{scene.classList.remove("park-active");});
+
+window.addEventListener("585:scene-load",async e=>{
+ const id=e.detail.id,v=++sceneVersion;
+ const base=id==="mlk"?"park-cast/scene-":"park-cast/scenes/"+id+"-";
+ try{
+  const a=await Promise.all([base+"night.webp",base+"day.webp"].map(load));
+  if(v!==sceneVersion)return;
+  images=a;activeScene=id;if(id==="mlk")makeWindowMasks(a[0]);
+  canvas.setAttribute("aria-label",e.detail.name+" with live chat visitors");
+  scene.setAttribute("aria-label",e.detail.name+" radio scene");
+  window.dispatchEvent(new CustomEvent("585:scene-change",{detail:e.detail}));schedule();
+ }catch{/* Keep the current scene if either asset fails. */}
+});
 if("IntersectionObserver" in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible)schedule();}).observe(scene);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule();});
 reduced.addEventListener?.("change",schedule);
@@ -92,8 +105,8 @@ async function updateWeather(){
   const point=await get("https://api.weather.gov/points/43.154,-77.612");
   const url=point.properties.forecastHourly;if(!/^https:\/\/api\.weather\.gov\//.test(url))throw Error();
   const p=(await get(url)).properties.periods[0],s=String(p.shortForecast).toLowerCase();
-  weather={kind:/snow|flurr|sleet|ice pellet/.test(s)?"snow":/rain|shower|thunder/.test(s)?"rain":/fog|mist/.test(s)?"fog":"clear",wind:Math.min(20,parseFloat(p.windSpeed)||0),direction:/W/.test(p.windDirection)?1:/E/.test(p.windDirection)?-1:0};
-  window.__585ParkWeather=weather;weatherAt=Date.now();schedule();
+  weather={temperature:p.temperatureUnit==="C"?p.temperature*9/5+32:p.temperature,kind:/snow|flurr|sleet|ice pellet/.test(s)?"snow":/rain|shower|thunder/.test(s)?"rain":/fog|mist/.test(s)?"fog":"clear",wind:Math.min(20,parseFloat(p.windSpeed)||0),direction:/W/.test(p.windDirection)?1:/E/.test(p.windDirection)?-1:0};
+  window.__585ParkWeather=weather;window.dispatchEvent(new Event("585:weather"));weatherAt=Date.now();schedule();
  }catch{if(Date.now()-weatherAt>7200000)weather=null;}
 }
 updateWeather();setInterval(updateWeather,1800000);

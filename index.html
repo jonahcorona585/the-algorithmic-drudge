@@ -104,7 +104,7 @@ header .logo{font-size:32px;letter-spacing:-2px}header nav{gap:22px}
 @media(max-width:720px){.ed-grid{grid-template-columns:1fr}.ed-feature{min-height:230px}.ed-heading{align-items:start;flex-direction:column}.ed-card{min-height:125px}}
 </style><style>
 .inline-dj{padding:16px 0}.inline-dj .steps{display:grid;gap:14px}.inline-dj .step{background:#1b1b1d;border:1px solid #414148;border-radius:14px;padding:20px;min-width:0}.inline-dj .step-label,.inline-dj .note{color:#ff795d;font-size:12px}.inline-dj .step h2{font-size:25px;margin:5px 0 12px}.inline-dj p,.inline-dj small{color:#c9c6ca}.inline-dj .form-row,.inline-dj .draft-actions,.inline-dj .ref-wrap{display:flex;gap:12px;flex-wrap:wrap}.inline-dj .field{flex:1;min-width:160px}.inline-dj .field label{display:block;margin-bottom:5px}.inline-dj textarea{width:100%;min-height:90px;background:#101012;color:white;border:1px solid #555;border-radius:8px;padding:10px}.inline-dj .pay-card,.inline-dj .privacy-note,.inline-dj .draft-panel{background:#272326;padding:14px;border-radius:9px;margin:12px 0}.inline-dj .action{display:inline-flex;background:#ef5939;color:#151515;border-radius:8px;padding:10px 15px;font-weight:bold;margin:5px 0}.inline-dj .confirm{display:flex;align-items:start;gap:10px}.inline-dj .confirm input{width:auto}.inline-dj [hidden]{display:none!important}
-</style><link rel="stylesheet" href="roc-park.css?v=10"><link rel="stylesheet" href="park-cast.css?v=2"><script src="roc-park.js?v=13" defer></script><script src="radio-panel-pager-v3.js?v=2" defer></script><script src="park-people.js?v=16" defer></script><script src="park-performer.js?v=3" defer></script><link rel="stylesheet" href="radio-seasonal.css?v=3"><script type="module" src="radio-seasonal.mjs?v=3"></script><link rel="stylesheet" href="cloud-signal-v2.css?v=1"><link rel="stylesheet" href="radio-panels.css?v=1"><style id="radio-editorial-layout">/* Radio player and playlist */
+</style><link rel="stylesheet" href="roc-park.css?v=10"><link rel="stylesheet" href="park-cast.css?v=2"><script src="park-scenes.js?v=1" defer></script><script src="roc-park.js?v=14" defer></script><script src="radio-panel-pager-v3.js?v=2" defer></script><script src="park-people.js?v=18" defer></script><script src="park-performer.js?v=3" defer></script><link rel="stylesheet" href="radio-seasonal.css?v=3"><script type="module" src="radio-seasonal.mjs?v=3"></script><link rel="stylesheet" href="cloud-signal-v2.css?v=1"><link rel="stylesheet" href="radio-panels.css?v=1"><style id="radio-editorial-layout">/* Radio player and playlist */
 body#top .station-console .street-deck{
  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
  grid-template-rows:auto auto auto auto!important;gap:4px 12px!important;
@@ -188,7 +188,7 @@ html, body, body *, body *::before, body *::after { cursor: auto !important; }
 a, button, summary, select, [role="button"], input[type="button"], input[type="submit"], input[type="checkbox"], input[type="radio"], input[type="range"] { cursor: pointer !important; }
 input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, [contenteditable="true"] { cursor: text !important; }
 </style>
-<link rel="stylesheet" href="radio-cassette.css?v=6"><link rel="stylesheet" href="radio-park-theme.css?v=3"><script src="radio-rankings.js?v=1" defer></script></head>
+<link rel="stylesheet" href="radio-cassette.css?v=6"><link rel="stylesheet" href="radio-park-theme.css?v=3"><script src="radio-rankings.js?v=1" defer></script><script src="radio-private-avatar.js?v=1" defer></script><script src="radio-rewards.js?v=1" defer></script><link rel="stylesheet" href="radio-avatar-rewards.css?v=1"></head>
 <body id="top"><header><a href="#top" class="logo">585 <b>RADIO</b></a><nav class="radio-actions" aria-label="Station actions"><a class="radio-action radio-action-listen" id="header-listen" href="#rotation" aria-label="Listen live to the Rochester station"><span aria-hidden="true">▶</span> Listen Live</a><a class="radio-action" href="#rotation">Vote on Tracks</a><a class="radio-action" href="#rotation">Top 25</a><a class="radio-action radio-action-submit" href="#upload">Submit Track</a><a class="radio-action" href="advertise.html?v=ads-20261228-event15">Local Ads</a></nav></header>
 <main><section class="editorial" aria-label="Rochester music features"><div class="ed-heading"><div><div class="ed-kicker">585 Radio · Rochester, NY</div><h1>Rochester Music</h1></div><p>Independent artists · New music · Live radio</p></div>
 <div class="ed-grid"><article class="ed-feature"><div class="ed-art" aria-hidden="true"></div><div id="ed-feature-content"><div class="ed-kicker">Artist spotlight</div><h2>Discover the 585</h2><p>Explore the station’s independent music submissions.</p><a href="#rotation" class="cta">Explore tracks ↓</a></div></article>
@@ -309,7 +309,7 @@ input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type
 // Local DJ and continuous rotation. Browser speech is optional; music must never wait indefinitely.
 function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Date.now(),random=Math.random,voiceInitially=true,canAnnounce=()=>true,speech=globalThis.speechSynthesis,Utterance=globalThis.SpeechSynthesisUtterance,setTimer=setTimeout,clearTimer=clearTimeout,onLiveBoundary=()=>{}}){
   let library=[],queue=[],cyclePlayed=new Set(),current=null,phase="idle",wantPlay=false,voiceEnabled=Boolean(voiceInitially),epoch=0,failed=new Set(),counted=false,introPending=false,completed=0,duoCount=0,lastAd=0,adIndex=0,ads=[],adsUpdated=0;
-  let speechFinish=null,playTimer=null,stallTimer=null,lastIntro=-1,live=null,liveTimer=null,liveIntroTimer=null;
+  let speechFinish=null,playTimer=null,stallTimer=null,lastIntro=-1,live=null,liveTimer=null,liveIntroTimer=null,sceneKey="";
   const clean=(value,limit)=>String(value??"").normalize("NFKC").replace(/[\u0000-\u001f\u007f]/g," ").replace(/https?:\/\/\S+/gi,"").replace(/\s+/g," ").trim().slice(0,limit);
   function allowedTrack(row){
     if(!row||!String(row.id??"").trim()||!clean(row.artist,75)||!clean(row.title,95))return false;
@@ -318,7 +318,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
   const shuffled=items=>{const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
   const id=row=>String(row?.id??"");
   function flushTimers(){if(playTimer!==null)clearTimer(playTimer);if(stallTimer!==null)clearTimer(stallTimer);playTimer=stallTimer=null;}
-  function update(status,dj){view({phase,wantPlay,current,voiceEnabled,status,dj,live:!!live});}
+  function update(status,dj){view({phase,wantPlay,current,voiceEnabled,status,dj,live:!!live,sceneKey});}
   let cancelClip=null;
   function announceClip(row,token,role="rook"){
     if(!djAudio||!voiceEnabled||!wantPlay||token!==epoch)return Promise.resolve(false);
@@ -530,7 +530,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
   function start(row,{auto=false,announce=true,ad=false}={}){
     if(!allowedTrack(row))return false;
     invalidate();const token=epoch;
-    current=row;counted=false;introPending=false;wantPlay=true;phase="preparing";queue=queue.filter(x=>x!==id(row));cyclePlayed.add(id(row));
+    current=row;sceneKey=id(row)+":"+clock();counted=false;introPending=false;wantPlay=true;phase="preparing";queue=queue.filter(x=>x!==id(row));cyclePlayed.add(id(row));
     // Assign the one persistent media element a new URL only after stopping the old track.
     try{audio.pause();audio.src=row.public_url;audio.load?.();}catch{fail(token,"Unable to load this submission.");return false;}
     update("Preparing "+clean(row.title,95)+"…","Virtual DJ introducing "+clean(row.artist,75));
@@ -547,7 +547,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
     }
     if(live?.segmentKey===station.segmentKey&&phase==="blocked"&&!user)return false;
     if(live?.segmentKey===station.segmentKey&&phase==="waiting"&&!user)return true;
-    invalidate();const token=epoch;live={...station};current=row;counted=false;introPending=false;wantPlay=true;phase="preparing";
+    invalidate();const token=epoch;live={...station};current=row;sceneKey=String(station.segmentKey||id(row)+":"+station.musicStart);counted=false;introPending=false;wantPlay=true;phase="preparing";
     try{audio.pause();audio.src=row.public_url;audio.load?.();}catch{fail(token,"Shared broadcast could not load.");return false;}
     audio.addEventListener?.("loadedmetadata",()=>{if(token===epoch&&live&&clock()>=live.musicStart)syncPosition();},{once:true});
     const begin=()=>{if(token!==epoch||!wantPlay||!live)return;stopVoice();liveTimer=null;playMedia(token);};
@@ -802,7 +802,7 @@ function enableDjBroadcastSound(){
 document.addEventListener("pointerdown",enableDjBroadcastSound,{once:true,passive:true});
 document.addEventListener("keydown",enableDjBroadcastSound,{once:true});
 const player=createRadioPlayer({audio,djAudio,apiBase,voiceInitially:djVoiceInitially,canAnnounce:()=>!document.hidden,view:state=>{
- window.dispatchEvent(new CustomEvent("585:track-state",{detail:{current:state.current,phase:state.phase,wantPlay:state.wantPlay}}));
+ window.dispatchEvent(new CustomEvent("585:track-state",{detail:{current:state.current,phase:state.phase,wantPlay:state.wantPlay,sceneKey:state.sceneKey}}));
  activeId=state.current?String(state.current.id):null;
  if(state.current)el("now-playing").textContent=state.current.artist+" — "+state.current.title;
  else el("now-playing").textContent=state.phase==="waiting"?"585 Radio · Standing by":"585 Radio · Rochester, NY";

@@ -1,3 +1,5 @@
+import {privateAvatarRoute} from "./radio-private-avatar.mjs";
+import {rewardsRoute} from "./radio-rewards.mjs";
 import {ensurePoints,resolveMember,award,visit,rankings} from "./radio-points.mjs";
 import {battleRoute,maintainBattles} from "./battle-rap.mjs";
 import {communityRoute} from "./community-route.mjs";
@@ -106,6 +108,8 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(maintainBattle
   if(!member)return json({error:"Join MLK Park first."},401);
   await visit(env.DB,member);return json({ok:true});
  }
+ if(url.pathname==="/api/radio/private-avatar")return await privateAvatarRoute(request,env);
+ if(url.pathname==="/api/radio/rewards")return await rewardsRoute(request,env);
  if(url.pathname.startsWith("/api/radio/battles"))return await battleRoute(request,env);
  if(url.pathname==="/api/park/guests")return await parkGuestRoute(request,env);
  if(url.pathname.startsWith("/api/radio/media-ads"))return await handleMediaAds(request,env,url);

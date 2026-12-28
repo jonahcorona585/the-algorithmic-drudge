@@ -16,7 +16,7 @@ export async function parkGuestRoute(req,env){
  const db=env.DB;if(!db)return reply({error:"Park unavailable"},503);
  await schema(db);
  if(req.method==="GET"){
-  const {results}=await db.prepare("SELECT avatar_id,nickname,seed AS appearance_seed FROM park_guests WHERE expires>? ORDER BY expires DESC LIMIT 24").bind(Date.now()).all();
+  const {results}=await db.prepare("SELECT g.avatar_id,g.nickname,g.seed AS appearance_seed,e.frame,e.bubble,e.badge FROM park_guests g LEFT JOIN radio_reward_equips e ON e.actor_key='g:'||g.avatar_id WHERE g.expires>? ORDER BY g.expires DESC LIMIT 24").bind(Date.now()).all();
   return reply({avatars:results||[]});
  }
  if(req.method!=="POST")return reply({error:"Method not allowed"},405);

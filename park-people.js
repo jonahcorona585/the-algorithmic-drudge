@@ -17,6 +17,8 @@ const slots=[
      [1050,647,58,4,"Tess"],[1385,655,65,7,"Rae"],[1510,662,65,8,"Eli"]]
    .map(([x,foot,h,art,f])=>({kind:"seat",x,foot,h,art,f}))
 ];
+slots.push({kind:"seat",x:1150,foot:700,h:72,art:3,f:"Mara"});
+const mlkSlots=slots.map(s=>({...s}));
 const ratios=[0,340/323,274/400,288/400,340/363,171/400,173/400,267/395,234/400];
 const nodes=slots.map((s,i)=>{
  const n=el("div","park-cast-person");n.dataset.kind=s.kind;n.style.zIndex=String(s.kind==="rear"?20+i:s.kind==="dj"?12:5+i);
@@ -34,12 +36,28 @@ const status=el("p","park-status");status.setAttribute("role","status");
 const close=el("button","park-close","Close");close.type="button";
 const picker=el("fieldset","park-avatar-picker"),legend=el("legend","","Choose your avatar"),choices=el("div","park-avatar-choices");
 picker.append(legend,choices);
-for(let i=1;i<=8;i++){
- const label=el("label","park-avatar-option"),radio=el("input"),img=el("img"),caption=el("span","","Look "+String(i).padStart(2,"0"));
- radio.type="radio";radio.name="park-appearance";radio.value=String(i);radio.checked=i===1;
- img.src="park-cast/night-"+String(i).padStart(2,"0")+".webp";img.alt="";img.loading="lazy";
+
+const gender=el("select","park-gender-select");
+gender.setAttribute("aria-label","Avatar style");
+for(const [v,t] of [["all","All avatars"],["male","Male avatars"],["female","Female avatars"]]){
+ const o=el("option","",t);o.value=v;gender.append(o);
+}
+picker.insertBefore(gender,choices);
+const performers=[
+ ["male",1,182/518,227/305],["male",2,222/529,354/309],
+ ["female",1,229/520,235/326],["female",2,187/530,337/360]
+];
+for(let i=1;i<=4;i++){
+ const [sex,look]=performers[i-1],label=el("label","park-avatar-option"),radio=el("input"),img=el("img"),caption=el("span","",sex[0].toUpperCase()+sex.slice(1)+" "+look);
+ label.dataset.gender=sex;radio.type="radio";radio.name="park-appearance";radio.value=String(i);radio.checked=i===1;
+ img.src="park-cast/performers/"+sex+"-"+look+"-stand.webp";img.alt="";img.loading="lazy";
  label.append(radio,img,caption);choices.append(label);
 }
+gender.onchange=()=>{
+ for(const label of choices.children)label.hidden=gender.value!=="all"&&label.dataset.gender!==gender.value;
+ const checked=choices.querySelector("input:checked");
+ if(checked?.closest("label")?.hidden){const first=Array.from(choices.children).find(x=>!x.hidden);if(first)first.querySelector("input").checked=true;}
+};
 const selectedAppearance=()=>Number(picker.querySelector("input:checked")?.value||1);
 dialog.append(heading,description,providers,picker,guestForm,status,close);
 const composer=el("form","park-composer"),who=el("span","park-composer-name"),input=el("input"),send=el("button","","Send"),leave=el("button","park-leave","Leave");
@@ -74,7 +92,7 @@ function open(){
  status.textContent="";consent.checked=false;
  if(savedGuest&&!token)guestName.value=savedGuest.nickname||"";
  const preferred=token?currentSeed:savedGuest?.appearance_seed;
- const choice=/^style:([1-8])$/.exec(preferred||"");if(choice)picker.querySelector('input[value="'+choice[1]+'"]').checked=true;social.hidden=!token;guestForm.hidden=!!token;dialog.showModal();providers.replaceChildren();
+ const choice=/^style:([1-8])$/.exec(preferred||"");if(choice)picker.querySelector('input[value="'+((Number(choice[1])-1)%4+1)+'"]').checked=true;social.hidden=!token;guestForm.hidden=!!token;dialog.showModal();providers.replaceChildren();
  if(!token)call("/auth/providers").then(d=>{
   for(const p of d.providers||[]){const b=el("button","park-provider","Continue with "+p);b.type="button";b.onclick=()=>location.assign(api+"/auth/"+encodeURIComponent(p)+"/start");providers.append(b);}
   if(!(d.providers||[]).length)providers.append(el("p","","Social sign-in is currently unavailable. You can join as a guest."));
@@ -130,13 +148,13 @@ composer.onsubmit=async e=>{
  finally{send.disabled=false;}
 };
 input.oninput=()=>input.setCustomValidity("");
-function geometry(n,s,kind,art,live){
+function geometry(n,s,kind,art,live,customRatio=0){
  let x=s.x,y=s.y,w=s.w,h=s.h;
  if(live&&(kind==="rear"||kind==="dj")){
-  w=h*ratios[art];x=s.x+(s.w-w)/2;
+  if(kind==="dj"&&customRatio)h*=1.65;w=h*(customRatio||ratios[art]);x=s.x+(s.w-w)/2;
  }
  if(kind==="seat"){
-  h=s.h*((art===5||art===6)?1.38:1);w=h*ratios[art];y=s.foot-h;
+  h=s.h*(customRatio?1:((art===5||art===6)?1.38:1));w=h*(customRatio||ratios[art]);y=s.foot-h;
  }
  n.style.left=(x/1671*100)+"%";n.style.top=(y/941*100)+"%";n.style.width=(w/1671*100)+"%";n.style.height=(h/941*100)+"%";
  n.classList.toggle("cast-live-dj",kind==="dj"&&live);
@@ -155,9 +173,9 @@ function render(){
   const am=recent.get(a.avatar_id)?.[0]?.id||0,bm=recent.get(b.avatar_id)?.[0]?.id||0;
   return bm-am||a.avatar_id.localeCompare(b.avatar_id);
  });
- const assignment=new Map(),free=new Set(slots.map((_,i)=>i));
- for(const v of list.slice(0,slots.length)){
-  const start=hash(v.avatar_id)%slots.length;
+ const assignment=new Map(),free=new Set(slots.map((_,i)=>i).slice(1));
+ for(const v of list.slice(0,slots.length-1)){
+  const start=1+hash(v.avatar_id)%(slots.length-1);
   let i=Array.from({length:slots.length},(_,j)=>(start+j)%slots.length).find(k=>free.has(k));
   if(i==null)break;free.delete(i);assignment.set(i,v);
  }
@@ -169,17 +187,29 @@ function render(){
    const chosen=/^style:([1-8])$/.exec(v.appearance_seed||"");
    art=chosen?Number(chosen[1]):1+hash(v.avatar_id)%8;base="";
   }else if(s.kind==="seat")base="";
+
+  let posed=null,ratio=0;
+  if(live){
+   posed=window.__585PrivateAvatar?.sprite(v.avatar_id,s.kind==="seat"?"seat":"stand");
+   if(!posed&&art<=4){
+    const [sex,look,sr,cr]=performers[art-1],pose=s.kind==="seat"?"seat":"stand";
+    posed={url:"park-cast/performers/"+sex+"-"+look+"-"+pose+".webp",ratio:pose==="seat"?cr:sr};
+   }
+  }
   const id=String(art).padStart(2,"0");
-  const night=base?"park-cast/"+base+"night-"+id+".webp":"park-cast/night-"+id+".webp";
-  const day=base?"park-cast/"+base+"day-"+id+".webp":"park-cast/day-"+id+".webp";
+  const night=posed?.url||(base?"park-cast/"+base+"night-"+id+".webp":"park-cast/night-"+id+".webp");
+  const day=posed?.url||(base?"park-cast/"+base+"day-"+id+".webp":"park-cast/day-"+id+".webp");
   if(p.night.getAttribute("src")!==night){p.night.src=night;p.day.src=day;}
-  geometry(p.n,s,s.kind,art,live);p.label.textContent=name;p.n.title=name;p.owner=v?.avatar_id||null;
+  p.n.classList.toggle("cast-posed",!!posed);
+  for(const c of ["amber-frame","ice-frame","violet-frame","amber-bubble","ice-bubble","park-patron"])p.n.classList.toggle("reward-"+c,live&&[v.frame,v.bubble,v.badge].includes(c));
+  geometry(p.n,s,s.kind,art,live,posed?.ratio||0);p.label.textContent=name+(live&&v.badge==="park-patron"?" ◆":"");p.n.title=name;p.owner=v?.avatar_id||null;
   const queue=live?recent.get(v.avatar_id)||[]:[];
   const m=queue.length?queue[bubbleTick()%queue.length]:null;
   p.bubble.hidden=!m;p.bubble.textContent=m?messagePage(m.message,Math.floor(bubbleTick()/Math.max(1,queue.length))):"";
   if(m){p.bubble.title=m.message;p.bubble.setAttribute("aria-label",name+": "+m.message);}
   p.n.classList.toggle("has-bubble",!!m);
  });
+ updateOverflow(assignment);
  const dj=messages.find(m=>m.role==="dj");
  if(dj){djBubble.hidden=false;djBubble.textContent=messagePage(dj.message);djBubble.title=dj.message;djBubble.setAttribute("aria-label","DJ Rook: "+dj.message);}else djBubble.hidden=true;
  const speaking=nodes.filter(p=>!p.bubble.hidden);
@@ -238,6 +268,30 @@ function layoutBubbles(bounds,labels){
   placed.push(best);
  }
 }
+
+const cascade=el("aside","park-chat-cascade");cascade.setAttribute("aria-label","More recent park messages");scene.append(cascade);
+const seenOverflow=new Set();
+function updateOverflow(assignment){
+ const assigned=new Set(Array.from(assignment.values(),v=>v.avatar_id));
+ for(const m of [...messages].reverse()){
+  const id=m.park_avatar_id||m.visitor_id,key=String(m.id);
+  if(m.role==="dj"||assigned.has(id)||seenOverflow.has(key))continue;
+  seenOverflow.add(key);
+  const n=el("div","park-cascade-message"),name=el("strong","",m.nickname||"Listener"),text=el("span","",m.message);
+  n.append(name,text);cascade.prepend(n);
+  setTimeout(()=>n.remove(),18000);
+  while(cascade.children.length>5)cascade.lastElementChild.remove();
+ }
+ if(seenOverflow.size>500){const a=Array.from(seenOverflow);for(const k of a.slice(0,250))seenOverflow.delete(k);}
+}
+window.addEventListener("585:scene-change",e=>{
+ const next=window.__585SceneLayouts?.layout(e.detail.id)||mlkSlots;
+ if(next.length!==slots.length)return;
+ slots.splice(0,slots.length,...next.map(s=>({...s})));
+ nodes.forEach((p,i)=>{const s=slots[i];p.n.dataset.kind=s.kind;p.n.style.zIndex=String(s.kind==="rear"?20+i:s.kind==="dj"?12:5+i);});
+ presenceLabel.textContent=e.detail.name+" chat";join.textContent="Enter park";heading.textContent="Join "+e.detail.name;render();
+});
+window.addEventListener("585:private-sprite",()=>render());
 window.addEventListener("resize",()=>requestAnimationFrame(layoutLabels));
 const djBubble=el("span","park-dj-bubble");djBubble.hidden=true;layer.append(djBubble);
 async function poll(){

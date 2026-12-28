@@ -47,6 +47,9 @@ jobs:
           node --check src/battle-rap.mjs
           node tests/battle-rap-test.mjs
           node --check src/radio-points.mjs
+          node --check src/radio-private-avatar.mjs
+          node --check src/radio-rewards.mjs
+          node src/private-rewards-test.mjs
           node tests/radio-points-test.mjs
           node --experimental-default-type=module tests/worker-test.mjs
 

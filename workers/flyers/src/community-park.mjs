@@ -66,7 +66,7 @@ export async function parkRoute(req,env){
  await tables(db);
  const path=new URL(req.url).pathname;
  if(path==="/park/avatars"&&req.method==="GET"){
-  const {results}=await db.prepare("SELECT avatar_id,nickname,personality,ability,appearance_seed FROM park_avatars WHERE last_seen>? ORDER BY last_seen DESC LIMIT 24").bind(Date.now()-90000).all();
+  const {results}=await db.prepare("SELECT p.avatar_id,p.nickname,p.personality,p.ability,p.appearance_seed,e.frame,e.bubble,e.badge FROM park_avatars p LEFT JOIN radio_reward_equips e ON e.actor_key='u:'||p.user_id WHERE p.last_seen>? ORDER BY p.last_seen DESC LIMIT 24").bind(Date.now()-90000).all();
   return json({avatars:results});
  }
  const photoMatch=path.match(/^\/park\/photo\/([a-f0-9-]{36})$/);
