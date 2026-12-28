@@ -1,5 +1,7 @@
 import * as T from "three";
 import {gaitFoot,sampleRoute,hash,random} from "./navigation.js";
+import {characterMaterial} from "./character-materials.js";
+import {armDirections} from "./character-motion.js";
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), down=V(0,-1,0);
 const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.88});
 const ball=new T.SphereGeometry(1,16,12);
@@ -75,8 +77,9 @@ function fabricPanel(parent,texture,y0,y1,r0,r1,depth,spread){
 }
 export function makePlayer(id,image,npc=null){
  const c=npc||colorsFor(image,id),root=new T.Group();
+ if(npc?.height)root.scale.setScalar(npc.height);
  const soleMat=mat(0x28282a);
- const skin=mat(c.skin),cloth=mat(c.shirt),denim=mat(c.pants),shoe=mat(c.shoe);
+ const skin=characterMaterial(c.skin,"skin"),cloth=characterMaterial(c.shirt,"fabric"),denim=characterMaterial(c.pants,"denim"),shoe=characterMaterial(c.shoe,"leather");
  const torso=group(root);torso.position.y=.88;if(npc)torso.scale.x=npc.build;
  const shirtPhoto=fabricTexture(image,.25,.46,.22,.78);
  fabricPanel(torso,shirtPhoto,.09,.43,.161,.207,.62,1.08);
@@ -202,6 +205,7 @@ export function makePlayer(id,image,npc=null){
   }
  }
  const q=new T.Quaternion(),axis=new T.Vector3(),hip=V(),ankle=V(),dir=V(),pole=V(),knee=V(),upper=V(),lower=V();
+ const motionUpper=V(),motionLower=V(),motionQ=new T.Quaternion(),elbowQ=new T.Quaternion(),inverse=new T.Quaternion();
  let lastYaw=0,initialized=false;
  function update(route,dist,seconds,activity=1,turn=null,effect="",clock=0){
   const at=sampleRoute(route,dist);
@@ -225,7 +229,17 @@ export function makePlayer(id,image,npc=null){
     shoulder.rotation.x+=s*.18*Math.sin(clock*1.8);
     shoulder.rotation.z+=s*.12*(.5+.5*Math.sin(clock*1.4));
    }
-   elbow.rotation.x=-.35-.15*(1-s*Math.cos(phase-.25))*activity;
+   elbow.rotation.set(-.35-.15*(1-s*Math.cos(phase-.25))*activity,0,0);
+   if(npc&&!effect&&activity<.98){
+    // Blend captured idle gestures into the procedural walking rig during pauses.
+    armDirections(npc.temperament,clock+(npc.seed%17),s,motionUpper,motionLower);
+    motionQ.setFromUnitVectors(down,motionUpper);
+    const blend=Math.min(1,(1-activity)*.85);
+    shoulder.quaternion.slerp(motionQ,blend);
+    inverse.copy(shoulder.quaternion).invert();motionLower.applyQuaternion(inverse);
+    elbowQ.setFromUnitVectors(down,motionLower);
+    elbow.quaternion.slerp(elbowQ,blend);
+   }
   }
   for(let j=0;j<2;j++){
    const {s,thigh,shin,foot}=legs[j],f=gaitFoot(dist,j*.5);
@@ -253,5 +267,5 @@ export function makePlayer(id,image,npc=null){
   }
   shadow.position.y=.015;
  }
- return {root,update,equip,dispose(){root.traverse(o=>{if(o.isMesh){if(o.material?.map)o.material.map.dispose();o.material?.dispose();}});}};
+ return {root,update,equip,dispose(){root.traverse(o=>{if(o.isMesh){if(o.material?.map&&!o.material.map.userData.sharedCharacter)o.material.map.dispose();o.material?.dispose();}});}};
 }

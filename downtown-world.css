@@ -46,3 +46,30 @@ body#top>main>.downtown-toolbar{
 .downtown-context-body p{margin:.55em 0;color:#e3eaf0}
 .downtown-source-links{display:flex;flex-wrap:wrap;gap:12px}
 .downtown-source-links a{color:#f0c779}
+
+/* Camera controls remain visible over the world on desktop and touch screens. */
+.downtown-camera-picker{
+ position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));
+ display:grid;gap:6px;width:min(225px,42%);padding:9px;background:#19212be8;color:#f2f5f7;
+ border:1px solid #61717e;border-radius:10px;font:600 12px/1.25 system-ui,sans-serif;z-index:4
+}
+.downtown-camera-picker :is(button,select){
+ box-sizing:border-box;width:100%;min-width:0;min-height:34px;padding:5px 8px!important;
+ color:#f2f5f7!important;background:#273440!important;border:1px solid #61717e!important;
+ border-radius:6px!important;font:inherit!important;text-align:left;cursor:pointer
+}
+.downtown-camera-picker [hidden]{display:none!important}
+.downtown-camera-picker button[aria-pressed=true]{border-color:#e8b452!important;color:#ffe0a1!important}
+.downtown-camera-picker button:disabled{opacity:.55;cursor:not-allowed}
+.downtown-camera-picker :focus-visible{outline:2px solid #f3bd54;outline-offset:2px}
+.downtown-camera-cut{position:absolute;inset:0;z-index:3;pointer-events:none;background:#12171d;opacity:0}
+.downtown-camera-cut.flash{animation:cameraCut .42s ease-out}
+@keyframes cameraCut{0%{opacity:.55}100%{opacity:0}}
+@media(max-width:600px){
+ .downtown-camera-picker{top:max(8px,env(safe-area-inset-top));right:8px;width:min(180px,44%);padding:6px;gap:4px;font-size:11px}
+ .downtown-camera-picker :is(button,select){min-height:34px;padding:5px!important}
+ .downtown-hud{left:8px;top:max(8px,env(safe-area-inset-top));max-width:42%;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){.downtown-camera-cut.flash{animation:none}}
+
+.downtown-camera-picker select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#f2f5f7 50%),linear-gradient(135deg,#f2f5f7 50%,transparent 50%)!important;background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%!important;background-size:5px 5px!important;background-repeat:no-repeat!important;padding-right:22px!important}

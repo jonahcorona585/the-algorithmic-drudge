@@ -6,6 +6,9 @@ import {makeGraph,routeNear,simulationAt,hash,clamp} from "./navigation.js";
 import {makePlayer} from "./player.js";
 import {residentRoutes,residentMotion} from "./residents.js";
 import {createSky} from "./sky.js";
+import {cameraViews,prepareCameraMap,resolveCamera,inPolygon} from "./camera-views.js";
+import {directorOffset,nextResident} from "./director.js";
+import {createInterior} from "./interiors.js";
 const sceneEl=document.querySelector(".street-scene");
 if(!sceneEl)throw Error("World viewport missing");
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
@@ -33,15 +36,24 @@ const canvas=el("canvas","downtown-canvas"),labels=el("div","downtown-labels"),h
  notice=el("div","downtown-notice","Loading downtown…");
 canvas.setAttribute("aria-label","3D city. Drag to orbit, scroll or pinch to zoom.");
 hud.append(title,sub);sceneEl.append(canvas,labels,hud,notice);
-const bar=el("div","downtown-toolbar"),select=el("select"),photoCredit=el("a","","Photo credits ↗"),reset=el("button","","Overview"),follow=el("button","","Follow my player"),streetView=el("button","","Street view"),pause=el("button","","Pause motion"),mapLink=el("a","","Google Maps ↗"),credit=el("a","","© OpenStreetMap contributors · ODbL");
-select.setAttribute("aria-label","Downtown landmark");
-for(const [k,v] of Object.entries(landmarks)){const o=el("option","",v.name);o.value=k;select.append(o);}
-reset.type=follow.type=streetView.type=pause.type="button";follow.disabled=true;follow.setAttribute("aria-pressed","false");
-mapLink.target=credit.target="_blank";mapLink.rel=credit.rel="noopener noreferrer";
-credit.href="https://www.openstreetmap.org/copyright";
-function mapRef(){const l=landmarks[select.value];mapLink.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(l.name+", Rochester, NY");}
+const bar=el("div","downtown-toolbar"),select=el("select"),photoCredit=el("a","","Photo credits ↗"),
+ reset=el("button","","Overview"),follow=el("button","","Follow my player"),streetView=el("button","","Street view"),
+ pause=el("button","","Pause motion"),auto=el("button","","Auto cameras"),indoor=el("button","","Explore interior"),
+ floor=el("select"),picker=el("div","downtown-camera-picker"),mapLink=el("a","","Google Maps ↗"),credit=el("a","","© OpenStreetMap contributors · ODbL");
+select.setAttribute("aria-label","City camera views");floor.setAttribute("aria-label","Interior floor");floor.hidden=true;
+for(const group of ["Skyline","River & parks","Landmarks"]){
+ const g=el("optgroup");g.label=group;
+ for(const v of cameraViews.filter(v=>v.group===group)){const o=el("option","",v.label);o.value=v.id;g.append(o);}select.append(g);
+}
+select.value="skyline";picker.append(el("span","","City cameras"),select,auto,indoor,floor);sceneEl.append(picker);
+for(const n of [reset,follow,streetView,pause,auto,indoor])n.type="button";
+follow.disabled=true;follow.setAttribute("aria-pressed","false");auto.setAttribute("aria-pressed","false");
+indoor.disabled=true;
+mapLink.target=credit.target="_blank";mapLink.rel=credit.rel="noopener noreferrer";credit.href="https://www.openstreetmap.org/copyright";
+function mapRef(){const v=cameraViews.find(v=>v.id===select.value)||cameraViews[0],l=landmarks[v.landmark];
+ mapLink.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((v.building||l.name)+", Rochester, NY");}
 photoCredit.href="downtown-photos/credits.html";photoCredit.target="_blank";photoCredit.rel="noopener noreferrer";
-mapRef();bar.append(select,reset,streetView,follow,pause,mapLink,credit,photoCredit);sceneEl.after(bar);
+mapRef();bar.append(reset,streetView,follow,pause,mapLink,credit,photoCredit);sceneEl.after(bar);
 let renderer;
 try{renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});}
 catch{notice.textContent="3D requires WebGL. Enable WebGL in your browser to enter downtown.";throw Error("WebGL unavailable");}
@@ -56,20 +68,61 @@ const hemi=new T.HemisphereLight(0xbdd9ed,0x817568,1.4),sun=new T.DirectionalLig
 sun.position.set(-180,350,100);world.add(hemi,sun);
 let terrain=flatTerrain,city=null,graph=[],players=new Map(),incoming=[],effects=[],mySlot=0,followId="",followOn=false,ready=false,offset=0,autoFollow=false,tracked="";
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-function setCamera(k,wide=true){
- const at=focusOf(k);followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow my player";
- const delta=wide?(k==="downtown"?new T.Vector3(120,145,180):new T.Vector3(52,38,65)):camera.position.clone().sub(controls.target);
- controls.target.set(at.x,terrain.height(at.x,at.z)+(k==="xerox"?48:k==="legacy"?38:k==="times"?26:k==="sibley"?15:1),at.z);camera.position.copy(controls.target).add(delta);controls.update();
+let cameraMap=[],worldMap=null,directing=false,directed=null,nextCut=0,shot=0,interior=null,insideMode=false,interiorData=null;
+const cut=el("div","downtown-camera-cut");sceneEl.append(cut);
+function stopDirector(){
+ directing=false;directed=null;sub.textContent="3D world · simulation-controlled players";auto.setAttribute("aria-pressed","false");auto.textContent="Auto cameras";
+}
+function leaveInterior(){
+ if(!insideMode)return;
+ insideMode=false;interior?.hide();city?.setInterior(false);floor.hidden=true;indoor.textContent="Explore interior";
+ select.hidden=false;auto.hidden=false;controls.enabled=true;
+}
+function setCamera(k){
+ const v=cameraViews.find(v=>v.id===k)||cameraViews[0];
+ stopDirector();leaveInterior();followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow my player";
+ const pose=resolveCamera(v,landmarks,cameraMap,terrain);
+ controls.enabled=true;controls.target.fromArray(pose.target);camera.position.fromArray(pose.eye);controls.update();
 }
 select.onchange=()=>{mapRef();setCamera(select.value);};
-reset.onclick=()=>{select.value="downtown";mapRef();setCamera("downtown");};
+reset.onclick=()=>{select.value="skyline";mapRef();setCamera("skyline");};
+auto.onclick=()=>{
+ if(directing){stopDirector();controls.update();return;}
+ if(!residents.length)return;
+ leaveInterior();followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow my player";
+ directing=true;nextCut=0;directed=null;auto.setAttribute("aria-pressed","true");auto.textContent="Stop auto cameras";
+};
+function tickDirector(t,dt){
+ if(!directing||!residents.length||(!directed&&t<nextCut))return;
+ if(!directed||t>=nextCut){
+  directed=nextResident(residents,directed);nextCut=t+14+(shot%4)*2;shot++;sub.textContent="Auto camera · "+directed.profile.name;
+  cut.classList.remove("flash");void cut.offsetWidth;cut.classList.add("flash");
+ }
+ const p=directed.rig.root.position,yaw=directed.rig.root.rotation.y;
+ const eye=directorOffset(p,yaw,cameraMap,terrain,shot);
+ camera.position.fromArray(eye);controls.target.copy(p).add(new T.Vector3(0,1.25,0));camera.lookAt(controls.target);
+}
+function showFloor(){
+ if(!interior||!interiorData)return;
+ const level=Number(floor.value);insideMode=true;stopDirector();followOn=false;
+ city.setInterior(true);interior.show(level);controls.enabled=true;
+ const [x,base,z]=interior.center,y=base+.24+level*3.45;
+ controls.target.set(x,y,z);camera.position.set(x+65,y+95,z+95);controls.update();
+ floor.hidden=false;select.hidden=true;auto.hidden=true;indoor.textContent="Exit interior";
+}
+indoor.onclick=()=>{
+ if(insideMode){leaveInterior();setCamera(select.value);return;}
+ if(interior)showFloor();
+};
+floor.onchange=showFloor;
 follow.onclick=()=>{
  if(!followId)return;
+ stopDirector();leaveInterior();
  followOn=!(followOn&&tracked===followId);follow.setAttribute("aria-pressed",String(followOn));follow.textContent=followOn?"Stop following":"Follow my player";
  if(followOn){tracked=followId;const p=players.get(tracked);if(p){const at=p.rig.root.position;controls.target.copy(at).add(new T.Vector3(0,1,0));camera.position.copy(controls.target).add(new T.Vector3(3,1.65,4.2));controls.update();}}
 };
-setCamera("downtown");
-controls.addEventListener("start",()=>{if(followOn){followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow my player";}});
+setCamera("skyline");
+controls.addEventListener("start",()=>{if(directing)stopDirector();if(followOn){followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow my player";}});
 function resize(){
  const w=sceneEl.clientWidth,h=sceneEl.clientHeight;if(!w||!h)return;
  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
@@ -143,12 +196,13 @@ window.__585World={
  },
  overview(){select.value="downtown";mapRef();setCamera("downtown");},
  setOwn(id){
-  const previous=followId;followId=id||"";follow.disabled=!followId;
+  const previous=followId;followId=id||"";if(followId){stopDirector();leaveInterior();}follow.disabled=!followId;
   if(previous!==followId){incoming=incoming.filter(v=>v.avatar_id===followId);refreshPlayers();}
   if(!followId&&followOn&&tracked===previous){followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow my player";}
   if(followId&&followId!==previous){autoFollow=true;if(players.has(followId)){autoFollow=false;follow.click();}}
  },
  focusSlot(slot){
+  stopDirector();leaveInterior();
   const p=[...players.values()].find(x=>x.slot===Number(slot));
   if(!p)return;followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow my player";
   controls.target.copy(p.rig.root.position).add(new T.Vector3(0,1,0));camera.position.copy(controls.target).add(new T.Vector3(4,3,6));controls.update();
@@ -160,6 +214,7 @@ pause.textContent=paused?"Resume motion":"Pause motion";pause.setAttribute("aria
 pause.onclick=()=>{paused=!paused;pause.textContent=paused?"Resume motion":"Pause motion";pause.setAttribute("aria-pressed",String(paused));};
 let residents=[],conditions=null,trafficMarkers=null;
 streetView.onclick=()=>{
+ stopDirector();leaveInterior();
  const p=residents[0];if(!p)return;
  followOn=false;follow.setAttribute("aria-pressed","false");follow.textContent="Follow my player";
  const at=p.rig.root.position;controls.target.copy(at).add(new T.Vector3(0,1.15,0));
@@ -200,7 +255,7 @@ function refreshConditions(){
 refreshConditions();setInterval(refreshConditions,600000);
 function initResidents(){
  const mobile=matchMedia("(max-width: 700px)").matches||navigator.hardwareConcurrency<=4;
- residents=residentRoutes(graph,anchor,mobile?5:9).map(({profile,route})=>{
+ residents=residentRoutes(graph,anchor,mobile?8:18).map(({profile,route})=>{
   const rig=makePlayer(profile.id,null,profile),label=el("div","world-player-label world-resident-label");
   label.append(el("span","world-player-name",profile.name+" · simulated"));labels.append(label);world.add(rig.root);
   return {profile,route,rig,label};
@@ -258,7 +313,7 @@ function loop(ms){
   const delta=prevTarget.clone().sub(controls.target).multiplyScalar(Math.min(1,dt*7));
   controls.target.add(delta);camera.position.add(delta);
  }
- controls.update();camera.updateMatrixWorld();skyLayer.mesh.position.copy(camera.position);
+ if(directing)tickDirector(elapsed,dt);else controls.update();camera.updateMatrixWorld();skyLayer.mesh.position.copy(camera.position);
  for(const p of players.values()){
   projected.copy(p.rig.root.position);projected.y+=1.9;
   const distance=projected.distanceTo(camera.position);projected.project(camera);
@@ -278,9 +333,17 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnim
 if("IntersectionObserver" in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(!visible){cancelAnimationFrame(frame);frame=0;}else start();}).observe(sceneEl);
 Promise.all(["downtown-map.json","downtown-terrain.json","downtown-photos.json"].map(name=>fetch(new URL(name,document.baseURI)).then(r=>{if(!r.ok)throw Error(name+" unavailable");return r.json();}))).then(([data,elevation,photos])=>{
  data.buildings=data.buildings.map(([p,h,t,n])=>[p,n==="The Metropolitan"?119.5:h,t,n]);
- terrain=createTerrain(elevation);graph=makeGraph(data.roads,terrain);city=createCity(data,terrain,photos);
+ terrain=createTerrain(elevation);cameraMap=prepareCameraMap(data,terrain);worldMap=data;graph=makeGraph(data.roads,terrain);city=createCity(data,terrain,photos);
  city.setWeather(conditions?.weather&&Date.now()-Date.parse(conditions.weather.observed_at)<10800000?conditions.weather:null);
- initResidents();showTraffic();if(!followOn)setCamera(select.value);world.add(city.group);ready=true;notice.hidden=true;refreshPlayers();start();
+ initResidents();showTraffic();if(!followOn)setCamera(select.value);world.add(city.group);ready=true;notice.hidden=true;refreshPlayers();
+ if(!reduced.matches&&!new URLSearchParams(location.search).has("world-test")&&residents.length){directing=true;nextCut=elapsed+12;auto.setAttribute("aria-pressed","true");auto.textContent="Stop auto cameras";}start();
+ fetch(new URL("downtown-interiors.json",document.baseURI)).then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{
+  const outline=data.buildings.find(([p])=>inPolygon(...d.anchor,p))?.[0];
+  if(!outline)return;interiorData=d;interior=createInterior(d,outline,terrain);world.add(interior.group);
+  for(const l of d.levels){const o=el("option","","Level "+l);o.value=String(l);floor.append(o);}
+  indoor.disabled=false;indoor.title=d.building+" · cutaway floors";
+ }).catch(()=>{indoor.disabled=true;});
+ 
  // A local-only fixture exercises the rig and navigation without publishing a fake player.
  if(["localhost","127.0.0.1"].includes(location.hostname)&&new URLSearchParams(location.search).has("world-test")){
   followId="local-rig-test";incoming=[{avatar_id:"local-rig-test",nickname:"Local rig test",scene_slot:1}];refreshPlayers();const p=players.get("local-rig-test");if(p)p.rig.root.visible=true;

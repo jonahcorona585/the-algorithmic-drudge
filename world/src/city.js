@@ -177,7 +177,10 @@ export function createCity(data,terrain=flatTerrain,photos={}){
   asphalt.material.color.copy(dryColor).multiplyScalar(wet?.72:1);
  }
  group.add(ribbons(streets,0x909088,.13,4.2,terrain,maps,"paving"),asphalt,ribbons(paths,0x959286,.20,0,terrain,maps,"paving"));
- group.add(buildings(data.buildings,night,terrain,maps));
+ const interiorIndex=data.buildings.findIndex(([p])=>inside(189.1,81.5,p));
+ const shell=interiorIndex<0?null:buildings([data.buildings[interiorIndex]],night,terrain,maps);
+ group.add(buildings(data.buildings.filter((_,i)=>i!==interiorIndex),night,terrain,maps));
+ if(shell)group.add(shell);
  const marks=[];
  for(const [type,w,pts,bridge] of streets){
   const profile=roadProfile(pts,bridge,terrain);
@@ -250,5 +253,5 @@ export function createCity(data,terrain=flatTerrain,photos={}){
    c.car.rotation.y=yaw;const fade=Math.min(1,d/5,(c.route.total-d)/5);c.car.scale.setScalar(Math.max(.001,fade));
   }
  }
- return {group,night,animate,setWeather};
+ return {group,night,animate,setWeather,setInterior(active){if(shell)shell.visible=!active;}};
 }
