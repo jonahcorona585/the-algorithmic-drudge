@@ -32,7 +32,7 @@ function show(message,actor){
 async function pollChat(){
  if(busy||document.hidden)return;busy=true;
  try{
-  syncActors();
+  syncActors();if(!actors.size)return;
   const r=await fetch(api+"/api/radio/chat",{cache:"no-store"});
   if(!r.ok)throw Error("chat unavailable");
   const data=await r.json();
@@ -53,6 +53,6 @@ async function pollChat(){
 }
 new MutationObserver(syncActors).observe(layer,{childList:true});
 syncActors();pollChat();
-setInterval(()=>{syncActors();pollChat();},2500);
+setInterval(()=>{syncActors();pollChat();},5000);
 window.__585ParkAI={active:true,kind:"social-login character and chat-bubble agent",get visitors(){syncActors();return actors.size;}};
 })();
