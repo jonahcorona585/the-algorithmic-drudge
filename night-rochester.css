@@ -205,3 +205,13 @@ body#top>header .radio-actions .radio-action-submit{border-color:#d9a032;color:#
 @keyframes roc-cloud-drift-a{0%{transform:translate3d(-2.2%,0,0)}50%{transform:translate3d(1.5%,-.5%,0)}100%{transform:translate3d(3.5%,.7%,0)}}
 @keyframes roc-cloud-drift-b{0%{transform:translate3d(2.8%,.5%,0)}50%{transform:translate3d(-1%,-.6%,0)}100%{transform:translate3d(-3.2%,.2%,0)}}
 @media(prefers-reduced-motion:reduce){.street-art::before,.street-art::after{animation:none!important}}
+
+
+/* Make the night clouds visible above the scene tint and let them drift continuously. */
+.street-art{z-index:-1!important}
+.street-shade{z-index:-2!important}
+.street-art::before,.street-art::after{z-index:0;top:1%;height:48%;filter:blur(15px);mix-blend-mode:screen;will-change:transform}
+.street-art::before{opacity:.38;background-image:radial-gradient(ellipse 14% 18% at 18% 57%,#c4cfdd72 0 42%,transparent 77%),radial-gradient(ellipse 18% 22% at 26% 48%,#cbd4e077 0 42%,transparent 78%),radial-gradient(ellipse 15% 17% at 37% 57%,#c1ccdc64 0 42%,transparent 77%),radial-gradient(ellipse 19% 19% at 69% 37%,#bdcad76b 0 42%,transparent 78%),radial-gradient(ellipse 15% 16% at 79% 48%,#cbd4e06b 0 42%,transparent 77%);animation:roc-cloud-drift-a 72s linear infinite alternate}
+.street-art::after{opacity:.27;top:7%;height:40%;background-image:radial-gradient(ellipse 16% 15% at 20% 53%,#d1d8e06d 0 40%,transparent 76%),radial-gradient(ellipse 19% 19% at 29% 43%,#c5cfde68 0 42%,transparent 78%),radial-gradient(ellipse 12% 14% at 38% 56%,#d1d7df60 0 42%,transparent 75%),radial-gradient(ellipse 18% 18% at 72% 43%,#c4cfdf6b 0 42%,transparent 76%);animation:roc-cloud-drift-b 103s linear infinite alternate}
+@keyframes roc-cloud-drift-a{0%{transform:translate3d(-12%,0,0)}100%{transform:translate3d(12%,-.8%,0)}}
+@keyframes roc-cloud-drift-b{0%{transform:translate3d(11%,.5%,0)}100%{transform:translate3d(-11%,-.6%,0)}}
