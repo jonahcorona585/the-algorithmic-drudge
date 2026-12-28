@@ -8,6 +8,7 @@ const teleport=el("button","Teleport","scene-teleport"),teleportStatus=el("span"
 teleport.type="button";teleport.title="Travel to a random Rochester scene and spot";teleportStatus.setAttribute("role","status");
 presence.append(teleport,teleportStatus);
 teleport.onclick=async()=>{
+ if(window.__585Watching)await window.__585StopWatching?.();
  const i=identity();
  if(!i){window.__585ParkIdentity?.join();return;}
  teleport.disabled=true;traveling=true;teleportStatus.textContent="Traveling…";
@@ -122,7 +123,7 @@ async function sync(force=false){
  try{
   const id=sceneId(),i=identity();
   if(id!==sceneKey){sceneKey=id;events=[];fx.replaceChildren();for(const n of scene.querySelectorAll(".flex-wear"))n.remove();}
-  if(i&&(force||Date.now()-lastPresence>15000)){await req({action:"presence",avatar_id:i.avatar_id,scene:id});lastPresence=Date.now();}
+  if(i&&!window.__585Watching&&(force||Date.now()-lastPresence>15000)){await req({action:"presence",avatar_id:i.avatar_id,scene:id});lastPresence=Date.now();}
   const d=await req(null,"?scene="+id);if(id!==sceneId())return;if(Number.isFinite(d.server_time))window.__585SceneClockOffset=d.server_time-Date.now();events=d.events||[];paint();if(box.open)targets();
  }catch{}finally{loading=false;}
 }

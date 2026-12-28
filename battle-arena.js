@@ -6,15 +6,10 @@ let battles=[],selected=null,clockOffset=0,busy=false,lastAudio="";
 function identity(){try{const token=sessionStorage.getItem("585-community-token")||localStorage.getItem("585-community-token"),id=sessionStorage.getItem("585-park-avatar-id");return token&&id?{token,id}:null;}catch{return null;}}
 async function request(url,options={}){const r=await fetch(url,{cache:"no-store",...options});const d=await r.json();if(!r.ok)throw Error(d.error||"Arena unavailable.");return d;}
 function headers(json=false){const i=identity(),h={};if(i)h.Authorization="Bearer "+i.token;if(json)h["Content-Type"]="application/json";return h;}
-function fallback(style,side){
- const m=/^style:([1-8])$/.exec(style||""),n=m?(Number(m[1])-1)%4:side==="a"?0:2;
- return "park-cast/performers/"+(n<2?"male":"female")+"-"+(n%2+1)+"-stand.webp";
-}
 function avatar(img,b,side){
  const id=side==="a"?b.a_avatar:(b.b_avatar||b.target_avatar);
- const def=id?fallback(b[side+"_style"],side):"park-cast/battle-04.webp";
- img.onerror=()=>{img.onerror=null;img.src=def;};
- img.src=id?api+"/"+encodeURIComponent(b.id)+"/avatar/"+side:def;
+ img.hidden=!id;img.onerror=()=>{img.hidden=true;img.removeAttribute("src");};
+ if(id)img.src=api+"/"+encodeURIComponent(b.id)+"/avatar/"+side;else img.removeAttribute("src");
 }
 function image(b,side){const im=document.createElement("img");im.alt="";avatar(im,b,side);return im;}
 function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;}
@@ -22,7 +17,7 @@ function when(t){return t?new Date(t).toLocaleString([],{month:"short",day:"nume
 function phase(b){return b.state==="finished"?"Final":b.state==="voting"?(b.round>1?"Revote":"Voting"):b.accepted_at?"Submit clips":"Open challenge";}
 function preview(){
  selected=null;lastAudio="";$("fighter-a").onerror=$("fighter-b").onerror=null;
- $("fighter-a").src="park-cast/battle-01.webp";$("fighter-b").src="park-cast/battle-04.webp";
+ for(const s of ["a","b"]){const im=$("fighter-"+s);im.hidden=true;im.removeAttribute("src");}
  $("name-a").textContent="Challenger";$("name-b").textContent="Opponent";
  $("match-state").textContent="Faceoff preview";$("match-title").textContent="Step into the arena";
  $("timer").textContent="Accept a challenge to start the 24-hour submission window.";

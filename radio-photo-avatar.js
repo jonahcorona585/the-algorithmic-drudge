@@ -3,9 +3,9 @@
 const api="https://585-radio-api.jonahsanchez83.workers.dev/api/radio/user-avatar";
 const el=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e;};
 const root=document.querySelector(".park-presence");if(!root)return;
-const open=el("button","Photo avatar");open.type="button";open.className="radio-small-action";root.append(open);
+const open=el("button","Create / edit photo avatar");open.type="button";open.className="radio-small-action";root.append(open);
 const dlg=el("dialog");dlg.className="park-dialog radio-account-dialog photo-avatar-dialog";document.body.append(dlg);
-const title=el("h2","Your photo avatar"),note=el("p","Upload your own photo. The editor only removes background pixels. Add photos from other angles or seated poses to use them in the park.");
+const title=el("h2","Your photo avatar"),note=el("p","Upload a full-body photo of yourself. Save the front standing view, then publish it to enter downtown. Add seated or side views for more poses.");
 const pose=el("select"),angle=el("select"),file=el("input"),canvas=el("canvas"),preview=el("div"),controls=el("div"),status=el("p");
 const angles=["front","front-right","right","back-right","back","back-left","left","front-left"];
 for(const [v,t] of [["stand","Standing"],["seat","Seated"]]){const o=el("option",t);o.value=v;pose.append(o);}
@@ -17,7 +17,7 @@ const outline=el("button","Outline person"),finish=el("button","Keep outlined ar
 outline.type=finish.type="button";finish.disabled=true;
 const brush=el("select");for(const [v,t] of [["erase","Erase background"],["restore","Restore pixels"]]){const o=el("option",t);o.value=v;brush.append(o);}
 const tol=el("input");tol.type="range";tol.min="8";tol.max="85";tol.value="30";tol.setAttribute("aria-label","Background removal tolerance");
-const publicLabel=el("label"),visible=el("input");visible.type="checkbox";publicLabel.append(visible,el("span","Show my photo avatar to everyone in the park"));
+const publicLabel=el("label"),visible=el("input");visible.type="checkbox";publicLabel.append(visible,el("span","Publish my photo avatar to everyone downtown"));
 const rotation=el("input");rotation.type="range";rotation.min="0";rotation.max="7";rotation.value="0";rotation.setAttribute("aria-label","Rotate through saved angles");
 const rotateLabel=el("label","View saved angles");rotateLabel.append(rotation);
 for(const b of [remove,undo,save,viewSaved,del,clear,close])b.type="button";
@@ -56,10 +56,11 @@ open.onclick=()=>{
  if(!window.__585ParkAccount?.token()){window.dispatchEvent(new Event("585:account-open"));return;}
  reset();pose.value="stand";angle.value="front";rotation.value="0";dlg.showModal();run(async()=>refreshState(await req()));
 };
+window.__585PhotoAvatar={open:()=>open.click()};
 close.onclick=()=>dlg.close();
-file.onchange=()=>run(async()=>{if(!file.files[0])return;if(file.files[0].size>25*1024*1024)throw Error("Choose a photo under 25 MB.");await loadImage(file.files[0],true);status.textContent="Photo loaded locally. Remove its background, then save this view.";});
+file.onchange=()=>run(async()=>{if(!file.files[0])return;if(file.files[0].size>25*1024*1024)throw Error("Choose a photo under 25 MB.");await loadImage(file.files[0],true);await removeBackground();status.textContent="Background removed. Review the edges, then save this view.";});
 undo.onclick=()=>{if(!original)return;working=new ImageData(new Uint8ClampedArray(original.data),original.width,original.height);ctx.putImageData(working,0,0);dirty=true;draw();};
-remove.onclick=()=>run(async()=>{
+async function removeBackground(){
  if(!original)throw Error("Choose a photo first.");
  // Remove only border-connected pixels close to a corner color. RGB values remain unchanged.
  const w=work.width,h=work.height,src=original.data,dst=new Uint8ClampedArray(src),seen=new Uint8Array(w*h),queue=new Int32Array(w*h),t=Number(tol.value);
@@ -70,7 +71,8 @@ remove.onclick=()=>run(async()=>{
  for(let x=0;x<w;x++){add(x);add((h-1)*w+x);}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1);}
  while(a<b){const i=queue[a++],x=i%w;if(x>0)add(i-1);if(x<w-1)add(i+1);add(i-w);add(i+w);}
  working=new ImageData(dst,w,h);ctx.putImageData(working,0,0);dirty=true;draw();status.textContent="Background removed. Check the edges and use the brush to refine them.";
-});
+}
+remove.onclick=()=>run(removeBackground);
 function canvasPoint(e){
  const r=canvas.getBoundingClientRect(),scale=Math.min(canvas.width/work.width,canvas.height/work.height);
  return {x:((e.clientX-r.left)*canvas.width/r.width-(canvas.width-work.width*scale)/2)/scale,y:((e.clientY-r.top)*canvas.height/r.height-(canvas.height-work.height*scale)/2)/scale};
@@ -105,11 +107,21 @@ canvas.addEventListener("pointerdown",e=>{
  painting=true;last=null;canvas.setPointerCapture(e.pointerId);point(e);});
 canvas.addEventListener("pointermove",e=>{if(painting)point(e);});
 for(const ev of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(ev,()=>{painting=false;last=null;});
+function trimTransparent(){
+ const w=work.width,h=work.height,d=working.data;let l=w,r=-1,t=h,b=-1;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>24){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+ if(r<l||b<t)throw Error("No person remains in the cutout.");
+ if(r-l+1===w&&b-t+1===h)return;
+ const tmp=document.createElement("canvas");tmp.width=w;tmp.height=h;tmp.getContext("2d").putImageData(working,0,0);
+ work.width=r-l+1;work.height=b-t+1;ctx.drawImage(tmp,l,t,work.width,work.height,0,0,work.width,work.height);
+ working=ctx.getImageData(0,0,work.width,work.height);original=ctx.getImageData(0,0,work.width,work.height);draw();
+}
 function png(){return new Promise((res,rej)=>work.toBlob(b=>b?res(b):rej(Error("Image export failed.")),"image/png"));}
 save.onclick=()=>run(async()=>{
  if(!working||!dirty)throw Error("Choose or edit a photo first.");
  let transparent=0;for(let i=3;i<working.data.length;i+=4)if(working.data[i]===0)transparent++;
  if(transparent<work.width*work.height*.005)throw Error("Remove the background before saving.");
+ trimTransparent();
  let blob=await png();
  for(let i=0;blob.size>2*1024*1024&&i<5;i++){
   const tmp=document.createElement("canvas");tmp.width=work.width;tmp.height=work.height;tmp.getContext("2d").drawImage(work,0,0);
@@ -123,7 +135,7 @@ save.onclick=()=>run(async()=>{
 viewSaved.onclick=()=>run(async()=>{await loadImage(await req(null,"?view="+view()));status.textContent="Previewing saved "+view()+".";});
 rotation.oninput=()=>run(async()=>{angle.value=angles[Number(rotation.value)];if(state.views.some(v=>v.view===view()))await loadImage(await req(null,"?view="+view()));else{reset();status.textContent="No saved photo at this angle.";}});
 angle.onchange=()=>{rotation.value=String(angles.indexOf(angle.value));};
-visible.onchange=()=>run(async()=>{try{refreshState(await req({action:"visibility",enabled:visible.checked}));window.dispatchEvent(new Event("585:photo-changed"));}catch(e){visible.checked=state.enabled;throw e;}});
+visible.onchange=()=>run(async()=>{try{refreshState(await req({action:"visibility",enabled:visible.checked}));window.dispatchEvent(new Event("585:photo-changed"));if(visible.checked){dlg.close();window.__585ParkIdentity?.join();}}catch(e){visible.checked=state.enabled;throw e;}});
 del.onclick=()=>run(async()=>{if(!confirm("Delete this saved view?"))return;refreshState(await req({action:"delete",view:view()}));reset();window.dispatchEvent(new Event("585:photo-changed"));});
 clear.onclick=()=>run(async()=>{if(!confirm("Delete all your saved photo views?"))return;refreshState(await req({action:"delete"}));reset();window.dispatchEvent(new Event("585:photo-changed"));});
 })();

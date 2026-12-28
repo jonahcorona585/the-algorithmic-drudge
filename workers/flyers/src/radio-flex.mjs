@@ -63,7 +63,17 @@ export async function flexRoute(req,env){
  if(!scenes.has(b.scene))return json({error:"Unknown scene"},400);
  const member=await resolveMember(req,db,b.avatar_id);if(!member)return json({error:"Enter the park first"},401);
  const now=Date.now();
+ if(b.action==="watch"&&typeof b.enabled==="boolean"){
+  if(b.enabled)await db.batch([
+   db.prepare("INSERT INTO radio_scene_watchers(user_id,updated_at) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET updated_at=excluded.updated_at").bind(user.user_id,now),
+   db.prepare("DELETE FROM radio_scene_placements WHERE user_id=?").bind(user.user_id),
+   db.prepare("DELETE FROM radio_flex_presence WHERE user_id=?").bind(user.user_id)
+  ]);
+  else await db.prepare("DELETE FROM radio_scene_watchers WHERE user_id=?").bind(user.user_id).run();
+  return json({ok:true});
+ }
  if(b.action==="presence"||b.action==="teleport"){
+  await db.prepare("DELETE FROM radio_scene_watchers WHERE user_id=?").bind(user.user_id).run();
   const placement=await place(db,user.user_id,b.scene,b.action==="teleport",now);
   if(!placement)return json({error:"This scene is full. Try Teleport again."},409);
   await db.prepare("INSERT INTO radio_flex_presence(user_id,scene_id,seen_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET scene_id=excluded.scene_id,seen_at=excluded.seen_at").bind(user.user_id,placement.scene_id,now).run();

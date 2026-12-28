@@ -49,7 +49,7 @@ const names={mlk:"MLK Park",highfalls:"High Falls",market:"Rochester Public Mark
 const ratios=[0,340/323,274/400,288/400,340/363,171/400,173/400,267/395,234/400];
 const stand=(x,foot,h,art,i)=>({kind:"rear",x:x-h*ratios[art]/2,y:foot-h,w:h*ratios[art],h,art,f:["Kade","Imani","Micah","Tess","Rae","Eli","Jules","Nia","Dez","Andre"][i%10]});
 const seat=(x,foot,h,art,i)=>({kind:"seat",x,foot,h,art,f:["Rae","Eli","Jules"][i%3]});
-const dj={kind:"dj",x:315,y:490,w:190,h:214,art:1,f:"DJ Rook"};
+const reserved={kind:"reserved",x:315,y:490,w:190,h:214,art:1,f:""};
 const layouts={
  subway:[[765,558,65],[893,570,78],[716,590,95],[1005,611,120],[590,632,145],[1130,666,175],[410,706,207],[1300,755,230],[270,785,250],[1460,840,280],[530,879,285],[1020,904,300]],
  highfalls:[[645,729,115],[770,755,140],[900,780,165],[1020,824,195],[1190,890,245],[1430,914,270],[1575,894,225],[595,864,210],[760,903,250]],
@@ -60,7 +60,7 @@ const layouts={
 };
 function layout(id){
  if(!layouts[id])return null;
- const rows=layouts[id];let result=[id==="subway"?{kind:"dj",x:125,y:499,w:145,h:227,art:1,f:"DJ Rook"}:{...dj},...rows.map(([x,y,h],i)=>stand(x,y,h,i%8+1,i))];
+ const rows=layouts[id];let result=[{...reserved},...rows.map(([x,y,h],i)=>stand(x,y,h,i%8+1,i))];
  if(id==="subway"){
   result[11]=seat(530,879,215,3,0);result[12]=seat(1450,840,200,6,1);
  }
@@ -70,7 +70,7 @@ function layout(id){
  if(result.length<13)result.push(seat(1190,820,160,3,0));
  return result.slice(0,13);
 }
-window.__585SceneLayouts={names,layout};
+window.__585SceneLayouts={names,layout:id=>window.__585EcosystemLayout?.layout(id)||layout(id)};
 let current="mlk",key="",version=0;
 window.__585SceneId="mlk";
 document.body.dataset.radioScene="mlk";

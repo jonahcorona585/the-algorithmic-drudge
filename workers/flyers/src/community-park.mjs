@@ -68,21 +68,17 @@ export async function parkRoute(req,env){
  if(path==="/park/avatars"&&req.method==="GET"){
   const requested=new URL(req.url).searchParams.get("scene")||"mlk";
   if(!["mlk","highfalls","market","ontario","genesee","kodak","subway"].includes(requested))return json({error:"Unknown scene"},400);
-  const {results}=await db.prepare("SELECT p.avatar_id,p.nickname,p.personality,p.ability,p.appearance_seed,sp.scene_id,sp.slot AS scene_slot,sp.pose AS scene_pose,e.frame,e.bubble,e.badge,pub.variant AS custom_variant,pub.pose AS custom_pose,pub.version AS custom_version,COALESCE(br.enabled,0) AS battle_ready,COALESCE(ua.enabled,0) AS photo_avatar FROM park_avatars p LEFT JOIN radio_scene_placements sp ON sp.user_id=p.user_id AND sp.seen_at>? LEFT JOIN radio_avatar_publications pub ON pub.owner_key='u:'||p.user_id LEFT JOIN radio_battle_ready br ON br.user_id=p.user_id LEFT JOIN radio_user_avatars ua ON ua.user_id=p.user_id LEFT JOIN radio_reward_equips e ON e.actor_key='u:'||p.user_id WHERE p.last_seen>? AND COALESCE(sp.scene_id,'mlk')=? ORDER BY p.last_seen DESC LIMIT 12").bind(Date.now()-90000,Date.now()-90000,requested).all();
+  const {results}=await db.prepare("SELECT p.avatar_id,p.nickname,p.personality,p.ability,p.appearance_seed,sp.scene_id,sp.slot AS scene_slot,sp.pose AS scene_pose,e.frame,e.bubble,e.badge,pub.variant AS custom_variant,pub.pose AS custom_pose,pub.version AS custom_version,COALESCE(br.enabled,0) AS battle_ready,COALESCE(ua.enabled,0) AS photo_avatar FROM park_avatars p LEFT JOIN radio_scene_placements sp ON sp.user_id=p.user_id AND sp.seen_at>? LEFT JOIN radio_avatar_publications pub ON pub.owner_key='u:'||p.user_id LEFT JOIN radio_battle_ready br ON br.user_id=p.user_id LEFT JOIN radio_user_avatars ua ON ua.user_id=p.user_id LEFT JOIN radio_reward_equips e ON e.actor_key='u:'||p.user_id WHERE p.last_seen>? AND COALESCE(sp.scene_id,'mlk')=? AND NOT EXISTS(SELECT 1 FROM radio_scene_watchers w WHERE w.user_id=p.user_id) AND EXISTS(SELECT 1 FROM radio_user_avatars a JOIN radio_user_avatar_views v ON v.user_id=a.user_id AND v.view='stand-front' WHERE a.user_id=p.user_id AND a.enabled=1) ORDER BY p.last_seen DESC LIMIT 12").bind(Date.now()-90000,Date.now()-90000,requested).all();
   const photos=await db.prepare("SELECT p.avatar_id,v.view,v.version,v.width,v.height FROM park_avatars p JOIN radio_user_avatars a ON a.user_id=p.user_id AND a.enabled=1 JOIN radio_user_avatar_views v ON v.user_id=p.user_id WHERE p.last_seen>?").bind(Date.now()-90000).all();
   const byId=new Map();for(const v of photos.results||[]){if(!byId.has(v.avatar_id))byId.set(v.avatar_id,{});byId.get(v.avatar_id)[v.view]={version:v.version,width:v.width,height:v.height};}
   for(const p of results||[])if(byId.has(p.avatar_id))p.photo_views=byId.get(p.avatar_id);
   return json({avatars:results});
  }
- const photoMatch=path.match(/^\/park\/photo\/([a-f0-9-]{36})$/);
- if(photoMatch&&req.method==="GET"){
-  const row=await db.prepare("SELECT photo FROM park_avatars WHERE avatar_id=? AND last_seen>?").bind(photoMatch[1],Date.now()-90000).first();
-  return row?json({photo:row.photo}):json({error:"Photo unavailable"},404);
- }
  const user=await sessionUser(req,env);if(!user)return json({error:"Sign in to join the park"},401);
  if(path==="/park/status"&&req.method==="GET"){
   const row=await db.prepare("SELECT avatar_id,last_seen,personality,ability,appearance_seed FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
-  return json({created:!!row,active:!!row&&row.last_seen>Date.now()-90000,avatar_id:row?.avatar_id||"",personality:row?.personality||"",ability:row?.ability||"",appearance_seed:row?.appearance_seed||""});
+  const photo=await db.prepare("SELECT 1 FROM radio_user_avatars a JOIN radio_user_avatar_views v ON v.user_id=a.user_id AND v.view='stand-front' WHERE a.user_id=? AND a.enabled=1").bind(user.user_id).first();
+  return json({created:!!row,active:!!photo&&!!row&&row.last_seen>Date.now()-90000,avatar_id:row?.avatar_id||"",personality:row?.personality||"",ability:row?.ability||"",appearance_seed:row?.appearance_seed||""});
  }
  if(path!=="/park/avatar"||req.method!=="POST")return json({error:"Not found"},404);
  const minute=Math.floor(Date.now()/60000);
@@ -94,37 +90,20 @@ export async function parkRoute(req,env){
   await db.batch([db.prepare("DELETE FROM park_avatars WHERE user_id=?").bind(user.user_id),db.prepare("DELETE FROM park_pending WHERE user_id=?").bind(user.user_id)]);
   return json({ok:true});
  }
- if(body.action==="leave"){await db.batch([db.prepare("UPDATE park_avatars SET last_seen=0 WHERE user_id=?").bind(user.user_id),db.prepare("DELETE FROM radio_scene_placements WHERE user_id=?").bind(user.user_id),db.prepare("DELETE FROM radio_flex_presence WHERE user_id=?").bind(user.user_id)]);return json({ok:true});}
+ if(body.action==="leave"){await db.batch([db.prepare("UPDATE park_avatars SET last_seen=0 WHERE user_id=?").bind(user.user_id),db.prepare("DELETE FROM radio_scene_placements WHERE user_id=?").bind(user.user_id),db.prepare("DELETE FROM radio_flex_presence WHERE user_id=?").bind(user.user_id),db.prepare("DELETE FROM radio_scene_watchers WHERE user_id=?").bind(user.user_id)]);return json({ok:true});}
+ const photo=await db.prepare("SELECT 1 FROM radio_user_avatars a JOIN radio_user_avatar_views v ON v.user_id=a.user_id AND v.view='stand-front' WHERE a.user_id=? AND a.enabled=1").bind(user.user_id).first();
+ if(!photo)return json({error:"Create and publish your own front-view photo avatar to enter downtown."},409);
  if(body.action==="heartbeat"){
   await db.prepare("UPDATE park_avatars SET last_seen=? WHERE user_id=?").bind(Date.now(),user.user_id).run();return json({ok:true});
  }
  if(body.action!=="join"||body.consent!==true)return json({error:"Character sharing consent required"},400);
- if(body.appearance!=null&&(!Number.isInteger(body.appearance)||body.appearance<1||body.appearance>8))return json({error:"Choose an available avatar."},400);
  let existing=await db.prepare("SELECT avatar_id,appearance_seed FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
- let avatarId=existing?.avatar_id||"";
+ const avatarId=existing?.avatar_id||crypto.randomUUID();
  if(!existing){
-  let photo="";
-  if(body.appearance==null){
-   const pending=await db.prepare("SELECT photo_url,provider FROM park_pending WHERE user_id=? AND expires_at>?").bind(user.user_id,Date.now()).first();
-   if(!pending)return json({error:"Choose an avatar to enter the park."},409);
-   try{photo=await photoData(pending.photo_url,pending.provider);}catch{return json({error:"Profile photo could not be loaded"},502);}
-  }
-  avatarId=crypto.randomUUID();
   const character=await makeCharacter(user.user_id,avatarId);
-  await db.batch([
-   db.prepare("INSERT OR REPLACE INTO park_avatars(user_id,avatar_id,nickname,photo,last_seen,personality,ability,appearance_seed) VALUES(?,?,?,?,?,?,?,?)").bind(user.user_id,avatarId,user.nickname,photo,Date.now(),character.personality,character.ability,character.appearance_seed),
-   db.prepare("DELETE FROM park_pending WHERE user_id=?").bind(user.user_id)
-  ]);
- }else{
-  if(!existing.appearance_seed){
-   const character=await makeCharacter(user.user_id,existing.avatar_id);
-   await db.prepare("UPDATE park_avatars SET last_seen=?,nickname=?,personality=?,ability=?,appearance_seed=? WHERE user_id=?")
-    .bind(Date.now(),user.nickname,character.personality,character.ability,character.appearance_seed,user.user_id).run();
-  }else{
-   await db.prepare("UPDATE park_avatars SET last_seen=?,nickname=? WHERE user_id=?").bind(Date.now(),user.nickname,user.user_id).run();
-  }
- }
- if(body.appearance!=null)await db.prepare("UPDATE park_avatars SET appearance_seed=? WHERE user_id=?").bind("style:"+body.appearance,user.user_id).run();
+  await db.prepare("INSERT INTO park_avatars(user_id,avatar_id,nickname,photo,last_seen,personality,ability,appearance_seed) VALUES(?,?,?,?,?,?,?,?)")
+   .bind(user.user_id,avatarId,user.nickname,"",Date.now(),character.personality,character.ability,character.appearance_seed).run();
+ }else await db.prepare("UPDATE park_avatars SET last_seen=?,nickname=? WHERE user_id=?").bind(Date.now(),user.nickname,user.user_id).run();
  const saved=await db.prepare("SELECT avatar_id,personality,ability,appearance_seed FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
  return json({ok:true,avatar_id:saved.avatar_id,personality:saved.personality,ability:saved.ability,appearance_seed:saved.appearance_seed});
 }

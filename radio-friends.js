@@ -42,7 +42,11 @@ function drawMap(){
  located.replaceChildren();
  const names=(data?.roster||[]).filter(v=>v.scene===selected);
  if(!names.length)located.append(el("span","No mutual friends sharing this scene."));
- else for(const v of names)located.append(el("span",v.nickname));
+ else for(const v of names){
+  const row=el("div",null,"friends-person"),name=el("span",v.nickname),watch=el("button","Watch");watch.type="button";
+  watch.onclick=()=>window.dispatchEvent(new CustomEvent("585:watch-scene",{detail:{scene:v.scene,slot:v.scene_slot}}));
+  row.append(name,watch);located.append(row);
+ }
 }
 function person(v){
  const row=el("div",null,"friends-person"),copy=el("span"),name=el("strong",v.nickname),sub=el("small",v.following&&v.follows_you?"Mutual follow":v.follows_you?"Follows you":v.following?"Following":"Park member");

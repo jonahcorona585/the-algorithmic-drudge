@@ -234,3 +234,49 @@ body#top .friends-map>summary{
 .friends-person{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:5px 0;border-top:1px solid var(--scene-edge)}
 .friends-person span{display:grid;min-width:0}.friends-person strong{font:700 13px system-ui!important;color:var(--scene-ink)!important}
 @media(max-width:440px){.friends-panel .friends-pin{font-size:9px!important;padding:3px!important;gap:2px}.friends-map-visual{min-height:200px}}
+
+/* Ground contact and light are tied to each character, not the background. */
+body#top{--cast-shadow:rgba(31,24,19,.42);--cast-light:1;--cast-sat:.92}
+body#top[data-radio-scene="subway"]{--cast-shadow:rgba(25,21,19,.49);--cast-light:.94;--cast-sat:.86}
+body#top[data-radio-scene="highfalls"]{--cast-shadow:rgba(26,35,34,.40);--cast-light:.98;--cast-sat:.89}
+body#top[data-radio-scene="ontario"]{--cast-shadow:rgba(22,32,38,.37);--cast-light:1;--cast-sat:.88}
+body#top[data-radio-scene="genesee"]{--cast-shadow:rgba(24,32,28,.40);--cast-light:.97;--cast-sat:.90}
+body#top[data-radio-scene="kodak"]{--cast-shadow:rgba(32,27,20,.43);--cast-light:.97;--cast-sat:.89}
+body#top .park-cast-person > .cast-ground-shadow{
+ position:absolute;left:var(--ground-x,50%);top:var(--ground-y,100%);
+ width:var(--ground-w,70%);height:var(--ground-h,4%);z-index:-1;pointer-events:none;
+ transform:translate(-50%,calc(-50% - var(--npc-y,0px)));
+ background:radial-gradient(ellipse at center,var(--cast-shadow) 0%,transparent 72%);
+ filter:blur(.5px)
+}
+body#top .park-cast-person > img{
+ filter:brightness(var(--cast-light)) saturate(var(--cast-sat)) contrast(1.01)!important
+}
+body#top .park-cast-person[data-resident-style="1"] > img{filter:brightness(var(--cast-light)) saturate(.86) contrast(1.01)!important}
+body#top .park-cast-person[data-resident-style="3"] > img{filter:brightness(var(--cast-light)) saturate(.96) contrast(1.01)!important}
+body#top .park-cast-person > img{top:var(--foot-correction,0px)!important;bottom:auto!important}
+body#top .park-cast-person.has-bubble{z-index:var(--cast-depth,50)!important}
+
+/* The scene renderer shares one depth-ordered surface for the cast and their contact shadows. */
+body#top .ecosystem-render{
+ position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none
+}
+body#top .ecosystem-render[hidden],body#top .park-cast-person[hidden]{display:none!important}
+body#top .park-cast-person.ecosystem-rendered > img,
+body#top .park-cast-person.ecosystem-rendered > .cast-ground-shadow{visibility:hidden!important}
+body#top .park-cast-person > img{animation:none!important;rotate:none!important}
+body#top .park-cast-person[data-kind="dj"]{z-index:85}
+body#top .park-cast-person:not(.ecosystem-rendered)[data-kind="dj"] > img{
+ clip-path:inset(0 0 49% 0)
+}
+body#top .park-cast-person{
+ transform:translateX(-50%) translate(var(--npc-x,0px),var(--npc-y,0px)) scale(var(--npc-scale,1))!important;
+ transform-origin:50% 100%
+}
+body#top .park-presence .radio-small-action[href]{text-decoration:none;display:inline-flex;align-items:center}
+body#top .event-list,.event-row,.event-row~form{display:grid;gap:7px}
+.event-row{border-top:1px solid var(--scene-edge);padding:9px 0}
+.event-row audio{width:min(100%,420px)}
+.friends-panel details>form{display:grid;gap:7px;padding:8px 0}
+.friends-panel input,.friends-panel select{min-width:0;background:var(--scene-inset);color:var(--scene-ink);border:1px solid var(--scene-edge);border-radius:5px;padding:6px}
+.friends-panel [hidden]{display:none!important}

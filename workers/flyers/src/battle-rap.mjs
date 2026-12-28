@@ -107,11 +107,7 @@ async function battleImage(env,id,side){
  const uid=row.actor.slice(2);
  const photo=await env.DB.prepare("SELECT v.object_key FROM radio_user_avatar_views v JOIN radio_user_avatars a ON a.user_id=v.user_id AND a.enabled=1 WHERE v.user_id=? AND v.view='stand-front'").bind(uid).first();
  if(photo){const o=await env.UPLOADS.get(photo.object_key);if(o)return new Response(o.body,{headers:{...headers,"Content-Type":"image/png"}});}
- const custom=await env.DB.prepare("SELECT a.object_key,pub.variant FROM radio_private_avatar a JOIN radio_avatar_publications pub ON pub.owner_key=a.owner_key WHERE a.owner_key=?").bind(row.actor).first();
- if(custom&&["wheat","winter-blue","winter-red","natural-blue","natural-red","warm-blue","warm-red"].includes(custom.variant)){
-  const o=await env.UPLOADS.get(custom.object_key);if(o){const pack=await o.json(),data=pack[custom.variant+"-stand"];if(data)return new Response(Uint8Array.from(atob(data),c=>c.charCodeAt(0)),{headers:{...headers,"Content-Type":"image/webp"}});}
- }
- return json({error:"Use assigned preset avatar"},404);
+ return json({error:"Photo avatar unavailable"},404);
 }
 async function submitTrack(req,env,data,who,id){
  const db=env.DB,bucket=env.UPLOADS,now=Date.now();

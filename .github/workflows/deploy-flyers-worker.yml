@@ -44,6 +44,9 @@ jobs:
           node tests/radio-live-test.mjs
           node --check src/upload-quota.mjs
           node --check src/artist-quota.mjs
+          node --check src/radio-events.mjs
+          node --check src/radio-user-avatar.mjs
+          node tests/photo-world-test.mjs
           node --check src/radio-friends.mjs
           node --check src/radio-flex.mjs
           node --check src/battle-rap.mjs

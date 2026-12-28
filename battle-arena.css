@@ -36,3 +36,5 @@ form{display:grid;gap:8px}input,select{width:100%;min-width:0;background:#101215
 #match-actions[hidden],#audio-grid[hidden],form[hidden],#featured-box[hidden]{display:none!important}
 @media(max-width:520px){.faceoff-title{letter-spacing:-.06em;padding:3px 6px}.stage-fighter{height:69%}}
 .fighter-b{transform:none}
+
+.stage-fighter img[hidden],.battle-poster img[hidden],.winner-card img[hidden]{display:none!important}

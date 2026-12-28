@@ -6,7 +6,7 @@ const W=1671,H=941,TAU=Math.PI*2;
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const canvas=document.createElement("canvas");
 canvas.className="park-canvas";canvas.width=matchMedia("(max-width:760px)").matches?960:1440;canvas.height=Math.round(canvas.width*H/W);
-canvas.setAttribute("role","img");canvas.setAttribute("aria-label","MLK Park at night with the resident DJ, live chat visitors and Rochester skyline");
+canvas.setAttribute("role","img");canvas.setAttribute("aria-label","MLK Park with the Rochester skyline and downtown visitors");
 (scene.querySelector(".scene-world")||scene).append(canvas);
 const ctx=canvas.getContext("2d",{alpha:false});
 const buffers=[0,1].map(()=>{const c=document.createElement("canvas");c.width=canvas.width;c.height=canvas.height;return c;});

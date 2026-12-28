@@ -74,6 +74,7 @@ export async function userAvatarRoute(req,env){
   const front=await db.prepare("SELECT 1 FROM radio_user_avatar_views WHERE user_id=? AND view='stand-front'").bind(uid).first();
   if(b.enabled&&!front)return json({error:"Save a front view first"},409);
   await db.prepare("INSERT INTO radio_user_avatars(user_id,enabled) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET enabled=excluded.enabled").bind(uid,b.enabled?1:0).run();
+  if(!b.enabled)await db.prepare("UPDATE park_avatars SET last_seen=0 WHERE user_id=?").bind(uid).run();
   return json(await list(db,uid));
  }
  if(b.action==="delete"){
@@ -81,7 +82,10 @@ export async function userAvatarRoute(req,env){
   const q=b.view?"SELECT object_key,bytes FROM radio_user_avatar_views WHERE user_id=? AND view=?":"SELECT object_key,bytes FROM radio_user_avatar_views WHERE user_id=?";
   const rows=(await db.prepare(q).bind(...(b.view?[uid,b.view]:[uid])).all()).results||[];
   const ops=[b.view?db.prepare("DELETE FROM radio_user_avatar_views WHERE user_id=? AND view=?").bind(uid,b.view):db.prepare("DELETE FROM radio_user_avatar_views WHERE user_id=?").bind(uid)];
-  if(!b.view||b.view==="stand-front")ops.push(db.prepare("UPDATE radio_user_avatars SET enabled=0 WHERE user_id=?").bind(uid));
+  if(!b.view||b.view==="stand-front"){
+   ops.push(db.prepare("UPDATE radio_user_avatars SET enabled=0 WHERE user_id=?").bind(uid));
+   ops.push(db.prepare("UPDATE park_avatars SET last_seen=0 WHERE user_id=?").bind(uid));
+  }
   await db.batch(ops);
   for(const r of rows)try{await bucket.delete(r.object_key);await releaseUploadReservation(env,r.bytes);}catch{}
   return json(await list(db,uid));

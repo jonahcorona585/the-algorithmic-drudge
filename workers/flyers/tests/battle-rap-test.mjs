@@ -7,7 +7,7 @@ import {flexRoute} from "../src/radio-flex.mjs";
 import {friendsRoute} from "../src/radio-friends.mjs";
 const sql=new DatabaseSync(":memory:");
 const migration=n=>readFileSync(new URL("../migrations/"+n,import.meta.url),"utf8");
-for(const n of ["0014_battle_rap.sql","0015_radio_points.sql","0016_radio_rewards.sql","0017_radio_accounts.sql","0018_battle_flex.sql","0019_radio_friends.sql"])sql.exec(migration(n));
+for(const n of ["0014_battle_rap.sql","0015_radio_points.sql","0016_radio_rewards.sql","0017_radio_accounts.sql","0018_battle_flex.sql","0019_radio_friends.sql","0020_radio_events.sql"])sql.exec(migration(n));
 sql.exec("CREATE TABLE park_avatars(user_id TEXT PRIMARY KEY,avatar_id TEXT,nickname TEXT,appearance_seed TEXT,last_seen INTEGER); CREATE TABLE upload_quota(id INTEGER PRIMARY KEY,stored_bytes INTEGER NOT NULL DEFAULT 0,write_count INTEGER NOT NULL DEFAULT 0,blocked_until TEXT,limit_reached_at TEXT,month_key TEXT,monthly_uploaded_bytes INTEGER NOT NULL DEFAULT 0)");
 const db={
  prepare(q){let args=[];return {bind(...a){args=a;return this;},async first(){return sql.prepare(q).get(...args)||null;},async all(){return {results:sql.prepare(q).all(...args)};},async run(){const r=sql.prepare(q).run(...args);return {meta:{changes:r.changes,last_row_id:r.lastInsertRowid}};}};},
