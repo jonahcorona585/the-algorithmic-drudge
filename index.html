@@ -102,6 +102,8 @@ header .logo{font-size:32px;letter-spacing:-2px}header nav{gap:22px}
 .ed-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.ed-links a{border:1px solid #414148;border-radius:24px;padding:9px 15px;font-size:13px;font-weight:bold}.ed-links a:hover{border-color:#ef5939}
 #noonans-feature,.partner,.street-mobile-ad,.street-poster,.street-ad-slot{display:none!important}
 @media(max-width:720px){.ed-grid{grid-template-columns:1fr}.ed-feature{min-height:230px}.ed-heading{align-items:start;flex-direction:column}.ed-card{min-height:125px}}
+</style><style>
+.inline-dj{padding:16px 0}.inline-dj .steps{display:grid;gap:14px}.inline-dj .step{background:#1b1b1d;border:1px solid #414148;border-radius:14px;padding:20px;min-width:0}.inline-dj .step-label,.inline-dj .note{color:#ff795d;font-size:12px}.inline-dj .step h2{font-size:25px;margin:5px 0 12px}.inline-dj p,.inline-dj small{color:#c9c6ca}.inline-dj .form-row,.inline-dj .draft-actions,.inline-dj .ref-wrap{display:flex;gap:12px;flex-wrap:wrap}.inline-dj .field{flex:1;min-width:160px}.inline-dj .field label{display:block;margin-bottom:5px}.inline-dj textarea{width:100%;min-height:90px;background:#101012;color:white;border:1px solid #555;border-radius:8px;padding:10px}.inline-dj .pay-card,.inline-dj .privacy-note,.inline-dj .draft-panel{background:#272326;padding:14px;border-radius:9px;margin:12px 0}.inline-dj .action{display:inline-flex;background:#ef5939;color:#151515;border-radius:8px;padding:10px 15px;font-weight:bold;margin:5px 0}.inline-dj .confirm{display:flex;align-items:start;gap:10px}.inline-dj .confirm input{width:auto}.inline-dj [hidden]{display:none!important}
 </style></head>
 <body id="top"><header><a href="#top" class="logo">585 <b>RADIO</b></a><nav><a href="#rotation">Music</a><a href="#chart">Top 5</a><a href="#chat">Chat</a><a href="#live">Live streams</a></nav><a href="#upload" class="cta">↑ Upload music</a></header>
 <main><section class="editorial" aria-label="Rochester music features"><div class="ed-heading"><div><div class="ed-kicker">585 Radio · Rochester, NY</div><h1>Rochester Music</h1></div><p>Independent artists · New music · Live radio</p></div>
@@ -131,7 +133,7 @@ header .logo{font-size:32px;letter-spacing:-2px}header nav{gap:22px}
     <div class="ad-studio-inner">
       <div class="studio-heading"><h2>Get on the platform.</h2><p>Promote a release, music video or artist with a sponsored poster, short video or DJ shout-out. All ads are reviewed before they go live.</p></div>
       <div class="ad-products" role="group" aria-label="Choose advertising format">
-        <a class="ad-choice" href="./radio-ad-request.html"><small>ON AIR</small><b>DJ shout-out</b><strong>$5</strong><span>One sponsored message ↗</span></a>
+        <button class="ad-choice" type="button" id="open-dj-request"><small>ON AIR</small><b>DJ shout-out</b><strong>$5</strong><span>Request below ↓</span></button>
         <button class="ad-choice selected" type="button" data-ad-kind="image" aria-pressed="true"><small>PLATFORM POSTER</small><b>Image ad</b><strong>$10<span>/30 days</span></strong><span>Early renewal $5</span></button>
         <button class="ad-choice" type="button" data-ad-kind="video" aria-pressed="false"><small>PLATFORM SCREEN</small><b>Video ad</b><strong>$50<span>/30 days</span></strong><span>Up to 30 sec · early renewal $25</span></button>
         <button class="ad-choice" type="button" data-ad-kind="design" aria-pressed="false"><small>CREATIVE SERVICE</small><b>Custom image</b><strong>$25</strong><span>Request a custom design</span></button>
@@ -148,6 +150,46 @@ header .logo{font-size:32px;letter-spacing:-2px}header nav{gap:22px}
       </form><p class="studio-fine">No guaranteed impressions. Placement begins only after payment and content approval. Uploaded media uses the station’s shared storage allowance.</p>
     </div>
   </details>
+<details id="dj-request-inline"><summary>Request a $5 DJ shout-out</summary><div class="inline-dj"><h2>Sponsored DJ message</h2><div class="steps">
+<section class="step" aria-labelledby="availability-title">
+<div class="step-label">STEP 01 · CONFIRM FIRST</div><h2 id="availability-title">Check availability with the station.</h2>
+<p>Before paying, ask 585 Radio about ad availability, the proposed airing window, and any restrictions on your message. An availability confirmation is not final on-air approval.</p>
+<a class="action secondary" href="mailto:585hiphop@gmail.com?subject=585%20Radio%20DJ%20ad%20availability">Ask about availability ↗</a>
+</section>
+<section class="step" aria-labelledby="pay-title">
+<div class="step-label">STEP 02 · MANUAL PAYMENT</div><h2 id="pay-title">Pay $5 for your DJ message.</h2>
+<p>After the station confirms that it can accept your request and business payment, choose Stripe or Cash App and <strong>personally verify the recipient and amount</strong>. Use the reference below as your payment note, so the station can match it to your request.</p>
+<div class="pay-card"><div><div><span class="note">Recipient</span><br><strong>$TheJonahCorona</strong></div><span class="amount">$5.00</span></div>
+<div class="ref-wrap"><span>Payment note:</span><code id="reference-display" class="reference">Generated below</code><button id="copy-reference" type="button" class="action secondary">Copy note</button></div>
+<a class="action" href="https://cash.app/$TheJonahCorona" target="_blank" rel="noopener noreferrer">Open Cash App ↗</a> <a id="dj-stripe-pay" class="action" target="_blank" rel="noopener noreferrer" hidden>Pay $5 securely with Stripe ↗</a></div>
+<p class="fineprint">This page does not process payments, prefill the amount, verify account ownership, or check your Cash App balance. If the link does not open the intended recipient, do not send money. Enter the exact $Cashtag in your Cash App app and confirm with the station.</p>
+</section>
+<section class="step" aria-labelledby="request-title">
+<div class="step-label">STEP 03 · REQUEST REVIEW</div><h2 id="request-title">Tell the DJ what to say.</h2>
+<p>Use a short, accurate plain-text ad script. Contact details and payment reference are for private review only; they are not published. Your request does not become an on-air advertisement automatically.</p>
+<noscript><div class="privacy-note"><strong>JavaScript is off.</strong> Email <a href="mailto:585hiphop@gmail.com">585hiphop@gmail.com</a> directly after confirming availability and payment eligibility. Include public sponsor name, requested wording, contact email, and the exact non-sensitive note from your $5 payment; never attach a receipt screenshot.</div></noscript>
+<form id="radio-ad-form" autocomplete="off" action="#" method="post">
+<div class="form-row">
+<div class="field"><label for="ad-sponsor">Public sponsor / business name</label><input id="ad-sponsor" type="text" maxlength="80" required placeholder="Business or organization"></div>
+<div class="field"><label for="ad-contact">Contact email (private)</label><input id="ad-contact" type="email" maxlength="140" required placeholder="you@example.com"></div>
+</div>
+<div class="field"><label for="ad-script">Requested on-air wording</label><textarea id="ad-script" maxlength="280" required placeholder="Write a brief sponsored message you would like the DJ to read. Include only information intended for the public."></textarea><small id="script-count" class="text-count">0 / 280 characters</small></div>
+<div class="field"><label for="ad-reference">Payment reference (private)</label><input id="ad-reference" type="text" maxlength="64" required autocomplete="off" aria-describedby="reference-help"><small id="reference-help">Use the reference displayed above when you pay. If you already paid, enter the exact non-sensitive payment note you used.</small></div>
+<div class="field"><label for="ad-pay-method">Payment method</label><select id="ad-pay-method"><option value="stripe">Stripe</option><option value="cashapp">Cash App</option></select></div><label class="confirm"><input id="ad-confirm" type="checkbox" required><span>I confirmed availability and business-payment eligibility with the station, entered the recipient and amount myself, and sent $5. I understand this statement is not payment verification or ad approval.</span></label>
+<div class="privacy-note"><strong>Please do not enter or attach bank or card numbers, Cash App login details, verification codes, receipt screenshots, home addresses, or personal identifiers.</strong> This page does not store the form contents or send them until you choose to open and send the email yourself.</div>
+<button type="button" id="prepare-request" class="action">Prepare email request</button>
+</form>
+<p class="status" id="ad-status" role="status" aria-live="polite"></p>
+<div class="draft-panel" id="ad-draft-panel" hidden>
+<h3>Your email draft is ready</h3>
+<p>Nothing has been sent. Review the text below, open your email app and press <strong>Send</strong> yourself. If your email app does not open, copy the request and send it to <strong>585hiphop@gmail.com</strong>.</p>
+<label for="ad-preview" class="note">Review or copy this email</label><textarea id="ad-preview" readonly></textarea>
+<div class="draft-actions"><a id="open-email" class="action" href="mailto:585hiphop@gmail.com">Open email app ↗</a><button type="button" id="copy-request" class="action secondary">Copy request</button></div>
+<p class="fineprint">The station must independently verify the $5 Stripe or Cash App payment, approve the exact public wording, and confirm the airing window. Emailing a request or sending payment does not guarantee approval, playback frequency, audience size, or results. Contact the station about declined or unresolved requests.</p>
+</div>
+</section>
+</div>
+</div></details>
 </section>
 
 <aside id="noonans-feature" aria-label="Noonans Bar and Grill advertisement">
@@ -1019,5 +1061,6 @@ const first=tracks[0],title=document.createElement('h2'),artist=document.createE
 cards.replaceChildren();tracks.slice(1,5).forEach((t,i)=>{const card=document.createElement('article');card.className='ed-card';const art=document.createElement('div');art.className='ed-art';art.style.setProperty('--h',((i+1)*65)+'deg');art.setAttribute('aria-hidden','true');const title=document.createElement('strong');title.textContent=t.title;const artist=document.createElement('p');artist.textContent=t.artist;card.append(art,label('In rotation'),title,artist,playButton(i+1));cards.append(card);});
 if(tracks.length===1){const a=document.createElement('a');a.className='ed-card';a.href='#upload';a.textContent='Submit your music ↓';cards.append(a);}
 });})();
-</script></body></html>
+</script><script src="radio-stripe-links.js"></script><script type="module" src="./radio-ad-request.js?v=2"></script>
+<script>document.getElementById('open-dj-request')?.addEventListener('click',()=>{const d=document.getElementById('dj-request-inline');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}});</script></body></html>
 
