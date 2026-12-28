@@ -4,13 +4,16 @@
  const frames=[...scene.querySelectorAll(".street-frame")],dots=[...scene.querySelectorAll(".street-route-dots button")];
  const names=["Broad Street","Downtown","East End","High Falls"];
  let current=0;
+ const mobilePoster=scene.querySelector(".street-mobile-ad").innerHTML;
  function show(n){
   current=(n+frames.length)%frames.length;
   frames.forEach((f,i)=>{f.classList.toggle("active",i===current);f.inert=i!==current;f.setAttribute("aria-hidden",String(i!==current));});
   dots.forEach((d,i)=>d.setAttribute("aria-current",String(i===current)));
   scene.querySelector(".street-stop").textContent=names[current];
   scene.querySelector(".street-stop-count").textContent="Stop "+String(current+1).padStart(2,"0")+" / 04";
-  scene.querySelector(".street-mobile-ad").textContent=current===0?"Local ad · Noonans ↗":"Advertise here ↗";
+  const mobile=scene.querySelector(".street-mobile-ad");
+  mobile.hidden=current===0&&!matchMedia("(max-width:760px)").matches;
+  if(current!==0) mobile.textContent="Advertise here ↗"; else mobile.innerHTML=mobilePoster;
  }
  scene.querySelector("[data-prev]").onclick=()=>show(current-1);
  scene.querySelector("[data-next]").onclick=()=>show(current+1);
@@ -65,5 +68,13 @@
  const observer=new MutationObserver(sync);
  ["now-playing","player-status","pause-music"].forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});});
  audio?.addEventListener("playing",sync);audio?.addEventListener("pause",sync);audio?.addEventListener("volumechange",sync);
- show(0);sync();
+ const mobileAd=scene.querySelector(".street-mobile-ad");
+ const media=matchMedia("(max-width:760px)");
+ function syncAd(){const local=scene.querySelector(".street-poster.local");if(local)local.tabIndex=media.matches?-1:0;if(current===0)mobileAd.hidden=!media.matches;}
+ media.addEventListener("change",syncAd);
+ dots.forEach(d=>d.addEventListener("click",syncAd));
+ scene.querySelector("[data-prev]").addEventListener("click",syncAd);
+ scene.querySelector("[data-next]").addEventListener("click",syncAd);
+ show(0);syncAd();sync();
 })();
+

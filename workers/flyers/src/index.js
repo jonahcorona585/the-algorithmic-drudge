@@ -222,6 +222,32 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveT
   return json({ok:true,id},201);
  }
 
+ const commentMatch=url.pathname.match(/^\/api\/talent\/tracks\/([a-f0-9-]+)\/comments$/i);
+ if(commentMatch&&["GET","POST"].includes(request.method)){
+  await ensureTalentSchema(env);
+  const trackId=commentMatch[1];
+  const track=await env.DB.prepare("SELECT id FROM talent_tracks WHERE id=?").bind(trackId).first();
+  if(!track)return json({error:"This track is no longer available."},404);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS talent_comments (id TEXT PRIMARY KEY,track_id TEXT NOT NULL,nickname TEXT NOT NULL,message TEXT NOT NULL,actor TEXT NOT NULL,created_at TEXT NOT NULL)").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS talent_comments_track ON talent_comments(track_id,created_at)").run();
+  if(request.method==="GET"){
+   const {results}=await env.DB.prepare("SELECT id,nickname,message,created_at FROM talent_comments WHERE track_id=? ORDER BY created_at DESC LIMIT 50").bind(trackId).all();
+   return json({comments:results||[]});
+  }
+  if(Number(request.headers.get("Content-Length")||0)>4096)return json({error:"Comment too large."},413);
+  const raw=await request.text();if(raw.length>4096)return json({error:"Comment too large."},413);
+  let d;try{d=JSON.parse(raw);}catch{return json({error:"Invalid comment."},400);}
+  const nickname=clean(typeof d.nickname==="string"?d.nickname:"",22)||"Anonymous",message=clean(typeof d.message==="string"?d.message:"",500);
+  const visitor=clean(typeof d.visitor_id==="string"?d.visitor_id:"",80);
+  if(!/^[a-zA-Z0-9-]{20,80}$/.test(visitor)||!message||/https?:\/\//i.test(message)||isReservedDjIdentity(nickname,visitor))return json({error:"Enter a comment without links or reserved names."},400);
+  const ip=request.headers.get("CF-Connecting-IP")||visitor;
+  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip));
+  const actor=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+  const cutoff=new Date(Date.now()-10000).toISOString(),created=new Date().toISOString(),id=crypto.randomUUID();
+  const inserted=await env.DB.prepare("INSERT INTO talent_comments(id,track_id,nickname,message,actor,created_at) SELECT ?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM talent_comments WHERE actor=? AND created_at>?) RETURNING id").bind(id,trackId,nickname,message,actor,created,actor,cutoff).first();
+  if(!inserted)return json({error:"Wait ten seconds before posting another comment."},429);
+  return json({ok:true},201);
+ }
  const voteMatch=url.pathname.match(/^\/api\/talent\/tracks\/([a-f0-9-]+)\/vote$/i);if(voteMatch&&request.method==="POST"){await ensureTalentSchema(env);const d=await request.json(),trackId=voteMatch[1],voterId=clean(d.voter_id,80),vote=clean(d.vote,8);if(!/^[a-zA-Z0-9-]{20,80}$/.test(voterId)||!["up","down"].includes(vote))return json({error:"Choose UP or DOWN to vote."},400);const track=await env.DB.prepare("SELECT id,public_url,up_votes,down_votes FROM talent_tracks WHERE id=?").bind(trackId).first();if(!track)return json({error:"This song is no longer available."},404);const previous=await env.DB.prepare("SELECT created_at FROM talent_votes WHERE track_id=? AND voter_id=? ORDER BY created_at DESC LIMIT 1").bind(trackId,voterId).first();if(previous&&Date.now()-Date.parse(previous.created_at)<86400000){const remaining=Math.ceil((86400000-(Date.now()-Date.parse(previous.created_at)))/60000);return json({error:"You already voted on this song. You can vote again in about "+remaining+" minutes."},429);}const now=new Date().toISOString();await env.DB.prepare("INSERT INTO talent_votes (id,track_id,voter_id,vote,created_at) VALUES (?,?,?,?,?)").bind(crypto.randomUUID(),trackId,voterId,vote,now).run();if(vote==="up")await env.DB.prepare("UPDATE talent_tracks SET up_votes=up_votes+1,last_vote_at=? WHERE id=?").bind(now,trackId).run();else await env.DB.prepare("UPDATE talent_tracks SET down_votes=down_votes+1,last_vote_at=? WHERE id=?").bind(now,trackId).run();const counts=await env.DB.prepare("SELECT up_votes,down_votes FROM talent_tracks WHERE id=?").bind(trackId).first();if(Number(counts.down_votes)*5>Number(counts.up_votes)){await removeTalentTrack(env,track);return json({ok:true,deleted:true,up_votes:counts.up_votes,down_votes:counts.down_votes,message:"Song removed: DOWN votes exceeded 20% of UP votes."});}return json({ok:true,deleted:false,up_votes:counts.up_votes,down_votes:counts.down_votes,message:"Vote recorded. You can vote on this song again in 24 hours."});}
  const playMatch=url.pathname.match(/^\/api\/talent\/tracks\/([a-f0-9-]+)\/play$/i);if(playMatch&&request.method==="POST"){await env.DB.prepare("UPDATE talent_tracks SET play_count=play_count+1 WHERE id=?").bind(playMatch[1]).run();return json({ok:true});}
  if(url.pathname==="/api/reports"&&request.method==="POST"){const d=await request.json(),name=clean(d.name,100),contact=clean(d.contact,160),category=clean(d.category,50),location=clean(d.location,180),details=clean(d.details,6000),evidence=clean(d.evidence_url,1000);const categories=["Breaking news","Community","Public safety","Local business","Events","Correction","Other Rochester news"];if(!categories.includes(category)||!location||!details||contact.length>160||evidence&&!evidence.startsWith("https://"))return json({error:"Complete the report details and use a valid uploaded news-evidence file."},400);const id=crypto.randomUUID(),created=new Date().toISOString();await env.DB.prepare("INSERT INTO news_reports (id,name,contact,category,location,details,evidence_url,status,created_at) VALUES (?,?,?,?,?,?,?,'pending',?)").bind(id,name||null,contact||null,category,location,details,evidence||null,created).run();return json({ok:true,id,message:"Your report was received for newsroom review."},201);}
@@ -273,4 +299,5 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveT
  }
  return json({error:"Not found"},404);
  }catch(e){return json({error:e.message||"Unexpected server error"},e.status||500);}}};
+
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p _site
-for file in index.html street.css street.js broad-street.webp downtown.webp east-end.webp high-falls.webp talent-config.js radio-approved-ads.json radio-ad-request.html radio-ad-request.js privacy.html advertise.html styles.css ads-config.js ads.js favicon.svg radio-ad-studio.css radio-media-ads.js radio-stripe-links.js radio-platform.webp radio-train.webp radio-community.js radio-community-config.js radio-cinema.css radio-cinema.js radio-cinema-platform.webp noonans-photos.js rts-concourse.webp rts-bus.webp noonans-illustration.webp rts-scene.css rts-scene.js street-italic.ttf Barlow-OFL.txt; do
+for file in track-comments.js noonans-ad.css noonans-night.webp noonans-food.webp roc-night.webp index.html street.css street.js broad-street.webp downtown.webp east-end.webp high-falls.webp talent-config.js radio-approved-ads.json radio-ad-request.html radio-ad-request.js privacy.html advertise.html styles.css ads-config.js ads.js favicon.svg radio-ad-studio.css radio-media-ads.js radio-stripe-links.js radio-platform.webp radio-train.webp radio-community.js radio-community-config.js radio-cinema.css radio-cinema.js radio-cinema-platform.webp noonans-photos.js rts-concourse.webp rts-bus.webp noonans-illustration.webp rts-scene.css rts-scene.js street-italic.ttf Barlow-OFL.txt; do
   if [ ! -f "$file" ]; then echo "Missing required public asset: $file" >&2; exit 1; fi
   cp "$file" _site/
 done
@@ -20,3 +20,4 @@ const html = fs.readFileSync(path, "utf8").replace(
 fs.writeFileSync(path, html);
 NODE
 fi
+
