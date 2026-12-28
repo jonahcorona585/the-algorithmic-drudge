@@ -1,0 +1,3 @@
+# Local Unreal Editor only. Never expose the unauthenticated server publicly.
+[mcp_servers.unreal]
+url = "http://127.0.0.1:8000/mcp"
