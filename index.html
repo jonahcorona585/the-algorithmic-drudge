@@ -637,7 +637,7 @@ function initRadioChat(){
      const dj=m.role==="dj"&&m.is_dj===true;
      const proposed=String(m.suggested_track_id??"");
      const canPlay=dj&&proposed&&player.getState().tracks.some(t=>String(t.id)===proposed);
-     return '<div class="radio-chat-line'+(dj?' radio-chat-dj':'')+'"><span class="radio-chat-time">'+esc(dateLabel(m.created_at))+'</span> '+(dj?'<span class="radio-dj-badge">VIRTUAL DJ</span> ':'')+'<strong>'+esc(m.nickname)+'</strong><p>'+esc(m.message)+'</p>'+(canPlay?'<button type="button" class="radio-chat-play" data-dj-play="'+esc(proposed)+'">▶ Play this track</button>':'')+'</div>';
+     return '<div class="radio-chat-line'+(dj?' radio-chat-dj':'')+'"><span class="radio-chat-time">'+esc(dateLabel(m.created_at))+'</span> '+(dj?'<span class="radio-dj-badge">VIRTUAL DJ</span> ':'')+'<strong>'+esc(m.nickname)+'</strong><p>'+esc(String(m.message??"").replace(/^@(?:585)?DJ(?:[,:!?]|\\s)+/i,""))+'</p>'+(canPlay?'<button type="button" class="radio-chat-play" data-dj-play="'+esc(proposed)+'">▶ Play this track</button>':'')+'</div>';
    });
    for(const t of localTurns)rendered.push('<div class="radio-chat-line radio-chat-local'+(t.dj?' radio-chat-dj':'')+'"><span class="radio-chat-time">'+esc(dateLabel(t.created_at))+'</span> <span class="radio-dj-badge">'+(t.dj?'VIRTUAL DJ · LOCAL':'YOU · LOCAL')+'</span><p>'+esc(t.message)+'</p>'+(t.trackId?'<button type="button" class="radio-chat-play" data-dj-play="'+esc(t.trackId)+'">▶ Play this track</button>':'')+'</div>');
    messages.innerHTML=rendered.length?rendered.join(""):'<p class="radio-chat-system">Rochester, the mic is yours. What’s in your rotation?</p>';
@@ -672,7 +672,7 @@ function initRadioChat(){
    const nicknameValue=nameInput.value.trim().slice(0,22),messageValue=messageInput.value.trim().slice(0,320);
    if(!messageValue)return;
    const asking=isDjRequest(messageValue);
-   if(asking&&sharedDj===null&&ready()){checkingDj=true;try{await refresh();}finally{checkingDj=false;}}
+   if(sharedDj===null&&ready()){checkingDj=true;try{await refresh();}finally{checkingDj=false;}}
    if(asking&&sharedDj!==true){
      showLocal(messageValue);messageInput.value="";messageInput.focus();return;
    }
@@ -680,16 +680,17 @@ function initRadioChat(){
    if(!ready()){chatStatus.textContent="CHAT SERVICE IS NOT AVAILABLE";return;}
    busy=true;send.disabled=true;send.textContent="SENDING…";
    try{
-     const humanPost={nickname:nicknameValue,message:messageValue,visitor_id:voterId};
+     const automaticDj=sharedDj===true;
+     const humanPost={nickname:nicknameValue,message:automaticDj&&!asking?"@DJ "+messageValue:messageValue,visitor_id:voterId};
      const current=player.getState();
-     if(asking&&current.phase==="playing"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(current.current?.id??"")))humanPost.playing_track_id=String(current.current.id);
+     if((asking||automaticDj)&&current.phase==="playing"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(current.current?.id??"")))humanPost.playing_track_id=String(current.current.id);
      const result=await request("/api/radio/chat",{method:"POST",body:JSON.stringify(humanPost)});
      if(result.capabilities?.radioDj==="shared-v1")sharedDj=true;
      else if(result.capabilities&&sharedDj!==true)sharedDj=false;
      try{localStorage.setItem("585-radio-chat-name",nicknameValue);}catch(e){}
      messageInput.value="";await refresh(true);
-     if(asking&&result.dj_status==="rate_limited")chatStatus.textContent="MESSAGE POSTED · DJ RATE LIMIT — TRY AGAIN SHORTLY";
-     else if(asking&&result.dj_status==="unavailable")chatStatus.textContent="MESSAGE POSTED · SHARED VIRTUAL DJ TEMPORARILY UNAVAILABLE";
+     if((asking||automaticDj)&&result.dj_status==="rate_limited")chatStatus.textContent="MESSAGE POSTED · DJ RATE LIMIT — TRY AGAIN SHORTLY";
+     else if((asking||automaticDj)&&result.dj_status==="unavailable")chatStatus.textContent="MESSAGE POSTED · SHARED VIRTUAL DJ TEMPORARILY UNAVAILABLE";
    }catch(err){chatStatus.textContent=err.message;}
    finally{busy=false;send.disabled=false;send.textContent="SEND";messageInput.focus();}
  });
@@ -1035,7 +1036,7 @@ setInterval(()=>{load(player.getState().phase==="waiting"&&!tracks.length);refre
 initRadioChat();
 
 })();
-</script><script src="track-comments.js?v=2" defer></script><script src="radio-community-config.js"></script><script src="radio-community.js?v=2"></script><script>
+</script><script src="track-comments.js?v=2" defer></script><script src="radio-community-config.js"></script><script src="radio-community.js?v=3"></script><script>
 (()=>{const button=document.getElementById("chart-motion"),banner=document.getElementById("chart");if(!button||!banner)return;
 banner.style.setProperty("--phase","-"+(Date.now()%60000)+"ms");let paused=false;try{paused=localStorage.getItem("585-chart-motion")==="paused";}catch{}
 function apply(){banner.classList.toggle("motion-paused",paused);button.textContent=paused?"Resume painting":"Hold finished wall";button.setAttribute("aria-pressed",String(paused));}
