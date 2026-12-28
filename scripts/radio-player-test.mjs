@@ -52,7 +52,7 @@ h.p.replaceTracks(tracks);h.audio.ended=true;h.p.ended();await flush();let third
 h.audio.ended=true;h.p.ended();await flush();assert(h.state.current.id!==third,"next cycle avoids immediate repeat");
 const currentId=h.state.current.id;h.p.replaceTracks(tracks.filter(t=>t.id!==currentId));await flush();assert(h.state.phase==="playing"&&h.state.current.id!==currentId,"deleted active song advances");
 for(let k=0;k<3;k++){h.p.mediaError();await flush()}assert(h.state.phase==="waiting"&&!h.state.wantPlay&&h.state.current===null,"all failed stop bounded rotation");
-let b=harness({blockFirst:true});b.p.replaceTracks(tracks);b.p.play({initial:true});await flush();assert(b.state.phase==="blocked"&&!b.state.wantPlay,"autoplay blocked gracefully");b.p.play({user:true});await flush();assert(b.state.phase==="playing","tap through blocked autoplay");
+let b=harness({blockFirst:true});b.p.replaceTracks(tracks);b.p.play({initial:true});await flush();assert(b.state.phase==="playing"&&b.audio.muted===true,"blocked audible autoplay retries muted");b.p.play({user:true});await flush();assert(b.state.phase==="playing","tap through blocked autoplay");
 let c=harness({holdSpeech:true});c.p.replaceTracks(tracks);c.p.play({user:true});await flush();assert(c.state.phase==="announcing"&&c.calls===0,"intro precedes track");const abandoned=c.state.current.id;c.p.skip();await flush();c.finishSpeech();await flush();assert(c.state.phase==="playing"&&c.counts.length===1&&c.state.current.id!==abandoned,"skip cancels old DJ intro safely");
 let a=harness();a.p.replaceTracks(tracks);a.p.setAds([{approved:true,id:"test-ad",sponsor:"Example Sponsor",script:"An owner-approved message.",startsAt:"2026-12-27T17:00:00Z",endsAt:"2026-12-27T20:00:00Z"}]);a.p.play({user:true});await flush();assert(a.spoken.length===1&&!a.spoken[0].text.includes("sponsor message"),"no ad at start");for(let k=0;k<5;k++){a.advance(45000);a.audio.ended=true;a.p.ended();await flush()}assert(a.spoken.filter(x=>x.text.includes("Paid sponsor message")).length===1,"one scheduled sponsor after 5 completions");for(let k=0;k<5;k++){a.advance(10000);a.audio.ended=true;a.p.ended();await flush()}assert(a.spoken.filter(x=>x.text.includes("Paid sponsor message")).length===1,"ad throttle below 15min");
 let z=harness();z.p.replaceTracks(tracks);z.p.setAds([{approved:false,id:"unapproved",sponsor:"Bad",script:"No",startsAt:"2026-12-27T17:00:00Z",endsAt:"2026-12-27T20:00:00Z"}]);z.p.play({initial:true});await flush();for(let k=0;k<5;k++){z.audio.ended=true;z.p.ended();await flush()}assert(!z.spoken.some(x=>x.text.includes("Paid sponsor message")),"no unapproved ad");
@@ -118,4 +118,5 @@ return {passed:7,checks:["requested empty copy","shared DJ uses human POST","ser
 
 })();
 console.log(JSON.stringify({inlineSyntaxValidated:inline.length,player:playerResult,chat:chatResult},null,2));
+
 

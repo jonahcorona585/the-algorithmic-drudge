@@ -385,7 +385,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
     const second=first&&token===epoch&&wantPlay?await announceClip(row,token,"switch"):false;
     const clipOk=first||second;
     if(token!==epoch||!wantPlay)return;
-    const spokenOk=clipOk;
+    const spokenOk=clipOk||await speak(spoken,token,duoCount%2);
     if(token===epoch&&wantPlay){introPending=!spokenOk&&voiceEnabled;playMedia(token);}
   }
   function start(row,{auto=false,announce=true,ad=false}={}){
@@ -467,7 +467,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
       else playMedia(token);
       return;
     }
-    playNext({auto:!user,announce:!initial,ad:false});
+    playNext({auto:!user,announce:true,ad:false});
   }
   function pause(){
     invalidate();wantPlay=false;phase="paused";introPending=false;try{audio.pause();}catch{}update("Paused","Virtual DJ paused");

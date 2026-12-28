@@ -37,3 +37,5 @@ body#top .panel{background:linear-gradient(145deg,#29221b,#1a1713)}
 body#top .duo-panel{background:linear-gradient(105deg,#30251a,#1b1712)}
 body#top .street-scene{background:#201810}
 @media(prefers-reduced-motion:reduce){.street-shade::after{animation:none}}
+/* Keep the illuminated sign below the navigation on wide displays. */
+@media(min-width:761px){.street-frame:first-child .street-canvas{top:0;transform:translateX(-50%)}}
