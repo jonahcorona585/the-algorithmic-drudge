@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {withRadioShow,segmentAt,INTRO_MS} from "../src/radio-live.mjs";
-import {validateShow} from "../src/radio-show.mjs";
+import {validateShow,fallbackShow} from "../src/radio-show.mjs";
 const base=Array.from({length:6},(_,i)=>({id:"track"+i,durationMs:60000}));
 const show={id:"2026-12-28",durationMs:300000};
 const lineup=withRadioShow(base,show);
@@ -18,3 +18,5 @@ assert.throws(()=>validateShow({lines:[{host:"Rook",text:"hello"}]}));
 assert.throws(()=>validateShow({lines:lines.map(x=>({...x,host:"Unknown"}))}));
 assert.deepEqual(withRadioShow(base,null),base);
 console.log("Two-host show validation and five-track shared timeline passed.");
+
+assert.equal(validateShow({lines:fallbackShow({tracks:[{artist:"Test Artist",title:"Test Title"}]})}).length,12);
