@@ -1,0 +1,93 @@
+/* Rochester night-radio redesign. Keeps all existing player, chat and upload behavior. */
+:root{color-scheme:dark}
+body#top{background:#090a0d!important;color:#f4f1e9!important;--hot:#efaa22;--paper:#f4f1e9}
+body#top>header{height:72px;background:linear-gradient(180deg,#090b10ed,#090b10aa 75%,transparent);padding-inline:clamp(18px,5vw,76px)}
+body#top>header .logo{font:900 italic clamp(21px,2vw,30px)/1 "Arial Black",Arial,sans-serif;letter-spacing:-.07em}
+body#top>header .logo b{color:#f5a900}
+body#top>header nav a{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#f7f3ea}
+body#top>header nav a:hover,body#top>header .cta:hover{color:#ffbd3e}
+body#top>header .cta{background:#efa914;color:#14120e;border-radius:4px;font-weight:800}
+body#top>main{width:100%;max-width:none}
+body#top>main>section.editorial{display:none!important}
+.street-scene{--scene-height:clamp(620px,88svh,940px);height:var(--scene-height);min-height:620px;background:#07090c;color:#f8f4ec}
+.street-art{background-image:url("night-rochester.webp");background-size:cover;background-position:center 52%;z-index:-3}
+.street-canvas,.street-frame{display:none!important}
+.street-shade{z-index:-1;background:linear-gradient(90deg,#07090c19 0%,#07090c25 48%,#07090c8c 100%),linear-gradient(0deg,#07090cf2 0%,#07090c44 27%,transparent 53%),linear-gradient(180deg,#07090c77 0%,transparent 34%)}
+.street-intro{top:clamp(110px,18vh,190px);left:auto;right:clamp(24px,7vw,112px);max-width:min(500px,42%);text-align:left;text-shadow:0 5px 28px #000}
+.street-kicker{color:#ffc24b;font-size:11px;letter-spacing:.15em}
+.street-kicker::before{background:#ffb219;box-shadow:0 0 14px #f9a51b}
+.street-intro h1{font:900 italic clamp(58px,8vw,132px)/.78 "Arial Black",Impact,Arial,sans-serif;letter-spacing:-.075em;text-transform:uppercase;color:#f7f3e9;margin:19px 0 16px;text-shadow:2px 4px 0 #0007,0 15px 42px #000c}
+.street-intro p{max-width:360px;color:#eee5d5;font-size:clamp(15px,1.35vw,20px);font-weight:600}
+.street-deck{z-index:3;left:clamp(18px,5vw,76px);right:clamp(18px,5vw,76px);bottom:24px;width:auto;min-height:116px;display:grid;grid-template-columns:minmax(130px,.55fr) minmax(130px,1fr) minmax(150px,.8fr) auto;align-items:center;gap:18px;padding:16px 20px;background:linear-gradient(105deg,#0a0c11f5,#111318f0);border:1px solid #c18a2e66;border-top:2px solid #f2aa1c;border-radius:7px;box-shadow:0 18px 45px #000b}
+.street-deck-top{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.street-track{font-size:clamp(18px,2vw,27px);margin:0}
+.street-wave{height:35px;margin:0;color:#ffae1b}
+.street-controls{justify-content:flex-end}
+.street-controls button{border-radius:4px;background:#1c2028;border-color:#4c4a42;color:#f5f1e8}
+.street-controls .street-play{background:#f4ae20;border-color:#f4ae20;color:#111}
+.street-route{z-index:2;top:auto;bottom:175px;left:clamp(18px,5vw,76px);right:auto;min-width:250px;background:#0a0d12d9;border:1px solid #d4a84a88;border-radius:5px}
+.street-route-title{color:#ffc34a}
+.street-route .street-stop{color:#fff3d9}
+.street-route button[aria-current=true]{background:#f0ab19}
+.street-wall{z-index:2;left:auto;right:clamp(24px,7vw,112px);top:auto;bottom:179px;transform:rotate(-2deg);background:#0b1018de;border:1px solid #e5ac35;border-radius:4px;box-shadow:0 8px 28px #0009;padding:12px 15px;color:#f8d58a}
+.street-wall b{font-size:27px}
+.street-scene-chat{z-index:3;position:absolute;right:clamp(24px,7vw,112px);top:clamp(340px,47vh,500px);display:flex;flex-direction:column;align-items:flex-start;gap:5px;background:#0a0d12db;border:1px solid #e8ad2e;color:#fff4d8;border-radius:5px;padding:13px 16px;text-align:left}
+.street-scene-chat .scene-chat-live{color:#ffbe32;font:800 10px "Courier New",monospace;letter-spacing:.1em}
+.street-scene-chat .scene-chat-preview{font-size:12px}
+.street-ad-slot{z-index:3;position:absolute;right:clamp(24px,7vw,112px);bottom:130px;display:flex;gap:9px;align-items:center;background:#12161cdb;border:1px solid #9d783a;color:#e8d8b7;border-radius:4px;padding:9px 12px;font-size:11px}
+.street-ad-slot span{font:700 9px "Courier New",monospace;letter-spacing:.1em;color:#ffba33}
+.street-mobile-ad{display:none!important}
+body#top>main>.hero{display:block!important;position:relative;height:0;min-height:0;padding:0;margin:0;border:0;overflow:visible;background:none;color:transparent}
+body#top>main>.hero>*{display:none!important}
+body#top #dj-toggle{display:inline-flex!important;position:fixed;z-index:12;right:clamp(16px,5vw,76px);bottom:112px;margin:0;background:#101318e8!important;border:1px solid #d8a43d!important;color:#fff0c9!important;border-radius:4px;padding:9px 12px}
+body#top .ad-hub,body#top>main>.grid,body#top>main>.duo-panel,body#top>main>section:not(.street-scene):not(.transit-hub),body#top>main>.panel,body#top>main>details{width:min(92%,1400px);margin-left:auto;margin-right:auto}
+body#top .ad-hub{margin-top:22px!important}
+body#top .ad-studio-disclosure summary{border:1px solid #5d492a;border-radius:5px;background:#11151b;color:#f6eddc}
+body#top .ad-studio-disclosure[open] .ad-studio-inner{border:1px solid #514129;border-radius:5px;background:#101318}
+body#top .grid{gap:22px;margin-top:28px}
+body#top #rotation,body#top #chart,body#top #chat,body#top .duo-panel,body#top #live,body#top #upload{background:#101318;border:1px solid #292a2b;border-radius:7px;padding:clamp(18px,2.3vw,32px)}
+body#top h2{color:#f4f0e7}
+body#top #rotation .tag,body#top #chat .tag,body#top .duo-panel .tag{color:#f2b127}
+body#top .talent-track,body#top .top-voted-track{border-color:#373532}
+body#top .talent-vote button,body#top .talent-track button,body#top .top-voted-track button{background:#1b2028;border:1px solid #383b40;border-radius:4px;color:#eee}
+body#top .talent-vote button:hover,body#top .talent-track button:hover,body#top .top-voted-track button:hover{background:#edaa1f;color:#17130b}
+body#top #chart.street-chart{background:#101318!important;background-image:linear-gradient(145deg,#16191d,#0c0e12)!important;border-color:#4b412f;border-radius:7px}
+body#top #chart .paint-artist{color:#f0d8a1;-webkit-text-fill-color:#f0d8a1;background:none;text-shadow:1px 2px #000}
+body#top #chart .paint-track,body#top #chart .wall-kicker,body#top #chart .wall-heading h2 span{color:#f4b52d}
+body#top #chat.panel,body#top #live.panel,body#top #upload.panel{background:#101318}
+body#top input,body#top select{background:#090b0e;border:1px solid #383b3f;border-radius:4px}
+body#top form button{background:#efaa20;color:#14120d;border-radius:4px}
+body#top .bar{display:block!important;background:#0c0f14f2;border-color:#45403a}
+body#top .controls{width:min(92%,1400px);height:80px}
+body#top .controls button{background:#e9a91c;color:#17140d;border-radius:50%}
+body#top footer{width:min(92%,1400px);color:#a9a7a0}
+@media(max-width:760px){
+ body#top>header{height:62px;padding:0 14px}
+ body#top>header .logo{font-size:20px}
+ body#top>header nav{gap:10px}
+ body#top>header nav a{font-size:9px;letter-spacing:0}
+ body#top>header nav a[href="#live"]{display:none}
+ body#top>header .cta{display:none}
+ .street-scene{--scene-height:clamp(740px,100svh,920px);min-height:740px}
+ .street-art{background-position:42% center}
+ .street-shade{background:linear-gradient(90deg,#05070a4a,#05070a66),linear-gradient(0deg,#07090cf7 0%,#07090c4d 43%,transparent 72%)}
+ .street-intro{top:92px;left:18px;right:18px;max-width:80%;text-align:left}
+ .street-intro h1{font-size:clamp(58px,16vw,92px)}
+ .street-intro p{max-width:280px}
+ .street-route{top:auto;left:16px;right:auto;bottom:200px;min-width:225px}
+ .street-wall{right:16px;bottom:200px;top:auto;padding:8px 10px}
+ .street-wall b{font-size:19px}
+ .street-scene-chat{left:16px;right:16px;top:auto;bottom:135px;padding:9px 12px}
+ .street-ad-slot{display:none!important}
+ .street-deck{left:12px;right:12px;bottom:12px;min-height:118px;grid-template-columns:1fr auto;gap:8px 10px;padding:12px}
+ .street-deck-top{grid-column:1;grid-row:1}
+ .street-track{grid-column:1;grid-row:2}
+ .street-state{grid-column:1;grid-row:3}
+ .street-wave{display:none}
+ .street-controls{grid-column:2;grid-row:1/4;flex-direction:column;align-items:stretch}
+ .street-controls input{width:76px;margin:0}
+ body#top #dj-toggle{right:12px;bottom:142px;font-size:10px!important;padding:7px 9px}
+ body#top .grid{grid-template-columns:1fr;gap:14px}
+ body#top .controls{height:70px}
+}
+@media(prefers-reduced-motion:reduce){.street-art::before,.street-art::after{animation:none!important}}
