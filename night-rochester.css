@@ -147,3 +147,10 @@ body#top>header .radio-actions .radio-action-submit{border-color:#d9a032;color:#
  body#top>header .radio-actions::-webkit-scrollbar{display:none}
  body#top>header .radio-action,body#top>header .radio-actions button{flex:0 0 auto}
 }
+
+/* Compact touch layout for mobile Safari. Keep every station action visible. */
+@media(max-width:620px){
+ body#top>header .radio-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;max-width:100%;overflow:visible;justify-content:stretch;padding:0}
+ body#top>header .radio-action,body#top>header .radio-actions button{width:100%;min-width:0;height:40px;min-height:40px;padding:0 7px;font-size:9px;letter-spacing:.025em;white-space:nowrap}
+ body#top>header .radio-actions .radio-action-submit{grid-column:1/-1}
+}
