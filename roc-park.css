@@ -98,3 +98,46 @@
 .upload-stepper button{padding:7px 10px!important;font-size:12px!important}
 .upload-rules{margin-top:10px;color:#c9c0b1;font-size:12px}
 .upload-rules summary{cursor:pointer;color:#e5cc9b}
+
+/* Now Playing radio deck */
+body#top .station-console .street-deck{
+ display:grid!important;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto auto auto auto;
+ align-items:center!important;gap:5px 12px!important;padding:15px 17px!important;
+ background:linear-gradient(135deg,#20242bf7 0%,#11161df9 58%,#171b22fa 100%)!important;
+ border:1px solid #766143!important;border-top:1px solid #a7804c!important;border-radius:16px!important;
+ box-shadow:0 12px 30px #0007,inset 0 1px 0 #ffffff12!important;
+}
+body#top .station-console .street-deck::before{
+ content:"585";grid-column:1;grid-row:1 / span 3;align-self:center;display:grid;place-items:center;
+ width:52px;aspect-ratio:1;border-radius:50%;color:#f9d697;font:900 11px/1 system-ui;letter-spacing:-.04em;
+ background:radial-gradient(circle,#a16b36 0 9%,#26252a 10% 22%,transparent 23%),
+ repeating-radial-gradient(circle,#222731 0 2px,#343b45 3px,#1a1f27 4px,#242a33 5px);
+ border:1px solid #5c5142;box-shadow:0 3px 8px #0008,inset 0 0 5px #000b;
+}
+body#top .station-console .street-deck-top{grid-column:2;grid-row:1;justify-content:space-between;gap:8px}
+body#top .station-console .street-label{font:800 10px/1.2 system-ui!important;text-transform:uppercase;letter-spacing:.14em;color:#d7b780}
+body#top .station-console .street-onair{font:700 9px/1.2 system-ui!important;letter-spacing:.07em;text-transform:uppercase;color:#cbd1d8;background:#ffffff0a;border:1px solid #ffffff1a;border-radius:99px;padding:4px 7px}
+body#top .station-console .street-onair::before{width:6px;height:6px;background:#f1ab59;box-shadow:0 0 8px #efaa5a80}
+body#top .station-console .street-track{grid-column:2;grid-row:2;margin:0!important;color:#fff4e1;font:750 clamp(17px,1.6vw,24px)/1.18 system-ui,sans-serif!important;letter-spacing:-.045em;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+body#top .station-console .street-state{grid-column:2;grid-row:3;color:#b5bdc8;font:500 11px/1.25 system-ui!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+body#top .station-console .street-wave{grid-column:1 / -1;grid-row:4;height:16px!important;margin:5px 0 2px!important;gap:3px;color:#e5ab62}
+body#top .station-console .street-wave i{height:calc(var(--h)*.6);min-width:2px;opacity:.7;border-radius:4px;background:linear-gradient(#ffd18b,#b87539)}
+body#top .station-console .street-deck.is-playing .street-wave i{animation:deck-meter .9s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes deck-meter{from{transform:scaleY(.55)}to{transform:scaleY(1.25)}}
+body#top .station-console .street-controls{grid-column:1 / -1;grid-row:5;display:flex!important;gap:8px!important;align-items:center;flex-wrap:wrap}
+body#top .station-console .street-controls button{border-radius:99px!important;font:700 12px/1.2 system-ui!important;min-height:36px!important;padding:8px 13px!important}
+body#top .station-console .street-controls .street-play{background:linear-gradient(135deg,#ffd088,#e9a54e)!important;color:#24180c!important;border:1px solid #ffd08b!important;box-shadow:0 2px 9px #d99c4833;min-width:88px}
+body#top .station-console .street-controls .street-skip,body#top .station-console #dj-toggle{background:#252c35!important;color:#e9edf1!important;border:1px solid #49515c!important}
+body#top .station-console .street-controls button:focus-visible{outline:2px solid #ffd28b;outline-offset:3px}
+body#top .station-console .street-volume{accent-color:#eab46b;width:76px!important;min-height:28px!important;margin:0 0 0 auto!important}
+@media(max-width:760px){
+ body#top .station-console .street-deck{grid-template-columns:38px minmax(0,1fr);gap:3px 8px!important;padding:8px 10px!important;border-radius:12px!important}
+ body#top .station-console .street-deck::before{width:38px;font-size:9px}
+ body#top .station-console .street-track{font-size:16px!important}
+ body#top .station-console .street-onair{font-size:8px!important;padding:3px 5px}
+ body#top .station-console .street-wave{display:flex!important;height:9px!important;margin:2px 0!important;gap:2px}
+ body#top .station-console .street-wave i{height:calc(var(--h)*.3)}
+ body#top .station-console .street-controls{gap:5px!important}
+ body#top .station-console .street-controls button{min-height:32px!important;padding:6px 10px!important;font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){body#top .station-console .street-deck.is-playing .street-wave i{animation:none!important}}
