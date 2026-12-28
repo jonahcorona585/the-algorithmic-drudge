@@ -28,7 +28,7 @@ const paths=[
  [[790,682],[950,665],[1090,683],[1260,667],[1400,686],[1320,715],[1130,710],[960,724]],
  [[860,826],[1010,810],[1180,828],[1340,808],[1470,823],[1370,851],[1180,844],[1010,856]]
 ];
-const people=palette.map((p,i)=>({id:i,p,x:paths[i][(i*2)%paths[i].length][0],y:paths[i][(i*2)%paths[i].length][1],route:paths[i],target:0,action:"walk",since:performance.now()+i*670,until:performance.now()+4000+i*730,phase:i*.9,step:i*.7,dir:1,energy:.15,turn:0,chatUntil:0}));
+const people=palette.map((p,i)=>({id:i,p,x:paths[i][(i*2)%paths[i].length][0],y:paths[i][(i*2)%paths[i].length][1],route:paths[i],target:0,action:"walk",since:performance.now()+i*670,until:performance.now()+4000+i*730,anchorX:0,anchorY:0,phase:i*.9,step:i*.7,dir:1,energy:.15,turn:0,chatUntil:0}));
 let audioContext=null,analyser=null,bins=null,lastBeat=0,lastLevel=0,baseline=.02,beatTimes=[],beatPeriod=60/96,playing=false,last=0;
 function attachAudio(){
  if(!audio||audioContext)return;
@@ -81,7 +81,7 @@ function decide(now,music,weather){
   const near=people.some(other=>other!==person&&distance(person,other)<175);
   const wet=weather==="rain"||weather==="snow";
   const next=choices(person,near,music,wet);
-  person.action=next;person.since=now;person.phase=Math.random()*Math.PI*2;
+  person.action=next;person.since=now;person.anchorX=person.x;person.anchorY=person.y;person.phase=Math.random()*Math.PI*2;
   person.until=now+(next==="walk"?3600+Math.random()*4400:2400+Math.random()*4700);
   if(next==="walk"){
    person.target=(person.target+1+Math.floor(Math.random()*2))%person.route.length;
@@ -99,7 +99,7 @@ function move(dt,now,music){
    if(len<8){p.action="listen";p.until=Math.min(p.until,now+900);}
    else{const speed=16+(p.id%3)*3,step=Math.min(len,speed*dt);p.x+=dx/len*step;p.y+=dy/len*step;p.dir=dx>=0?1:-1;}
   }else if(p.action==="dance"){
-   p.x+=Math.sin(p.phase*.46)*dt*3.2;p.y+=Math.sin(p.phase*.33)*dt*1.6;
+   p.x=p.anchorX+Math.sin(p.phase*.46)*3.2;p.y=p.anchorY+Math.sin(p.phase*.33)*1.6;
   }
   p.energy=p.action==="dance"||p.action==="freestyle"?Math.min(1,p.energy+dt*.45):Math.max(.08,p.energy-dt*.2);
  }
