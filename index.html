@@ -958,7 +958,7 @@ el("ask-dj").onsubmit=async event=>{
  finally{button.disabled=false;}
 };
 request("/api/radio/show-status").then(s=>{
- const out=el("duo-status");if(out)out.textContent=s.ready?"Shared show ready · after every five tracks":"First shared episode is being prepared.";
+ const out=el("duo-status");if(out)out.textContent=s.ready?"Shared show ready · after every five tracks":s.progress?.clips?"Preparing episode · "+s.progress.clips+" voice clips rendered":"First shared episode is awaiting preparation.";
 }).catch(()=>{});
 loadTalentStreams();
 refreshRadioAds();

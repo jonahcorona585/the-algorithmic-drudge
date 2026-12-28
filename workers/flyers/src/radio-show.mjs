@@ -57,9 +57,8 @@ export async function prepareRadioShow(env,reserve,durationOf){
    const result=await env.AI.run("@cf/meta/llama-3.1-8b-instruct",{messages,max_tokens:3200,temperature:.7});
    script=validateShow(result.response);
    await db.prepare("UPDATE radio_shows SET script_json=? WHERE id=?").bind(JSON.stringify(script),id).run();
-   return;
   }
-  if(clips.length>=script.length)return;
+  for(let batch=0;batch<4&&clips.length<script.length;batch++){
   if(!await reserve(db,"voice",40))return;
   const line=script[clips.length],speaker=line.host==="Rook"?"orion":"arcas";
   const stream=await env.AI.run("@cf/deepgram/aura-2-en",{text:line.text,speaker,encoding:"linear16",container:"wav",sample_rate:24000});
@@ -70,6 +69,7 @@ export async function prepareRadioShow(env,reserve,durationOf){
   await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:"audio/wav"}});
   clips.push({host:line.host,durationMs:Math.round(seconds*1000)});
   await db.prepare("UPDATE radio_shows SET clips_json=?,ready=? WHERE id=?").bind(JSON.stringify(clips),clips.length===script.length?1:0,id).run();
+  }
   if(clips.length===script.length){
    // Only station-generated show files are eligible for cleanup.
    const old=(await db.prepare("SELECT id,clips_json FROM radio_shows WHERE created_at<? AND id<>?").bind(now-3*86400000,id).all()).results||[];
@@ -80,6 +80,13 @@ export async function prepareRadioShow(env,reserve,durationOf){
    }
   }
  }finally{await db.prepare("UPDATE radio_shows SET lock_until=0 WHERE id=?").bind(id).run();}
+}
+export async function showProgress(db){
+ try{
+  const row=await db.prepare("SELECT script_json,clips_json,ready FROM radio_shows ORDER BY created_at DESC LIMIT 1").first();
+  if(!row)return {phase:"waiting"};
+  return {phase:row.ready?"ready":row.script_json?"rendering":"scripting",clips:JSON.parse(row.clips_json).length};
+ }catch{return {phase:"waiting"};}
 }
 export async function showManifest(env,id){
  if(!/^\d{4}-\d{2}-\d{2}-[01]$/.test(id))return null;

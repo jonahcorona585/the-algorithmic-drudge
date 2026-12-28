@@ -1,4 +1,4 @@
-import {prepareRadioShow,readyShow,showManifest,showAudio} from "./radio-show.mjs";
+import {prepareRadioShow,readyShow,showProgress,showManifest,showAudio} from "./radio-show.mjs";
 import {otherDuration} from "./radio-live.mjs";
 import {handleMediaAds,maintainMediaAds,MEDIA_AD_CAPABILITY} from "./radio-media-ads.mjs";
 import { getLive, LIVE_CAPABILITY } from "./radio-live.mjs";
@@ -156,7 +156,7 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(prepareRadioSh
 
  if(url.pathname==="/api/radio/show-status"&&request.method==="GET"){
   const show=env.DB?await readyShow(env.DB):null;
-  return json({ready:!!show,...(show?{id:show.id,durationMs:show.durationMs}:{})});
+  return json({ready:!!show,progress:env.DB?await showProgress(env.DB):{phase:"waiting"},...(show?{id:show.id,durationMs:show.durationMs}:{})});
  }
  const showPath=url.pathname.match(/^\/api\/radio\/show\/(\d{4}-\d{2}-\d{2}-[01])(?:\/(\d{1,2})\.wav)?$/);
  if(showPath&&request.method==="GET"){
