@@ -105,6 +105,12 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_id }}
+      - name: Verify the deployed park artwork
+        run: |
+          for asset in night-rochester.webp park-day.webp; do
+            code=$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "${{ steps.deployment.outputs.page_url }}$asset")
+            test "$code" = 200 || { echo "Deployed park asset $asset returned HTTP $code"; exit 1; }
+          done
       - uses: actions/checkout@v4
       - name: Notify IndexNow search engines after publishing
         run: |
