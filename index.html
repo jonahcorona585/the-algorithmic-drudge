@@ -637,7 +637,7 @@ function initRadioChat(){
      const dj=m.role==="dj"&&m.is_dj===true;
      const proposed=String(m.suggested_track_id??"");
      const canPlay=dj&&proposed&&player.getState().tracks.some(t=>String(t.id)===proposed);
-     return '<div class="radio-chat-line'+(dj?' radio-chat-dj':'')+'"><span class="radio-chat-time">'+esc(dateLabel(m.created_at))+'</span> '+(dj?'<span class="radio-dj-badge">VIRTUAL DJ</span> ':'')+'<strong>'+esc(m.nickname)+'</strong><p>'+esc(String(m.message??"").replace(/^@(?:585)?DJ(?:[,:!?]|\\s)+/i,""))+'</p>'+(canPlay?'<button type="button" class="radio-chat-play" data-dj-play="'+esc(proposed)+'">▶ Play this track</button>':'')+'</div>';
+     return '<div class="radio-chat-line'+(dj?' radio-chat-dj':'')+'"><span class="radio-chat-time">'+esc(dateLabel(m.created_at))+'</span> '+(dj?'<span class="radio-dj-badge">VIRTUAL DJ</span> ':'')+'<strong>'+esc(m.nickname)+'</strong><p>'+esc(String(m.message??"").replace(/^@(?:585)?DJ(?:[,:!?]|\s)+/i,""))+'</p>'+(canPlay?'<button type="button" class="radio-chat-play" data-dj-play="'+esc(proposed)+'">▶ Play this track</button>':'')+'</div>';
    });
    for(const t of localTurns)rendered.push('<div class="radio-chat-line radio-chat-local'+(t.dj?' radio-chat-dj':'')+'"><span class="radio-chat-time">'+esc(dateLabel(t.created_at))+'</span> <span class="radio-dj-badge">'+(t.dj?'VIRTUAL DJ · LOCAL':'YOU · LOCAL')+'</span><p>'+esc(t.message)+'</p>'+(t.trackId?'<button type="button" class="radio-chat-play" data-dj-play="'+esc(t.trackId)+'">▶ Play this track</button>':'')+'</div>');
    messages.innerHTML=rendered.length?rendered.join(""):'<p class="radio-chat-system">Rochester, the mic is yours. What’s in your rotation?</p>';
