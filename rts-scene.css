@@ -1,0 +1,50 @@
+/* Rochester concourse, painted wall and station controls */
+body#top{background:#10181c!important;isolation:isolate}
+body#top::before,body#top::after{display:none!important}
+#transit-backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#18232b}
+.transit-plate{position:absolute;left:50%;top:50%;width:max(100vw,177.74vh);aspect-ratio:1672/941;transform:translate(-50%,-50%);overflow:hidden}
+.transit-photo{display:block;width:100%;height:100%}
+.bus-window{position:absolute;inset:0;overflow:hidden;clip-path:polygon(59.5% 37%,100% 14%,100% 78%,59.5% 70%)}
+.scene-bus{position:absolute;left:57%;bottom:26%;width:28%;animation:bus-arrival 60s linear infinite;transform-origin:center bottom;filter:drop-shadow(0 5px 4px #090e12a0)}
+.scene-bus img{display:block;width:100%;height:auto}
+.bus-destination{position:absolute;left:83.5%;top:10.5%;width:12%;height:7%;display:grid;place-items:center;overflow:hidden;white-space:nowrap;background:#151512;color:#ffc15c;font:900 clamp(4px,.63vw,12px)/1 'Courier New',monospace;text-shadow:0 0 3px #ff8a16;transform:skewY(2deg)}
+@keyframes bus-arrival{0%{transform:translateX(-110%)}15%{transform:translateX(44%);animation-timing-function:linear}77%{transform:translateX(44%);animation-timing-function:cubic-bezier(.55,0,.92,.5)}100%{transform:translateX(175%)}}
+.glass-reflection{position:absolute;inset:0;pointer-events:none;clip-path:polygon(59.5% 37%,100% 14%,100% 78%,59.5% 70%);background:linear-gradient(125deg,transparent 48%,#d4eff20b 51%,transparent 54%),repeating-linear-gradient(90deg,transparent 0 74.2%,#19232a99 74.3% 74.7%,transparent 75% 87.7%,#19232aa0 87.8% 88.2%,transparent 88.3%);mix-blend-mode:normal}
+#transit-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#111b24a0 0%,#101a2070 28%,#10181c35 48%,#10171bc9 85%,#10171bed),linear-gradient(90deg,#10171d65,transparent 68%);pointer-events:none}
+body#top header{width:100%;padding:0 max(4%,calc((100% - 1420px)/2));background:#14212ad9;border-bottom:1px solid #8d9e9c50}
+body#top .hero{background:transparent;color:#f8f0df;border-radius:0;min-height:clamp(230px,37vh,480px);padding:clamp(25px,4vw,65px) 0 18px;overflow:visible;text-shadow:0 2px 12px #080e14;isolation:auto}
+body#top .hero:after,body#top .hero .disc{display:none}
+body#top .hero h1{width:min(43%,420px);margin:18px 0 12px;line-height:0}
+body#top .hero p{max-width:100%;margin:0 0 18px}
+body#top .hero button{box-shadow:0 3px 15px #0006}
+#unmute-station[hidden]{display:none!important}
+#unmute-station{background:#e9bc75;color:#182026;margin-left:8px}
+.transit-hub{display:grid;grid-template-columns:minmax(170px,.65fr) minmax(0,2fr);gap:clamp(14px,2vw,32px);align-items:end;padding:14px 0 0}
+.transit-console{background:#17252ce8;border:1px solid #81918b80;border-left:4px solid #d39b52;padding:14px;border-radius:8px;box-shadow:0 8px 24px #0005}
+.console-kicker,.transit-console small,.transit-source{font:700 10px/1.4 'Courier New',monospace;letter-spacing:.05em;color:#e0c48f}
+.transit-console h2{font-size:clamp(22px,2.4vw,38px);margin:3px 0;letter-spacing:-.05em}
+.transit-console p{font-size:13px;color:#e6ddd0;margin:3px 0 9px}
+.bus-controls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.bus-controls button{background:#27383d;color:#fff;border:1px solid #778982;border-radius:5px;padding:8px 10px;min-height:36px;font-size:11px}
+.transit-source{display:block;text-decoration:underline;margin-bottom:5px}.transit-console small{display:block;color:#b5bdb9;font-size:9px;letter-spacing:0;text-transform:none}
+.transit-hub .poster-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.3vw,20px);margin:0;max-width:none}
+.transit-hub .station-poster{aspect-ratio:1.45;border:5px solid #374247;outline:1px solid #82908b;box-shadow:0 9px 18px #0008;border-radius:4px;position:relative;overflow:hidden}
+.transit-hub .noonans-poster .poster-house-link{background:linear-gradient(0deg,#211812e8,transparent 75%),url("noonans-illustration.webp") center/cover!important;justify-content:flex-end;border:0;padding:12px;color:#fff2d5!important}
+.transit-hub .noonans-poster .poster-house-link span{font-size:clamp(16px,2.5vw,38px)}
+.transit-hub .noonans-poster .poster-house-link small{font-size:clamp(7px,.75vw,11px)}
+.transit-hub .ad-studio-disclosure{margin-top:15px;border:1px solid #77847c80;border-radius:8px;background:#162128ef;overflow:hidden}
+.noonans-art{position:relative;width:clamp(120px,20vw,290px);flex:none;margin:0;overflow:hidden;border-radius:8px;border:1px solid #90714b}
+.noonans-art img{display:block;width:100%;aspect-ratio:1.8;object-fit:cover}
+.noonans-art figcaption{position:absolute;bottom:0;right:0;background:#191714cc;color:#e9ddc4;font:9px Arial;padding:3px 5px}
+.duo-panel{margin:32px 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#17242aeb;border:1px solid #78878077;border-radius:12px;padding:18px 22px}
+.duo-panel h2{font-size:clamp(24px,2.5vw,36px);margin:3px 0}.duo-panel p{margin:4px 0;color:#e4ddd0;font-size:14px}.duo-panel small,.duo-panel #duo-status{font-size:12px;color:#bfc9c3}
+.duo-panel button{background:#d7b77e;color:#192227;border-radius:7px;min-height:44px}
+@font-face{font-family:StreetBlock;src:url("street-italic.ttf") format("truetype");font-style:italic;font-weight:700;font-display:swap}
+#chart .paint-artist{font:italic 700 clamp(24px,2.6vw,42px)/1.04 StreetBlock,'Arial Black',Impact,Arial,sans-serif;text-transform:uppercase;letter-spacing:.015em;color:var(--ink-color);-webkit-text-stroke:.7px #171b1d;text-shadow:1px 2px #ebe4c7,2px 3px #171b1d,3px 4px #171b1d,4px 5px #171b1d,5px 6px #696453;transform:rotate(-2deg) skew(-5deg);transform-origin:left center}
+#chart .paint-track{font:italic 700 clamp(17px,1.6vw,24px)/1.1 StreetBlock,Arial,sans-serif;text-transform:uppercase;letter-spacing:.035em;color:#f3e6c8}
+#chart .ink-2 .paint-artist,#chart .ink-4 .paint-artist{transform:rotate(1.5deg) skew(-5deg)}
+#chart .spray-paint:after{content:"";position:absolute;left:5%;bottom:-2px;width:62%;height:3px;background:linear-gradient(90deg,transparent,var(--ink-color),transparent);transform:rotate(-3deg);opacity:.65;pointer-events:none}
+#chart .spray-row:nth-child(3n) .spray-paint:after{transform:rotate(2deg);width:78%}
+@media(max-width:850px){.transit-hub{grid-template-columns:1fr}.transit-console{max-width:350px}.transit-hub .poster-rail{gap:10px}body#top .hero h1{width:min(62%,360px)}}
+@media(max-width:560px){.transit-plate{left:66%;width:max(100vw,177.74vh)}.transit-hub .poster-rail{grid-template-columns:1fr 1fr}.transit-hub .network-poster{display:none}.noonans-art{width:100%}body#top .hero{min-height:220px}body#top .hero h1{width:70%}}
+@media(prefers-reduced-motion:reduce){.scene-bus{animation:none;transform:translateX(44%)}}

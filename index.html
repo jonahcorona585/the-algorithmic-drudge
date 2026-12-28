@@ -23,7 +23,7 @@
 @media(max-width:850px){nav{display:none}.grid{grid-template-columns:1fr;gap:34px;margin:32px 0}.hero{padding:26px;min-height:0}.hero a{display:none}.hero p{font-size:16px}.hero button{font-size:15px}.controls{gap:10px}.controls #volume{display:none}.controls button{width:42px;height:42px}}
 @media(max-width:620px){header{height:68px}.logo{font-size:24px}.cta{font-size:13px;padding:11px 15px}.hero{padding:24px 20px 30px}.hero h1{width:84%;margin:24px 0 14px}.disc{width:min(75%,288px);top:auto;bottom:-22%;right:max(-30%,-112px);transform:none}.hero p{max-width:55%;margin-bottom:30px}.tag{font-size:10px}.label{font-size:34px}.hero button{padding:14px 20px}.talent-track-head{align-items:start;flex-direction:column}.controls #seek{position:absolute;top:-12px;left:0;width:100%}.controls{height:76px}#now-playing{font-size:15px}.chatbar{flex-wrap:wrap;gap:4px}.top-voted-track{grid-template-columns:26px 1fr auto;gap:5px}strong{font-size:17px}footer{flex-wrap:wrap}.hero .tag{letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.dj-control{background:#211f20!important;color:#fff!important;border:1px solid #ffffff70!important;font-size:12px!important;padding:10px 13px!important;margin-left:9px;vertical-align:middle;white-space:nowrap}.dj-control[aria-pressed=false]{background:#f6f2e9!important;color:#151415!important}.dj-live-status{display:block;color:#ff966c;font:600 11px/1.2 Arial,sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:3px}.radio-chat-dj{border-left:2px solid #ff572c;padding-left:9px;background:#24201f}.radio-chat-local{border-left:2px dashed #a8a0a0;padding-left:9px}.radio-dj-badge{font:700 10px/1.2 'Courier New',monospace;color:#ff966c;letter-spacing:.05em}.radio-chat-play{background:#ff572c;color:#171316;border-radius:9px;padding:7px 10px;font-size:12px;margin:4px 0 8px}.radio-chat-help{margin:8px 0 0;font-size:12px!important;color:#b8b7b8}.upload-quota-live{margin:0;color:#b8b7b8;font-size:13px}.upload-quota-live:empty{display:none}@media(max-width:620px){.dj-control{margin:10px 0 0;display:flex}.dj-live-status{font-size:10px}.controls .info{flex:1 1 75px}}
-</style><link rel="stylesheet" href="radio-ad-studio.css?v=2"><link rel="stylesheet" href="radio-cinema.css?v=full-scene-1"><script src="radio-cinema.js" defer></script><style id="noonans-style">
+</style><link rel="stylesheet" href="radio-ad-studio.css?v=2"><link rel="stylesheet" href="rts-scene.css?v=1"><script src="rts-scene.js" defer></script><style id="noonans-style">
 .noonans-poster .poster-house-link{background:linear-gradient(130deg,#243b35,#142620 68%,#101c19);color:#f8e8c3!important;padding:clamp(10px,1.8vw,24px);border:1px solid #997b4d;letter-spacing:-.065em}
 .noonans-poster .poster-house-link span{font:900 clamp(17px,3vw,43px)/.95 Arial,sans-serif;letter-spacing:-.07em}
 .noonans-poster .poster-house-link small{font:700 clamp(7px,.85vw,12px)/1.3 Arial,sans-serif;color:#e1ba78!important;letter-spacing:.05em;margin-top:10px}
@@ -80,36 +80,20 @@
 @media(prefers-reduced-motion:reduce){.spray-paint,.wall-progress i{animation:none!important;clip-path:none!important;transform:none!important}#chart-motion{display:none}}
 @media(max-width:420px){.spray-row{grid-template-columns:25px minmax(0,1fr) 44px;gap:6px}.paint-artist{font-size:21px}}
 </style></head>
-<body id="top"><header><a href="#top" class="logo">585 <b>RADIO</b></a><nav><a href="#rotation">Music</a><a href="#chart">Top 5</a><a href="#chat">Chat</a><a href="#live">Live streams</a></nav><a href="#upload" class="cta">↑ Upload music</a></header>
+<body id="top"><div id="transit-backdrop" aria-hidden="true"><div class="transit-plate"><img class="transit-photo" src="rts-concourse.webp" alt=""><div class="bus-window"><div class="scene-bus"><img src="rts-bus.webp" alt=""><span class="bus-destination">22 LAKE</span></div></div><div class="glass-reflection"></div></div></div><header><a href="#top" class="logo">585 <b>RADIO</b></a><nav><a href="#rotation">Music</a><a href="#chart">Top 5</a><a href="#chat">Chat</a><a href="#live">Live streams</a></nav><a href="#upload" class="cta">↑ Upload music</a></header>
 <main><div class="hero"><div class="disc" aria-hidden="true"><div class="label">585<small>RADIO • NY</small></div></div>
 <div class="tag"><span class="dot"></span>Independent radio &nbsp; / &nbsp; Rochester, NY</div>
 <h1 aria-label="585 Radio"><svg viewBox="0 0 600 242" aria-hidden="true" fill="currentColor"><g font-family="Arial Black,Arial" font-size="137" font-weight="900" letter-spacing="-3"><text x="-5" y="115" textLength="336" lengthAdjust="spacingAndGlyphs">585</text><text x="-8" y="236" textLength="600" lengthAdjust="spacingAndGlyphs">RADIO</text></g><path d="M365 106V72m20 34V44m20 62V16m20 90V37m20 69V58m20 48V80m20 26V55m20 51V29m20 77V64m20 42V82" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg></h1>
-<p>Rochester hip-hop, in rotation.</p><button id="listen">▶ &nbsp; Listen now</button><button id="dj-toggle" class="dj-control" type="button" aria-pressed="true" title="Turn AI track introductions on or off">DJ voice on</button><a href="#rotation">Explore tracks ↓</a></div>
-<section id="dj-ad-request" class="radio-platform" aria-label="Subway platform and advertising">
-  <div class="platform-wall">
-    <div class="station-sign"><b>585</b><span>ROCHESTER<br><small>UNDERGROUND RADIO</small></span></div>
-    <div class="platform-lights" aria-hidden="true"></div>
-    <div class="poster-rail">
-      <div class="station-poster poster-house noonans-poster">
-        <span class="poster-disclosure">LOCAL SPOTLIGHT · AD</span>
-        <a href="#noonans-feature" class="poster-house-link"><span>NOONANS</span><small>BAR &amp; GRILL · 3170 LAKE AVE ↗</small></a>
-      </div>
-      <div class="station-poster" id="radio-media-display" aria-label="Sponsored placement">
-        <span class="poster-disclosure">ADVERTISEMENT</span>
-        <div id="radio-poster-creative"><a href="#advertise" class="poster-house-link poster-alt"><span>BE<br>HEARD.</span><small>Image ads from $10 / month ↗</small></a></div>
-      </div>
-      <div class="station-poster network-poster"><span class="poster-disclosure">ADVERTISEMENT</span><div id="perch-platform-ad"><a href="#advertise" class="poster-house-link poster-network"><span>585<br>LOCAL.</span><small>Reserve a placement ↗</small></a></div></div>
-    </div>
-    <div class="platform-edge" aria-hidden="true"><div class="train-light"></div></div>
-    <div class="train-status"><span class="train-status-dot"></span><span id="train-destination">RTS Transit Center</span><span id="train-phase">Arriving</span></div>
-    <div class="radio-train" id="radio-train" aria-label="Virtual Rochester train with rotating sponsor displays">
-      <img src="radio-train.webp" alt="" aria-hidden="true" class="train-car">
-      <span class="train-led" id="train-led">TRANSIT CENTER</span>
-      <div class="train-ad train-ad-left" id="train-ad-1"><a href="#advertise">YOUR AD<br>ON THE TRAIN<span>BOOK A PLACEMENT ↗</span></a></div>
-      <div class="train-ad train-ad-right" id="train-ad-2"><a href="#advertise">585 RADIO<span>PROMOTE YOUR BUSINESS ↗</span></a></div>
-      <div class="train-shine" aria-hidden="true"></div>
-    </div><button type="button" class="train-motion-toggle" id="train-motion-toggle" aria-pressed="false">Pause train motion</button>
-  </div>
+<p>Rochester hip-hop, in rotation.</p><button id="listen">▶ &nbsp; Listen now</button><button id="unmute-station" type="button" hidden>🔊 Unmute</button><button id="dj-toggle" class="dj-control" type="button" aria-pressed="true" title="Turn AI track introductions on or off">DJ voice on</button><a href="#rotation">Explore tracks ↓</a></div>
+<section id="dj-ad-request" class="transit-hub" aria-label="Rochester transit center scene and advertising">
+ <div class="transit-console"><div class="console-kicker">585 RADIO · ROCHESTER</div><h2>Transit Center</h2><p id="bus-status">Route 22 · Lake · Arriving</p>
+ <div class="bus-controls"><button id="bus-hold" type="button" aria-pressed="false">Hold bus</button><button id="bus-next" type="button">Next route</button></div>
+ <a class="transit-source" href="https://www.myrts.com/Monroe/Maps-Schedules" target="_blank" rel="noopener noreferrer">RTS route schedules ↗</a><small>Illustrated scene · not live bus locations</small></div>
+ <div class="poster-rail">
+  <div class="station-poster noonans-poster"><span class="poster-disclosure">LOCAL SPOTLIGHT · AD</span><a href="#noonans-feature" class="poster-house-link"><span>NOONANS</span><small>BAR &amp; GRILL · 3170 LAKE AVE ↗</small></a></div>
+  <div class="station-poster" id="radio-media-display" aria-label="Sponsored placement"><span class="poster-disclosure">ADVERTISEMENT</span><div id="radio-poster-creative"><a href="#advertise" class="poster-house-link poster-alt"><span>BE<br>HEARD.</span><small>Image ads from $10 / month ↗</small></a></div></div>
+  <div class="station-poster network-poster"><span class="poster-disclosure">ADVERTISEMENT</span><div id="perch-platform-ad"><a href="#advertise" class="poster-house-link poster-network"><span>585<br>LOCAL.</span><small>Reserve a placement ↗</small></a></div></div>
+ </div>
   <details id="advertise" class="ad-studio-disclosure">
     <summary><span>Promote your music/business</span><span class="ad-summary-price">From $5 <i aria-hidden="true">＋</i></span></summary>
     <div class="ad-studio-inner">
@@ -135,6 +119,7 @@
 </section>
 
 <aside id="noonans-feature" class="noonans-feature" aria-label="Noonans Bar and Grill advertisement">
+  <figure class="noonans-art"><img src="noonans-illustration.webp" alt="Illustration of a warmly lit neighborhood bar with wings and fries" loading="lazy"><figcaption>Illustrative bar scene</figcaption></figure>
   <div id="noonans-photos" hidden><img alt="Noonans Bar and Grill"><div class="photo-tools"><span>Google Maps</span><button type="button" class="photo-toggle">Pause</button><button type="button" class="photo-next">Next</button><a class="photo-source" target="_blank" rel="noopener noreferrer">Source</a></div><div class="photo-credit"></div></div>
   <div class="noonans-mark" aria-hidden="true">
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12h26l-4 19c-.5 3-2.5 5-6 5h-6c-3.5 0-5.5-2-6-5L11 12Z"/><path d="M13 20c7-4 14 4 22 0M19 7c-3 3 3 5 0 8M26 5c-3 3 3 5 0 8M18 41h12M24 36v5"/></svg>
@@ -149,6 +134,7 @@
 </aside>
 <div class="grid"><section id="rotation"><div class="tag">01 &nbsp; / &nbsp; Station playlist</div><h2>In rotation</h2><div id="talent-list">Loading playlist…</div></section>
 <section id="chart" class="street-chart"><div class="wall-heading"><div class="wall-kicker">585 RADIO / ROCHESTER</div><h2>Street Chart <span>Top 5</span></h2><p class="wall-caption">The listener-voted wall</p><div class="wall-controls"><span id="chart-clock" class="chart-clock">Hourly rankings</span><button type="button" id="chart-motion" aria-pressed="false">Hold finished wall</button></div><div class="wall-progress" aria-hidden="true"><i></i></div></div><div id="top-voted-list">Loading chart…</div><p class="wall-foot">Upvotes, then plays · 45s paint / 15s hold · Hourly rankings</p></section></div>
+<section class="duo-panel" aria-label="585 Radio DJ duo"><div><div class="tag">On air · 585 Radio</div><h2>Meet the DJs</h2><p><b>Rook</b> · Low, laid-back delivery &nbsp; / &nbsp; <b>Switch</b> · Quick, bright delivery</p><small>Original station characters · device voices vary</small></div><button type="button" id="duo-preview">▶ Preview the duo</button><span id="duo-status" role="status"></span></section>
 <div class="grid"><section class="panel" id="chat"><div class="tag">03 &nbsp; / &nbsp; Community</div><h2>Listener chat</h2><div class="chatbar"><span id="radio-chat-status">Connecting…</span><span id="radio-chat-online"></span></div><div id="radio-chat-messages" role="log"></div><form class="radio-chat-form" id="radio-chat-form">
           <label class="radio-chat-name-label" for="radio-chat-name">YOUR NAME</label>
           <input id="radio-chat-name" name="nickname" maxlength="22" placeholder="Rochester Listener" autocomplete="nickname">
@@ -174,7 +160,7 @@
 
 // Local DJ and continuous rotation. Browser speech is optional; music must never wait indefinitely.
 function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Date.now(),random=Math.random,voiceInitially=true,canAnnounce=()=>true,speech=globalThis.speechSynthesis,Utterance=globalThis.SpeechSynthesisUtterance,setTimer=setTimeout,clearTimer=clearTimeout,onLiveBoundary=()=>{}}){
-  let library=[],queue=[],cyclePlayed=new Set(),current=null,phase="idle",wantPlay=false,voiceEnabled=Boolean(voiceInitially),epoch=0,failed=new Set(),counted=false,introPending=false,completed=0,lastAd=0,adIndex=0,ads=[],adsUpdated=0;
+  let library=[],queue=[],cyclePlayed=new Set(),current=null,phase="idle",wantPlay=false,voiceEnabled=Boolean(voiceInitially),epoch=0,failed=new Set(),counted=false,introPending=false,completed=0,duoCount=0,lastAd=0,adIndex=0,ads=[],adsUpdated=0;
   let speechFinish=null,playTimer=null,stallTimer=null,lastIntro=-1,live=null,liveTimer=null,liveIntroTimer=null;
   const clean=(value,limit)=>String(value??"").normalize("NFKC").replace(/[\u0000-\u001f\u007f]/g," ").replace(/https?:\/\/\S+/gi,"").replace(/\s+/g," ").trim().slice(0,limit);
   function allowedTrack(row){
@@ -216,11 +202,11 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
   // Prefer natural, locally installed English voices over arbitrary first-match voices.
   // The browser does not expose gender or vocal texture reliably, so users can
   // override the choice by setting a voice name in localStorage.
-  function speechVoice(){
+  function speechVoice(role=0){
     let voices=[];try{voices=speech?.getVoices?.()??[];}catch{}
     let preferred="";try{preferred=localStorage.getItem("585-radio-dj-voice-name")||"";}catch{}
     const english=voices.filter(v=>/^en(?:[-_]|$)/i.test(v.lang||""));
-    if(preferred){const exact=english.find(v=>v.name===preferred);if(exact)return exact;}
+    if(preferred&&!role){const exact=english.find(v=>v.name===preferred);if(exact)return exact;}
     const natural=/natural|neural|enhanced|premium|online/i;
     const male=/\b(alex|aaron|andrew|anthony|arthur|brian|christopher|daniel|david|derek|eric|fred|guy|james|jorge|mark|matthew|michael|oliver|paul|ralph|reed|richard|robert|ryan|sam|thomas|tom|william)\b/i;
     const ranked=english.map((voice,index)=>({voice,index,score:
@@ -229,9 +215,9 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
       (male.test(voice.name)?4:0)+
       (voice.localService?2:0)}));
     ranked.sort((a,b)=>b.score-a.score||a.index-b.index);
-    return ranked[0]?.voice||null;
+    return ranked[role&&ranked.length>1?1:0]?.voice||null;
   }
-  function speak(text,token){
+  function speak(text,token,role=0){
     return new Promise(resolve=>{
       if(!voiceEnabled||!canAnnounce()||!speech||typeof Utterance!=="function"||token!==epoch||!wantPlay){resolve(false);return;}
       let finished=false,timer=null;
@@ -240,9 +226,9 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
       };
       speechFinish=finish;
       try{
-        const utterance=new Utterance(text),voice=speechVoice();
+        const utterance=new Utterance(text),voice=speechVoice(role);
         if(voice)utterance.voice=voice;
-        utterance.lang=voice?.lang||"en-US";utterance.pitch=.9;utterance.rate=.93;utterance.volume=Math.max(0,Math.min(1,Number(audio.volume??1)));
+        utterance.lang=voice?.lang||"en-US";utterance.pitch=role?1.1:.8;utterance.rate=role?1.03:.9;utterance.volume=Math.max(0,Math.min(1,Number(audio.volume??1)));
         utterance.onend=()=>finish(true);utterance.onerror=()=>finish(false);
         // Safari and background tabs can silently drop an utterance. A deadline
         // guarantees the station can move back to music.
@@ -256,6 +242,36 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
         speech.speak(utterance);
       }catch{finish(false);}
     });
+  }
+  function duoLines(row,extra=false){
+    const artist=clean(row.artist,75),title=clean(row.title,95);
+    if(extra)return ["Rochester, five tracks deep. The dial is still hot.","Rook, you know the rule. Keep it locked. Here's "+artist+" with "+title+"."];
+    return ["Rochester, Rook here. Coming up, "+artist+" with "+title+".","Switch on the board. Five eight five Radio. Turn that up."];
+  }
+  async function speakDuo(row,token,extra=false){
+    const lines=duoLines(row,extra);
+    update("Rook & Switch · on air","Rook: "+lines[0]);
+    const first=await speak(lines[0],token,0);
+    if(token!==epoch||!wantPlay)return false;
+    update("Rook & Switch · on air","Switch: "+lines[1]);
+    const second=await speak(lines[1],token,1);
+    return first&&second;
+  }
+  function previewDuo(report=()=>{}){
+    pause();
+    if(!speech||typeof Utterance!=="function"){report("Device speech is unavailable.");return;}
+    const lines=["Rook here. Welcome to five eight five Radio, Rochester.","Switch on the board. Your city, your tracks. Let's get to it."];
+    const token=epoch;
+    const say=i=>{
+      if(token!==epoch)return;
+      if(i===lines.length){report("Preview finished.");return;}
+      try{
+        const u=new Utterance(lines[i]),v=speechVoice(i);
+        if(v)u.voice=v;u.lang=v?.lang||"en-US";u.pitch=i?1.1:.8;u.rate=i?1.03:.9;
+        report(i?"Switch speaking…":"Rook speaking…");
+        u.onend=()=>say(i+1);u.onerror=()=>report("Voice preview unavailable on this device.");speech.speak(u);
+      }catch{report("Voice preview unavailable on this device.");}
+    };say(0);
   }
   function intro(row){
     const artist=clean(row.artist,75),title=clean(row.title,95);
@@ -317,6 +333,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
     phase="loading";if(live)syncPosition();update(live?"Connecting to shared broadcast…":"Connecting to track…","Virtual DJ · on the air");
     const blocked=e=>{
       if(token!==epoch||!wantPlay||phase==="playing")return;
+      if(e?.name==="NotAllowedError"&&!audio.muted){audio.muted=true;try{const retry=audio.play();retry?.catch(blocked);return;}catch{}}
       flushTimers();
       if(e?.name==="NotAllowedError"||e?.name==="SecurityError"){
         wantPlay=false;phase="blocked";update("Tap Play to listen; your browser requires a gesture.","Virtual DJ ready");
@@ -350,7 +367,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
     }
     if(token!==epoch||!wantPlay)return;
     update("Live DJ introduction","Virtual DJ: "+spoken);
-    const clipOk=djAudio?await announceClip(row,token):false;
+    const clipOk=canAnnounce()&&speech&&typeof Utterance==="function"?await speakDuo(row,token,ad&&duoCount>0&&duoCount%5===0):(djAudio?await announceClip(row,token):false);
     if(token!==epoch||!wantPlay)return;
     const spokenOk=clipOk||await speak(spoken,token);
     if(token===epoch&&wantPlay){introPending=!spokenOk&&voiceEnabled;playMedia(token);}
@@ -433,7 +450,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
       else playMedia(token);
       return;
     }
-    playNext({auto:!user,announce:true,ad:false});
+    playNext({auto:!user,announce:!initial,ad:false});
   }
   function pause(){
     invalidate();wantPlay=false;phase="paused";introPending=false;try{audio.pause();}catch{}update("Paused","Virtual DJ paused");
@@ -447,7 +464,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
     }
     return start(row,{auto:false,announce:true,ad:false});
   }
-  function ended(){if(!wantPlay||!current)return;if(live){phase="waiting";flushTimers();update("Shared broadcast · next track coming up","Virtual DJ · on the air");onLiveBoundary(live.trackEnd);return;}completed++;playNext({auto:true,announce:true,ad:true});}
+  function ended(){if(!wantPlay||!current)return;if(live){phase="waiting";flushTimers();update("Shared broadcast · next track coming up","Virtual DJ · on the air");onLiveBoundary(live.trackEnd);return;}completed++;duoCount++;playNext({auto:true,announce:true,ad:true});}
   function mediaError(){if(wantPlay&&current&&(phase==="loading"||phase==="playing"))fail(epoch,"Track unavailable; moving to the next submission.");}
   function onPlaying(){
     if(!wantPlay||!current){try{audio.pause();}catch{}return;}
@@ -470,7 +487,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
     update(undefined,voiceEnabled?"Virtual DJ voice enabled":"Virtual DJ voice off");
     return voiceEnabled;
   }
-  return {replaceTracks,setAds,play,pause,skip,select,followLive,ended,mediaError,onPlaying,onPaused,onWaiting,onProgress,toggleVoice,peek,getState:()=>({phase,wantPlay,current,voiceEnabled,live:!!live,tracks:[...library]})};
+  return {replaceTracks,setAds,play,pause,skip,select,followLive,previewDuo,ended,mediaError,onPlaying,onPaused,onWaiting,onProgress,toggleVoice,peek,getState:()=>({phase,wantPlay,current,voiceEnabled,live:!!live,tracks:[...library]})};
 }
 
 // A first trusted page click can unlock browser-restricted audio. Keep the
@@ -786,7 +803,13 @@ function beginStationPlayback(){
 }
 el("play-random").addEventListener("click",()=>{entryAutoplay.disarm();beginStationPlayback();});
 el("pause-music").addEventListener("click",pauseStation);
-document.addEventListener("click",entryAutoplay.gesture,{capture:true,passive:true});
+
+const unmute=el("unmute-station");
+function syncUnmute(){if(unmute)unmute.hidden=!audio.muted;}
+audio.addEventListener("volumechange",syncUnmute);
+unmute?.addEventListener("click",()=>{enableDjBroadcastSound();audio.muted=false;djAudio.muted=false;syncUnmute();if(!player.getState().wantPlay)beginStationPlayback();});
+el("duo-preview")?.addEventListener("click",()=>{entryAutoplay.disarm();leaveLiveStation();player.previewDuo(msg=>{el("duo-status").textContent=msg;});});
+audio.addEventListener("playing",syncUnmute);
 audio.addEventListener("ended",player.ended);
 audio.addEventListener("error",player.mediaError);
 audio.addEventListener("playing",player.onPlaying);
@@ -852,7 +875,7 @@ form.addEventListener("submit",async e=>{
 document.querySelectorAll('main>details').forEach(d=>d.ontoggle=()=>{const f=d.querySelector('iframe');if(d.open&&!f.src)f.src=f.dataset.src});
 document.querySelectorAll('footer a').forEach(a=>a.onclick=()=>{let d=document.querySelector(a.hash);if(d?.tagName==="DETAILS")d.open=true});
 
-el("listen").onclick=()=>{if(player.getState().wantPlay)pauseStation();else el("play-random").click();};
+el("listen").onclick=()=>{if(player.getState().wantPlay)pauseStation();else {audio.muted=false;el("play-random").click();}};
 el("next").onclick=()=>{entryAutoplay.disarm();leaveLiveStation();if(tracks.length)player.skip();else load(true,true);};
 if(djToggle)djToggle.onclick=()=>{const enabled=player.toggleVoice();try{localStorage.setItem("585-radio-dj-voice",enabled?"on":"off");}catch{}};
 el("volume").oninput=e=>djAudio.volume=audio.volume=+e.target.value;
