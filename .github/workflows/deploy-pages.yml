@@ -78,8 +78,8 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site/data
-          cp index.html report-news.html talent.html flyers.html flyer-admin.html classifieds.html deals.html deals.js liquor-bottles.svg classifieds.js talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html radio-ad-request.html radio-ad-request.js radio-approved-ads.json radio-ad-review.html radio-ad-studio.css radio-media-ads.js radio-stripe-links.js radio-platform.webp radio-train.webp talent-subway.svg favicon.svg privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html indexnow-key.txt _site/
-          for file in radio-ad-review.html radio-ad-studio.css radio-media-ads.js radio-stripe-links.js radio-platform.webp radio-train.webp talent-subway.svg favicon.svg; do test -s "_site/$file" || { echo "Missing required radio asset: $file"; exit 1; }; done
+          cp index.html report-news.html talent.html flyers.html flyer-admin.html classifieds.html deals.html deals.js liquor-bottles.svg classifieds.js talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html radio-ad-request.html radio-ad-request.js radio-approved-ads.json radio-ad-review.html radio-ad-studio.css radio-media-ads.js radio-stripe-links.js radio-platform.webp radio-train.webp talent-subway.svg street.css street.js night-rochester.css night-rochester.webp favicon.svg privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html indexnow-key.txt _site/
+          for file in radio-ad-review.html radio-ad-studio.css radio-media-ads.js radio-stripe-links.js radio-platform.webp radio-train.webp talent-subway.svg street.css street.js night-rochester.css night-rochester.webp favicon.svg; do test -s "_site/$file" || { echo "Missing required radio asset: $file"; exit 1; }; done
           cp -R assets _site/assets
           mkdir -p _site/assets/generated
           cp data/latest.json _site/data/latest.json
