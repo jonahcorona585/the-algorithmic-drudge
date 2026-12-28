@@ -95,7 +95,7 @@ async function submit(req,env,now){
  }
  if(placement==="cloud"){
   const slots=await db.prepare("SELECT count(*) AS n FROM radio_media_ads WHERE placement='cloud' AND state IN ('pending','active')").first();
-  if(Number(slots?.n)>=29)throw invalid("Cloud inventory is currently full. Contact the station.",409);
+  if(Number(slots?.n) >=58)throw invalid("Cloud inventory is currently full. Contact the station.",409);
  }
  const id=crypto.randomUUID(),token=secret(),receiptHash=await hash(token),oid=orderId(),ref=reference(oid);
  let reserved=false,stored=false;
@@ -176,7 +176,7 @@ export async function processAdDecisions(env,now=Date.now(),manifest=decisions){
   if(order.status!=="claimed")continue;
   if(order.purpose==="initial"){
    const design=row.kind==="design",next=design?"design_review":"active";
-   await db.batch([db.prepare("UPDATE radio_media_ads SET state=?,approved_at=?,expires_at=?,last_order_id=? WHERE id=? AND state='pending' AND (placement<>'cloud' OR (SELECT count(*) FROM radio_media_ads WHERE placement='cloud' AND state='active' AND expires_at>?)<29) AND EXISTS(SELECT 1 FROM radio_media_orders WHERE id=? AND status='claimed')").bind(next,now,design?null:now+PERIOD,order.id,row.id,now,order.id),
+   await db.batch([db.prepare("UPDATE radio_media_ads SET state=?,approved_at=?,expires_at=?,last_order_id=? WHERE id=? AND state='pending' AND (placement<>'cloud' OR (SELECT count(*) FROM radio_media_ads WHERE placement='cloud' AND state='active' AND expires_at>?)<58) AND EXISTS(SELECT 1 FROM radio_media_orders WHERE id=? AND status='claimed')").bind(next,now,design?null:now+PERIOD,order.id,row.id,now,order.id),
     db.prepare("UPDATE radio_media_orders SET status='approved',decided_at=? WHERE id=? AND status='claimed' AND EXISTS(SELECT 1 FROM radio_media_ads WHERE id=? AND last_order_id=?)").bind(now,order.id,row.id,order.id)]);
   }else{
    await db.batch([db.prepare("UPDATE radio_media_ads SET expires_at=expires_at+?,last_order_id=? WHERE id=? AND state='active' AND expires_at>? AND (last_order_id IS NULL OR last_order_id<>?) AND EXISTS(SELECT 1 FROM radio_media_orders WHERE id=? AND status='claimed')").bind(PERIOD,order.id,row.id,now,order.id,order.id),
