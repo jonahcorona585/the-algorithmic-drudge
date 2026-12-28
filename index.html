@@ -23,7 +23,7 @@
 @media(max-width:850px){nav{display:none}.grid{grid-template-columns:1fr;gap:34px;margin:32px 0}.hero{padding:26px;min-height:0}.hero a{display:none}.hero p{font-size:16px}.hero button{font-size:15px}.controls{gap:10px}.controls #volume{display:none}.controls button{width:42px;height:42px}}
 @media(max-width:620px){header{height:68px}.logo{font-size:24px}.cta{font-size:13px;padding:11px 15px}.hero{padding:24px 20px 30px}.hero h1{width:84%;margin:24px 0 14px}.disc{width:min(75%,288px);top:auto;bottom:-22%;right:max(-30%,-112px);transform:none}.hero p{max-width:55%;margin-bottom:30px}.tag{font-size:10px}.label{font-size:34px}.hero button{padding:14px 20px}.talent-track-head{align-items:start;flex-direction:column}.controls #seek{position:absolute;top:-12px;left:0;width:100%}.controls{height:76px}#now-playing{font-size:15px}.chatbar{flex-wrap:wrap;gap:4px}.top-voted-track{grid-template-columns:26px 1fr auto;gap:5px}strong{font-size:17px}footer{flex-wrap:wrap}.hero .tag{letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.dj-control{background:#211f20!important;color:#fff!important;border:1px solid #ffffff70!important;font-size:12px!important;padding:10px 13px!important;margin-left:9px;vertical-align:middle;white-space:nowrap}.dj-control[aria-pressed=false]{background:#f6f2e9!important;color:#151415!important}.dj-live-status{display:block;color:#ff966c;font:600 11px/1.2 Arial,sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:3px}.radio-chat-dj{border-left:2px solid #ff572c;padding-left:9px;background:#24201f}.radio-chat-local{border-left:2px dashed #a8a0a0;padding-left:9px}.radio-dj-badge{font:700 10px/1.2 'Courier New',monospace;color:#ff966c;letter-spacing:.05em}.radio-chat-play{background:#ff572c;color:#171316;border-radius:9px;padding:7px 10px;font-size:12px;margin:4px 0 8px}.radio-chat-help{margin:8px 0 0;font-size:12px!important;color:#b8b7b8}.upload-quota-live{margin:0;color:#b8b7b8;font-size:13px}.upload-quota-live:empty{display:none}@media(max-width:620px){.dj-control{margin:10px 0 0;display:flex}.dj-live-status{font-size:10px}.controls .info{flex:1 1 75px}}
-</style><link rel="stylesheet" href="radio-ad-studio.css?v=2"><link rel="stylesheet" href="rts-scene.css?v=1"><script src="rts-scene.js" defer></script><style id="noonans-style">
+</style><link rel="stylesheet" href="radio-ad-studio.css?v=2"><link rel="stylesheet" href="journey.css?v=1"><script src="journey.js?v=1" defer></script><style id="noonans-style">
 .noonans-poster .poster-house-link{background:linear-gradient(130deg,#243b35,#142620 68%,#101c19);color:#f8e8c3!important;padding:clamp(10px,1.8vw,24px);border:1px solid #997b4d;letter-spacing:-.065em}
 .noonans-poster .poster-house-link span{font:900 clamp(17px,3vw,43px)/.95 Arial,sans-serif;letter-spacing:-.07em}
 .noonans-poster .poster-house-link small{font:700 clamp(7px,.85vw,12px)/1.3 Arial,sans-serif;color:#e1ba78!important;letter-spacing:.05em;margin-top:10px}
@@ -134,7 +134,7 @@
 </aside>
 <div class="grid"><section id="rotation"><div class="tag">01 &nbsp; / &nbsp; Station playlist</div><h2>In rotation</h2><div id="talent-list">Loading playlist…</div></section>
 <section id="chart" class="street-chart"><div class="wall-heading"><div class="wall-kicker">585 RADIO / ROCHESTER</div><h2>Street Chart <span>Top 5</span></h2><p class="wall-caption">The listener-voted wall</p><div class="wall-controls"><span id="chart-clock" class="chart-clock">Hourly rankings</span><button type="button" id="chart-motion" aria-pressed="false">Hold finished wall</button></div><div class="wall-progress" aria-hidden="true"><i></i></div></div><div id="top-voted-list">Loading chart…</div><p class="wall-foot">Upvotes, then plays · 45s paint / 15s hold · Hourly rankings</p></section></div>
-<section class="duo-panel" aria-label="585 Radio DJ duo"><div><div class="tag">On air · 585 Radio</div><h2>Meet the DJs</h2><p><b>Rook</b> · Low, laid-back delivery &nbsp; / &nbsp; <b>Switch</b> · Quick, bright delivery</p><small>Original station characters · device voices vary</small></div><button type="button" id="duo-preview">▶ Preview the duo</button><span id="duo-status" role="status"></span></section>
+<section class="duo-panel" aria-label="585 Radio DJ duo"><div><div class="tag">On air · 585 Radio</div><h2>Meet the DJs</h2><p><b>Rook</b> · Low, laid-back delivery &nbsp; / &nbsp; <b>Switch</b> · Quick, bright delivery</p><small>Original station characters · AI voices when available</small></div><button type="button" id="duo-preview">▶ Preview the duo</button><span id="duo-status" role="status"></span></section>
 <div class="grid"><section class="panel" id="chat"><div class="tag">03 &nbsp; / &nbsp; Community</div><h2>Listener chat</h2><div class="chatbar"><span id="radio-chat-status">Connecting…</span><span id="radio-chat-online"></span></div><div id="radio-chat-messages" role="log"></div><form class="radio-chat-form" id="radio-chat-form">
           <label class="radio-chat-name-label" for="radio-chat-name">YOUR NAME</label>
           <input id="radio-chat-name" name="nickname" maxlength="22" placeholder="Rochester Listener" autocomplete="nickname">
@@ -172,7 +172,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
   function flushTimers(){if(playTimer!==null)clearTimer(playTimer);if(stallTimer!==null)clearTimer(stallTimer);playTimer=stallTimer=null;}
   function update(status,dj){view({phase,wantPlay,current,voiceEnabled,status,dj,live:!!live});}
   let cancelClip=null;
-  function announceClip(row,token){
+  function announceClip(row,token,role="rook"){
     if(!djAudio||!voiceEnabled||!wantPlay||token!==epoch)return Promise.resolve(false);
     return new Promise(resolve=>{
       let done=false,timer;
@@ -192,7 +192,7 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
       timer=setTimer(()=>finish(false),7500);
       try{
         djAudio.volume=audio.volume;djAudio.muted=audio.muted;
-        djAudio.src=apiBase+"/api/radio/intro/"+encodeURIComponent(id(row));
+        djAudio.src=apiBase+"/api/radio/intro/"+encodeURIComponent(id(row))+"?role="+encodeURIComponent(role);
         djAudio.play().catch(()=>finish(false));
       }catch{finish(false)}
     });
@@ -259,19 +259,24 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
   }
   function previewDuo(report=()=>{}){
     pause();
-    if(!speech||typeof Utterance!=="function"){report("Device speech is unavailable.");return;}
-    const lines=["Rook here. Welcome to five eight five Radio, Rochester.","Switch on the board. Your city, your tracks. Let's get to it."];
+    const row=library[0];
+    if(!row){report("Load a track before previewing the hosts.");return;}
     const token=epoch;
-    const say=i=>{
-      if(token!==epoch)return;
-      if(i===lines.length){report("Preview finished.");return;}
-      try{
-        const u=new Utterance(lines[i]),v=speechVoice(i);
-        if(v)u.voice=v;u.lang=v?.lang||"en-US";u.pitch=i?1.1:.8;u.rate=i?1.03:.9;
-        report(i?"Switch speaking…":"Rook speaking…");
-        u.onend=()=>say(i+1);u.onerror=()=>report("Voice preview unavailable on this device.");speech.speak(u);
-      }catch{report("Voice preview unavailable on this device.");}
-    };say(0);
+    const roles=["rook","switch"];
+    const preview=new Audio();
+    let i=0;
+    const finish=()=>{preview.pause();preview.onended=preview.onerror=null;report("Preview finished.");};
+    const next=()=>{
+      if(token!==epoch){finish();return;}
+      if(i>=roles.length){finish();return;}
+      const role=roles[i++];
+      report((role==="rook"?"Rook":"Switch")+" speaking…");
+      preview.src=apiBase+"/api/radio/intro/"+encodeURIComponent(id(row))+"?role="+role;
+      preview.onended=next;
+      preview.onerror=()=>{preview.pause();report("AI voice unavailable. Music playback remains available.");};
+      preview.play().catch(()=>report("AI voice unavailable or playback blocked."));
+    };
+    next();
   }
   function intro(row){
     const artist=clean(row.artist,75),title=clean(row.title,95);
@@ -367,9 +372,11 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
     }
     if(token!==epoch||!wantPlay)return;
     update("Live DJ introduction","Virtual DJ: "+spoken);
-    const clipOk=canAnnounce()&&speech&&typeof Utterance==="function"?await speakDuo(row,token,ad&&duoCount>0&&duoCount%5===0):(djAudio?await announceClip(row,token):false);
+    const first=djAudio?await announceClip(row,token,"rook"):false;
+    const second=first&&token===epoch&&wantPlay?await announceClip(row,token,"switch"):false;
+    const clipOk=first||second;
     if(token!==epoch||!wantPlay)return;
-    const spokenOk=clipOk||await speak(spoken,token);
+    const spokenOk=clipOk;
     if(token===epoch&&wantPlay){introPending=!spokenOk&&voiceEnabled;playMedia(token);}
   }
   function start(row,{auto=false,announce=true,ad=false}={}){
@@ -406,15 +413,8 @@ function createRadioPlayer({audio,djAudio=null,apiBase,view,onPlay,clock=()=>Dat
        update("Shared live broadcast · artist introduction","Virtual DJ introducing "+clean(row.artist,75));
        if(voiceEnabled&&live.musicStart-clock()>3500){
         (async()=>{
-          if(canAnnounce()&&speech&&typeof Utterance==="function"){
-            update("Rook & Switch · on air","Rook introducing "+clean(row.artist,75));
-            await speak("Rook here. Next, "+clean(row.artist,38)+".",token,0);
-            if(token===epoch&&live&&phase==="announcing"&&live.musicStart-clock()>1700)
-              await speak("Switch. "+clean(row.title,48)+". Five eight five Radio.",token,1);
-          }else{
-            const ok=djAudio?await announceClip(row,token):false;
-            if(!ok&&token===epoch&&live&&phase==="announcing"&&live.musicStart-clock()>3000)await speak(intro(row),token);
-          }
+          // Shared live windows are short. Use the cached AI host clip when it fits.
+          if(djAudio)await announceClip(row,token,duoCount%2?"switch":"rook");
         })().catch(()=>{});
        }
       };
@@ -913,4 +913,14 @@ initRadioChat();
 banner.style.setProperty("--phase","-"+(Date.now()%60000)+"ms");let paused=false;try{paused=localStorage.getItem("585-chart-motion")==="paused";}catch{}
 function apply(){banner.classList.toggle("motion-paused",paused);button.textContent=paused?"Resume painting":"Hold finished wall";button.setAttribute("aria-pressed",String(paused));}
 button.addEventListener("click",()=>{paused=!paused;try{localStorage.setItem("585-chart-motion",paused?"paused":"playing");}catch{}apply();});apply();})();
+</script><script>
+(()=>{try{
+ const key="585-radio-visitor-v1";
+ let id=localStorage.getItem(key);
+ if(!id){id=crypto.randomUUID();localStorage.setItem(key,id);}
+ if(sessionStorage.getItem("585-radio-visit-sent")!=="yes"){
+  fetch(window.TALENT_CONFIG.apiBase+"/api/radio/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id}),keepalive:true})
+   .then(r=>{if(r.ok)sessionStorage.setItem("585-radio-visit-sent","yes");}).catch(()=>{});
+ }
+}catch{}})();
 </script></body></html>

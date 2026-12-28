@@ -1,0 +1,53 @@
+body#top {background:#101319!important;isolation:isolate}
+body#top #transit-backdrop,body#top .hero,body#top .transit-console,body#top .transit-hub>.poster-rail {display:none!important}
+body#top header {position:absolute;z-index:5;top:0;left:0;width:100%;height:70px;padding:0 4%;background:linear-gradient(#10151de8,#10151d70);border:0}
+body#top .journey-stage {position:relative;isolation:isolate;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);height:calc(100svh - 86px);min-height:530px;max-height:1050px;background:#141921;color:#f9eee0}
+body#top .journey-layer {position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s ease;z-index:-2}
+body#top .journey-layer.active {opacity:1}
+body#top .journey-stage:after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0d121ba0,transparent 24%,transparent 57%,#0b1019e8 100%),linear-gradient(90deg,#10151c58,transparent 50%)}
+.journey-title {position:absolute;top:clamp(90px,15vh,165px);left:4%;max-width:46%;text-shadow:0 2px 18px #090b10}
+.journey-kicker,.journey-index,.journey-stop,.journey-caption {font:700 11px/1.4 'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase}
+.journey-kicker {color:#ffc083}
+.journey-title h1 {font:italic 700 clamp(42px,6.8vw,112px)/.88 StreetBlock,Impact,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:12px 0 10px;width:auto!important;line-height:.88!important}
+.journey-title p {font:600 clamp(13px,1.3vw,20px)/1.4 Arial,sans-serif;margin:0;color:#f2e1ce}
+.journey-sign {position:absolute;right:4.8%;top:22%;width:clamp(105px,11vw,195px);height:39%;display:flex;flex-direction:column;justify-content:center;background:#211d18;border:2px solid #b28c58;box-shadow:0 0 18px #e7a6503d;transform:skewY(-2deg);overflow:hidden}
+.journey-sign[hidden] {display:none!important}
+.journey-sign .station-poster {width:100%;height:100%;aspect-ratio:auto;border:0;outline:0;margin:0;border-radius:0;box-shadow:none}
+.journey-sign .poster-house-link,.journey-sign #radio-poster-creative,.journey-sign #perch-platform-ad {width:100%;height:100%;display:flex;flex-direction:column;justify-content:center}
+.journey-sign .noonans-poster .poster-house-link {background:linear-gradient(0deg,#211812e8,#21181225),url('noonans-illustration.webp') center/cover!important;color:#fff1d3!important;padding:8px;overflow-wrap:anywhere}
+.journey-sign .poster-house-link span {font-size:clamp(15px,1.8vw,30px);line-height:1}
+.journey-sign .poster-house-link small {font-size:clamp(7px,.7vw,11px);line-height:1.25}
+.journey-sign .poster-disclosure {position:absolute;top:0;left:0;z-index:2;font-size:8px}
+.journey-bottom {position:absolute;bottom:20px;left:4%;right:4%;display:flex;align-items:end;justify-content:space-between;gap:14px}
+.journey-location {min-width:0}
+.journey-index,.journey-caption {color:#e9b174}
+.journey-location h2 {font:italic 700 clamp(29px,3.5vw,60px)/1 StreetBlock,Impact,Arial,sans-serif;text-transform:uppercase;margin:4px 0;color:#fff4e6}
+.journey-caption {letter-spacing:.06em;font-size:10px;color:#c9bcb0}
+.journey-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.journey-actions button,.journey-quick a,.journey-listen {border:1px solid #cbb8a466;background:#15191dd9;color:#fff0df;border-radius:4px;padding:10px 13px;font:700 12px Arial,sans-serif;cursor:pointer}
+.journey-actions button:hover,.journey-quick a:hover {background:#774326}
+.journey-actions button:focus-visible,.journey-quick a:focus-visible {outline:2px solid #ffb16c;outline-offset:3px}
+.journey-quick {display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.journey-quick a {padding:7px 10px;font-size:11px}
+body#top .transit-hub {display:block;padding:0}
+body#top .transit-hub .ad-studio-disclosure {margin:18px 0}
+body#top dialog.noonans-feature:not([open]) {display:none!important}
+body#top dialog.noonans-feature[open] {display:flex;flex-wrap:wrap;max-width:min(680px,92vw);margin:auto;position:fixed;z-index:20;background:#1b231e;color:#f8ead4;border:1px solid #947b51}
+dialog.noonans-feature::backdrop {background:#090b10bb}
+.journey-close {background:#352e23;color:#fff0db;border:1px solid #a38a65;border-radius:4px;padding:8px;cursor:pointer;align-self:start}
+.journey-wall-link {display:grid;place-items:center;text-align:center;height:100%;font:italic 700 clamp(15px,1.7vw,28px)/1.1 StreetBlock,Impact,Arial,sans-serif;color:#f0b174;background:linear-gradient(145deg,#232423,#14171b)}
+@media(max-width:700px) {
+ body#top header {height:58px;padding:0 3%;gap:8px}
+ body#top header nav {gap:10px;font-size:11px}
+ body#top header .cta {font-size:11px;padding:8px}
+ body#top .journey-stage {height:calc(100svh - 86px);min-height:480px}
+ .journey-layer {background-position:65% center!important}
+ .journey-title {top:76px;max-width:70%;left:4%}
+ .journey-title h1 {font-size:clamp(38px,10vw,68px)}
+ .journey-sign {right:4%;top:31%;width:22%;height:27%}
+ .journey-bottom {align-items:start;flex-direction:column;gap:9px;bottom:12px}
+ .journey-actions button {padding:9px 11px}
+ .journey-quick {margin-top:7px}
+}
+@media(prefers-reduced-motion:reduce) {.journey-layer {transition:none!important}}
+@font-face {font-family:StreetBlock;src:url("street-italic.ttf") format("truetype");font-style:italic;font-weight:700;font-display:swap}

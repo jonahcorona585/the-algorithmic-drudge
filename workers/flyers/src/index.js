@@ -70,18 +70,23 @@ async function djAnswer(env,question,guide){
  const answer=String(result?.response||"").replace(/\s+/g," ").trim();
  return answer.length>3&&answer.length<300&&!/https?:|www\.|@|\$|<|>|\.com\b|\.dev\b|\d{6}/i.test(answer)?answer:null;
 }
-async function radioIntro(env,id){
+async function radioIntro(env,id,role="rook"){
  if(!env.AI||!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Unavailable"},404);
  const track=await env.DB.prepare("SELECT artist,title FROM talent_tracks WHERE id=?").bind(id).first();
  if(!track)return json({error:"Unknown track"},404);
- const key="dj/intro-v1/"+id+".mp3", headers={...cors,"Content-Type":"audio/mpeg","Cache-Control":"public,max-age=86400"};
+ role=role==="switch"?"switch":"rook";
+ const key="dj/intro-v2/"+role+"/"+id+".mp3", headers={...cors,"Content-Type":"audio/mpeg","Cache-Control":"public,max-age=86400"};
  const saved=await env.UPLOADS.get(key);
  if(saved)return new Response(saved.body,{headers:{...headers,"Content-Length":String(saved.size)}});
  if(!await reserveDJ(env.DB,"voice",40))return json({error:"Use device voice"},429);
  const pronounce=s=>s.replace(/\(\s*p\s*\)\s*by/i,", produced by").replace(/\s+[xX]\s+/g," and ").replace(/585/g,"five eight five").replace(/[^\p{L}\p{N} .,'&-]/gu," ").replace(/\s+/g," ").trim().slice(0,70);
  const artist=pronounce(track.artist),title=pronounce(track.title);
- const text=["You're on five eight five Radio. Here's "+artist+" with "+title+".","Rochester, turn this one up. "+title+", by "+artist+".","From the five eight five, it's "+artist+". This is "+title+".","You're tuned to five eight five Radio, Rochester. Up next, "+title+" by "+artist+"."][parseInt(id[0],16)%4];
- const stream=await env.AI.run("@cf/deepgram/aura-2-en",{text,speaker:"orion",encoding:"mp3"});
+ const variant=parseInt(id[0],16)%3;
+ const lines=role==="rook"
+  ?["Rochester, Rook here. Coming up, "+artist+" with "+title+".","You're on five eight five Radio. Here's "+artist+" with "+title+".","From the five eight five, it's "+artist+". This is "+title+"."]
+  :["Switch on the board. Rochester, turn it up. "+title+", by "+artist+".","Switch here. Next on rotation, "+artist+". This one's called "+title+".","Five eight five Radio! Coming through the speakers, "+title+" by "+artist+"."];
+ const text=lines[variant];
+ const stream=await env.AI.run("@cf/deepgram/aura-2-en",{text,speaker:role==="switch"?"arcas":"orion",encoding:"mp3"});
  const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
  if(bytes.length<1000||!(bytes[0]===255||(bytes[0]===73&&bytes[1]===68)))return json({error:"Voice unavailable"},503);
  await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:"audio/mpeg"}});
@@ -155,8 +160,20 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(purgeInactiveT
   await ensureTalentSchema(env);
   return json({...await getUploadQuota(env),artist_upload_limit_per_month:ARTIST_MONTH_LIMIT,artist_identity:"normalized-display-name",artist_identity_verified:false});
  }
+ if(url.pathname==="/api/radio/visit"&&request.method==="POST"){
+  try{
+   if(!request.headers.get("content-type")?.includes("application/json")||Number(request.headers.get("content-length")||0)>256)return json({error:"Invalid request"},400);
+   const body=await request.json(),id=String(body?.id||"");
+   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return json({error:"Invalid browser ID"},400);
+   const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(id));
+   const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+   await env.DB.prepare("CREATE TABLE IF NOT EXISTS radio_visitors (visitor_hash TEXT PRIMARY KEY, first_seen TEXT NOT NULL)").run();
+   await env.DB.prepare("INSERT OR IGNORE INTO radio_visitors(visitor_hash,first_seen) VALUES (?,?)").bind(hash,new Date().toISOString()).run();
+   return json({ok:true});
+  }catch{return json({error:"Visit tracking unavailable"},503);}
+ }
  if(url.pathname.startsWith("/api/radio/intro/")&&request.method==="GET"){
-  try{return await radioIntro(env,url.pathname.split("/").pop())}catch{return json({error:"Voice unavailable"},503)}
+  try{return await radioIntro(env,url.pathname.split("/").pop(),url.searchParams.get("role"))}catch{return json({error:"Voice unavailable"},503)}
  }
  if(url.pathname==="/api/radio/ask"&&request.method==="POST"){
   try{
