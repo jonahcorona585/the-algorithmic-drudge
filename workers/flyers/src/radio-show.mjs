@@ -94,11 +94,15 @@ export async function prepareRadioShow(env,reserve,durationOf){
   stage="voice";
   if(!await reserve(db,"voice",40))throw Error("Daily voice budget reached");
   const line=script[clips.length],speaker=line.host==="Rook"?"orion":"arcas";
-  const stream=await env.AI.run("@cf/deepgram/aura-2-en",{text:line.text,speaker,encoding:"mp3"});
+  const stream=await env.AI.run("@cf/deepgram/aura-2-en",{text:line.text,speaker,encoding:"mp3",container:"none"});
   const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
   stage="audio-format";
   const seconds=durationOf(bytes,bytes.length);
-  if(!Number.isFinite(seconds)||seconds<1||seconds>90)throw Error("Invalid voice audio");
+  if(!Number.isFinite(seconds)||seconds<1||seconds>90){
+   const signature=String.fromCharCode(...bytes.slice(0,4));
+   stage="audio-format-"+(signature==="RIFF"?"wav":signature.startsWith("ID3")?"id3":bytes[0]===255?"mpeg":"other")+"-"+bytes.length;
+   throw Error("Invalid voice audio");
+  }
   stage="storage";
   const key="dj/show/"+id+"/"+clips.length+".mp3";
   await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:"audio/mpeg"}});
