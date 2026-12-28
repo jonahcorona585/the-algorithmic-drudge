@@ -8,7 +8,7 @@
  style.textContent=[
   ".park-people{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}",
   ".park-person{position:absolute;width:clamp(22px,3.2vw,48px);height:auto;aspect-ratio: .55;transform:translate(-50%,-100%);filter:drop-shadow(1px 3px 3px #000a)}",
-  ".park-person svg{width:100%;height:100%;overflow:visible}.park-person.near .arms{transform-origin:20px 25px;transform:rotate(-12deg)}",
+  ".park-person svg{width:100%;height:100%;overflow:visible}",
   ".park-person .park-face{position:absolute;left:29%;top:1%;width:42%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:1px solid #dec08c;background:#333}",
   ".park-join{position:absolute;top:76px;right:12px;z-index:7;border:1px solid #bd9c60;background:#17191ded;color:#ffe1a1;border-radius:8px;padding:9px 12px;font:700 12px Arial}",
   ".park-dialog{max-width:min(430px,92vw);background:#15171b;color:#f8f0df;border:1px solid #856d43;border-radius:12px;padding:20px;z-index:30}",
@@ -86,24 +86,14 @@
   node.append(img);return node;
  }
  function hash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;}
- function render(now){
-  raf=0;if(document.hidden||!people.size)return;
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const audio=document.getElementById("talent-audio"),beat=audio&&!audio.paused?audio.currentTime*2*Math.PI*2:0;
-  const t=Date.now()/1000,positions=[];
+ function placePeople(){
+  let index=0;
   for(const [id,p] of people){
-   const seed=hash(id),phase=(t/30+seed%100/100)*Math.PI*2;
-   const x=52+39*(.5+.5*Math.sin(phase)),y=68+(seed%4)*3.1+Math.sin(phase*2)*.6;
-   positions.push({p,x,y});
+   const seed=hash(id),slot=index++;
+   p.node.style.left=(54+(seed%36))+"%";
+   p.node.style.top=(69+(Math.floor(seed/36)%4)*3.1)+"%";
+   p.node.style.transform="translate(-50%,-100%)";
   }
-  for(const q of positions){
-   const near=positions.some(v=>v!==q&&Math.abs(v.x-q.x)<4&&Math.abs(v.y-q.y)<4);
-   q.p.node.classList.toggle("near",near);
-   q.p.node.style.left=q.x+"%";q.p.node.style.top=q.y+"%";
-   const bob=reduced?0:Math.sin(beat||t*5)*1.2;
-   q.p.node.style.transform="translate(-50%,calc(-100% + "+bob+"px)) rotate("+(reduced?0:Math.sin(t*5)*2+(near?3:0))+"deg)";
-  }
-  raf=requestAnimationFrame(render);
  }
  async function poll(){
   try{
@@ -116,7 +106,7 @@
     }
    }
    for(const [id,p] of people)if(!seen.has(id)){p.node.remove();people.delete(id);}
-   if(!raf&&people.size&&!document.hidden)raf=requestAnimationFrame(render);
+   placePeople();
   }catch{}
  }
  async function tick(){
