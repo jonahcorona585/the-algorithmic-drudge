@@ -1,39 +1,19 @@
 (()=> {
  const scene=document.querySelector(".street-scene");
  if(!scene)return;
- const cloudLayer=document.createElement("div");
- cloudLayer.className="street-cloud-drift";cloudLayer.setAttribute("aria-hidden","true");
- scene.append(cloudLayer);
+ // Animate only the water inside its measured boundary in the artwork.
  const waterfallLayer=document.createElement("div");
  waterfallLayer.className="street-waterfall-motion";waterfallLayer.setAttribute("aria-hidden","true");scene.append(waterfallLayer);
- // Only dim existing windows inside the skyline. Coordinates match the 1671 × 941 artwork.
- const ns="http://www.w3.org/2000/svg",cityLights=document.createElementNS(ns,"svg");
- cityLights.setAttribute("class","station-window-lights");cityLights.setAttribute("viewBox","0 0 1671 941");
- cityLights.setAttribute("aria-hidden","true");
- const buildings=[
-  [755,372,72,67,8,8], [1060,440,52,39,7,7], [1173,425,45,69,7,8],
-  [1377,471,113,53,9,9], [1514,460,102,49,9,9], [1628,467,28,42,7,8]
- ];
- let n=0;
- buildings.forEach(([x,y,w,h,dx,dy])=>{
-  for(let yy=y;yy<y+h;yy+=dy)for(let xx=x;xx<x+w;xx+=dx){
-   if((n++*17)%11>3)continue;
-   const pane=document.createElementNS(ns,"rect");
-   for(const [k,v] of Object.entries({x:xx,y:yy,width:2.5,height:3.5,rx:.3}))pane.setAttribute(k,String(v));
-   pane.style.animationDelay=(-((n*7)%23))+"s";pane.style.animationDuration=(12+n%9)+"s";
-   cityLights.append(pane);
-  }
- });
- scene.append(cityLights);
+ // Cover isolated red rooftop beacons with the adjacent night-sky tone.
+ const ns="http://www.w3.org/2000/svg",skyFix=document.createElementNS(ns,"svg");
+ skyFix.setAttribute("class","street-sky-fix");skyFix.setAttribute("viewBox","0 0 1671 941");skyFix.setAttribute("aria-hidden","true");
+ for(const [x,y,r] of [[795,348,3.5],[897,360,2.6],[1073,419,3],[1196,406,3.3],[1626,375,2.5]]){
+  const patch=document.createElementNS(ns,"circle");patch.setAttribute("cx",x);patch.setAttribute("cy",y);patch.setAttribute("r",r);skyFix.append(patch);
+ }
+ scene.append(skyFix);
  // Keep people and their surroundings fixed until separate, transparent performer assets are available.
  const adSlot=document.querySelector(".street-ad-slot");
- scene.addEventListener("pointermove",e=>{
-  if(e.pointerType==="touch")return;
-  const r=scene.getBoundingClientRect();
-  scene.style.setProperty("--pan-x",((e.clientX-r.left-r.width/2)/r.width*5).toFixed(1)+"px");
-  scene.style.setProperty("--pan-y",((e.clientY-r.top-r.height/2)/r.height*3).toFixed(1)+"px");
- });
- scene.addEventListener("pointerleave",()=>{scene.style.setProperty("--pan-x","0px");scene.style.setProperty("--pan-y","0px");});
+
  const old=document.getElementById("noonans-feature");
  let dialog=null;
  if(old&&typeof HTMLDialogElement!=="undefined"){
