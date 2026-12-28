@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS community_posts (id TEXT PRIMARY KEY,nickname TEXT NOT NULL,message TEXT NOT NULL,created_at INTEGER NOT NULL,hidden INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS community_comments (id TEXT PRIMARY KEY,track_id TEXT NOT NULL,nickname TEXT NOT NULL,message TEXT NOT NULL,created_at INTEGER NOT NULL,hidden INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS community_comments_track ON community_comments(track_id,created_at);
+CREATE TABLE IF NOT EXISTS community_rate (actor TEXT NOT NULL,minute INTEGER NOT NULL,hits INTEGER NOT NULL,PRIMARY KEY(actor,minute));
+CREATE TABLE IF NOT EXISTS community_requests (track_id TEXT NOT NULL,actor TEXT NOT NULL,created_at INTEGER NOT NULL,queued INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(track_id,actor));
+CREATE TABLE IF NOT EXISTS community_queue (sequence INTEGER PRIMARY KEY AUTOINCREMENT,track_id TEXT NOT NULL UNIQUE,qualified_at INTEGER NOT NULL);
