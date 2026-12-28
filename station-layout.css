@@ -1,0 +1,47 @@
+/* Station controls occupy normal document flow. Nothing sits on the artwork. */
+body#top>header{position:relative!important;top:auto!important;margin:0!important;height:auto!important;min-height:60px!important;backdrop-filter:none!important;background:#11141a!important}
+body#top>main>.street-intro{position:static!important;max-width:1400px!important;width:min(94%,1400px)!important;margin:0 auto!important;padding:24px 0 18px;text-align:left!important;text-shadow:none!important}
+body#top .street-intro h1{font-size:clamp(42px,6vw,88px)!important;line-height:.95!important;margin:8px 0!important}
+body#top .street-intro p{max-width:none!important;margin:0;font-size:16px!important}
+body#top .street-scene{position:relative!important;display:block!important;width:min(100%,1400px)!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1671/941!important;margin:0 auto!important;overflow:hidden!important;background:#080b10!important;isolation:isolate}
+body#top .street-scene .street-art{position:absolute!important;inset:0!important;z-index:-3!important;background:url("night-rochester.webp") center/100% 100% no-repeat!important}
+body#top .street-scene .street-shade{display:none!important}
+body#top .street-cloud-drift{position:absolute;inset:0;pointer-events:none;inset:0 0 68% 45%;overflow:hidden;clip-path:none;mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%);opacity:.35}
+body#top .station-window-lights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.station-window-lights rect{fill:#181510;opacity:0;animation:window-dim 16s steps(1,end) infinite}
+@keyframes window-dim{0%,68%,100%{opacity:0}70%,86%{opacity:.55}88%{opacity:.15}}
+body#top .street-waterfall-motion{left:68.4%!important;top:57.8%!important;width:13.1%!important;height:6.7%!important;opacity:.42!important;clip-path:polygon(0 0,100% 0,98% 90%,4% 100%)}
+body#top .street-performer-motion,body#top .street-building-lights{display:none!important}
+body#top .station-console{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;width:min(94%,1400px);margin:22px auto 30px}
+body#top .station-console .street-deck{position:static!important;inset:auto!important;width:auto!important;min-height:0!important;display:flex!important;flex-direction:column;align-items:stretch;gap:10px;padding:20px!important;margin:0!important}
+body#top .station-console .street-deck-top{display:flex;justify-content:space-between;align-items:center}
+body#top .station-console .street-track{white-space:normal!important;overflow-wrap:anywhere;font-size:clamp(20px,2.3vw,32px);margin:0}
+body#top .station-console .street-state{white-space:normal!important}
+body#top .station-console .street-controls{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:10px;align-items:center}
+body#top .station-console .street-controls input{margin:0;width:90px;min-height:36px}
+body#top .station-console #dj-toggle{position:static!important;inset:auto!important;display:inline-flex!important;margin:0!important;min-height:40px}
+body#top .station-console #chat{position:static!important;inset:auto!important;width:auto!important;min-width:0!important;height:auto!important;max-height:none!important;margin:0!important;padding:18px!important;display:flex!important;flex-direction:column;gap:8px;overflow:visible!important}
+body#top .station-console #radio-chat-messages{height:clamp(180px,27vh,300px)!important;min-height:0!important;overflow:auto!important;margin:0!important;padding:10px!important;overscroll-behavior:contain}
+body#top .station-console .radio-chat-form{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;margin:0!important}
+body#top .station-console .radio-chat-form label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+body#top .station-console #radio-chat-name{grid-column:1/-1!important}
+body#top .station-console #radio-chat-message{grid-column:1!important}
+body#top .station-console #radio-chat-send{grid-column:2!important;grid-row:2!important}
+body#top .station-console .radio-chat-form input,body#top .station-console .radio-chat-form button{min-width:0!important;min-height:44px!important;margin:0!important;font-size:16px!important}
+body#top .station-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+body#top .station-links .street-wall,body#top .station-links .street-ad-slot,body#top .station-links .street-mobile-ad{position:static!important;inset:auto!important;transform:none!important;width:auto!important;height:auto!important;min-height:40px!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;padding:9px 13px!important;background:#24201a!important;border:1px solid #8e7147!important;color:#f6e2bf!important;text-decoration:none;font:700 14px/1.3 Arial,sans-serif}
+body#top .station-links .street-wall b{font:inherit!important;text-shadow:none!important}
+body#top .station-links .street-mobile-ad .sponsor-poster{display:none!important}
+body#top .station-console .radio-chat-help,body#top .station-console .community-note{font-size:12px;line-height:1.4;margin:0}
+@media(max-width:760px){
+ body#top>header{padding:10px max(12px,env(safe-area-inset-left))!important}
+ body#top>header .radio-actions{display:flex!important;flex-wrap:wrap!important;gap:6px!important;width:100%!important;max-width:none!important;overflow:visible!important}
+ body#top>header .radio-action{width:auto!important;min-height:36px!important;height:auto!important;padding:8px!important;font-size:10px!important}
+ body#top .station-console{grid-template-columns:minmax(0,1fr);gap:14px;width:calc(100% - 24px);margin:14px auto 22px}
+ body#top>main>.street-intro{width:calc(100% - 24px)!important;padding:16px 0 12px}
+ body#top .station-console .street-deck,body#top .station-console #chat{padding:14px!important}
+ body#top .station-console #radio-chat-messages{height:220px!important}
+}
+@media(prefers-reduced-motion:reduce){.station-window-lights rect{animation:none!important;opacity:0!important}}
+
+body#top .street-cloud-drift:before,body#top .street-cloud-drift:after{top:0!important;height:100%!important;left:0!important;right:0!important;opacity:.12!important}
