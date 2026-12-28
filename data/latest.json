@@ -1,9 +1,27 @@
 {
-  "generated_at": "2026-12-28T17:46:41.535392+00:00",
+  "generated_at": "2026-12-28T18:49:53.244083+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "Ontario County Sheriff's Office looking for missing woman",
+      "url": "https://13wham.com/news/local/ontario-county-sheriffs-office-looking-for-missing-woman",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-28T18:11:16+00:00",
+      "summary": "The Ontario County Sheriff's Office is asking for help finding a missing woman.",
+      "image_url": "https://13wham.com/resources/media2/322x429/322/986/0x0/90/97154afc-883c-40d0-8d80-dfc7b9a305d0-AshleyLathey.png?crop_fill=1&size=985x554"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Missing woman: Have you seen Ashley Lathey?",
+      "url": "https://www.rochesterfirst.com/missing-persons/missing-woman-have-you-seen-ashley-lathey/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-28T17:57:30+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — The Ontario County Sheriff's Office needs help searching for a missing woman who is believed to be in Rochester. According to deputies, 32-year-old Ashley Lathey was last heard from on December 19 during a phone call. None of her family members have been",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Ashley-Lathey.png?w=900"
+    },
     {
       "category": "Rochester NY",
       "title": "Man charged after stealing vehicle with kids inside on Christmas Eve, Rochester police say",
@@ -255,27 +273,49 @@
       "published_at": "2026-12-25T02:04:25+00:00",
       "summary": "Phelps couple arrested after dog, cat, and children found living in unlivable conditions",
       "image_url": "https://13wham.com/resources/media2/16x9/1024/986/center/90/ccefd935-a6f5-4866-836d-d57c113b16f3-OntarioCountygenericimage.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Bright Spot: Rochester General Hospital honoring patients one ornament at a time",
-      "url": "https://13wham.com/news/local/bright-spot-rochester-general-hospital-honoring-patients-one-ornament-at-a-timeholiday-season-ornaments-christmas-tree-inpatient-oncology-unit-mental-well-being-holiday-cheer",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-25T00:17:36+00:00",
-      "summary": "Bright Spot: Rochester General Hospital honoring patients one ornament at a time",
-      "image_url": "https://13wham.com/resources/media2/16x9/1280/986/center/90/c974ee9f-6e98-4ffa-b3a6-8c5488a46777-Twopeopleposeforphoto.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "'Back behind the wok:' Dian Zhao Lin reunites with family after ICE detention in Batavia",
-      "url": "https://13wham.com/news/local/mount-morris-restaurant-owner-released-from-ice-custody-according-to-family-dian-zhao-lin-livingston-county-petitions-demonstrations-kathy-hochul-community-outrage",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-24T23:49:27+00:00",
-      "summary": "Mount Morris restaurant owner Dian Zhao Lin is back behind the wok after 65 days in ICE custody. Detained in October, he drew major community support, including 7,000 petition signatures and Gov. Hochul. Case ongoing.",
-      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/afa2c3d2-83e8-4017-aaf2-7202e4bb5977-LIN1.png"
     }
   ],
   "articles": [
+    {
+      "id": "8178e00e065d6ae0",
+      "category": "Rochester NY",
+      "title": "Ontario County Sheriff's Office looking for missing woman",
+      "dek": "The Ontario County Sheriff's Office is asking for help finding a missing woman.",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Ontario County Sheriff's Office looking for missing woman. The publisher's available report summary says: The Ontario County Sheriff's Office is asking for help finding a missing woman.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Ontario County Sheriff's Office looking for missing woman",
+          "url": "https://13wham.com/news/local/ontario-county-sheriffs-office-looking-for-missing-woman",
+          "published_at": "2026-12-28T18:11:16+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-28T18:11:16+00:00",
+      "published_at": "2026-12-28T18:49:53.634620+00:00",
+      "created_at": "2026-12-28T18:49:53.634620+00:00",
+      "image_url": "https://13wham.com/resources/media2/322x429/322/986/0x0/90/97154afc-883c-40d0-8d80-dfc7b9a305d0-AshleyLathey.png?crop_fill=1&size=985x554",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "dd7f1374a31c6df0",
+      "category": "Rochester NY",
+      "title": "Missing woman: Have you seen Ashley Lathey?",
+      "dek": "ROCHESTER, N.Y. (WROC) — The Ontario County Sheriff's Office needs help searching for a missing woman who is believed to be in Rochester. According to deputies, 32-year-old Ashley Lathey was last heard from on December 19 during a phone call. None of her family members have been",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Missing woman: Have you seen Ashley Lathey?. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — The Ontario County Sheriff's Office needs help searching for a missing woman who is believed to be in Rochester. According to deputies, 32-year-old Ashley Lathey was last heard from on December 19 during a phone call. None of her family members have been\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Missing woman: Have you seen Ashley Lathey?",
+          "url": "https://www.rochesterfirst.com/missing-persons/missing-woman-have-you-seen-ashley-lathey/",
+          "published_at": "2026-12-28T17:57:30+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-28T17:57:30+00:00",
+      "published_at": "2026-12-28T18:49:53.634620+00:00",
+      "created_at": "2026-12-28T18:49:53.634620+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Ashley-Lathey.png?w=900",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "0fe22172b7b1a338",
       "category": "Rochester NY",
@@ -331,8 +371,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-28T16:53:46+00:00",
-      "published_at": "2026-12-28T17:46:41.599044+00:00",
-      "created_at": "2026-12-28T17:46:41.599044+00:00",
+      "published_at": "2026-12-28T18:49:53.634620+00:00",
+      "created_at": "2026-12-28T18:49:53.634620+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-24-171055.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -351,8 +391,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-28T14:25:46+00:00",
-      "published_at": "2026-12-28T17:46:41.599044+00:00",
-      "created_at": "2026-12-28T17:46:41.599044+00:00",
+      "published_at": "2026-12-28T18:49:53.634620+00:00",
+      "created_at": "2026-12-28T18:49:53.634620+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Pavilion-house-fire.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -371,8 +411,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-28T13:44:10+00:00",
-      "published_at": "2026-12-28T17:46:41.599044+00:00",
-      "created_at": "2026-12-28T17:46:41.599044+00:00",
+      "published_at": "2026-12-28T18:49:53.634620+00:00",
+      "created_at": "2026-12-28T18:49:53.634620+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Untitled-December-28-2026-at-08.38.14.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -391,8 +431,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-28T12:43:45+00:00",
-      "published_at": "2026-12-28T17:46:41.599044+00:00",
-      "created_at": "2026-12-28T17:46:41.599044+00:00",
+      "published_at": "2026-12-28T18:49:53.634620+00:00",
+      "created_at": "2026-12-28T18:49:53.634620+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/WHEC-Earth-Design-8.png",
       "writer_mode": "automated-source-digest"
     },
@@ -777,7 +817,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 25,
+  "article_count": 27,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -788,7 +828,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-28T17:46:41.599235+00:00",
+    "last_attempt_at": "2026-12-28T18:49:53.634806+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
