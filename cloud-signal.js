@@ -1,4 +1,5 @@
-// Cloud projections use the same UTC-aligned 30-second slots for every listener.
+import {selectCloudSlot} from "./cloud-schedule.mjs";
+// Shared UTC-aligned timing keeps ad rotations consistent for all listeners.
 (()=>{
  "use strict";
  const scene=document.querySelector(".street-scene");
@@ -11,14 +12,13 @@
  let ads=[],current="";
  function safe(raw){try{const u=new URL(raw);return u.protocol==="https:"&&!u.username&&!u.password?u.href:"";}catch{return "";}}
  function update(){
-  const now=Date.now(),slot=Math.floor(now/30000),position=slot%30,cycle=Math.floor(slot/30);
-  const active=ads.filter(a=>Number(a.expires_at)>now);
-  const ad=position===0?null:active.length?active[(cycle*29+position-1)%active.length]:undefined;
-  const key=ad===null?"available":ad?.id||"";
+  const now=Date.now(),slot=Math.floor(now/30000),picked=selectCloudSlot(ads,now);
+  const ad=picked.kind==="paid"?picked.ad:null;
+  const key=picked.kind==="available"?"available":ad?.id||"";
   if(!key){layer.hidden=true;current="";return;}
   layer.hidden=false;
-  if(key+":"+slot!==current){
-   current=key+":"+slot;layer.classList.remove("cloud-changing");
+  if(key!==current){
+   current=key;layer.classList.remove("cloud-changing");
    if(ad){
     const media=safe(ad.media_url);
     if(!media||!media.startsWith(api+"/file/")){layer.hidden=true;return;}
