@@ -6,7 +6,7 @@ const el=(t,s)=>{const n=document.createElement(t);if(s!=null)n.textContent=s;re
 const box=el("details");box.className="radio-rewards";const summary=el("summary","Points & rewards"),panel=el("div"),balance=el("p"),status=el("p"),actions=el("div"),check=el("button","Daily check-in +5"),spin=el("button","Arcade spin · 10 points"),shop=el("div");
 panel.className="radio-reward-panel";actions.className="radio-reward-actions";shop.className="radio-reward-shop";status.setAttribute("role","status");
 for(const b of [check,spin])b.type="button";
-actions.append(check,spin);panel.append(balance,el("p","Earn points by visiting, posting, uploading, voting and winning battles. Battle losses cost 20 points. Spend on park cosmetics or up to 3 arcade spins per UTC day."),actions,shop,status);box.append(summary,panel);root.append(box);
+actions.append(check,spin);panel.append(balance,el("p","Earn points by visiting, posting, uploading and voting. Spend them on park cosmetics or arcade spins. Battle winners earn separate Flex Points."),actions,shop,status);box.append(summary,panel);root.append(box);
 let data=null,busy=false;
 async function call(action,extra={}){
  const m=window.__585ParkIdentity?.get();if(!m)throw Error("Join the park to earn and spend points.");
@@ -42,3 +42,4 @@ async function run(action,extra={}){
 check.onclick=()=>run("checkin");spin.onclick=()=>run("spin");box.addEventListener("toggle",load);
 window.addEventListener("585:park-identity",load);window.addEventListener("585:points-changed",load);
 })();
+

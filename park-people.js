@@ -149,8 +149,9 @@ composer.onsubmit=async e=>{
 input.oninput=()=>input.setCustomValidity("");
 function geometry(n,s,kind,art,live,customRatio=0){
  let x=s.x,y=s.y,w=s.w,h=s.h;
+ if(kind==="rear"||kind==="dj")x=s.x+s.w/2;
  if(live&&(kind==="rear"||kind==="dj")){
-  if(kind==="dj"&&customRatio)h*=1.65;w=h*(customRatio||ratios[art]);x=s.x+(s.w-w)/2;
+  if(kind==="dj"&&customRatio)h*=1.65;w=h*(customRatio||ratios[art]);x=s.x+s.w/2;
  }
  if(kind==="seat"){
   h=s.h*(customRatio?1:((art===5||art===6)?1.38:1));w=h*(customRatio||ratios[art]);y=s.foot-h;
@@ -168,15 +169,18 @@ function render(){
  const recent=new Map();for(const m of messages.slice(0,20)){
   const id=m.park_avatar_id||m.visitor_id;if(id){if(!recent.has(id))recent.set(id,[]);recent.get(id).push(m);}
  }
- const list=[...visitors];list.sort((a,b)=>{
-  const am=recent.get(a.avatar_id)?.[0]?.id||0,bm=recent.get(b.avatar_id)?.[0]?.id||0;
-  return bm-am||a.avatar_id.localeCompare(b.avatar_id);
- });
+ const sceneId=window.__585SceneId||"mlk";
  const assignment=new Map(),free=new Set(slots.map((_,i)=>i).slice(1));
- for(const v of list.slice(0,slots.length-1)){
-  const start=1+hash(v.avatar_id)%(slots.length-1);
-  let i=Array.from({length:slots.length},(_,j)=>(start+j)%slots.length).find(k=>free.has(k));
-  if(i==null)break;free.delete(i);assignment.set(i,v);
+ const list=visitors.filter(v=>(v.scene_id||"mlk")===sceneId);
+ for(const v of list){
+  const i=Number(v.scene_slot);
+  if(i>=1&&i<slots.length&&free.has(i)){free.delete(i);assignment.set(i,v);}
+ }
+ // Older sessions without a placement appear only in the remaining MLK Park spots.
+ for(const v of list.filter(v=>!v.scene_slot&&sceneId==="mlk")){
+  if(!free.size)break;const start=1+hash(v.avatar_id)%(slots.length-1);
+  const i=Array.from({length:slots.length},(_,j)=>(start+j)%slots.length).find(k=>free.has(k));
+  if(i!=null){free.delete(i);assignment.set(i,v);}
  }
  nodes.forEach((p,i)=>{
   const s=slots[i],v=assignment.get(i),live=!!v;
@@ -185,7 +189,7 @@ function render(){
    name=v.nickname;
    const chosen=/^style:([1-8])$/.exec(v.appearance_seed||"");
    art=chosen?Number(chosen[1]):1+hash(v.avatar_id)%8;base="";
-  }else if(s.kind==="seat")base="";
+  }else if(s.kind==="seat"||art>6)base="";
 
   let posed=null,ratio=0;
   if(live){
@@ -213,7 +217,7 @@ function render(){
   p.n.classList.toggle("cast-posed",!!posed);
   for(const c of ["amber-frame","ice-frame","violet-frame","amber-bubble","ice-bubble","park-patron"])p.n.classList.toggle("reward-"+c,live&&[v.frame,v.bubble,v.badge].includes(c));
   p.n.querySelector(".cast-mic").hidden=!(live&&v.battle_ready);
-  geometry(p.n,s,s.kind,art,live,posed?.ratio||0);p.label.textContent=name+(live&&v.badge==="park-patron"?" ◆":"");p.n.title=name;p.owner=v?.avatar_id||null;
+  geometry(p.n,s,s.kind,art,live,posed?.ratio||0);p.label.textContent=name+(live&&v.badge==="park-patron"?" ◆":"");p.n.title=name;p.owner=v?.avatar_id||null;if(live)p.n.dataset.avatarId=v.avatar_id;else delete p.n.dataset.avatarId;
   const queue=live?recent.get(v.avatar_id)||[]:[];
   const m=queue.length?queue[bubbleTick()%queue.length]:null;
   p.bubble.hidden=!m;p.bubble.textContent=m?messagePage(m.message,Math.floor(bubbleTick()/Math.max(1,queue.length))):"";
@@ -232,19 +236,51 @@ function render(){
  }
  requestAnimationFrame(layoutLabels);
 }
+// Locate the head in transparent character art so labels follow the artwork.
+const headCache=new Map();
+function headAnchor(img){
+ const key=img.currentSrc||img.src;
+ if(headCache.has(key))return headCache.get(key);
+ if(!img.complete||!img.naturalWidth)return {x:.5,y:0};
+ let result={x:.5,y:0};
+ try{
+  const c=document.createElement("canvas");c.width=80;c.height=120;
+  const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,80,120);
+  const data=ctx.getImageData(0,0,80,120).data;let first=-1,min=80,max=-1;
+  for(let y=0;y<120;y++){
+   let count=0,lo=80,hi=-1;
+   for(let x=0;x<80;x++)if(data[(y*80+x)*4+3]>70){count++;lo=Math.min(lo,x);hi=Math.max(hi,x);}
+   if(count<3)continue;
+   if(first<0)first=y;if(y>first+8)break;
+   min=Math.min(min,lo);max=Math.max(max,hi);
+  }
+  if(first>=0&&max>=min)result={x:(min+max+1)/160,y:first/120};
+ }catch{/* Cross-origin artwork may not expose pixel data. */}
+ headCache.set(key,result);return result;
+}
 function layoutLabels(){
  const bounds=scene.getBoundingClientRect();if(!bounds.width)return;
  const occupied=[];
  for(const p of nodes){
-  p.n.style.setProperty("--label-x","0px");p.n.style.setProperty("--label-up","0px");
-  let r=p.label.getBoundingClientRect(),dx=Math.max(bounds.left+2-r.left,Math.min(0,bounds.right-2-r.right)),up=0;
+  const host=p.n.getBoundingClientRect(),image=p.night.getBoundingClientRect(),head=headAnchor(p.night);
+  const flipped=p.n.classList.contains("cast-live-dj"),hx=image.left+image.width*(flipped?1-head.x:head.x);
+  const hy=image.top+image.height*head.y;
+  p.n.style.setProperty("--label-x",(hx-(host.left+host.width/2))+"px");
+  p.n.style.setProperty("--name-width",Math.max(24,Math.min(130,2*Math.min(hx-bounds.left,bounds.right-hx)-4))+"px");
+  let up=host.top-hy;
+  p.n.style.setProperty("--label-up",up+"px");
+  let r=p.label.getBoundingClientRect();
   const overlaps=(a,b)=>a.left<b.right+2&&a.right>b.left-2&&a.top<b.bottom+2&&a.bottom>b.top-2;
-  while(occupied.some(o=>overlaps({left:r.left+dx,right:r.right+dx,top:r.top-up,bottom:r.bottom-up},o))&&up<48)up+=Math.max(10,r.height+2);
-  p.n.style.setProperty("--label-x",dx+"px");p.n.style.setProperty("--label-up",up+"px");
-  occupied.push({left:r.left+dx,right:r.right+dx,top:r.top-up,bottom:r.bottom-up});
+  // Keep the label centered over its own head even when nearby labels need a small vertical offset.
+  while(occupied.some(o=>overlaps(r,o))&&r.top-r.height-2>=bounds.top){
+   up+=r.height+2;p.n.style.setProperty("--label-up",up+"px");r=p.label.getBoundingClientRect();
+  }
+  if(r.top<bounds.top+1){up-=bounds.top+1-r.top;p.n.style.setProperty("--label-up",up+"px");r=p.label.getBoundingClientRect();}
+  occupied.push(r);
  }
  layoutBubbles(bounds,occupied);
 }
+for(const p of nodes)for(const im of [p.night,p.day])im.addEventListener("load",()=>requestAnimationFrame(layoutLabels));
 // Pack messages near their speakers, keeping a narrow gap between neighboring bubbles.
 function layoutBubbles(bounds,labels){
  const gap=3,edge=3,placed=[],obstacles=labels.map(r=>({left:r.left-bounds.left,top:r.top-bounds.top,right:r.right-bounds.left,bottom:r.bottom-bounds.top}));
@@ -311,7 +347,7 @@ async function poll(){
  try{
   const [s,c]=await Promise.allSettled([call("/park/avatars",null,""),call("/api/radio/chat",null,"")]);
   visitors=s.value?.avatars||[];messages=(c.value?.messages||[]).slice().reverse().slice(0,20);
-  if(active&&avatar&&!visitors.some(v=>v.avatar_id===avatar))visitors.unshift({avatar_id:avatar,nickname:user.nickname});
+
   render();lastPoll=Date.now();
  }catch{}finally{polling=false;}
 }

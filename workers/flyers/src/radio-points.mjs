@@ -33,14 +33,9 @@ export async function visit(db,m){
  const now=Date.now();
  await db.prepare("INSERT INTO radio_point_events(event_key,actor_key,kind,delta,created_at) SELECT ?,?,'visit',1,? WHERE NOT EXISTS(SELECT 1 FROM radio_point_events WHERE actor_key=? AND kind='visit' AND created_at>?)").bind("visit:"+crypto.randomUUID(),m.key,now,m.key,now-1800000).run();
 }
-export async function rankings(db){
- await ensurePoints(db);
- const {results}=await db.prepare("SELECT avatar_id,nickname,appearance_seed,points FROM radio_members ORDER BY points DESC,nickname COLLATE NOCASE,actor_key LIMIT 100").all();
- return (results||[]).map((r,i)=>({...r,rank:i+1}));
-}
 export async function awardBattles(db){
  await ensurePoints(db);
- const {results}=await db.prepare("SELECT id,a_actor,a_avatar,a_name,b_actor,b_avatar,b_name,winner FROM rap_battles b WHERE state='finished' AND winner IN ('a','b') AND NOT EXISTS(SELECT 1 FROM radio_point_events e WHERE e.event_key='battle:'||b.id||':a') LIMIT 100").all();
+ const {results}=await db.prepare("SELECT id,a_actor,a_avatar,a_name,b_actor,b_avatar,b_name,winner FROM rap_battles b WHERE state='finished' AND accepted_at IS NULL AND winner IN ('a','b') AND NOT EXISTS(SELECT 1 FROM radio_point_events e WHERE e.event_key='battle:'||b.id||':a') LIMIT 100").all();
  for(const b of results||[]){
   for(const side of ["a","b"]){
    const key=b[side+"_actor"],avatar=b[side+"_avatar"],nickname=b[side+"_name"];if(!key||!avatar)continue;

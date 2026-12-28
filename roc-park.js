@@ -47,6 +47,7 @@ function makeWindowMasks(base){
 function paintScene(c,base,t,night){
  c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
  c.drawImage(base,0,0,W,H);
+ if(night&&activeScene==="subway"){c.fillStyle="rgba(13,20,34,.46)";c.fillRect(0,0,W,H);}
  if(night&&activeScene==="mlk"){
   windowMasks.forEach((m,i)=>{
    const dim=Math.pow((1+Math.cos(TAU*t*(i%3+1)+i*1.73))/2,12);
@@ -87,7 +88,7 @@ window.addEventListener("585:scene-load",async e=>{
  const id=e.detail.id,v=++sceneVersion;
  const base=id==="mlk"?"park-cast/scene-":"park-cast/scenes/"+id+"-";
  try{
-  const a=await Promise.all([base+"night.webp",base+"day.webp"].map(load));
+  const a=await Promise.all((id==="subway"?["park-cast/scenes/subway-day.webp","park-cast/scenes/subway-day.webp"]:[base+"night.webp",base+"day.webp"]).map(load));
   if(v!==sceneVersion)return;
   images=a;activeScene=id;if(id==="mlk")makeWindowMasks(a[0]);
   canvas.setAttribute("aria-label",e.detail.name+" with live chat visitors");
@@ -115,7 +116,7 @@ updateWeather();setInterval(updateWeather,1800000);
 "use strict";
 const media=matchMedia("all"),wideNav=matchMedia("(min-width: 761px) and (pointer: fine), (min-width: 951px)");
 const main=document.querySelector("body#top>main");if(!main)return;
-const tabs=[["rotation","Rotation"],["rankings","Rankings"],["upload","Upload"],["battles","Battles"],["live","Streams"],["ads","Ads"]];
+const tabs=[["rotation","Rotation"],["upload","Upload"],["battles","Battles"],["live","Streams"],["ads","Ads"]];
 let shell=null,nav=null,places=[],buttons=[],active="rotation";
 function select(id,changeHash=true){
  if(!shell||!tabs.some(t=>t[0]===id))return;
@@ -123,7 +124,7 @@ function select(id,changeHash=true){
  for(const {id:key,wrap} of places)wrap.hidden=key!==id;
  buttons.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});
  const ad=shell.querySelector(".mobile-ads-view iframe");if(id==="ads"&&ad&&!ad.src)ad.src="advertise.html?v=mobile";
- const battle=shell.querySelector(".mobile-battles-view iframe");if(id==="battles"&&battle&&!battle.src)battle.src="battle-arena.html?v=1";
+ const battle=shell.querySelector(".mobile-battles-view iframe");if(id==="battles"&&battle&&!battle.src)battle.src="battle-arena.html?v=3";
  shell.scrollTop=0;
  if(changeHash&&id!=="ads")history.replaceState(null,"","#"+id);
 }
@@ -166,5 +167,6 @@ wideNav.addEventListener?.("change",()=>{if(shell&&nav){if(wideNav.matches)shell
 window.addEventListener("hashchange",()=>{if(shell)select(location.hash.slice(1)==="chart"?"rotation":location.hash.slice(1),false);});
 update();
 })();
+
 
 

@@ -209,18 +209,11 @@ body#top .park-dj-bubble[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){
  body#top :is(.mobile-radio-nav,.park-dialog,.park-presence) *{animation:none!important;transition:none!important}
 }
-/* One listener-ranked rotation list */
+/* Station playlist */
 body#top #rotation #talent-list{display:grid;gap:8px}
 body#top #rotation .talent-track{position:relative;margin:0!important;padding:11px 12px!important}
-body#top #rotation .rotation-rank{
- margin:0 0 6px;color:var(--park-muted);font:750 11px/1.2 system-ui;letter-spacing:.1em;
-}
-body#top #rotation .rotation-rank span{letter-spacing:.06em;text-transform:uppercase}
-body#top #rotation .rotation-leader{border-left:3px solid var(--park-copper)!important}
-body#top #rotation .rotation-leader .rotation-rank{color:var(--park-copper)}
 body#top #rotation .talent-track-head{gap:7px!important}
 body#top #rotation .talent-track-head [data-track]{flex:none}
-body#top .mobile-radio-nav [data-tab=chart]{display:none!important}
 @media(min-width:761px) and (pointer:fine), (min-width:951px){
  body#top>main>.mobile-radio-panel{
   contain:size;min-height:0!important;height:100%!important;max-height:calc(100dvh - 96px)!important;
@@ -233,18 +226,4 @@ body#top .mobile-radio-nav [data-tab=chart]{display:none!important}
 @media(max-width:760px), (max-width:950px) and (pointer:coarse){
  body#top>.mobile-radio-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
  body#top #rotation .talent-track{padding:8px!important}
- body#top #rotation .rotation-rank{margin-bottom:3px;font-size:10px}
-}
-body#top .mobile-radio-nav [data-tab=rankings]::before{content:"▥"}
-body#top .radio-rank-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
-body#top .radio-rank-row{
- display:grid;grid-template-columns:25px 32px minmax(0,1fr) auto;align-items:center;gap:7px;
- padding:7px 9px;background:var(--park-raised);border:1px solid var(--park-line);border-radius:7px;
-}
-body#top .radio-rank-number{color:var(--park-copper);font:750 11px system-ui}
-body#top .radio-rank-avatar{width:32px;height:36px;object-fit:contain}
-body#top .radio-rank-name{overflow-wrap:anywhere;font:700 14px system-ui}
-body#top .radio-rank-points{color:var(--park-copper);font:700 12px system-ui;white-space:nowrap}
-@media(max-width:760px), (max-width:950px) and (pointer:coarse){
- body#top>.mobile-radio-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 }
