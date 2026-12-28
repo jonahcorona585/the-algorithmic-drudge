@@ -1,4 +1,5 @@
 import * as T from "three";
+import {cityMaterials,groundMaterial,facadeMaterial,propMaterial} from "./materials.js";
 import {addDetails} from "./city-detail.js";
 import {addPhotoFacades} from "./photo-facades.js";
 import {flatTerrain,roadProfile} from "./terrain.js";
@@ -29,9 +30,10 @@ function surface(polys,color,y,terrain=flatTerrain){
  const g=new T.BufferGeometry();g.setIndex(idx);g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.computeVertexNormals();
  return new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:.92,side:T.DoubleSide}));
 }
-function ribbons(lines,color,y,extra=0,terrain=flatTerrain){
- const pos=[],idx=[];
+function ribbons(lines,color,y,extra=0,terrain=flatTerrain,maps,kind="asphalt"){
+ const pos=[],idx=[],uv=[];
  for(const [,width,pts,bridge] of lines){
+  let along=0;
   const profile=roadProfile(pts,bridge,terrain);
   for(let i=1;i<pts.length;i++){
    const [ax,az]=pts[i-1],[bx,bz]=pts[i],dx=bx-ax,dz=bz-az,l=Math.hypot(dx,dz);
@@ -41,30 +43,20 @@ function ribbons(lines,color,y,extra=0,terrain=flatTerrain){
     const k=pos.length/3;
     for(const t of [j/count,(j+1)/count]){
      const x=ax+dx*t,z=az+dz*t;
-     for(const side of [1,-1]){const xx=x+nx*side,zz=z+nz*side;pos.push(xx,profile(xx,zz,i-1,t)+y,zz);}
+     for(const side of [1,-1]){const xx=x+nx*side,zz=z+nz*side;pos.push(xx,profile(xx,zz,i-1,t)+y,zz);uv.push(along+t*l,side*w); }
     }
     idx.push(k,k+2,k+1,k+1,k+2,k+3);
    }
+   along+=l;
   }
  }
  const g=new T.BufferGeometry();g.setIndex(idx);g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
+ g.setAttribute("paveUv",new T.Float32BufferAttribute(uv,2));
  const material=new T.MeshStandardMaterial({color,roughness:.96,side:T.DoubleSide});
- applyPavement(material);
+ groundMaterial(material,maps,kind,true);
  return new T.Mesh(g,material);
 }
-function applyPavement(material){
- material.onBeforeCompile=sh=>{
-  sh.vertexShader="varying vec3 vPave;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n vPave=position;");
-  sh.fragmentShader="varying vec3 vPave;\n"+sh.fragmentShader.replace("#include <color_fragment>",[
-   "#include <color_fragment>",
-   "float dist=length(vViewPosition);float near=1.0-smoothstep(20.0,65.0,dist);",
-   "float grain=fract(sin(dot(floor(vPave.xz*23.0),vec2(12.9898,78.233)))*43758.5453);",
-   "float wear=sin(vPave.x*.31+sin(vPave.z*.29))*sin(vPave.z*.19);",
-   "diffuseColor.rgb*=.98+.035*wear+near*(grain-.5)*.14;"
-  ].join("\n"));
- };
-}
-function terrainMesh(terrain,waterAreas){
+function terrainMesh(terrain,waterAreas,maps){
  const [x0,x1,z0,z1]=terrain.bounds;
  const axis=(a,b,n)=>[...Array.from({length:8},(_,i)=>a-(8-i)*115),...Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1)),...Array.from({length:8},(_,i)=>b+(i+1)*115)];
  const xs=axis(x0,x1,terrain.width),zs=axis(z0,z1,terrain.rows),p=[],idx=[];
@@ -73,7 +65,7 @@ function terrainMesh(terrain,waterAreas){
   const k=j*xs.length+i;idx.push(k,k+xs.length,k+1,k+1,k+xs.length,k+xs.length+1);
  }
  const g=new T.BufferGeometry();g.setIndex(idx);g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.computeVertexNormals();
- const m=new T.MeshStandardMaterial({color:0x77756d,roughness:1});applyPavement(m);
+ const m=new T.MeshStandardMaterial({color:0x77756d,roughness:1});groundMaterial(m,maps,"earth");
  // Cut the river out of the ground, so sloped elevation cannot poke through water.
  const mask=document.createElement("canvas");mask.width=mask.height=1024;
  const ctx=mask.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,1024,1024);ctx.fillStyle="black";
@@ -90,21 +82,25 @@ function terrainMesh(terrain,waterAreas){
  m.customProgramCacheKey=()=>"rochester-land-mask";
  return new T.Mesh(g,m);
 }
-function buildings(data,night,terrain){
- const p=[],n=[],c=[],bases=[];let base=0;
- const tri=(a,b,d,normal,color)=>{for(const v of [a,b,d]){p.push(...v);n.push(...normal);c.push(color.r,color.g,color.b);bases.push(base);}};
+function buildings(data,night,terrain,maps){
+ const p=[],n=[],c=[],bases=[],facades=[];let base=0,style=0;
+ const tri=(a,b,d,normal,color,uv=[[0,0,0],[0,0,0],[0,0,0]])=>{[a,b,d].forEach((v,i)=>{p.push(...v);n.push(...normal);c.push(color.r,color.g,color.b);bases.push(base);facades.push(...uv[i],style);});};
  for(const [poly,h,type,name] of data){
   if(poly.length<3)continue;
   const rng=random(hash(name||poly[0].join(","))),pal=palettes[type]||palettes.yes;
   const cx=poly.reduce((s,p)=>s+p[0],0)/poly.length,cz=poly.reduce((s,p)=>s+p[1],0)/poly.length;
   base=terrain.height(cx,cz);
+  const modern=type==="office"||type==="commercial";
+  const stone=type==="church"||type==="parking";
+  style=(modern&&rng()<.76?2:stone?1:rng()<.30?1:0)+rng()*.90;
   const color=col(pal[Math.floor(rng()*pal.length)]),roof=color.clone().multiplyScalar(.72);
   let area=0;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];area+=a[0]*b[1]-b[0]*a[1];}
   for(let i=0;i<poly.length;i++){
    const a=poly[i],b=poly[(i+1)%poly.length],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(len<.03)continue;
    const sign=area>0?1:-1,normal=[sign*dz/len,0,-sign*dx/len];
    const A=[a[0],terrain.height(...a)-.15,a[1]],B=[b[0],terrain.height(...b)-.15,b[1]],C=[b[0],base+h,b[1]],D=[a[0],base+h,a[1]];
-   tri(A,B,C,normal,color);tri(A,C,D,normal,color);
+   tri(A,B,C,normal,color,[[0,A[1]-base,len],[len,B[1]-base,len],[len,h,len]]);
+   tri(A,C,D,normal,color,[[0,A[1]-base,len],[len,h,len],[0,h,len]]);
   }
   const pts=poly.map(([x,z])=>new T.Vector2(x,z));
   for(const [a,b,d] of T.ShapeUtils.triangulateShape(pts,[])){
@@ -113,31 +109,10 @@ function buildings(data,night,terrain){
   }
  }
  const g=new T.BufferGeometry();
+ g.setAttribute("cityFacade",new T.Float32BufferAttribute(facades,4));
  g.setAttribute("cityBase",new T.Float32BufferAttribute(bases,1));g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("normal",new T.Float32BufferAttribute(n,3));g.setAttribute("color",new T.Float32BufferAttribute(c,3));
  const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,side:T.DoubleSide});
- m.onBeforeCompile=sh=>{
-  sh.uniforms.uNight=night;
-  sh.vertexShader="attribute float cityBase; varying float vBase; varying vec3 vCityP; varying vec3 vCityN;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n vCityP=position; vCityN=normal; vBase=cityBase;");
-  sh.fragmentShader="uniform float uNight; varying float vBase; varying vec3 vCityP; varying vec3 vCityN;\n"+sh.fragmentShader.replace("#include <color_fragment>",[
-   "#include <color_fragment>",
-   "float wall=1.0-step(0.5,abs(vCityN.y));",
-   "vec2 tangent=normalize(vec2(vCityN.z,-vCityN.x)+vec2(0.00001));",
-   "float u=dot(vCityP.xz,tangent); vec2 cell=vec2(u/2.65,(vCityP.y-vBase)/3.15);",
-   "vec2 f=fract(cell); float pane=smoothstep(.16,.21,f.x)*(1.0-smoothstep(.73,.78,f.x))*smoothstep(.23,.28,f.y)*(1.0-smoothstep(.76,.81,f.y))*wall;",
-   "float rnd=fract(sin(dot(floor(cell),vec2(17.31,47.17)))*43758.54);",
-   "float brickRow=floor((vCityP.y-vBase)/.23); vec2 brick=fract(vec2(u/.48+mod(brickRow,2.0)*.5,(vCityP.y-vBase)/.23));",
-   "float mortar=(1.0-smoothstep(.025,.07,brick.x))+(1.0-smoothstep(.035,.09,brick.y));",
-   "float nearBrick=(1.0-smoothstep(12.0,32.0,length(vViewPosition)))*wall;",
-   "diffuseColor.rgb*=1.0-.11*min(1.0,mortar)*nearBrick;",
-   "float sill=(smoothstep(.15,.19,f.y)-smoothstep(.22,.26,f.y))*wall;",
-   "diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.23,sill);",
-   "vec3 glass=mix(vec3(.035,.052,.065),vec3(.14,.19,.22),rnd*.65);",
-   "diffuseColor.rgb=mix(diffuseColor.rgb,glass,pane*.88);",
-   "totalEmissiveRadiance+=vec3(1.0,.60,.25)*pane*uNight*step(.70,rnd)*.7;"
-  ].join("\n"));
- };
- // Emissive is declared in the standard fragment shader before the color chunk.
- m.customProgramCacheKey=()=> "rochester-facade-1";
+ facadeMaterial(m,maps,night);
  return new T.Mesh(g,m);
 }
 function inside(x,z,poly){
@@ -152,16 +127,29 @@ function instances(geo,material,items){
  });o.instanceMatrix.needsUpdate=true;return o;
 }
 export function createCity(data,terrain=flatTerrain,photos={}){
- const group=new T.Group(),night={value:0},time={value:0};
- const ground=terrainMesh(terrain,data.areas.filter(a=>a[0]==="water").map(a=>a[1]));group.add(ground);
+ const group=new T.Group(),night={value:0},time={value:0},maps=cityMaterials();
+ const ground=terrainMesh(terrain,data.areas.filter(a=>a[0]==="water").map(a=>a[1]),maps);group.add(ground);
  const by=k=>data.areas.filter(a=>a[0]===k).map(a=>a[1]);
- group.add(surface(by("green"),0x596c47,.07,terrain),surface(by("parking"),0x56575a,.08,terrain));
+ const green=surface(by("green"),0x596c47,.07,terrain),parking=surface(by("parking"),0x56575a,.08,terrain);
+ green.material=groundMaterial(green.material,maps,"grass");parking.material=groundMaterial(parking.material,maps,"parking");group.add(green,parking);
  const water=surface(by("water"),0x28535e,.10,terrain);
  water.material=new T.MeshPhongMaterial({color:0x315762,shininess:35,side:T.DoubleSide});
  water.material.onBeforeCompile=sh=>{
-  sh.uniforms.uTime=time;
+  sh.uniforms.uTime=time;sh.uniforms.uNight=night;sh.uniforms.riverNormal={value:maps.water};
   sh.vertexShader="varying vec3 vWater;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n vWater=position;");
-  sh.fragmentShader="uniform float uTime; varying vec3 vWater;\n"+sh.fragmentShader.replace("#include <color_fragment>","#include <color_fragment>\n float ripple=sin(vWater.x*.21+vWater.z*.37+uTime*.7)*sin(vWater.z*.45-uTime*.4)+.35*sin(vWater.z*.83+vWater.x*.13+uTime); diffuseColor.rgb*=.98+.045*ripple;");
+  sh.fragmentShader="uniform float uTime;uniform float uNight;uniform sampler2D riverNormal;varying vec3 vWater;\n"+sh.fragmentShader
+   .replace("#include <color_fragment>",`#include <color_fragment>
+    vec2 p=vWater.xz;
+    vec2 n1=texture2D(riverNormal,p/8.0+vec2(uTime*.009,uTime*.004)).xy*2.0-1.0;
+    vec2 n2=texture2D(riverNormal,mat2(.8,-.6,.6,.8)*p/13.0-vec2(uTime*.004,uTime*.006)).xy*2.0-1.0;
+    vec2 slope=n1*.72+n2*.48;
+    vec3 wn=normalize(vec3(slope.x,1.0,slope.y));
+    vec3 eye=normalize(cameraPosition-vWater);
+    float fres=pow(1.0-clamp(dot(wn,eye),0.0,1.0),3.0);
+    float grain=clamp(.5+dot(slope,vec2(.5,.5)),0.0,1.0);
+    vec3 sky=mix(vec3(.20,.28,.34),vec3(.035,.055,.09),uNight);
+    diffuseColor.rgb=mix(diffuseColor.rgb*mix(.78,1.12,grain),sky,fres*.68);
+   `).replace("#include <normal_fragment_maps>","#include <normal_fragment_maps>\n normal=normalize(mat3(viewMatrix)*wn);");
  };
  group.add(water);
  // Project building footprints onto the ground in the direction of the sun.
@@ -181,15 +169,15 @@ export function createCity(data,terrain=flatTerrain,photos={}){
  group.add(shade);
  const foot=new Set(["footway","path","pedestrian","steps","cycleway"]);
  const streets=data.roads.filter(r=>!foot.has(r[0])),paths=data.roads.filter(r=>foot.has(r[0]));
- const asphalt=ribbons(streets,0x41464a,.16,0,terrain);
+ const asphalt=ribbons(streets,0x41464a,.16,0,terrain,maps,"asphalt");
  const dryColor=asphalt.material.color.clone();
  function setWeather(w){
   const wet=!!w&&/(RA|DZ|SN|PL|FZ)/.test(w.phenomena||"");
   asphalt.material.roughness=wet?.30:.96;
   asphalt.material.color.copy(dryColor).multiplyScalar(wet?.72:1);
  }
- group.add(ribbons(streets,0x909088,.13,4.2,terrain),asphalt,ribbons(paths,0x959286,.20,0,terrain));
- group.add(buildings(data.buildings,night,terrain));
+ group.add(ribbons(streets,0x909088,.13,4.2,terrain,maps,"paving"),asphalt,ribbons(paths,0x959286,.20,0,terrain,maps,"paving"));
+ group.add(buildings(data.buildings,night,terrain,maps));
  const marks=[];
  for(const [type,w,pts,bridge] of streets){
   const profile=roadProfile(pts,bridge,terrain);
@@ -209,13 +197,35 @@ export function createCity(data,terrain=flatTerrain,photos={}){
    if(inside(x,z,poly)&&!data.buildings.some(([p])=>inside(x,z,p)))trees.push([x,z]);
   }
  }
- const trunks=[],crowns=[];
+ const trunks=[],crowns=[],tips=[],litter=[],branches=[];
  for(const [x,z] of trees.slice(0,550)){
-  const s=.72+rng()*.65;trunks.push([x,terrain.height(x,z)+1.4*s,z,.16*s,2.8*s,.16*s]);
-  crowns.push([x,terrain.height(x,z)+3.6*s,z,1.7*s,2.2*s,1.7*s,rng()*6.28,[0x455c3d,0x526746,0x596649][Math.floor(rng()*3)]]);
+  const size=.72+rng()*.65,y=terrain.height(x,z),turn=rng()*Math.PI*2;
+  trunks.push([x,y+1.4*size,z,.16*size,2.8*size,.16*size,turn]);
+  const tint=[0x526b42,0x66794a,0x566b40,0x718153][Math.floor(rng()*4)];
+  crowns.push([x,y+3.8*size,z,1.13*size,1.65*size,1.13*size,turn,tint]);
+  for(let j=0;j<6;j++){
+   const a=turn+j*Math.PI/3,r=(.85+rng()*.38)*size;
+   const xx=x+Math.cos(a)*r,zz=z+Math.sin(a)*r,yy=y+(3.15+rng()*1.08)*size;
+   tips.push([xx,yy,zz,(.56+rng()*.30)*size,(.7+rng()*.48)*size,(.56+rng()*.30)*size,a,tint]);
+   branches.push([[x,y+2.0*size,z],[xx,yy,zz],.07*size]);
+  }
+  if(rng()<.55)for(let j=0;j<3;j++){
+   const a=rng()*6.28,r=(.4+rng()*1.3)*size,xx=x+Math.cos(a)*r,zz=z+Math.sin(a)*r;
+   litter.push([xx,terrain.height(xx,zz)+.105,zz,.25+rng()*.4,.025,.23+rng()*.35,a,0x85704e]);
+  }
  }
- group.add(instances(new T.CylinderGeometry(1,1,1,7),new T.MeshStandardMaterial({color:0x5b4937}),trunks));
- group.add(instances(new T.IcosahedronGeometry(1,1),new T.MeshStandardMaterial({color:0xffffff,flatShading:true}),crowns));
+ group.add(instances(new T.CylinderGeometry(1,1,1,8),propMaterial(maps,"bark"),trunks));
+ group.add(instances(new T.IcosahedronGeometry(1,1),propMaterial(maps,"grass",{roughness:1}),crowns));
+ group.add(instances(new T.IcosahedronGeometry(1,0),propMaterial(maps,"grass",{roughness:1,flatShading:true}),tips));
+ group.add(instances(new T.IcosahedronGeometry(1,0),propMaterial(maps,"leaves",{roughness:1}),litter));
+ const branchMesh=new T.InstancedMesh(new T.CylinderGeometry(.48,1,1,6),propMaterial(maps,"bark"),branches.length);
+ const temp=new T.Object3D(),up=new T.Vector3(0,1,0);
+ branches.forEach(([a,b,r],i)=>{
+  const p=new T.Vector3(...a),q=new T.Vector3(...b),d=q.clone().sub(p);
+  temp.position.copy(p).addScaledVector(d,.5);temp.quaternion.setFromUnitVectors(up,d.clone().normalize());
+  temp.scale.set(r,d.length(),r);temp.updateMatrix();branchMesh.setMatrixAt(i,temp.matrix);
+ });
+ group.add(branchMesh);
  // Traffic uses mapped street centerlines and fades at the ends of each route.
  const drives=streets.filter(r=>["primary","secondary","tertiary","residential"].includes(r[0])).map(r=>{
   const profile=roadProfile(r[2],r[3],terrain);
@@ -230,7 +240,7 @@ export function createCity(data,terrain=flatTerrain,photos={}){
   const cab=new T.Mesh(new T.BoxGeometry(1.45,.58,1.75),new T.MeshStandardMaterial({color:0x293940,roughness:.3}));cab.position.set(0,1.08,-.12);car.add(cab);
   cars.push({car,route,offset:rng()*route.total,speed:3+rng()*3,side:i%2?1:-1});group.add(car);
  }
- const detailLight=addDetails(group,data,night,terrain);
+ const detailLight=addDetails(group,data,night,terrain,maps);
  const photoLight=addPhotoFacades(group,data.buildings,photos,terrain,night);
  function animate(t){
   detailLight();photoLight();

@@ -117,6 +117,8 @@ jobs:
           cp scene-ecosystem.js radio-events.js radio-photo-avatar.js radio-friends.js radio-flex.js radio-flex.css radio-photo-avatar.js radio-account.js radio-account.css park-scenes.js radio-private-avatar.js radio-rewards.js radio-avatar-rewards.css park-cast.css radio-park-theme.css battle-arena.html battle-arena.css battle-arena.js _site/
           cp downtown-world.js downtown-world.css downtown-map.json downtown-terrain.json downtown-photos.json downtown-conditions.json downtown-map-LICENSE.txt downtown-presence.js radio-signin.html radio-signin.js _site/
           cp -R downtown-photos _site/downtown-photos
+          cp -R downtown-materials _site/downtown-materials
+          for file in asphalt_02-color.webp asphalt_02-normal.webp asphalt_04-color.webp asphalt_04-normal.webp concrete_pavement_02-color.webp concrete_pavement_02-normal.webp brick_wall_02-color.webp brick_wall_02-normal.webp concrete-color.webp concrete-normal.webp leafy_grass-color.webp leafy_grass-normal.webp; do test -s "_site/downtown-materials/$file" || exit 1; done
           cp -R park-cast _site/park-cast
           cp -R scene-cast _site/scene-cast
           mkdir -p _site/park-cast/scenes

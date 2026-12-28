@@ -17,6 +17,8 @@ const env={COMMUNITY_DB:db,COMMUNITY_SALT:"test-salt",DB:db,UPLOADS:{}};
 function req(path,body,token=""){return new Request("https://example.test"+path,{method:body?"POST":"GET",headers:{"CF-Connecting-IP":"192.0.2.1",...(body?{"Content-Type":"application/json"}:{}),...(token?{Authorization:"Bearer "+token}:{})},...(body?{body:JSON.stringify(body)}:{})});}
 let r=await emailRoute(req("/auth/email/register",{email:"listener@example.test",password:"a long test password",nickname:"Listener"}),env);
 assert.equal(r.status,201);const reg=await r.json();assert(reg.token&&reg.recovery_code);
+const automatic=await emailRoute(req("/auth/email/register",{email:"automatic@example.test",password:"a long test password"}),env);
+assert.equal(automatic.status,201);assert.match((await automatic.json()).user.nickname,/^Listener-[a-f0-9]{8}$/);
 r=await emailRoute(req("/auth/email/login",{email:"listener@example.test",password:"wrong password here"}),env);assert.equal(r.status,401);
 r=await emailRoute(req("/auth/email/login",{email:"listener@example.test",password:"a long test password"}),env);assert.equal(r.status,200);
 const user=await accountUser(req("/",null,reg.token),db);assert.equal(user.nickname,"Listener");

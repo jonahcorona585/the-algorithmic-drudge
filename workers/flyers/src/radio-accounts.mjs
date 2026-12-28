@@ -48,8 +48,8 @@ export async function emailRoute(req,env){
   return inserted?reply({ok:true,recovery_code:recovery}):reply({error:"This account already has an email login"},409);
  }
  if(path==="/auth/email/register"){
-  const nickname=String(b.nickname||"").trim().slice(0,22);
-  if(!nickname||/[\u0000-\u001f<>]/.test(nickname))return reply({error:"Choose a park name"},400);
+  const supplied=String(b.nickname||"").trim().slice(0,22);
+  const nickname=supplied&&!/[\u0000-\u001f<>]/.test(supplied)?supplied:"Listener-"+randomHex(4);
   if(row)return reply({error:"This email already has an account. Sign in instead."},409);
   const salt=randomHex(16),verifier=await passwordVerifier(b.password,salt),user_id=randomHex(),recovery=randomHex();
   const created=await db.prepare("INSERT OR IGNORE INTO radio_email_accounts(email_key,user_id,nickname,salt,verifier,recovery_hash,created_at) VALUES(?,?,?,?,?,?,?) RETURNING user_id").bind(emailKey,user_id,nickname,salt,verifier,await digest(recovery),Date.now()).first();

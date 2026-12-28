@@ -1,4 +1,5 @@
 import * as T from "three";
+import {propMaterial} from "./materials.js";
 import {hash,random} from "./navigation.js";
 import {flatTerrain} from "./terrain.js";
 const color=c=>new T.Color(c);
@@ -13,7 +14,7 @@ function contains(p,x,z){
   const a=p[i],c=p[j];if((a[1]>z)!==(c[1]>z)&&x<(c[0]-a[0])*(z-a[1])/(c[1]-a[1])+a[0])b=!b;
  }return b;
 }
-export function addDetails(group,data,night,terrain=flatTerrain){
+export function addDetails(group,data,night,terrain=flatTerrain,maps){
  const boxes=[],poles=[],lamps=[],wood=[],doors=[],rng=random(58522),grid=new Map();
  const cell=35,key=(x,z)=>Math.floor(x/cell)+":"+Math.floor(z/cell);
  const obstacles=[...data.buildings.map(([p])=>p),...data.areas.filter(([k])=>k==="water").map(([,p])=>p)];
@@ -112,8 +113,8 @@ export function addDetails(group,data,night,terrain=flatTerrain){
  }
  const grounded=items=>items.map(([x,y,z,...rest])=>[x,y+terrain.height(x,z),z,...rest]);
  const standard=new T.MeshStandardMaterial({color:0xffffff,roughness:.9});
- group.add(inst(new T.BoxGeometry(1,1,1),standard,grounded(boxes)),inst(new T.CylinderGeometry(1,1,1,7),standard,grounded(poles)),
-  inst(new T.BoxGeometry(1,1,1),standard,grounded(wood)),inst(new T.BoxGeometry(1,1,1),standard,grounded(doors)));
+ group.add(inst(new T.BoxGeometry(1,1,1),standard,grounded(boxes)),inst(new T.CylinderGeometry(1,1,1,7),propMaterial(maps,"metal",{roughness:.58,metalness:.35}),grounded(poles)),
+  inst(new T.BoxGeometry(1,1,1),propMaterial(maps,"wood"),grounded(wood)),inst(new T.BoxGeometry(1,1,1),propMaterial(maps,"metal",{roughness:.48,metalness:.25}),grounded(doors)));
  const lm=new T.MeshStandardMaterial({color:0xe2d0a2,emissive:0xffc675,emissiveIntensity:0});
  const lights=inst(new T.BoxGeometry(1,1,1),lm,grounded(lamps));group.add(lights);
  return ()=>{lm.emissiveIntensity=night.value*1.6;};

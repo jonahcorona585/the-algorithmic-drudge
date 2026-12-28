@@ -31,3 +31,15 @@
 /* Keep sign-up visible in the station header at all screen sizes. */
 body#top header .radio-actions #radio-signup:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;min-height:36px;visibility:visible!important;opacity:1!important}
 body#top header .radio-actions #radio-signup[hidden]{display:none!important}
+/* Account entry stays visible in both header layouts. */
+body#top header .radio-actions #radio-account-entry:not([hidden]),body#top header .radio-actions #radio-signup:not([hidden]){
+ display:inline-flex!important;align-items:center;justify-content:center;min-height:36px;visibility:visible!important;opacity:1!important;white-space:nowrap
+}
+body#top header .radio-actions #radio-account-entry{font:inherit;cursor:pointer;color:#f6e4c5;background:#26292d;border:1px solid #9a805d;border-radius:8px;padding:.5rem .85rem}
+body#top header .radio-actions #radio-account-entry[hidden],body#top header .radio-actions #radio-signup[hidden]{display:none!important}
+.radio-account-dialog .account-tabs{display:flex;gap:8px;margin:12px 0}
+.radio-account-dialog .account-tabs button{flex:1;background:#282b2e;color:#f3eadd;border-color:#716251}
+.radio-account-dialog .account-tabs button[aria-pressed=true]{background:#e9b258;color:#19150e;border-color:#e9b258}
+.radio-account-dialog .account-text-action{justify-self:start;background:transparent;color:#f3d59e;border:0;text-align:left;padding:2px 0;min-height:34px}
+.radio-account-dialog .account-divider{font-size:.85rem;text-align:center;margin:8px 0;color:#c4b9a8}
+.radio-account-dialog .account-tabs[hidden]{display:none!important}
