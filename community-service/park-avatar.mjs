@@ -12,11 +12,30 @@ const allowed=(value,provider)=>{
 };
 let ready;
 async function tables(db){
- if(!ready)ready=db.batch([
-  db.prepare("CREATE TABLE IF NOT EXISTS park_pending (user_id TEXT PRIMARY KEY, photo_url TEXT NOT NULL, provider TEXT NOT NULL, expires_at INTEGER NOT NULL)"),
-  db.prepare("CREATE TABLE IF NOT EXISTS park_avatars (user_id TEXT PRIMARY KEY, avatar_id TEXT NOT NULL UNIQUE, nickname TEXT NOT NULL, photo TEXT NOT NULL, last_seen INTEGER NOT NULL DEFAULT 0)")
- ]).catch(e=>{ready=null;throw e;});
+ if(!ready)ready=(async()=>{
+  await db.batch([
+   db.prepare("CREATE TABLE IF NOT EXISTS park_pending (user_id TEXT PRIMARY KEY, photo_url TEXT NOT NULL, provider TEXT NOT NULL, expires_at INTEGER NOT NULL)"),
+   db.prepare("CREATE TABLE IF NOT EXISTS park_avatars (user_id TEXT PRIMARY KEY, avatar_id TEXT NOT NULL UNIQUE, nickname TEXT NOT NULL, photo TEXT NOT NULL, last_seen INTEGER NOT NULL DEFAULT 0, personality TEXT NOT NULL DEFAULT 'listener', ability TEXT NOT NULL DEFAULT 'beat-aware movement', appearance_seed TEXT NOT NULL DEFAULT '')")
+  ]);
+  for(const sql of [
+   "ALTER TABLE park_avatars ADD COLUMN personality TEXT NOT NULL DEFAULT 'listener'",
+   "ALTER TABLE park_avatars ADD COLUMN ability TEXT NOT NULL DEFAULT 'beat-aware movement'",
+   "ALTER TABLE park_avatars ADD COLUMN appearance_seed TEXT NOT NULL DEFAULT ''"
+  ])try{await db.prepare(sql).run();}catch{}
+ })().catch(e=>{ready=null;throw e;});
  return ready;
+}
+async function makeCharacter(userId,avatarId){
+ const bytes=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(userId+":"+avatarId)));
+ const styles=[
+  ["beat listener","follows the live beat with a relaxed head nod"],
+  ["park connector","turns to greet nearby visitors"],
+  ["freestyler","uses expressive, brief performance gestures"],
+  ["two-step dancer","switches between subtle footwork patterns"],
+  ["sky watcher","pauses to look toward Rochester's skyline"]
+ ];
+ const style=styles[bytes[0]%styles.length];
+ return {personality:style[0],ability:style[1],appearance_seed:Array.from(bytes.slice(0,8),b=>b.toString(16).padStart(2,"0")).join("")};
 }
 export async function rememberPhoto(db,user,provider,url){
  const photo=allowed(url,provider);
@@ -47,7 +66,7 @@ export async function parkRoute(req,env){
  await tables(db);
  const path=new URL(req.url).pathname;
  if(path==="/park/avatars"&&req.method==="GET"){
-  const {results}=await db.prepare("SELECT avatar_id,nickname FROM park_avatars WHERE last_seen>? ORDER BY last_seen DESC LIMIT 24").bind(Date.now()-90000).all();
+  const {results}=await db.prepare("SELECT avatar_id,nickname,personality,ability,appearance_seed FROM park_avatars WHERE last_seen>? ORDER BY last_seen DESC LIMIT 24").bind(Date.now()-90000).all();
   return json({avatars:results});
  }
  const photoMatch=path.match(/^\/park\/photo\/([a-f0-9-]{36})$/);
@@ -57,8 +76,8 @@ export async function parkRoute(req,env){
  }
  const user=await sessionUser(req,env);if(!user)return json({error:"Sign in to join the park"},401);
  if(path==="/park/status"&&req.method==="GET"){
-  const row=await db.prepare("SELECT last_seen FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
-  return json({created:!!row,active:!!row&&row.last_seen>Date.now()-90000});
+  const row=await db.prepare("SELECT avatar_id,last_seen,personality,ability,appearance_seed FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
+  return json({created:!!row,active:!!row&&row.last_seen>Date.now()-90000,avatar_id:row?.avatar_id||"",personality:row?.personality||"",ability:row?.ability||"",appearance_seed:row?.appearance_seed||""});
  }
  if(path!=="/park/avatar"||req.method!=="POST")return json({error:"Not found"},404);
  const minute=Math.floor(Date.now()/60000);
@@ -75,15 +94,23 @@ export async function parkRoute(req,env){
   await db.prepare("UPDATE park_avatars SET last_seen=? WHERE user_id=?").bind(Date.now(),user.user_id).run();return json({ok:true});
  }
  if(body.action!=="join"||body.consent!==true)return json({error:"Photo sharing consent required"},400);
- const existing=await db.prepare("SELECT avatar_id FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
+ let existing=await db.prepare("SELECT avatar_id,appearance_seed FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
+ let avatarId=existing?.avatar_id||"";
  if(!existing){
   const pending=await db.prepare("SELECT photo_url,provider FROM park_pending WHERE user_id=? AND expires_at>?").bind(user.user_id,Date.now()).first();
   if(!pending)return json({error:"No profile photo available. Sign in again with a provider that supplies a photo."},409);
   let photo;try{photo=await photoData(pending.photo_url,pending.provider);}catch{return json({error:"Profile photo could not be loaded"},502);}
+  avatarId=crypto.randomUUID();
+  const character=await makeCharacter(user.user_id,avatarId);
   await db.batch([
-   db.prepare("INSERT OR REPLACE INTO park_avatars(user_id,avatar_id,nickname,photo,last_seen) VALUES(?,?,?,?,?)").bind(user.user_id,crypto.randomUUID(),user.nickname,photo,Date.now()),
+   db.prepare("INSERT OR REPLACE INTO park_avatars(user_id,avatar_id,nickname,photo,last_seen,personality,ability,appearance_seed) VALUES(?,?,?,?,?,?,?,?)").bind(user.user_id,avatarId,user.nickname,photo,Date.now(),character.personality,character.ability,character.appearance_seed),
    db.prepare("DELETE FROM park_pending WHERE user_id=?").bind(user.user_id)
   ]);
- }else await db.prepare("UPDATE park_avatars SET last_seen=? WHERE user_id=?").bind(Date.now(),user.user_id).run();
- return json({ok:true});
+ }else{
+  const character=existing.appearance_seed?null:await makeCharacter(user.user_id,existing.avatar_id);
+  await db.prepare("UPDATE park_avatars SET last_seen=?,nickname=?,personality=COALESCE(NULLIF(personality,''),?),ability=COALESCE(NULLIF(ability,''),?),appearance_seed=COALESCE(NULLIF(appearance_seed,''),?) WHERE user_id=?")
+   .bind(Date.now(),user.nickname,character?.personality||"listener",character?.ability||"follows the live beat",character?.appearance_seed||"",user.user_id).run();
+ }
+ const saved=await db.prepare("SELECT avatar_id,personality,ability,appearance_seed FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
+ return json({ok:true,avatar_id:saved.avatar_id,personality:saved.personality,ability:saved.ability,appearance_seed:saved.appearance_seed});
 }
