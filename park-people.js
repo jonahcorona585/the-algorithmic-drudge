@@ -74,6 +74,7 @@
    await call("/park/avatar",{action,consent:action==="join"&&consent.checked});
    if(action==="join"){active=true;const s=await call("/park/status");activeAvatarId=s.avatar_id||activeAvatarId;}
    if(action==="leave"||action==="remove"){active=false;if(action==="remove")activeAvatarId="";}
+   if(action==="join")await loadChat();
    consent.checked=false;status.textContent=action==="remove"?"Saved character removed.":action==="leave"?"You left live chat.":"Your saved character is now in MLK Park live chat.";
    paint();await poll();
   }catch(e){status.textContent=e.message;}
