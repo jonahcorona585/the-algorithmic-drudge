@@ -2,7 +2,7 @@
  const scene=document.querySelector(".street-scene");
  if(!scene)return;
  const frames=[...scene.querySelectorAll(".street-frame")],dots=[...scene.querySelectorAll(".street-route-dots button")];
- const names=["Broad Street","Downtown","East End","High Falls"];
+ const names=["Downtown Rochester","Main Street","East End","High Falls"];
  let current=0;
  const mobilePoster=scene.querySelector(".street-mobile-ad").innerHTML;
  const chatButton=scene.querySelector(".street-scene-chat"),adSlot=scene.querySelector(".street-ad-slot"),motion=scene.querySelector(".street-motion");

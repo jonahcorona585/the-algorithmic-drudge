@@ -63,3 +63,4 @@ dialog.street-chat-dialog::backdrop{background:#100c08bb}
  .street-route{bottom:205px}
 }
 @media(prefers-reduced-motion:reduce){.street-frame .street-canvas{animation:none;scale:1;translate:0 0;transition:none}}
+body#top .ad-hub{width:min(92%,1400px);margin:18px auto}
