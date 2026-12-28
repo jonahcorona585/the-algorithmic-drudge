@@ -15,7 +15,7 @@ function syncActors(){
   if(!actors.has(id))actors.set(id,{node,lastMessage:0,until:0});
  }
  for(const [id] of actors)if(!live.has(id))actors.delete(id);
- status.textContent=actors.size?("MLK PARK · "+actors.size+" LIVE "+(actors.size===1?"VISITOR":"VISITORS")):"MLK PARK · NO LIVE CHATTERS";
+ status.textContent=actors.size?("MLK PARK · "+actors.size+" LIVE "+(actors.size===1?"VISITOR":"VISITORS")):"MLK PARK · LIVE CHAT";
 }
 function show(message,actor){
  const node=actor.node;
