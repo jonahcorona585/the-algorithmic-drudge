@@ -7,7 +7,7 @@ import {makePlayer} from "./player.js";
 import {residentRoutes,residentMotion} from "./residents.js";
 import {createSky} from "./sky.js";
 import {cameraViews,prepareCameraMap,resolveCamera,inPolygon} from "./camera-views.js";
-import {directorOffset,nextResident,safeCameraPoint} from "./director.js";
+import {directorOffset,nextResident,followOffset,followPathClear} from "./director.js";
 import {createInterior} from "./interiors.js";
 import {worldTrees} from "./vegetation.js";
 import {makeWorldCollision} from "./collisions.js";
@@ -78,7 +78,7 @@ const world=new T.Scene();world.background=new T.Color(0x788995);world.fog=new T
 const camera=new T.PerspectiveCamera(45,1,.18,2300);
 const skyLayer=createSky();world.add(skyLayer.mesh);
 const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.075;
-controls.minDistance=4;controls.maxDistance=1000;controls.maxPolarAngle=Math.PI*.475;controls.minPolarAngle=.12;
+controls.minDistance=.55;controls.maxDistance=1000;controls.maxPolarAngle=Math.PI*.475;controls.minPolarAngle=.12;
 const hemi=new T.HemisphereLight(0xbdd9ed,0x817568,1.4),sun=new T.DirectionalLight(0xffe3bd,2.1);
 sun.position.set(-180,350,100);world.add(hemi,sun);
 let terrain=flatTerrain,city=null,graph=[],followOn=false,ready=false,offset=0,tracked="";
@@ -141,7 +141,7 @@ function watchPlayer(id){
  sub.textContent="Following "+p.profile.name+" · "+id;
  follow.setAttribute("aria-pressed","true");follow.textContent="Stop following";
  controls.target.copy(p.rig.root.position).add(new T.Vector3(0,1,0));
- camera.position.fromArray(directorOffset(p.rig.root.position,p.rig.root.rotation.y,cameraMap,terrain,0,3.6));controls.update();
+ camera.position.fromArray(followOffset(p.rig.root.position,p.rig.root.rotation.y,cameraMap,terrain));controls.update();
 }
 follow.onclick=()=>{
  if(followOn&&tracked===rosterSelect.value){
@@ -301,8 +301,10 @@ function loop(ms){
   if(p){prevTarget.copy(p.rig.root.position).add(new T.Vector3(0,1,0));
    const delta=prevTarget.clone().sub(controls.target).multiplyScalar(Math.min(1,dt*7));
    controls.target.add(delta);camera.position.add(delta);
-   if(!safeCameraPoint(camera.position.x,camera.position.z,camera.position.y,cameraMap))
-    camera.position.fromArray(directorOffset(p.rig.root.position,p.rig.root.rotation.y,cameraMap,terrain,0,3.6));
+   if(!followPathClear(p.rig.root.position,camera.position.toArray(),cameraMap,terrain)){
+    camera.position.fromArray(followOffset(p.rig.root.position,p.rig.root.rotation.y,cameraMap,terrain));
+    controls.target.copy(prevTarget);
+   }
    updateStreetLink(p.rig.root.position.x,p.rig.root.position.z);}
  }
  if(directing)tickDirector(elapsed,dt);else controls.update();camera.updateMatrixWorld();skyLayer.mesh.position.copy(camera.position);

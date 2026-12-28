@@ -24,3 +24,13 @@ test("director rotates residents and checks camera clearance",()=>{
  const at={x:155,y:terrain.height(155,-10)+.2,z:-10},p=directorOffset(at,0,buildings,terrain);
  assert.ok(p.every(Number.isFinite));assert.ok(safeCameraPoint(p[0],p[2],p[1],buildings));
 });
+
+test("follow cameras avoid facades between the eye and player",async()=>{
+ const {followPathClear,followOffset}=await import("../src/director.js");
+ const ground={height:()=>0},at={x:0,y:0,z:0};
+ const wall={poly:[[-1,1],[1,1],[1,1.2],[-1,1.2]],bounds:[-1,1,1,1.2],base:0,h:8};
+ assert.equal(followPathClear(at,[0,1.8,3],[wall],ground),false);
+ assert.equal(followPathClear(at,[0,1.8,3],[],ground),true);
+ const eye=followOffset(at,.65,[wall],ground);
+ assert.equal(followPathClear(at,eye,[wall],ground),true);
+});
