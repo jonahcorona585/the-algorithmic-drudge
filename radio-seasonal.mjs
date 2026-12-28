@@ -46,7 +46,7 @@ function mount(){
    for(const [cx,cy,r] of [[145,75,46],[355,61,48],[475,112,30]]){
     const group=svg("g",{class:"season-burst",transform:"translate("+cx+" "+cy+")"});
     for(let i=0;i<24;i++){
-     const a=i*Math.PI/12,inner=r*.25,outer=r*(i%2?.82:1);
+     const a=i*Math.PI/12,inner=r*.25,outer=r*(i%2 ? .82 : 1);
      group.append(svg("line",{x1:Math.cos(a)*inner,y1:Math.sin(a)*inner,x2:Math.cos(a)*outer,y2:Math.sin(a)*outer,stroke:i%3?"var(--season-color)":"var(--season-secondary)","stroke-width":1.6,"stroke-linecap":"round"}));
     }
     art.append(group);
