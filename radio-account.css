@@ -27,3 +27,7 @@
 .radio-actions .radio-signup[hidden]{display:none!important}
 .radio-account-dialog .account-providers button{width:100%;text-align:center}
 .radio-account-dialog .account-providers button:disabled{color:#e0d5c4;background:#292d31;border-color:#716251}
+
+/* Keep sign-up visible in the station header at all screen sizes. */
+body#top header .radio-actions #radio-signup:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;min-height:36px;visibility:visible!important;opacity:1!important}
+body#top header .radio-actions #radio-signup[hidden]{display:none!important}
