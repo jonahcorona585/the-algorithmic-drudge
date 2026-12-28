@@ -23,7 +23,7 @@
 @media(max-width:850px){nav{display:none}.grid{grid-template-columns:1fr;gap:34px;margin:32px 0}.hero{padding:26px;min-height:0}.hero a{display:none}.hero p{font-size:16px}.hero button{font-size:15px}.controls{gap:10px}.controls #volume{display:none}.controls button{width:42px;height:42px}}
 @media(max-width:620px){header{height:68px}.logo{font-size:24px}.cta{font-size:13px;padding:11px 15px}.hero{padding:24px 20px 30px}.hero h1{width:84%;margin:24px 0 14px}.disc{width:min(75%,288px);top:auto;bottom:-22%;right:max(-30%,-112px);transform:none}.hero p{max-width:55%;margin-bottom:30px}.tag{font-size:10px}.label{font-size:34px}.hero button{padding:14px 20px}.talent-track-head{align-items:start;flex-direction:column}.controls #seek{position:absolute;top:-12px;left:0;width:100%}.controls{height:76px}#now-playing{font-size:15px}.chatbar{flex-wrap:wrap;gap:4px}.top-voted-track{grid-template-columns:26px 1fr auto;gap:5px}strong{font-size:17px}footer{flex-wrap:wrap}.hero .tag{letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.dj-control{background:#211f20!important;color:#fff!important;border:1px solid #ffffff70!important;font-size:12px!important;padding:10px 13px!important;margin-left:9px;vertical-align:middle;white-space:nowrap}.dj-control[aria-pressed=false]{background:#f6f2e9!important;color:#151415!important}.dj-live-status{display:block;color:#ff966c;font:600 11px/1.2 Arial,sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:3px}.radio-chat-dj{border-left:2px solid #ff572c;padding-left:9px;background:#24201f}.radio-chat-local{border-left:2px dashed #a8a0a0;padding-left:9px}.radio-dj-badge{font:700 10px/1.2 'Courier New',monospace;color:#ff966c;letter-spacing:.05em}.radio-chat-play{background:#ff572c;color:#171316;border-radius:9px;padding:7px 10px;font-size:12px;margin:4px 0 8px}.radio-chat-help{margin:8px 0 0;font-size:12px!important;color:#b8b7b8}.upload-quota-live{margin:0;color:#b8b7b8;font-size:13px}.upload-quota-live:empty{display:none}@media(max-width:620px){.dj-control{margin:10px 0 0;display:flex}.dj-live-status{font-size:10px}.controls .info{flex:1 1 75px}}
-</style><link rel="stylesheet" href="radio-ad-studio.css?v=2"><link rel="stylesheet" href="street.css?v=8"><link rel="stylesheet" href="night-rochester.css?v=9"><link rel="stylesheet" href="noonans-ad.css?v=2"><script src="street.js?v=10" defer></script><style id="noonans-style">
+</style><link rel="stylesheet" href="radio-ad-studio.css?v=2"><link rel="stylesheet" href="street.css?v=8"><link rel="stylesheet" href="night-rochester.css?v=10"><link rel="stylesheet" href="noonans-ad.css?v=2"><script src="street.js?v=11" defer></script><style id="noonans-style">
 .noonans-poster .poster-house-link{background:linear-gradient(130deg,#243b35,#142620 68%,#101c19);color:#f8e8c3!important;padding:clamp(10px,1.8vw,24px);border:1px solid #997b4d;letter-spacing:-.065em}
 .noonans-poster .poster-house-link span{font:900 clamp(17px,3vw,43px)/.95 Arial,sans-serif;letter-spacing:-.07em}
 .noonans-poster .poster-house-link small{font:700 clamp(7px,.85vw,12px)/1.3 Arial,sans-serif;color:#e1ba78!important;letter-spacing:.05em;margin-top:10px}
@@ -205,7 +205,7 @@ header .logo{font-size:32px;letter-spacing:-2px}header nav{gap:22px}
 <section class="duo-panel" aria-label="585 Radio DJ duo"><div><div class="tag">On air · 585 Radio</div><h2>Meet the DJs</h2><p><b>Rook</b> · Low, laid-back delivery &nbsp; / &nbsp; <b>Switch</b> · Quick, bright delivery</p><small>Original hosts · Shared show after five tracks, when an episode is ready</small></div><button type="button" id="duo-preview">▶ Preview the duo</button><span id="duo-status" role="status"></span></section>
 <div class="grid"><section class="panel" id="chat"><div class="tag">03 &nbsp; / &nbsp; Community</div><h2>Listener chat</h2><div class="chatbar"><span id="radio-chat-status">Connecting…</span><span id="radio-chat-online"></span></div><div id="radio-chat-messages" role="log"></div><form class="radio-chat-form" id="radio-chat-form">
           <label class="radio-chat-name-label" for="radio-chat-name">YOUR NAME</label>
-          <input id="radio-chat-name" name="nickname" maxlength="22" placeholder="Rochester Listener" autocomplete="nickname">
+          <input id="radio-chat-name" name="nickname" maxlength="22" placeholder="Your name" required autocomplete="nickname">
           <label class="radio-chat-message-label" for="radio-chat-message">MESSAGE</label>
           <input id="radio-chat-message" name="message" maxlength="320" placeholder="Say what is playing, or ask @DJ…" autocomplete="off" required>
           <button type="submit" id="radio-chat-send">SEND</button>
@@ -639,12 +639,12 @@ function initRadioChat(){
      const canPlay=dj&&proposed&&player.getState().tracks.some(t=>String(t.id)===proposed);
      return '<div class="radio-chat-line'+(dj?' radio-chat-dj':'')+'"><span class="radio-chat-time">'+esc(dateLabel(m.created_at))+'</span> '+(dj?'<span class="radio-dj-badge">VIRTUAL DJ</span> ':'')+'<strong>'+esc(m.nickname)+'</strong><p>'+esc(String(m.message??"").replace(/^@(?:585)?DJ(?:[,:!?]|\s)+/i,""))+'</p>'+(canPlay?'<button type="button" class="radio-chat-play" data-dj-play="'+esc(proposed)+'">▶ Play this track</button>':'')+'</div>';
    });
-   for(const t of localTurns)rendered.push('<div class="radio-chat-line radio-chat-local'+(t.dj?' radio-chat-dj':'')+'"><span class="radio-chat-time">'+esc(dateLabel(t.created_at))+'</span> <span class="radio-dj-badge">'+(t.dj?'VIRTUAL DJ · LOCAL':'YOU · LOCAL')+'</span><p>'+esc(t.message)+'</p>'+(t.trackId?'<button type="button" class="radio-chat-play" data-dj-play="'+esc(t.trackId)+'">▶ Play this track</button>':'')+'</div>');
+   for(const t of localTurns)rendered.push('<div class="radio-chat-line radio-chat-local'+(t.dj?' radio-chat-dj':'')+'"><span class="radio-chat-time">'+esc(dateLabel(t.created_at))+'</span> <span class="radio-dj-badge">'+(t.dj?'VIRTUAL DJ · LOCAL':'YOU · LOCAL')+'</span> <strong>'+esc(t.nickname)+'</strong><p>'+esc(t.message)+'</p>'+(t.trackId?'<button type="button" class="radio-chat-play" data-dj-play="'+esc(t.trackId)+'">▶ Play this track</button>':'')+'</div>');
    messages.innerHTML=rendered.length?rendered.join(""):'<p class="radio-chat-system">Rochester, the mic is yours. What’s in your rotation?</p>';
    if(nearBottom)messages.scrollTop=messages.scrollHeight;
  }
  function paint(data){
-   lastRows=Array.isArray(data.messages)?data.messages:[];
+   lastRows=(Array.isArray(data.messages)?data.messages:[]).sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)).slice(-20);
    sharedDj=data.capabilities?.radioDj==="shared-v1";
    online.textContent=(Number(data.online)||0)+" CHATTERS";
    chatStatus.textContent=sharedDj?"● CONNECTED · LIVE CHAT + VIRTUAL DJ":"● CONNECTED · DJ REPLIES LOCAL ONLY";
@@ -656,9 +656,9 @@ function initRadioChat(){
    const version=++refreshVersion;const task=(async()=>{try{const payload=await request("/api/radio/chat");if(version===refreshVersion)paint(payload);}catch(e){if(version===refreshVersion)chatStatus.textContent="CHAT RECONNECTING…";}})();
    refreshing=task;task.finally(()=>{if(refreshing===task)refreshing=null;});return task;
  }
- function showLocal(message){
+ function showLocal(message,visitorName){
    const reply=localReply(message),now=new Date().toISOString();
-   localTurns.push({message,created_at:now,dj:false},{message:reply.text,trackId:reply.trackId,created_at:now,dj:true});
+   localTurns.push({message,nickname:visitorName,created_at:now,dj:false},{message:reply.text,nickname:"585 Radio DJ",trackId:reply.trackId,created_at:now,dj:true});
    localTurns=localTurns.slice(-20);paintRows();messages.scrollTop=messages.scrollHeight;
    chatStatus.textContent="VIRTUAL DJ · LOCAL ONLY (not sent to shared chat)";
  }
@@ -670,13 +670,13 @@ function initRadioChat(){
  form.addEventListener("submit",async e=>{
    e.preventDefault();if(busy||checkingDj)return;
    const nicknameValue=nameInput.value.trim().slice(0,22),messageValue=messageInput.value.trim().slice(0,320);
-   if(!messageValue)return;
+   if(!nicknameValue){chatStatus.textContent="ENTER YOUR NAME TO POST IN CHAT";nameInput.focus();return;}if(!messageValue)return;
    const asking=isDjRequest(messageValue);
    if(sharedDj===null&&ready()){checkingDj=true;try{await refresh();}finally{checkingDj=false;}}
    if(asking&&sharedDj!==true){
-     showLocal(messageValue);messageInput.value="";messageInput.focus();return;
+     showLocal(messageValue,nicknameValue);messageInput.value="";messageInput.focus();return;
    }
-   if(!nicknameValue){chatStatus.textContent="ENTER A CHAT NAME TO POST PUBLICLY";nameInput.focus();return;}
+
    if(!ready()){chatStatus.textContent="CHAT SERVICE IS NOT AVAILABLE";return;}
    busy=true;send.disabled=true;send.textContent="SENDING…";
    try{
