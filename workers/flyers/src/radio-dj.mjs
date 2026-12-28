@@ -30,7 +30,7 @@ function botIdentity(value){
 }
 export function publicChatRow(row){
   const bot=botIdentity(row.visitor_id);
-  return {id:Number(row.id)||0,nickname:bot?DJ_NAME:String(row.nickname??""),message:String(row.message??""),created_at:row.created_at,
+  return {id:Number(row.id)||0,nickname:bot?DJ_NAME:String(row.nickname??""),message:String(row.message??""),visitor_id:String(row.visitor_id??""),created_at:row.created_at,
     role:bot?"dj":"listener",is_dj:!!bot,reply_to_id:bot?.replyToId??null,suggested_track_id:bot?.suggestedTrackId??null};
 }
 export function parseDjPrompt(message){
