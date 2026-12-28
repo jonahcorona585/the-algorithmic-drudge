@@ -25,10 +25,6 @@ body#top>main>section.editorial{display:none!important}
 .street-controls{justify-content:flex-end}
 .street-controls button{border-radius:4px;background:#1c2028;border-color:#4c4a42;color:#f5f1e8}
 .street-controls .street-play{background:#f4ae20;border-color:#f4ae20;color:#111}
-.street-route{z-index:2;top:auto;bottom:175px;left:clamp(18px,5vw,76px);right:auto;min-width:250px;background:#0a0d12d9;border:1px solid #d4a84a88;border-radius:5px}
-.street-route-title{color:#ffc34a}
-.street-route .street-stop{color:#fff3d9}
-.street-route button[aria-current=true]{background:#f0ab19}
 .street-wall{z-index:2;left:auto;right:clamp(24px,7vw,112px);top:auto;bottom:179px;transform:rotate(-2deg);background:#0b1018de;border:1px solid #e5ac35;border-radius:4px;box-shadow:0 8px 28px #0009;padding:12px 15px;color:#f8d58a}
 .street-wall b{font-size:27px}
 .street-scene-chat{z-index:3;position:absolute;right:clamp(24px,7vw,112px);top:clamp(340px,47vh,500px);display:flex;flex-direction:column;align-items:flex-start;gap:5px;background:#0a0d12db;border:1px solid #e8ad2e;color:#fff4d8;border-radius:5px;padding:13px 16px;text-align:left}
@@ -74,7 +70,6 @@ body#top footer{width:min(92%,1400px);color:#a9a7a0}
  .street-intro{top:92px;left:18px;right:18px;max-width:80%;text-align:left}
  .street-intro h1{font-size:clamp(58px,16vw,92px)}
  .street-intro p{max-width:280px}
- .street-route{top:auto;left:16px;right:auto;bottom:200px;min-width:225px}
  .street-wall{right:16px;bottom:200px;top:auto;padding:8px 10px}
  .street-wall b{font-size:19px}
  .street-scene-chat{left:16px;right:16px;top:auto;bottom:135px;padding:9px 12px}
@@ -110,22 +105,20 @@ body#top .bar{display:none!important}
 }
 
 
-/* Option 5 scene composition: chat and route float over the park, compact deck anchors left. */
+
 body#top .bar{display:none!important;visibility:hidden!important}
 .street-intro{top:clamp(104px,15vh,150px);left:clamp(18px,5vw,76px);right:auto;max-width:min(430px,40%);text-align:left}
 .street-intro h1{font-size:clamp(58px,7vw,104px)}
 .street-intro p{max-width:300px}
 .street-scene-chat{top:clamp(112px,15vh,155px);right:clamp(18px,5vw,76px);left:auto;width:min(285px,28vw)}
-.street-route{top:auto;left:auto;right:clamp(18px,5vw,76px);bottom:175px;min-width:250px}
 .street-deck{left:clamp(18px,5vw,76px);right:auto;bottom:24px;width:min(690px,calc(100% - clamp(36px,10vw,152px)))}
 @media(max-width:760px){
  .street-intro{top:84px;left:16px;right:16px;max-width:78%;text-align:left}
  .street-intro h1{font-size:clamp(54px,15vw,86px)}
  .street-scene-chat{top:auto;left:16px;right:16px;bottom:348px;width:auto}
- .street-route{top:auto;left:16px;right:auto;bottom:188px;min-width:225px}
  .street-deck{left:12px;right:12px;bottom:12px;width:auto}
 }
-/* The top navigation is the chart shortcut; keep the route card unobstructed. */
+
 .street-wall{display:none!important}
 
 
@@ -169,7 +162,6 @@ body#top>header .radio-actions .radio-action-submit{border-color:#d9a032;color:#
  .street-intro{top:112px;left:24px;right:auto;max-width:44%}
  .street-intro h1{font-size:clamp(52px,7vw,72px)}
  .street-scene-chat{top:112px;right:24px;left:auto;width:min(260px,34vw)}
- .street-route{left:auto;right:24px;bottom:160px;min-width:220px}
  .street-deck{left:24px;right:auto;bottom:20px;width:min(620px,calc(100% - 48px))}
 }
 @media(max-width:620px){
@@ -183,7 +175,6 @@ body#top>header .radio-actions .radio-action-submit{border-color:#d9a032;color:#
  .street-intro h1{font-size:clamp(45px,14vw,68px);line-height:.9;margin:13px 0 10px}
  .street-intro p{font-size:15px;max-width:260px}
  .street-scene-chat{top:auto;left:16px;right:16px;bottom:350px;width:auto;max-width:none}
- .street-route{top:auto;left:16px;right:auto;bottom:184px;min-width:min(225px,calc(100vw - 32px));max-width:calc(100vw - 32px)}
  .street-deck{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;min-height:122px;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px}
  .street-deck-top{grid-column:1;grid-row:1;flex-wrap:wrap;gap:5px}
  .street-track{grid-column:1;grid-row:2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(16px,4.6vw,20px)}
@@ -204,7 +195,6 @@ body#top>header .radio-actions .radio-action-submit{border-color:#d9a032;color:#
 @media(max-width:360px){
  body#top>header .radio-action,body#top>header .radio-actions button{font-size:8px;letter-spacing:0;padding-inline:5px}
  .street-scene-chat{padding:10px 11px}
- .street-route{padding:10px}
  .street-controls button{font-size:11px}
 }
 /* Slow, layered cloud drift over the Rochester night scene. */
