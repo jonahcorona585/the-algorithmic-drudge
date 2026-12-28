@@ -108,7 +108,7 @@ assert(shared.posts.length===1&&shared.posts[0].message.includes("@DJ")&&shared.
 assert(shared.elems["radio-chat-messages"].innerHTML.includes("radio-chat-dj")&&shared.elems["radio-chat-messages"].innerHTML.includes('data-dj-play="11111111-1111-4111-8111-111111111111"'),"server-owned DJ distinct and play opt-in");
 assert(shared.played.length===0&&!shared.elems["radio-chat-messages"].innerHTML.includes("YOU · LOCAL"),"shared response no local impersonation or auto play");
 shared.events["radio-chat-messages|click"]({target:{closest:()=>({dataset:{djPlay:"11111111-1111-4111-8111-111111111111"}})}});assert(shared.played.length===1,"explicit play action");
-let local=initialize(false);await flush();local.elems["radio-chat-message"].value="@DJ request Song A";
+let local=initialize(false);await flush();local.elems["radio-chat-name"].value="Listener";local.elems["radio-chat-message"].value="@DJ request Song A";
 await local.events["radio-chat-form|submit"]({preventDefault(){}});await flush();
 assert(local.posts.length===0,"local fallback does not post");
 assert(local.elems["radio-chat-messages"].innerHTML.includes("VIRTUAL DJ · LOCAL")&&local.elems["radio-chat-messages"].innerHTML.includes('data-dj-play="11111111-1111-4111-8111-111111111111"'),"local marked clearly and play opt-in");
