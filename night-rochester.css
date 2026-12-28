@@ -207,3 +207,11 @@ body#top>header .radio-actions .radio-action-submit{border-color:#d9a032;color:#
  .street-route{padding:10px}
  .street-controls button{font-size:11px}
 }
+/* Slow, layered cloud drift over the Rochester night scene. */
+.street-art{position:absolute}
+.street-art::before,.street-art::after{content:"";position:absolute;z-index:0;pointer-events:none;left:-45%;right:-45%;top:3%;height:47%;background-repeat:no-repeat;filter:blur(20px);mix-blend-mode:screen;will-change:transform}
+.street-art::before{opacity:.19;background-image:radial-gradient(ellipse 13% 17% at 18% 57%,#b4c3d744 0 46%,transparent 76%),radial-gradient(ellipse 18% 21% at 26% 48%,#c3cada40 0 45%,transparent 76%),radial-gradient(ellipse 14% 15% at 37% 57%,#c4cedc35 0 45%,transparent 75%),radial-gradient(ellipse 20% 19% at 69% 37%,#adbbce35 0 44%,transparent 77%),radial-gradient(ellipse 14% 16% at 79% 48%,#c1cad733 0 45%,transparent 75%);animation:roc-cloud-drift-a 150s ease-in-out infinite alternate}
+.street-art::after{opacity:.12;top:7%;height:38%;background-image:radial-gradient(ellipse 16% 15% at 20% 53%,#d1d8e044 0 42%,transparent 76%),radial-gradient(ellipse 19% 19% at 29% 43%,#bfc9d844 0 44%,transparent 78%),radial-gradient(ellipse 12% 14% at 38% 56%,#d1d7df36 0 45%,transparent 75%),radial-gradient(ellipse 18% 18% at 72% 43%,#c4cfdf33 0 44%,transparent 76%);animation:roc-cloud-drift-b 205s ease-in-out infinite alternate}
+@keyframes roc-cloud-drift-a{0%{transform:translate3d(-2.2%,0,0)}50%{transform:translate3d(1.5%,-.5%,0)}100%{transform:translate3d(3.5%,.7%,0)}}
+@keyframes roc-cloud-drift-b{0%{transform:translate3d(2.8%,.5%,0)}50%{transform:translate3d(-1%,-.6%,0)}100%{transform:translate3d(-3.2%,.2%,0)}}
+@media(prefers-reduced-motion:reduce){.street-art::before,.street-art::after{animation:none!important}}
