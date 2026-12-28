@@ -1,0 +1,79 @@
+/* Radio player and playlist */
+body#top .station-console .street-deck{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+ grid-template-rows:auto auto auto auto!important;gap:4px 12px!important;
+ padding:14px 18px!important;border:1px solid #b6a58a!important;border-top:3px solid #b77938!important;
+ border-radius:8px!important;background:linear-gradient(120deg,#f0e6d4,#d8c9ae)!important;
+ color:#231e18!important;box-shadow:0 5px 16px #0005!important;overflow:hidden
+}
+body#top .station-console .street-deck::before{display:none!important;content:none!important}
+body#top .station-console .street-deck-top{display:contents!important}
+body#top .station-console .street-label{grid-column:1;grid-row:1;color:#74502c!important;
+ font:700 12px/1.25 system-ui,sans-serif!important;letter-spacing:.07em!important;text-transform:uppercase}
+body#top .station-console .street-onair{display:none!important}
+body#top .station-console .street-track{grid-column:1 / -1;grid-row:2;margin:0!important;
+ font:750 clamp(21px,2.05vw,32px)/1.12 system-ui,sans-serif!important;letter-spacing:-.055em!important;
+ color:#211d18!important;text-shadow:none!important;white-space:normal!important;overflow-wrap:anywhere}
+body#top .station-console .street-artist{grid-column:1 / -1;grid-row:3;color:#514332;font:600 15px/1.25 system-ui,sans-serif;overflow-wrap:anywhere}
+body#top .station-console .street-artist[hidden]{display:none!important}
+body#top .station-console .street-state{grid-column:2;grid-row:1;max-width:min(35vw,230px);color:#5c4b38!important;
+ font:600 11px/1.3 system-ui,sans-serif!important;text-align:right;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+body#top .station-console .street-wave{display:none!important}
+body#top .station-console .street-controls{grid-column:1 / -1;grid-row:4;display:flex!important;align-items:center!important;
+ gap:7px!important;border-top:1px solid #9c886a66;padding-top:9px;margin-top:5px!important}
+body#top .station-console .street-controls button{border-radius:6px!important;background:#302a23!important;color:#f8efdf!important;
+ border:1px solid #4e4233!important;box-shadow:none!important;font:650 12px/1.2 system-ui,sans-serif!important;
+ text-transform:none!important;letter-spacing:0!important;min-height:35px!important;padding:7px 12px!important}
+body#top .station-console .street-controls .street-play{background:#8c421e!important;border-color:#8c421e!important;color:#fff6e6!important;min-width:87px}
+body#top .station-console .street-controls #dj-toggle{background:transparent!important;color:#45372a!important;border-color:#ad997c!important}
+body#top .station-console .street-volume{accent-color:#88441f!important;width:80px!important}
+body#top .mobile-radio-panel{border-radius:8px!important;border:1px solid #6e6252!important;
+ background:linear-gradient(150deg,#24231f,#171a1b 65%)!important;box-shadow:0 9px 22px #0005!important}
+body#top .mobile-radio-panel #rotation{background:transparent!important;border:0!important;border-radius:0!important;
+ padding:clamp(12px,1.5vw,22px)!important;font-family:system-ui,sans-serif}
+body#top .mobile-radio-panel #rotation>.tag{font:650 11px/1.3 system-ui,sans-serif!important;letter-spacing:.07em!important;
+ color:#c9a46f!important;text-transform:uppercase;margin-bottom:5px}
+body#top .mobile-radio-panel #rotation>h2{font:720 clamp(24px,2.2vw,34px)/1.12 system-ui,sans-serif!important;
+ letter-spacing:-.05em!important;margin:0 0 15px!important;color:#f1e9da!important}
+body#top .mobile-radio-panel #rotation .rotation-tools{margin:0 0 9px!important;gap:7px!important}
+body#top .mobile-radio-panel #rotation .rotation-tools label{font:600 11px/1.3 system-ui,sans-serif!important;
+ text-transform:none!important;letter-spacing:0!important;color:#d1c4af!important}
+body#top .mobile-radio-panel #rotation .rotation-tools :is(input,select){background:#121515!important;
+ border:1px solid #62594c!important;border-radius:5px!important;font:500 13px/1.3 system-ui,sans-serif!important;color:#f4eee3!important}
+body#top .mobile-radio-panel #rotation .radio-list-pager{border:0!important;border-top:1px solid #6a6052!important;
+ border-radius:0!important;background:transparent!important;padding:8px 0!important;margin:0 0 7px!important}
+body#top .mobile-radio-panel #rotation .radio-list-pager button{background:transparent!important;color:#ecdbc0!important;
+ border:1px solid #6c5c46!important;border-radius:5px!important;font:600 12px/1.2 system-ui,sans-serif!important}
+body#top .mobile-radio-panel #rotation .radio-list-pager span{font:600 12px/1.2 system-ui,sans-serif!important;color:#c6b89f!important}
+body#top .mobile-radio-panel #rotation .talent-track{border:1px solid #675b4c!important;border-radius:7px!important;
+ background:linear-gradient(130deg,#302d27,#23231f)!important;padding:14px!important;box-shadow:none!important}
+body#top .mobile-radio-panel #rotation .talent-track-head{display:flex!important;flex-direction:row!important;
+ align-items:flex-start!important;justify-content:space-between!important;gap:8px!important}
+body#top .mobile-radio-panel #rotation .talent-track-head>div{min-width:0;flex:1}
+body#top .mobile-radio-panel #rotation .talent-track-head strong{display:block;color:#f5e9d2!important;
+ font:720 20px/1.2 system-ui,sans-serif!important;letter-spacing:-.04em;overflow-wrap:anywhere}
+body#top .mobile-radio-panel #rotation .community-note{color:#d0bea4!important;font:500 13px/1.35 system-ui,sans-serif!important;margin-top:3px}
+body#top .mobile-radio-panel #rotation .talent-play-count{color:#ab9e89!important;font:500 11px/1.35 system-ui,sans-serif!important;
+ letter-spacing:0!important;text-transform:none!important}
+body#top .mobile-radio-panel #rotation [data-track]{background:#d9ad70!important;color:#261a0e!important;
+ border-radius:5px!important;font:700 12px/1.2 system-ui,sans-serif!important;padding:8px 10px!important;white-space:nowrap}
+body#top .mobile-radio-panel #rotation .talent-vote{margin:10px 0 3px!important;gap:5px!important}
+body#top .mobile-radio-panel #rotation .talent-vote button{padding:5px 8px!important;min-height:28px!important;
+ border:1px solid #625541!important;background:#211f1a!important;color:#e9dac3!important;font:650 11px/1.2 system-ui,sans-serif!important}
+body#top .mobile-radio-panel #rotation .vote-message{font:500 10px/1.3 system-ui,sans-serif!important;color:#b8aa96!important}
+body#top .mobile-radio-panel #rotation .track-comments summary{font:600 12px/1.3 system-ui,sans-serif!important;
+ background:transparent!important;color:#d9b882!important;padding:5px 0!important}
+@media(max-width:760px){
+ body#top .station-console .street-deck{padding:8px 10px!important;gap:2px 7px!important}
+ body#top .station-console .street-track{font-size:19px!important}
+ body#top .station-console .street-artist{font-size:12px}
+ body#top .station-console .street-label{font-size:10px!important}
+ body#top .station-console .street-controls{padding-top:5px;margin-top:3px!important;gap:5px!important}
+ body#top .station-console .street-controls button{min-height:29px!important;padding:5px 8px!important;font-size:10px!important}
+ body#top .station-console .street-controls .street-play{min-width:65px}
+ body#top .station-console .street-volume{width:55px!important}
+ body#top .mobile-radio-panel #rotation{padding:8px!important}
+ body#top .mobile-radio-panel #rotation>h2{font-size:22px!important;margin-bottom:8px!important}
+ body#top .mobile-radio-panel #rotation .talent-track{padding:9px!important}
+ body#top .mobile-radio-panel #rotation .talent-track-head strong{font-size:17px!important}
+}
