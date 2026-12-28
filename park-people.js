@@ -29,11 +29,11 @@
  const providers=make("div"),consentLabel=make("label"),consent=make("input");consent.type="checkbox";
  consentLabel.append(consent,make("span","I agree to show my profile photo and display name publicly in the park."));
  const join=make("button","Enter live chat and create character"),leave=make("button","Leave live chat"),remove=make("button","Remove character"),logout=make("button","Sign out"),close=make("button","Close"),status=make("p");
- const chatPanel=make("section");chatPanel.className="park-chat-panel";chatPanel.hidden=true;const chatTitle=make("h3","Live chat");const chatList=make("div");chatList.className="park-chat-list";chatList.setAttribute("aria-live","polite");const chatForm=make("form");chatForm.className="park-chat-form";const chatInput=make("input");chatInput.maxLength=320;chatInput.placeholder="Message the 585 Radio chat";chatInput.required=true;const chatSend=make("button","Send");chatSend.type="submit";chatForm.append(chatInput,chatSend);chatPanel.append(chatTitle,chatList,chatForm);
+ const chatPanel=make("section");chatPanel.className="park-chat-panel";chatPanel.hidden=true;const chatTitle=make("h3","Live chat");const chatList=make("div");chatList.className="park-chat-list";chatList.setAttribute("aria-live","polite");const chatForm=make("form");chatForm.className="park-chat-form";const chatInput=make("input");chatInput.maxLength=320;chatInput.placeholder="Message the 585 Radio chat";chatInput.setAttribute("aria-label","Live chat message");chatInput.required=true;const chatSend=make("button","Send");chatSend.type="submit";chatForm.append(chatInput,chatSend);chatPanel.append(chatTitle,chatList,chatForm);
  for(const b of [join,leave,remove,logout,close])b.type="button";
  status.setAttribute("role","status");
  dialog.append(title,info,providers,consentLabel,join,leave,remove,logout,status,chatPanel,close);document.body.append(dialog);
- let token="",user=null,active=false,activeAvatarId="",character=null,people=new Map(),pollTimer=0,chatTimer=0,chatBusy=false;
+ let token="",user=null,active=false,activeAvatarId="",character=null,people=new Map(),pollTimer=0,chatBusy=false,lastChatKey="";
  try{token=sessionStorage.getItem("585-community-token")||"";}catch{}
  async function call(path,body){
   const headers={};if(token)headers.Authorization="Bearer "+token;
@@ -44,7 +44,7 @@
  function saveToken(t){token=t;try{if(t)sessionStorage.setItem("585-community-token",t);else sessionStorage.removeItem("585-community-token");}catch{}}
  function paint(){
   providers.hidden=!!user;consentLabel.hidden=join.hidden=!user||active;
-  leave.hidden=!user||!active;remove.hidden=logout.hidden=!user;chatPanel.hidden=!user||!active;
+  leave.hidden=!user||!active;remove.hidden=logout.hidden=!user;chatPanel.hidden=false;chatForm.hidden=!user||!active;
   join.disabled=!consent.checked;
   info.textContent=user?(character?"Saved character · "+character.personality+". Ability · "+character.ability+". Your profile photo is its likeness.":"Signed in as "+user.nickname+". Enter live chat and consent to create a saved park character from your profile photo."):"Sign in with a social account to create a saved park character from your profile photo.";
   open.textContent=active?"Park live chat · online":"Enter MLK Park live chat";
@@ -66,7 +66,7 @@
    }
   }catch{providers.append(make("p","Social sign-in is currently unavailable."));}
  }
- open.onclick=async()=>{status.textContent="";consent.checked=false;paint();dialog.showModal();if(!user)await providersList();else if(active)await loadChat();};
+ open.onclick=async()=>{status.textContent="";consent.checked=false;paint();dialog.showModal();await Promise.all([!user?providersList():Promise.resolve(),loadChat()]);};
  close.onclick=()=>dialog.close();consent.onchange=paint;
  async function action(action){
   status.textContent="Working…";
@@ -82,14 +82,14 @@
  join.onclick=()=>action("join");leave.onclick=()=>action("leave");remove.onclick=()=>action("remove");
  const stationApi="https://585-radio-api.jonahsanchez83.workers.dev";
  async function loadChat(){
-  if(!active||!dialog.open||chatBusy)return;chatBusy=true;
+  if(!dialog.open||chatBusy)return;chatBusy=true;
   try{
    const r=await fetch(stationApi+"/api/radio/chat",{cache:"no-store"});if(!r.ok)throw Error("Live chat is unavailable.");
-   const d=await r.json();chatList.replaceChildren();
-   for(const m of d.messages||[]){
+   const d=await r.json();const messages=d.messages||[],key=messages.map(m=>m.id+":"+m.message).join("|");if(key===lastChatKey&&chatList.childElementCount)return;const atBottom=chatList.scrollHeight-chatList.scrollTop-chatList.clientHeight<35;lastChatKey=key;chatList.replaceChildren();
+   for(const m of messages){
     const row=make("div");row.className="park-chat-row";const name=make("strong",m.nickname+": ");row.append(name,document.createTextNode(m.message));chatList.append(row);
    }
-   chatList.scrollTop=chatList.scrollHeight;
+   if(atBottom)chatList.scrollTop=chatList.scrollHeight;
   }catch(e){if(!chatList.childElementCount)chatList.append(make("p",e.message));}
   finally{chatBusy=false;}
  }
@@ -103,7 +103,7 @@
   }catch(err){status.textContent=err.message;}
   finally{chatSend.disabled=false;}
  };
- setInterval(()=>{if(dialog.open&&active)loadChat();},6000);
+ setInterval(()=>{if(dialog.open)loadChat();},6000);
  logout.onclick=async()=>{
   try{if(active)await call("/park/avatar",{action:"leave"});await call("/auth/logout",{});}catch{}
   saveToken("");user=null;active=false;activeAvatarId="";character=null;consent.checked=false;status.textContent="Signed out.";paint();await providersList();
