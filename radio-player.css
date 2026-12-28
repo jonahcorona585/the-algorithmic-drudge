@@ -82,3 +82,10 @@ article,summary{padding:14px 0;border-top:1px solid var(--line)}
  .deck{flex:none}
  header,nav{min-height:clamp(46px,8dvh,86px)}
 }
+main{position:relative}
+#unmute-station{position:absolute;top:50%;left:22%;transform:translate(-50%,-50%);background:#faf7ef;color:#101012;border-radius:99px;padding:10px 22px;box-shadow:0 2px 20px #0009}
+@media(orientation:portrait){
+ #unmute-station{top:22%;left:50%}
+ main{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;grid-template-columns:100%;align-content:center}
+ .cover{height:auto;width:auto;max-height:100%;align-self:center;justify-self:center;aspect-ratio:1;height:min(70vw,36dvh,100%)}
+}

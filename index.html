@@ -583,6 +583,7 @@ function enableDjBroadcastSound(){
 }
 document.addEventListener("pointerdown",enableDjBroadcastSound,{once:true,passive:true});
 document.addEventListener("keydown",enableDjBroadcastSound,{once:true});
+const unmute=el("unmute-station");
 const player=createRadioPlayer({audio,djAudio,apiBase,voiceInitially:djVoiceInitially,canAnnounce:()=>!document.hidden,view:state=>{
  window.dispatchEvent(new CustomEvent("585:track-state",{detail:{current:state.current,phase:state.phase,wantPlay:state.wantPlay,sceneKey:state.sceneKey}}));
  activeId=state.current?String(state.current.id):null;
@@ -597,6 +598,7 @@ const player=createRadioPlayer({audio,djAudio,apiBase,voiceInitially:djVoiceInit
  if(seek){seek.disabled=state.live&&state.wantPlay;seek.title=seek.disabled?"Shared broadcast position follows the station clock":"Track position";}
  el("play-random").hidden=state.wantPlay||showActive;el("pause-music").hidden=!(state.wantPlay||showActive);
 
+ syncUnmute();
  if(djToggle){djToggle.textContent=state.voiceEnabled?"DJ voice on":"DJ voice off";djToggle.setAttribute("aria-pressed",String(state.voiceEnabled));}
  try{
    if("mediaSession" in navigator){
@@ -608,7 +610,7 @@ const player=createRadioPlayer({audio,djAudio,apiBase,voiceInitially:djVoiceInit
 const entryAutoplay=createEntryAutoplay({getState:()=>player.getState(),tracksReady:()=>tracks.length>0,start:()=>beginStationPlayback(),unlock:enableDjBroadcastSound});
 function pauseStation(){entryAutoplay.disarm();leaveLiveStation();player.pause();}
 window.addEventListener("585:pause-station",pauseStation);
-function startTrack(track){if(track){entryAutoplay.disarm();leaveLiveStation();player.select(track);}}
+function startTrack(track){if(track){restoreSound();entryAutoplay.disarm();leaveLiveStation();player.select(track);}}
 async function refreshRadioAds(){try{const response=await fetch("radio-approved-ads.json",{cache:"no-store"});if(!response.ok)throw new Error("Ad list unavailable");player.setAds(await response.json());}catch{player.setAds([]);}}
 async function refreshUploadQuota(){
  const out=el("radio-upload-quota");if(!out||!ready())return;
@@ -651,13 +653,16 @@ function beginStationPlayback(){
  }
  if(tracks.length)return joinLiveStation(true).then(ok=>{if(!ok&&!liveRequested)player.play({user:true});});return load(true,true);
 }
-el("play-random").addEventListener("click",()=>{entryAutoplay.disarm();beginStationPlayback();});
+el("play-random").addEventListener("click",()=>{restoreSound();entryAutoplay.disarm();beginStationPlayback();});
 el("pause-music").addEventListener("click",pauseStation);
 
-const unmute=el("unmute-station");
-function syncUnmute(){if(unmute)unmute.hidden=!audio.muted;}
+
+function restoreSound(){
+ audio.muted=false;djAudio.muted=false;showAudio.muted=false;syncUnmute();
+}
+function syncUnmute(){if(unmute)unmute.hidden=!audio.muted||el("pause-music").hidden;}
 audio.addEventListener("volumechange",syncUnmute);
-unmute?.addEventListener("click",()=>{enableDjBroadcastSound();audio.muted=false;djAudio.muted=false;showAudio.muted=false;syncUnmute();if(!player.getState().wantPlay&&!showActive)beginStationPlayback();});
+unmute?.addEventListener("click",()=>{enableDjBroadcastSound();restoreSound();if(!player.getState().wantPlay&&!showActive)beginStationPlayback();});
 
 audio.addEventListener("playing",syncUnmute);
 audio.addEventListener("ended",player.ended);
@@ -723,7 +728,7 @@ form.addEventListener("submit",async e=>{
    refreshUploadQuota();
  }finally{lockedFields.forEach(({node,disabled})=>{node.disabled=disabled;});button.disabled=false;button.textContent="UPLOAD TRACK";}
 });
-el("next").onclick=()=>{entryAutoplay.disarm();leaveLiveStation();if(tracks.length)player.skip();else load(true,true);};
+el("next").onclick=()=>{restoreSound();entryAutoplay.disarm();leaveLiveStation();if(tracks.length)player.skip();else load(true,true);};
 if(djToggle)djToggle.onclick=()=>{const enabled=player.toggleVoice();if(!enabled&&showActive){leaveLiveStation();player.play({user:true});}try{localStorage.setItem("585-radio-dj-voice",enabled?"on":"off");}catch{}};
 el("volume").oninput=e=>showAudio.volume=djAudio.volume=audio.volume=+e.target.value;
 seek.oninput=()=>{if(Number.isFinite(audio.duration)){if(liveRequested){seek.value=1000*audio.currentTime/audio.duration;return;}audio.currentTime=audio.duration*seek.value/1000;}};
