@@ -19,9 +19,8 @@ who=el("span","park-composer-name"),form=el("form","park-composer"),input=el("in
 join.type=leave.type="button";send.type="submit";input.required=true;input.maxLength=320;input.placeholder="Message downtown";input.setAttribute("aria-label","Message downtown");
 form.append(who,input,send,leave);presence.append(join,form,status);consoleEl.append(presence);
 status.setAttribute("role","status");form.hidden=true;
-const previewLink=el("a","radio-small-action","Preview Jonah’s simulation");previewLink.href="?preview=jonah";presence.append(previewLink);
 if(preview){
- previewLink.textContent="Exit simulation preview";previewLink.href=location.pathname;
+ const exit=el("a","radio-small-action","Exit simulation preview");exit.href=location.pathname;presence.append(exit);
  join.hidden=form.hidden=true;status.textContent="Simulation preview · Jonah";
 }
 let token="",user=null,avatar=null,active=false,visitors=[],messages=[],polling=false,slots=[],lastScene="",inView=true;
