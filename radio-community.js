@@ -1,10 +1,10 @@
 /* Community panel for 585 Radio. Set COMMUNITY_API after deploying the service. */
 (()=> {
- const API=(window.RADIO_COMMUNITY_API||"").replace(/\/$/,"");
+ const API=(window.RADIO_COMMUNITY_API||"").replace(/\/$/,""); let token="";try{token=sessionStorage.getItem("585-community-token")||"";}catch{}
  const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
  async function call(path,body){
   if(!API)throw Error("Community service is awaiting setup.");
-  const r=await fetch(API+path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{});
+  const headers={};if(token)headers.Authorization="Bearer "+token;if(body)headers["Content-Type"]="application/json";const r=await fetch(API+path,body?{method:"POST",headers,body:JSON.stringify(body)}:{headers});
   const d=await r.json();if(!r.ok)throw Error(d.error||"Community service unavailable");return d;
  }
  const style=el("style");style.textContent=`
@@ -42,6 +42,25 @@
  const close=el("button","Close ×","cp-small");close.onclick=()=>dialog.close();section.prepend(close);dialog.append(section);document.body.append(dialog);
  const openFromHash=()=>{if(location.hash==="#platform"&&!dialog.open)dialog.showModal();};window.addEventListener("hashchange",openFromHash);openFromHash();
  document.querySelectorAll("header nav").forEach(n=>{const a=el("a","Platform");a.href="#platform";a.onclick=e=>{e.preventDefault();dialog.showModal();};n.append(a);});
+
+
+ const account=el("div",null,"cp-actions");section.insertBefore(account,grid);
+ async function accountUI(){
+  if(!API){account.append(el("span","Sign-in is awaiting service setup.","cp-note"));return;}
+  try{
+   const code=new URLSearchParams(location.hash.slice(1)).get("radio-login");
+   if(code){history.replaceState(null,"",location.pathname+location.search+"#platform");const old=token;token="";try{const d=await call("/auth/exchange",{code});token=d.token;sessionStorage.setItem("585-community-token",token);if(!dialog.open)dialog.showModal();}catch(e){token=old;throw e;}}
+   if(token){
+    const d=await call("/auth/me");account.replaceChildren(el("span","Signed in as "+d.user.nickname,"cp-note"));
+    const input=document.getElementById("radio-chat-name");if(input)input.value=d.user.nickname;
+    const out=el("button","Sign out","cp-small");out.onclick=async()=>{try{await call("/auth/logout",{});}finally{token="";sessionStorage.removeItem("585-community-token");location.reload();}};account.append(out);return;
+   }
+   const d=await call("/auth/providers");account.replaceChildren(el("span","Sign in with","cp-note"));
+   for(const p of d.providers||[]){const b=el("a",p==="x"?"X":p[0].toUpperCase()+p.slice(1),"cta");b.href=API+"/auth/"+p+"/start";account.append(b);}
+   if(!d.providers?.length)account.append(el("span","Social sign-in is not configured yet.","cp-note"));
+  }catch(e){token="";try{sessionStorage.removeItem("585-community-token");}catch{}account.replaceChildren(el("span",e.message,"cp-note"));}
+ }
+ accountUI();
 
  const tabs=el("div",null,"cp-actions"),views=el("div");section.insertBefore(tabs,grid);section.append(views);views.hidden=true;
  async function switchView(name){
