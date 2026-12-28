@@ -87,3 +87,7 @@
 .radio-list-pager span{color:#d9c6a0;font:700 11px system-ui;white-space:nowrap}
 [data-radio-page-hidden]{display:none!important}
 @media(max-width:760px){.radio-list-pager{margin:5px 0 8px;padding:4px}.radio-list-pager button{padding:5px 8px}}
+
+@media(min-width:761px){body#top .street-scene .park-join{top:8px!important;right:8px!important}}
+.radio-list-pager button:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.park-chat-bubble{animation:none!important}}
