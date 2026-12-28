@@ -136,7 +136,7 @@ updateWeather();setInterval(updateWeather,1800000);
 })();
 (()=>{
 "use strict";
-const media=matchMedia("(max-width:760px), (max-width:950px) and (pointer:coarse)");
+const media=matchMedia("all");
 const main=document.querySelector("body#top>main");if(!main)return;
 const tabs=[["rotation","Rotation"],["chart","Top 5"],["upload","Upload"],["live","Streams"],["ads","Ads"]];
 let shell=null,nav=null,places=[],buttons=[],active="rotation";
