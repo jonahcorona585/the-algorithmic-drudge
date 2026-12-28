@@ -91,3 +91,6 @@ body#top .station-console .street-track{grid-column:1!important;text-align:left!
 body#top .station-console .street-state{grid-column:1!important;text-align:left!important}
 body#top .station-console .street-wave{display:flex!important;grid-column:1!important}
 body#top .station-console .street-controls{grid-column:1!important}
+
+/* Keep track and artist together in the compact player. */
+body#top .station-console .street-artist{grid-column:1!important;grid-row:3!important;text-align:left!important;max-width:calc(100% - 48px)!important;justify-self:start!important}
