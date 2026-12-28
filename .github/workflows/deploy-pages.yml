@@ -84,10 +84,10 @@ jobs:
             test -s "$file" || { echo "Missing park asset: $file"; exit 1; }
             cp "$file" _site/
           done
-          for file in park-cast.css battle-arena.html battle-arena.css battle-arena.js park-cast/scene-night.webp park-cast/scene-day.webp; do
+          for file in park-cast.css radio-park-theme.css radio-rankings.js battle-arena.html battle-arena.css battle-arena.js park-cast/scene-night.webp park-cast/scene-day.webp; do
             test -s "$file" || { echo "Missing radio asset: $file"; exit 1; }
           done
-          cp park-cast.css battle-arena.html battle-arena.css battle-arena.js _site/
+          cp park-cast.css radio-park-theme.css radio-rankings.js battle-arena.html battle-arena.css battle-arena.js _site/
           cp -R park-cast _site/park-cast
           cp -R assets _site/assets
           mkdir -p _site/assets/generated
@@ -112,7 +112,7 @@ jobs:
           artifact_name: github-pages-${{ github.run_id }}
       - name: Verify the deployed park artwork
         run: |
-          for asset in night-rochester.webp park-day.webp park-cast.css park-cast/scene-night.webp park-cast/fallback-night-01.webp battle-arena.html battle-arena.js; do
+          for asset in night-rochester.webp park-day.webp park-cast.css radio-park-theme.css radio-rankings.js park-cast/scene-night.webp park-cast/fallback-night-01.webp battle-arena.html battle-arena.js; do
             code=$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "${{ steps.deployment.outputs.page_url }}$asset")
             test "$code" = 200 || { echo "Deployed park asset $asset returned HTTP $code"; exit 1; }
           done
@@ -124,3 +124,4 @@ jobs:
           cp data/latest.json _site/data/latest.json
           python scripts/build_sitemap.py _site
           python scripts/submit_indexnow.py _site/sitemap.xml || echo 'IndexNow notification failed; site deployment remains successful.'
+

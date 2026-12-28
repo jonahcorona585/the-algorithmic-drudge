@@ -16,9 +16,11 @@ const slots=[
 function updateTrack(event){
  const d=event.detail||{},t=d.current;
  const m=String(t?.genre||"").match(/~rp:(20|1[0-9]|[1-9])$/),id=m?Number(m[1]):0;
- const active=!!(d.wantPlay&&["playing","loading"].includes(d.phase)&&t&&id);
+ const selected=/^style:([1-8])$/.exec(t?.avatar_appearance||"");
+ const active=!!(d.wantPlay&&["playing","loading"].includes(d.phase)&&t&&(id||selected));
  stage.hidden=!active;if(!active)return;
- stage.innerHTML=art(id);stage.setAttribute("aria-label",names[id-1]+" performing "+String(t.title||"")+" by "+String(t.artist||""));
+ stage.innerHTML=selected?'<img alt="" src="park-cast/night-0'+selected[1]+'.webp">':art(id);
+ stage.setAttribute("aria-label",String(t.artist||"Listener")+" avatar performing "+String(t.title||""));
 }
 window.addEventListener("585:track-state",updateTrack);
 const css=document.createElement("style");css.textContent=".park-track-performer{position:absolute;left:38%;bottom:1%;width:clamp(48px,8%,112px);z-index:4;pointer-events:none;filter:drop-shadow(1px 3px 3px #000b)}.park-track-performer[hidden]{display:none!important}.park-track-performer img{display:block;width:100%;height:auto;transform:scaleX(-1)}";document.head.append(css);

@@ -100,9 +100,9 @@ updateWeather();setInterval(updateWeather,1800000);
 })();
 (()=>{
 "use strict";
-const media=matchMedia("all");
+const media=matchMedia("all"),wideNav=matchMedia("(min-width: 761px) and (pointer: fine), (min-width: 951px)");
 const main=document.querySelector("body#top>main");if(!main)return;
-const tabs=[["rotation","Rotation"],["chart","Top 5"],["upload","Upload"],["battles","Battles"],["live","Streams"],["ads","Ads"]];
+const tabs=[["rotation","Rotation"],["rankings","Rankings"],["upload","Upload"],["battles","Battles"],["live","Streams"],["ads","Ads"]];
 let shell=null,nav=null,places=[],buttons=[],active="rotation";
 function select(id,changeHash=true){
  if(!shell||!tabs.some(t=>t[0]===id))return;
@@ -137,7 +137,9 @@ function mount(){
   e.preventDefault();const i=buttons.findIndex(b=>b.dataset.tab===active),n=e.key==="Home"?0:e.key==="End"?buttons.length-1:(i+(e.key==="ArrowRight"?1:-1)+buttons.length)%buttons.length;
   select(buttons[n].dataset.tab);buttons[n].focus();
  });
- main.append(shell);document.body.append(nav);
+ main.append(shell);
+ function placeNav(){if(!shell||!nav)return;if(wideNav.matches)shell.prepend(nav);else document.body.append(nav);}
+ placeNav();
  const hash=location.hash.slice(1);select(tabs.some(t=>t[0]===hash)?hash:"rotation",false);
 }
 function unmount(){
@@ -147,7 +149,8 @@ function unmount(){
 }
 function update(){if(media.matches)mount();else unmount();}
 media.addEventListener?.("change",update);
-window.addEventListener("hashchange",()=>{if(shell)select(location.hash.slice(1),false);});
+wideNav.addEventListener?.("change",()=>{if(shell&&nav){if(wideNav.matches)shell.prepend(nav);else document.body.append(nav);}});
+window.addEventListener("hashchange",()=>{if(shell)select(location.hash.slice(1)==="chart"?"rotation":location.hash.slice(1),false);});
 update();
 })();
 

@@ -93,13 +93,17 @@ export async function parkRoute(req,env){
  if(body.action==="heartbeat"){
   await db.prepare("UPDATE park_avatars SET last_seen=? WHERE user_id=?").bind(Date.now(),user.user_id).run();return json({ok:true});
  }
- if(body.action!=="join"||body.consent!==true)return json({error:"Photo sharing consent required"},400);
+ if(body.action!=="join"||body.consent!==true)return json({error:"Character sharing consent required"},400);
+ if(body.appearance!=null&&(!Number.isInteger(body.appearance)||body.appearance<1||body.appearance>8))return json({error:"Choose an available avatar."},400);
  let existing=await db.prepare("SELECT avatar_id,appearance_seed FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
  let avatarId=existing?.avatar_id||"";
  if(!existing){
-  const pending=await db.prepare("SELECT photo_url,provider FROM park_pending WHERE user_id=? AND expires_at>?").bind(user.user_id,Date.now()).first();
-  if(!pending)return json({error:"No profile photo available. Sign in again with a provider that supplies a photo."},409);
-  let photo;try{photo=await photoData(pending.photo_url,pending.provider);}catch{return json({error:"Profile photo could not be loaded"},502);}
+  let photo="";
+  if(body.appearance==null){
+   const pending=await db.prepare("SELECT photo_url,provider FROM park_pending WHERE user_id=? AND expires_at>?").bind(user.user_id,Date.now()).first();
+   if(!pending)return json({error:"Choose an avatar to enter the park."},409);
+   try{photo=await photoData(pending.photo_url,pending.provider);}catch{return json({error:"Profile photo could not be loaded"},502);}
+  }
   avatarId=crypto.randomUUID();
   const character=await makeCharacter(user.user_id,avatarId);
   await db.batch([
@@ -115,6 +119,8 @@ export async function parkRoute(req,env){
    await db.prepare("UPDATE park_avatars SET last_seen=?,nickname=? WHERE user_id=?").bind(Date.now(),user.nickname,user.user_id).run();
   }
  }
+ if(body.appearance!=null)await db.prepare("UPDATE park_avatars SET appearance_seed=? WHERE user_id=?").bind("style:"+body.appearance,user.user_id).run();
  const saved=await db.prepare("SELECT avatar_id,personality,ability,appearance_seed FROM park_avatars WHERE user_id=?").bind(user.user_id).first();
  return json({ok:true,avatar_id:saved.avatar_id,personality:saved.personality,ability:saved.ability,appearance_seed:saved.appearance_seed});
 }
+

@@ -24,21 +24,28 @@ export async function parkGuestRoute(req,env){
  let body;try{body=JSON.parse(raw);}catch{return reply({error:"Invalid request"},400);}
  if(body.action==="join"){
   const nickname=String(body.nickname||"").trim().slice(0,22);
+  if(body.appearance!=null&&(!Number.isInteger(body.appearance)||body.appearance<1||body.appearance>8))return reply({error:"Choose an available avatar."},400);
   if(!body.consent||!nickname||isReservedDjIdentity(nickname,""))return reply({error:"Choose a display name and agree to show your character."},400);
   const ip=req.headers.get("CF-Connecting-IP");if(!ip)return reply({error:"Connection unavailable"},503);
   const actor=await hash("park-rate:"+ip),bucket=Math.floor(Date.now()/600000);
   const rate=await db.prepare("INSERT INTO park_guest_rate(actor,bucket,hits) VALUES(?,?,1) ON CONFLICT(actor,bucket) DO UPDATE SET hits=hits+1 RETURNING hits").bind(actor,bucket).first();
   if(rate.hits>20)return reply({error:"Please try again later."},429);
-  await db.batch([db.prepare("DELETE FROM park_guests WHERE expires<?").bind(Date.now()-86400000),db.prepare("DELETE FROM park_guest_rate WHERE bucket<?").bind(bucket-6)]);
-  const avatar_id=crypto.randomUUID(),token=(crypto.randomUUID()+crypto.randomUUID()).replace(/-/g,""),seed=crypto.randomUUID();
+  await db.prepare("DELETE FROM park_guest_rate WHERE bucket<?").bind(bucket-6).run();
+  const existingToken=tokenOf(req);
+  if(existingToken){
+   const digest=await hash(existingToken);
+   const saved=await db.prepare("UPDATE park_guests SET nickname=?,seed=?,expires=? WHERE token_hash=? RETURNING avatar_id,nickname,seed AS appearance_seed").bind(nickname,body.appearance!=null?"style:"+body.appearance:crypto.randomUUID(),Date.now()+90000,digest).first();
+   if(saved)return reply({...saved,token:existingToken},201);
+  }
+  const avatar_id=crypto.randomUUID(),token=(crypto.randomUUID()+crypto.randomUUID()).replace(/-/g,""),seed=body.appearance!=null?"style:"+body.appearance:crypto.randomUUID();
   await db.prepare("INSERT INTO park_guests(avatar_id,token_hash,nickname,seed,expires) VALUES(?,?,?,?,?)").bind(avatar_id,await hash(token),nickname,seed,Date.now()+90000).run();
   return reply({avatar_id,token,nickname,appearance_seed:seed},201);
  }
  const token=tokenOf(req);if(!token)return reply({error:"Guest session expired"},401);
  const digest=await hash(token);
- if(body.action==="leave"){await db.prepare("DELETE FROM park_guests WHERE token_hash=?").bind(digest).run();return reply({ok:true});}
+ if(body.action==="leave"){await db.prepare("UPDATE park_guests SET expires=0 WHERE token_hash=?").bind(digest).run();return reply({ok:true});}
  if(body.action==="heartbeat"){
-  const row=await db.prepare("UPDATE park_guests SET expires=? WHERE token_hash=? AND expires>? RETURNING avatar_id,nickname,seed AS appearance_seed").bind(Date.now()+90000,digest,Date.now()).first();
+  const row=await db.prepare("UPDATE park_guests SET expires=? WHERE token_hash=? RETURNING avatar_id,nickname,seed AS appearance_seed").bind(Date.now()+90000,digest).first();
   return row?reply(row):reply({error:"Guest session expired"},401);
  }
  return reply({error:"Invalid action"},400);
@@ -51,3 +58,4 @@ export async function verifyParkGuest(req,db,id){
  if(!token||row.expires<Date.now()||await hash(token)!==row.token_hash)return false;
  return {nickname:row.nickname};
 }
+

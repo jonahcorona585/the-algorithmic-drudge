@@ -1,5 +1,6 @@
 import {verifyParkGuest} from "./park-guests.mjs";
 import {sessionUser} from "./community-auth.mjs";
+import {awardBattles} from "./radio-points.mjs";
 import {reserveUpload,releaseUploadReservation} from "./upload-quota.mjs";
 
 const HOUR=3600000, MAX_AUDIO=44+44100*60*4;
@@ -64,6 +65,7 @@ export async function settleBattles(db,now=Date.now()){
   db.prepare("UPDATE rap_battles SET state='finished',winner=CASE WHEN "+a+">"+b+" THEN 'a' ELSE 'b' END WHERE state='voting' AND ends_at<=? AND "+a+"<>"+b).bind(now),
   db.prepare("UPDATE rap_battles SET round=round+1,starts_at=?,ends_at=? WHERE state='voting' AND ends_at<=?").bind(now,now+HOUR,now)
  ]);
+ await awardBattles(db);
 }
 const select="SELECT id,state,a_avatar,a_name,target_avatar,target_name,b_avatar,b_name,created_at,starts_at,ends_at,round,winner,"+counts("a")+" AS votes_a,"+counts("b")+" AS votes_b FROM rap_battles";
 async function cleanup(db,bucket){
