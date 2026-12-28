@@ -25,6 +25,9 @@ jobs:
       - name: Validate application and article data
         run: |
           node --check app.js
+          node --check downtown-world.js
+          node --check downtown-presence.js
+          node --test world/tests/*.test.mjs
           node --check classifieds.js
           node --check workers/flyers/src/index.js
           python - <<'PY'

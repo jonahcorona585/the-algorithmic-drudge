@@ -51,7 +51,7 @@ row=sql.prepare("SELECT * FROM rap_battles WHERE id=?").get(id);assert.equal(row
 [s,d]=await call(flexRoute,flex,"192.0.2.1",{action:"activate",avatar_id:a.avatar_id,scene:"mlk",effect:"comic-tap",target:b.avatar_id,request_id:crypto.randomUUID()},a.token);assert.equal(s,409);
 await call(flexRoute,flex,"192.0.2.2",{action:"preferences",allow_taps:true},b.token);
 [s,d]=await call(flexRoute,flex,"192.0.2.1",{action:"activate",avatar_id:a.avatar_id,scene:"mlk",effect:"comic-tap",target:b.avatar_id,request_id:crypto.randomUUID()},a.token);assert.equal(s,201,JSON.stringify(d));assert.equal(d.balance,0);
-[s,d]=await call(flexRoute,flex,"192.0.2.1",{action:"teleport",avatar_id:a.avatar_id,scene:"mlk"},a.token);assert.equal(s,200,JSON.stringify(d));assert.notEqual(d.scene,"mlk");assert(d.slot>=1&&d.slot<=12);assert(["stand","seat"].includes(d.pose));
+[s,d]=await call(flexRoute,flex,"192.0.2.1",{action:"teleport",avatar_id:a.avatar_id,scene:"mlk"},a.token);assert.equal(s,200,JSON.stringify(d));assert.equal(d.scene,"mlk");assert.notEqual(d.slot,first.slot);assert(d.slot>=1&&d.slot<=12);assert(["stand","seat"].includes(d.pose));
 sql.prepare("INSERT INTO radio_flex_credits VALUES(?,?,?,?)").run("test-credit","u:Alpha",50,Date.now());
 [s,d]=await call(flexRoute,flex,"192.0.2.1",{action:"activate",avatar_id:a.avatar_id,scene:d.scene||"mlk",effect:"scene-strut",request_id:crypto.randomUUID()},a.token);
 assert.equal(s,201,JSON.stringify(d));
