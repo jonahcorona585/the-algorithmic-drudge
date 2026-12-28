@@ -2,7 +2,13 @@
 
 This standalone Unreal Engine 5.5 C++ project builds a playable downtown from the existing 585 Radio map and USGS elevation grid. The live radio website remains unchanged. The Unreal project runs in the editor or as a native packaged application. Publishing it to a browser requires a separate streaming or deployment solution.
 
-## Open the project
+## Windows quick start
+
+After installing Unreal Engine 5.5 and Visual Studio 2022 with Game development with C++ and a Windows SDK, extract the full repository and double-click `Start_RocCity.cmd` in this folder. The launcher stages the map data, builds the Editor target and opens the project. It writes build output to `%LOCALAPPDATA%\585Radio\RocCityBuild.log`. If the engine is installed in a custom folder, enter that folder when prompted. The launcher has not yet been tested on Windows.
+
+Press Play in the editor to test the city. If the build fails, the launcher displays matching error lines and the full log location.
+
+## Open the project manually
 
 1. Install [Unreal Engine 5.5](https://www.unrealengine.com/download) and the platform's C++ toolchain. On Windows, install Visual Studio with the Game development with C++ workload and Windows SDK.
 2. From the repository root, run `python unreal/RocCity/Tools/prepare_world.py`. This stages the existing map and terrain for packaging. The editor can also read the repository originals during development.
