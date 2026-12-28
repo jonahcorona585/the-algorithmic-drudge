@@ -1,3 +1,4 @@
+import {parkGuestRoute,verifyParkGuest} from "./park-guests.mjs";
 import {prepareRadioShow,readyShow,showProgress,showManifest,showAudio} from "./radio-show.mjs";
 import {fullMp3Duration} from "./radio-live.mjs";
 import {handleMediaAds,maintainMediaAds,MEDIA_AD_CAPABILITY} from "./radio-media-ads.mjs";
@@ -96,6 +97,7 @@ async function radioIntro(env,id,role="rook"){
 }
 
 export default {async scheduled(controller,env,ctx){ctx.waitUntil(prepareRadioShow(env,reserveDJ,fullMp3Duration).catch(()=>console.warn("Radio show preparation unavailable")));ctx.waitUntil(purgeInactiveTalentTracks(env));ctx.waitUntil(maintainMediaAds(env).catch(()=>console.warn('Ad maintenance unavailable')));},async fetch(request,env){const url=new URL(request.url);if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});if(url.pathname==="/"&&request.method==="GET")return json({ok:true,service:"585 Radio API",database:!!env.DB,storage:!!env.UPLOADS,capabilities:{...radioDjCapabilities(),uploadQuota:"monthly-v1",artistUploadQuota:ARTIST_QUOTA_CAPABILITY,liveStation:LIVE_CAPABILITY,radioShow:"cached-duo-v1",mediaAds:MEDIA_AD_CAPABILITY},endpoints:["POST /api/upload","GET /api/radio/upload-quota","GET /api/radio/live","GET /api/radio/chat","POST /api/radio/chat","GET /api/talent/tracks","POST /api/talent/tracks","GET /files/:key"]});try{
+ if(url.pathname==="/api/park/guests")return await parkGuestRoute(request,env);
  if(url.pathname.startsWith("/api/radio/media-ads"))return await handleMediaAds(request,env,url);
  if(url.pathname.startsWith("/files/")&&request.method==="GET"){const key=decodeURIComponent(url.pathname.slice(7));if(!/^(flyers|talent|reports\/[a-z0-9-]+|classifieds\/(jobs|for-sale|lost-found|services|housing|community))\/[a-zA-Z0-9._-]+$/.test(key))return json({error:"Not found"},404);const requestedRange=request.headers.get("Range");let range=null,total=null;
    if(requestedRange){const match=/^bytes=(\d*)-(\d*)$/.exec(requestedRange);
@@ -214,6 +216,8 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(prepareRadioSh
   const d=await request.json();
   const nickname=clean(typeof d?.nickname==="string"?d.nickname:"",22),message=clean(typeof d?.message==="string"?d.message:"",320),visitorId=clean(typeof d?.visitor_id==="string"?d.visitor_id:"",80);
   if(!/^[a-zA-Z0-9-]{20,80}$/.test(visitorId)||nickname.length<1||message.length<1)return json({error:"Enter a display name and a message."},400);
+  const guest=await verifyParkGuest(request,env.DB,visitorId);
+  if(guest===false||(guest&&guest.nickname!==nickname))return json({error:"Guest session expired. Join the park again."},401);
   if(isReservedDjIdentity(nickname,visitorId))return json({error:"That display name is reserved for the station DJ. Choose a listener name."},400);
   if(/https?:\/\//i.test(message))return json({error:"Links aren't allowed in listener chat."},400);
   const ip=request.headers.get("CF-Connecting-IP")||"",digest=ip?await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip)):null,ipHash=digest?Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join(""):"";
