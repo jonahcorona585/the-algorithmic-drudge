@@ -5,7 +5,7 @@ import decisions from "../../../radio-media-decisions.json" with {type:"json"};
 import {reserveUpload,releaseUploadReservation} from "./upload-quota.mjs";
 export const MEDIA_AD_CAPABILITY="media-approval-v1";
 export const PERIOD=30*86400000;
-const PRICE={image:1000,video:5000,design:2500},LIMIT={image:4*1024*1024,video:20*1024*1024};
+const PRICE={image:1000,video:5000,design:2500,cloud:2000},LIMIT={image:4*1024*1024,video:20*1024*1024};
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CORS={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization, Range","Access-Control-Expose-Headers":"Content-Length, Content-Range, Accept-Ranges","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{...CORS,"Content-Type":"application/json"}});
@@ -61,8 +61,8 @@ export function durationMp4(b){
 }
 const orderPublic=o=>o?{id:o.id,purpose:o.purpose,amount_cents:o.amount_cents,reference:o.reference,status:o.status,created_at:o.created_at,claimed_at:o.claimed_at,payment_method:o.payment_method??null}:null;
 async function latestOrder(db,id){return db.prepare("SELECT * FROM radio_media_orders WHERE ad_id=? ORDER BY created_at DESC,rowid DESC LIMIT 1").bind(id).first();}
-const publicAd=(row,origin)=>({id:row.id,kind:row.kind,sponsor:row.sponsor,caption:row.caption,target_url:row.target_url,expires_at:row.expires_at,duration_seconds:row.duration_seconds,media_url:origin+"/api/radio/media-ads/file/"+row.id});
-const privateAd=(row,order)=>({id:row.id,kind:row.kind,sponsor:row.sponsor,contact:row.contact,caption:row.caption,target_url:row.target_url,asset_mime:row.asset_mime,asset_bytes:row.asset_bytes,duration_seconds:row.duration_seconds,state:row.state,created_at:row.created_at,expires_at:row.expires_at,order:orderPublic(order)});
+const publicAd=(row,origin)=>({id:row.id,kind:row.kind,placement:row.placement||"platform",sponsor:row.sponsor,caption:row.caption,target_url:row.target_url,expires_at:row.expires_at,duration_seconds:row.duration_seconds,media_url:origin+"/api/radio/media-ads/file/"+row.id});
+const privateAd=(row,order)=>({id:row.id,kind:row.kind,placement:row.placement||"platform",sponsor:row.sponsor,contact:row.contact,caption:row.caption,target_url:row.target_url,asset_mime:row.asset_mime,asset_bytes:row.asset_bytes,duration_seconds:row.duration_seconds,state:row.state,created_at:row.created_at,expires_at:row.expires_at,order:orderPublic(order)});
 async function authorized(req,db,id){
  if(!UUID.test(id))throw invalid("Ad not found",404);
  const token=req.headers.get("Authorization")?.replace(/^Bearer /,"")??"";
@@ -79,8 +79,8 @@ async function makeOrder(db,id,purpose,amount,now){
 async function submit(req,env,now){
  const contentLength=Number(req.headers.get("Content-Length"));
  if(contentLength>LIMIT.video+256*1024)throw invalid("Video file must be 20 MB or less.",413);
- const f=await req.formData(),kind=clean(f.get("kind"),15),sponsor=clean(f.get("sponsor"),80),contact=clean(f.get("contact"),140).toLowerCase(),caption=clean(f.get("caption"),500),target=safeTarget(clean(f.get("target_url"),500));
- if(!Object.hasOwn(PRICE,kind)||!sponsor||!validEmail(contact)||!caption)throw invalid("Enter a sponsor name, valid private email and ad message or design brief.");
+ const f=await req.formData(),requestedKind=clean(f.get("kind"),15),placement=requestedKind==="cloud"?"cloud":"platform",kind=placement==="cloud"?"image":requestedKind,sponsor=clean(f.get("sponsor"),80),contact=clean(f.get("contact"),140).toLowerCase(),caption=clean(f.get("caption"),500),target=safeTarget(clean(f.get("target_url"),500));
+ if(!Object.hasOwn(PRICE,requestedKind)||!sponsor||!validEmail(contact)||!caption)throw invalid("Enter a sponsor name, valid private email and ad message or design brief.");
  if(f.get("rights")!=="yes")throw invalid("Confirm that you own or have permission to use the uploaded creative.");
  const db=env.DB;
  const recent=await db.prepare("SELECT COUNT(*) AS n FROM radio_media_ads WHERE contact=? AND created_at>?").bind(contact,now-86400000).first();
@@ -93,15 +93,19 @@ async function submit(req,env,now){
   if(kind==="image"){mime=imageType(bytes);ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[mime];if(!mime)throw invalid("Invalid JPG, PNG or WebP image.");}
   else{seconds=durationMp4(bytes);if(seconds===null||seconds>30)throw invalid("Upload a standard MP4 video with verified duration of no more than 30 seconds.");mime="video/mp4";ext="mp4";}
  }
+ if(placement==="cloud"){
+  const slots=await db.prepare("SELECT count(*) AS n FROM radio_media_ads WHERE placement='cloud' AND state IN ('pending','active')").first();
+  if(Number(slots?.n)>=29)throw invalid("Cloud inventory is currently full. Contact the station.",409);
+ }
  const id=crypto.randomUUID(),token=secret(),receiptHash=await hash(token),oid=orderId(),ref=reference(oid);
  let reserved=false,stored=false;
  try{
   if(bytes){key="radio-ads/"+id+"."+ext;await reserveUpload(env,bytes.length,now);reserved=true;await env.UPLOADS.put(key,bytes,{httpMetadata:{contentType:mime},customMetadata:{category:"radio-ad"}});stored=true;}
-  const ad=db.prepare("INSERT INTO radio_media_ads(id,kind,sponsor,contact,caption,target_url,asset_key,asset_mime,asset_bytes,duration_seconds,receipt_hash,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)").bind(id,kind,sponsor,contact,caption,target,key,mime,bytes?.length??0,seconds,receiptHash,now);
-  const order=db.prepare("INSERT INTO radio_media_orders(id,ad_id,purpose,amount_cents,reference,created_at) VALUES(?,?,'initial',?,?,?)").bind(oid,id,PRICE[kind],ref,now);
+  const ad=db.prepare("INSERT INTO radio_media_ads(id,kind,sponsor,contact,caption,target_url,asset_key,asset_mime,asset_bytes,duration_seconds,receipt_hash,created_at,placement) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(id,kind,sponsor,contact,caption,target,key,mime,bytes?.length??0,seconds,receiptHash,now,placement);
+  const order=db.prepare("INSERT INTO radio_media_orders(id,ad_id,purpose,amount_cents,reference,created_at) VALUES(?,?,'initial',?,?,?)").bind(oid,id,PRICE[requestedKind],ref,now);
   await db.batch([ad,order]);
  }catch(e){let removed=!stored;if(stored)try{await env.UPLOADS.delete(key);removed=true;}catch{}if(reserved&&removed)try{await releaseUploadReservation(env,bytes.length);}catch{}throw e;}
- return json({ok:true,id,receipt_key:token,order:{id:oid,purpose:"initial",reference:ref,amount_cents:PRICE[kind],status:"awaiting"},state:"pending"},201);
+ return json({ok:true,id,receipt_key:token,order:{id:oid,purpose:"initial",reference:ref,amount_cents:PRICE[requestedKind],status:"awaiting"},state:"pending"},201);
 }
 async function mediaResponse(req,env,row){
  if(!row?.asset_key||row.deleted)return json({error:"Media unavailable"},404);
@@ -122,7 +126,7 @@ export async function handleMediaAds(req,env,url,now=Date.now()){
  if(!p.startsWith("/api/radio/media-ads"))return null;
  if(!db||!env.UPLOADS)return json({error:"Ad storage is unavailable"},503);
  if(p==="/api/radio/media-ads"&&req.method==="GET"){
-  const {results}=await db.prepare("SELECT id,kind,sponsor,caption,target_url,expires_at,duration_seconds FROM radio_media_ads WHERE state='active' AND expires_at>? AND asset_key IS NOT NULL AND deleted=0 ORDER BY approved_at DESC LIMIT 60").bind(now).all();
+  const {results}=await db.prepare("SELECT id,kind,placement,sponsor,caption,target_url,expires_at,duration_seconds FROM radio_media_ads WHERE state='active' AND expires_at>? AND asset_key IS NOT NULL AND deleted=0 ORDER BY approved_at ASC,id ASC LIMIT 100").bind(now).all();
   return json({ads:(results??[]).map(r=>publicAd(r,url.origin))});
  }
  if(p==="/api/radio/media-ads/submit"&&req.method==="POST")return submit(req,env,now);
@@ -148,7 +152,7 @@ export async function handleMediaAds(req,env,url,now=Date.now()){
  if(action==="renew"&&req.method==="POST"){
   if(row.state!=="active"||!(row.expires_at>now)||!["image","video"].includes(row.kind))throw invalid("Only an active image/video ad can be renewed early.",409);
   if(order&&["awaiting","claimed"].includes(order.status))return json({order:orderPublic(order)});
-  try{order=await makeOrder(db,id,"renewal",PRICE[row.kind]/2,now);}catch{order=await latestOrder(db,id);if(!order||!["awaiting","claimed"].includes(order.status))throw invalid("Unable to create renewal.",503);}
+  try{order=await makeOrder(db,id,"renewal",PRICE[row.placement==="cloud"?"cloud":row.kind]/2,now);}catch{order=await latestOrder(db,id);if(!order||!["awaiting","claimed"].includes(order.status))throw invalid("Unable to create renewal.",503);}
   return json({order:orderPublic(order)},201);
  }
  return json({error:"Method not allowed"},405);
@@ -172,7 +176,7 @@ export async function processAdDecisions(env,now=Date.now(),manifest=decisions){
   if(order.status!=="claimed")continue;
   if(order.purpose==="initial"){
    const design=row.kind==="design",next=design?"design_review":"active";
-   await db.batch([db.prepare("UPDATE radio_media_ads SET state=?,approved_at=?,expires_at=?,last_order_id=? WHERE id=? AND state='pending' AND EXISTS(SELECT 1 FROM radio_media_orders WHERE id=? AND status='claimed')").bind(next,now,design?null:now+PERIOD,order.id,row.id,order.id),
+   await db.batch([db.prepare("UPDATE radio_media_ads SET state=?,approved_at=?,expires_at=?,last_order_id=? WHERE id=? AND state='pending' AND (placement<>'cloud' OR (SELECT count(*) FROM radio_media_ads WHERE placement='cloud' AND state='active' AND expires_at>?)<29) AND EXISTS(SELECT 1 FROM radio_media_orders WHERE id=? AND status='claimed')").bind(next,now,design?null:now+PERIOD,order.id,row.id,now,order.id),
     db.prepare("UPDATE radio_media_orders SET status='approved',decided_at=? WHERE id=? AND status='claimed' AND EXISTS(SELECT 1 FROM radio_media_ads WHERE id=? AND last_order_id=?)").bind(now,order.id,row.id,order.id)]);
   }else{
    await db.batch([db.prepare("UPDATE radio_media_ads SET expires_at=expires_at+?,last_order_id=? WHERE id=? AND state='active' AND expires_at>? AND (last_order_id IS NULL OR last_order_id<>?) AND EXISTS(SELECT 1 FROM radio_media_orders WHERE id=? AND status='claimed')").bind(PERIOD,order.id,row.id,now,order.id,order.id),
