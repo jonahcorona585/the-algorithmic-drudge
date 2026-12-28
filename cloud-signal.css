@@ -11,7 +11,7 @@
 .cloud-copy{position:relative;z-index:1;font:800 clamp(10px,1.3vw,21px)/1.15 Arial,sans-serif;text-shadow:0 1px 5px #101525,0 0 9px #111;max-width:85%;overflow-wrap:anywhere}
 .cloud-projection:focus-visible{outline:2px solid white;outline-offset:-3px}
 .cloud-changing{animation:cloud-project 30s linear both}
-@keyframes cloud-project{0%{opacity:0;filter:brightness(1.8) blur(3px)}2%{opacity:.8;filter:brightness(1.4) blur(1.5px)}5%{opacity:1;filter:brightness(1.08) blur(0)}92%,97%{opacity:1;filter:brightness(1)}100%{opacity:0;filter:brightness(1.55) blur(1px)}}
+@keyframes cloud-project{0%{opacity:0;filter:brightness(1.8) blur(4px)}8%{opacity:1;filter:brightness(1.08) blur(0)}86%{opacity:1;filter:brightness(1)}100%{opacity:0;filter:brightness(1.55) blur(2px)}}
 @keyframes cloud-sweep{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.55deg)}}
 @keyframes beam-breathe{0%,100%{opacity:.72}50%{opacity:1}}
 @keyframes beam-core{0%,100%{opacity:.38}50%{opacity:.72}}
