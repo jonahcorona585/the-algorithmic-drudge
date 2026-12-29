@@ -1,9 +1,36 @@
 {
-  "generated_at": "2026-12-29T19:50:58.909117+00:00",
+  "generated_at": "2026-12-29T20:43:42.611910+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "First Alert Weather: Tracking a quiet and brighter end to 2026",
+      "url": "https://www.whec.com/top-news/first-alert-weather-tracking-a-quiet-and-brighter-end-to-2026/",
+      "publisher": "News10NBC",
+      "published_at": "2026-12-29T20:40:20+00:00",
+      "summary": "ROCHESTER, N.Y. – The Nor’easter that blasted the Mid-Atlantic and New England brought a little fresh snow to our region, but not much. Bristol Mountain was finally able to open with a fresh coating of white on the slopes. Temperatures the rest of this week and into the weekend",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-5-Day-Tomorrow-22.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Rochester woman identified as victim of fatal Oswego County crash",
+      "url": "https://www.rochesterfirst.com/crime/police/rochester-woman-identified-as-victim-of-fatal-oswego-county-crash/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-29T19:59:17+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — A Rochester woman has been identified as the victim of a fatal two-vehicle crash in Oswego County, according to New York State Police. State Police said the crash happened Monday on State Route 3 in the town of Granby, west of County Route 8.",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/10/NYSP-troopers-sirens-cops-980-911-police-1.jpg?w=900"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Rochester woman killed in crash in Oswego County",
+      "url": "https://13wham.com/news/local/rochester-woman-killed-in-crash-in-oswego-county",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-29T19:57:36+00:00",
+      "summary": "New York State Police said a Rochester woman was killed in a crash Monday in Oswego County.",
+      "image_url": "https://13wham.com/resources/media2/16x9/1280/986/center/90/18e8964f-6c5e-4c72-a257-688ed259bb06-WHAM062923EPD_frame_419.jpeg"
+    },
     {
       "category": "Rochester NY",
       "title": "NYSP: Rochester woman dies after car caught fire as result of two-car crash in Oswego County",
@@ -28,7 +55,7 @@
       "url": "https://www.rochesterfirst.com/gates/watch-car-struck-by-train-in-gates-near-pixley-road/",
       "publisher": "RochesterFirst",
       "published_at": "2026-12-29T17:01:37+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — Video obtained by News 8 shows a vehicle being struck by a train Monday night near Pixley Road in Gates. The vehicle was seen in the video on the railroad tracks being struck by the train and then colliding with the crossing arm. News 8 has reached out",
+      "summary": "GATES, N.Y. (WROC) — Video obtained by News 8 captures the moment a train struck an SUV that became stuck on railroad tracks near Pixley Road in Gates Monday night. The video shows the train colliding with the SUV before the vehicle is pushed into the railroad crossing gate arm.",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/train-crash.png?w=519"
     },
     {
@@ -213,7 +240,7 @@
     },
     {
       "category": "Rochester NY",
-      "title": "National Grid proposes higher electricity rates in Upstate NY",
+      "title": "National Grid proposes rate hikes across NYS in 2028",
       "url": "https://www.rochesterfirst.com/news/business/local-business/national-grid-proposes-higher-electricity-rates-in-upstate-ny/",
       "publisher": "RochesterFirst",
       "published_at": "2026-12-29T01:50:13+00:00",
@@ -246,36 +273,69 @@
       "published_at": "2026-12-28T23:19:22+00:00",
       "summary": "ROCHESTER, N.Y. (WROC) — While some local leaders disagree with the U.S. strike on Cuba, some Cubans living in Rochester view it as a victory. \"It's very positive without even having to think about it,\" said Rodolfo De La Cruz, through Monroe County Legislator Mercedes",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/vlcsnap-2026-12-28-18h17m37s912-e1798499888938.png?w=640"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Cuban American reacts to U.S. airstrikes on Cuba",
-      "url": "https://13wham.com/news/local/cuban-american-reacts-to-us-airstrikes-on-cuba-rochester-ibero-american-action-league",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-28T23:02:46+00:00",
-      "summary": "U.S. airstrikes on Cuba spark split reactions among Cuban Americans, including in Rochester. One local says he feels conflicted.",
-      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/162ec1b5-5076-4a10-a07a-6abe3b56a7eb-NCA_LOCALCUBAREACTIONr5rW9O7_873_0669.mxf.00_01_09_24.Still001.jpg"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Monroe County celebrates third day of Kwanzaa",
-      "url": "https://13wham.com/news/local/monroe-county-celebrates-third-day-of-kwanzaa-rochester-kwanzaa-coalition-60th-year-celebration-african-american-culture-family-heritage-community-traditions",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-28T22:35:02+00:00",
-      "summary": "Monroe County celebrates third day of Kwanzaa",
-      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/23b8746d-1557-4aa2-9d10-55e233b93dfb-DavidScottspeaksonceagain.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Consumer Alert: In debt after holiday shopping? Here’s how to fix it",
-      "url": "https://www.whec.com/top-news/consumer-alert-in-debt-after-holiday-shopping-heres-how-to-fix-it/",
-      "publisher": "News10NBC",
-      "published_at": "2026-12-28T22:03:42+00:00",
-      "summary": "ROCHESTER, N.Y. — According to the National Retail Federation, 72% of consumers surveyed planned to shop the week after Christmas. Retailers predict nearly 19% of holiday sales are expected to be returned, up from about 17% last year. To keep up, 48% of retailers hired seasonal",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-28T170207.453.png"
     }
   ],
   "articles": [
+    {
+      "id": "239de5ab57589fca",
+      "category": "Rochester NY",
+      "title": "First Alert Weather: Tracking a quiet and brighter end to 2026",
+      "dek": "ROCHESTER, N.Y. – The Nor’easter that blasted the Mid-Atlantic and New England brought a little fresh snow to our region, but not much. Bristol Mountain was finally able to open with a fresh coating of white on the slopes. Temperatures the rest of this week and into the weekend",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: First Alert Weather: Tracking a quiet and brighter end to 2026. The publisher's available report summary says: ROCHESTER, N.Y. – The Nor’easter that blasted the Mid-Atlantic and New England brought a little fresh snow to our region, but not much. Bristol Mountain was finally able to open with a fresh coating of white on the slopes. Temperatures the rest of this week and into the weekend\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "First Alert Weather: Tracking a quiet and brighter end to 2026",
+          "url": "https://www.whec.com/top-news/first-alert-weather-tracking-a-quiet-and-brighter-end-to-2026/",
+          "published_at": "2026-12-29T20:40:20+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-29T20:40:20+00:00",
+      "published_at": "2026-12-29T20:43:42.695254+00:00",
+      "created_at": "2026-12-29T20:43:42.695254+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-5-Day-Tomorrow-22.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "adca502aa304bcf1",
+      "category": "Rochester NY",
+      "title": "Rochester woman identified as victim of fatal Oswego County crash",
+      "dek": "ROCHESTER, N.Y. (WROC) — A Rochester woman has been identified as the victim of a fatal two-vehicle crash in Oswego County, according to New York State Police. State Police said the crash happened Monday on State Route 3 in the town of Granby, west of County Route 8.",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Rochester woman identified as victim of fatal Oswego County crash. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — A Rochester woman has been identified as the victim of a fatal two-vehicle crash in Oswego County, according to New York State Police. State Police said the crash happened Monday on State Route 3 in the town of Granby, west of County Route 8.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Rochester woman identified as victim of fatal Oswego County crash",
+          "url": "https://www.rochesterfirst.com/crime/police/rochester-woman-identified-as-victim-of-fatal-oswego-county-crash/",
+          "published_at": "2026-12-29T19:59:17+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-29T19:59:17+00:00",
+      "published_at": "2026-12-29T20:43:42.695254+00:00",
+      "created_at": "2026-12-29T20:43:42.695254+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/10/NYSP-troopers-sirens-cops-980-911-police-1.jpg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "c890d8934cb69ea9",
+      "category": "Rochester NY",
+      "title": "Rochester woman killed in crash in Oswego County",
+      "dek": "New York State Police said a Rochester woman was killed in a crash Monday in Oswego County.",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Rochester woman killed in crash in Oswego County. The publisher's available report summary says: New York State Police said a Rochester woman was killed in a crash Monday in Oswego County.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Rochester woman killed in crash in Oswego County",
+          "url": "https://13wham.com/news/local/rochester-woman-killed-in-crash-in-oswego-county",
+          "published_at": "2026-12-29T19:57:36+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-29T19:57:36+00:00",
+      "published_at": "2026-12-29T20:43:42.695254+00:00",
+      "created_at": "2026-12-29T20:43:42.695254+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/1280/986/center/90/18e8964f-6c5e-4c72-a257-688ed259bb06-WHAM062923EPD_frame_419.jpeg",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "c1e782df994edc0d",
       "category": "Rochester NY",
@@ -471,8 +531,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:49:44+00:00",
-      "published_at": "2026-12-29T19:50:58.971600+00:00",
-      "created_at": "2026-12-29T19:50:58.971600+00:00",
+      "published_at": "2026-12-29T20:43:42.695254+00:00",
+      "created_at": "2026-12-29T20:43:42.695254+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/06/Seneca-Park-Zoo.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -491,8 +551,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:19:36+00:00",
-      "published_at": "2026-12-29T19:50:58.971600+00:00",
-      "created_at": "2026-12-29T19:50:58.971600+00:00",
+      "published_at": "2026-12-29T20:43:42.695254+00:00",
+      "created_at": "2026-12-29T20:43:42.695254+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-29-080324.png?w=561",
       "writer_mode": "automated-source-digest"
     },
@@ -511,49 +571,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:16:23+00:00",
-      "published_at": "2026-12-29T19:50:58.971600+00:00",
-      "created_at": "2026-12-29T19:50:58.971600+00:00",
+      "published_at": "2026-12-29T20:43:42.695254+00:00",
+      "created_at": "2026-12-29T20:43:42.695254+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-35.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "34867d4af3e70c03",
-      "category": "Rochester NY",
-      "title": "Happening today: Community-created ‘Flower City Fragments’ to be unveiled Tuesday morning",
-      "dek": "A new work of art called \"Flower City Fragments\" will be unveiled on Tuesday at Rochester City Hall. The post Happening today: Community-created ‘Flower City Fragments’ to be unveiled Tuesday morning appeared first on WHEC.com .",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: Happening today: Community-created ‘Flower City Fragments’ to be unveiled Tuesday morning. The publisher's available report summary says: A new work of art called \"Flower City Fragments\" will be unveiled on Tuesday at Rochester City Hall. The post Happening today: Community-created ‘Flower City Fragments’ to be unveiled Tuesday morning appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "Happening today: Community-created ‘Flower City Fragments’ to be unveiled Tuesday morning",
-          "url": "https://www.whec.com/top-news/happening-today-community-created-flower-city-fragments-to-be-unveiled-tuesday-morning/",
-          "published_at": "2026-12-29T13:00:00+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-29T13:00:00+00:00",
-      "published_at": "2026-12-29T19:50:58.971600+00:00",
-      "created_at": "2026-12-29T19:50:58.971600+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2024/03/Rochester-city-logo.jpg",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "fce5ff9b36deaad5",
-      "category": "Rochester NY",
-      "title": "First Alert Weather: Tracking some slushy conditions this morning",
-      "dek": "ROCHESTER, N.Y. – The nor’easter that brought major impacts to the east coast yesterday is bringing in some slushy snow to Western New York to start today. A coating to 2″ of wet snow at most is forecasted for Rochester down south through Livingston County, and 2-4″ at most is",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: First Alert Weather: Tracking some slushy conditions this morning. The publisher's available report summary says: ROCHESTER, N.Y. – The nor’easter that brought major impacts to the east coast yesterday is bringing in some slushy snow to Western New York to start today. A coating to 2″ of wet snow at most is forecasted for Rochester down south through Livingston County, and 2-4″ at most is\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "First Alert Weather: Tracking some slushy conditions this morning",
-          "url": "https://www.whec.com/weather-news/first-alert-weather-tracking-some-slushy-conditions-this-morning/",
-          "published_at": "2026-12-29T12:47:33+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-29T12:47:33+00:00",
-      "published_at": "2026-12-29T19:50:58.971600+00:00",
-      "created_at": "2026-12-29T19:50:58.971600+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Driving-Hazards-1607466318275.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -1237,7 +1257,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 48,
+  "article_count": 49,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -1248,7 +1268,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-29T19:50:58.971779+00:00",
+    "last_attempt_at": "2026-12-29T20:43:42.695461+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
