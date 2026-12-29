@@ -1,12 +1,39 @@
 {
-  "generated_at": "2026-12-29T15:48:48.568667+00:00",
+  "generated_at": "2026-12-29T16:49:11.063176+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
     {
       "category": "Rochester NY",
-      "title": "Woman steals delivery van outside Monroe County Jail shortly after release, police say",
+      "title": "Inmate's death under investigation at Monroe County Jail",
+      "url": "https://13wham.com/news/local/inmate-death-under-investigation-at-monroe-county-jail-rochester",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-29T16:07:37+00:00",
+      "summary": "The death of an inmate at the Monroe County Jail is under investigation, the Monroe County Sheriff's Office announced Tuesday.",
+      "image_url": "https://13wham.com/resources/media2/16x9/1089/986/190x107/90/346e402c-9ec0-4b0b-ab64-2df2d094004d-pgiJail_0001_frame_111666.jpeg"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Monroe County Sheriff’s Office investigating inmate death inside county jail",
+      "url": "https://www.whec.com/local/monroe-county-sheriffs-office-investigating-inmate-death-inside-county-jail/",
+      "publisher": "News10NBC",
+      "published_at": "2026-12-29T16:01:06+00:00",
+      "summary": "The Monroe County Sheriff's Office says it is investigating a death of an inmate inside the county jail. The post Monroe County Sheriff’s Office investigating inmate death inside county jail appeared first on WHEC.com .",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/09/Copy-of-Copy-of-Copy-of-Copy-of-Copy-of-Mugshot-Template-7-1.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Inmate dies inside Monroe County Jail; cause unknown",
+      "url": "https://www.rochesterfirst.com/monroe-county-sheriffs-office/inmate-dies-inside-monroe-county-jail-cause-unknown/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-29T15:58:08+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — A person incarcerated at the Monroe County Jail has died, the Monroe County Sheriff's Office confirmed Tuesday. County Jail deputies found the inmate Monday at 8:25 p.m. lying on the floor of his cell, unresponsive. A Code Blue was initiated, and medical",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/03/Monroe-County-Jail-inmates.jpg?w=900"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Video shows woman stealing van outside jail shortly after release, Rochester police say",
       "url": "https://13wham.com/news/local/woman-steals-delivery-truck-outside-monroe-county-jail-shortly-after-release-police-rochester-ny-sheriffs-office-gps-ankle-monitor-probation-new-york",
       "publisher": "13WHAM",
       "published_at": "2026-12-29T15:12:56+00:00",
@@ -132,12 +159,12 @@
     },
     {
       "category": "Rochester NY",
-      "title": "Downtown's Native Rochester restaurant rebuilding after fire",
+      "title": "Native restaurant in downtown Rochester rebuilding after fire",
       "url": "https://13wham.com/news/local/downtowns-native-rochester-restaurant-rebuilding-after-fire-repairs-closed-community-support-owner-bar",
       "publisher": "13WHAM",
       "published_at": "2026-12-29T02:24:23+00:00",
-      "summary": "Downtown's Native Rochester restaurant rebuilding after fire",
-      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/f973853e-323b-447f-b9d0-ac46bfea4aaf-videoframe_578748.png"
+      "summary": "Stepping inside Native Rochester, the smell of smoke was still in the air Monday as fans were running to keep the air moving. The restaurant was closed for repairs after a fire on Wednesday.",
+      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/33bd730d-32f9-48af-a19a-b6dca67909e2-videoframe_11428.png"
     },
     {
       "category": "Rochester NY",
@@ -246,36 +273,69 @@
       "published_at": "2026-12-28T21:26:02+00:00",
       "summary": "ROCHESTER, N.Y. – A large and impressive Nor’easter is delivering damaging wind and flooding rain to coastal Mid-Atlantic and New England. We’ll be on the western edge of the precipitation shield, and temperatures will be marginal for rain/snow. But we will tend to see wet snow",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-5-Day-Tomorrow-21.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Five juveniles arrested after fleeing Greece police, crashing stolen vehicle",
-      "url": "https://www.rochesterfirst.com/greece/five-juveniles-arrested-after-fleeing-greece-police-crashing-stolen-vehicle/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-28T20:50:58+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — A 13-year-old is among five juveniles arrested after police say a group of teens stole two vehicles, fled from officers and crashed one of the cars during an overnight pursuit in Greece. According to the Greece Police Department, officers responded to",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/07/Greece-Police-Department-GPD-cops-Greece-PD.jpg?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Ontario County sheriff’s deputies looking for missing woman believed to be in Rochester",
-      "url": "https://www.whec.com/top-news/ontario-county-sheriffs-deputies-looking-for-missing-woman-believed-to-be-in-rochester/",
-      "publisher": "News10NBC",
-      "published_at": "2026-12-28T19:37:51+00:00",
-      "summary": "Ontario County sheriff's deputies are looking for a 32-year-old woman believed to be in Rochester. The post Ontario County sheriff’s deputies looking for missing woman believed to be in Rochester appeared first on WHEC.com .",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-28T130021.241.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Ontario County Sheriff's Office looking for missing woman",
-      "url": "https://13wham.com/news/local/ontario-county-sheriffs-office-looking-for-missing-woman",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-28T18:11:16+00:00",
-      "summary": "The Ontario County Sheriff's Office is asking for help finding a missing woman.",
-      "image_url": "https://13wham.com/resources/media2/322x429/322/986/0x0/90/97154afc-883c-40d0-8d80-dfc7b9a305d0-AshleyLathey.png?crop_fill=1&size=985x554"
     }
   ],
   "articles": [
+    {
+      "id": "90042f2f03ff52b6",
+      "category": "Rochester NY",
+      "title": "Inmate's death under investigation at Monroe County Jail",
+      "dek": "The death of an inmate at the Monroe County Jail is under investigation, the Monroe County Sheriff's Office announced Tuesday.",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Inmate's death under investigation at Monroe County Jail. The publisher's available report summary says: The death of an inmate at the Monroe County Jail is under investigation, the Monroe County Sheriff's Office announced Tuesday.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Inmate's death under investigation at Monroe County Jail",
+          "url": "https://13wham.com/news/local/inmate-death-under-investigation-at-monroe-county-jail-rochester",
+          "published_at": "2026-12-29T16:07:37+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-29T16:07:37+00:00",
+      "published_at": "2026-12-29T16:49:11.127545+00:00",
+      "created_at": "2026-12-29T16:49:11.127545+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/1089/986/190x107/90/346e402c-9ec0-4b0b-ab64-2df2d094004d-pgiJail_0001_frame_111666.jpeg",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "b34713cc9b885db2",
+      "category": "Rochester NY",
+      "title": "Monroe County Sheriff’s Office investigating inmate death inside county jail",
+      "dek": "The Monroe County Sheriff's Office says it is investigating a death of an inmate inside the county jail. The post Monroe County Sheriff’s Office investigating inmate death inside county jail appeared first on WHEC.com .",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Monroe County Sheriff’s Office investigating inmate death inside county jail. The publisher's available report summary says: The Monroe County Sheriff's Office says it is investigating a death of an inmate inside the county jail. The post Monroe County Sheriff’s Office investigating inmate death inside county jail appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Monroe County Sheriff’s Office investigating inmate death inside county jail",
+          "url": "https://www.whec.com/local/monroe-county-sheriffs-office-investigating-inmate-death-inside-county-jail/",
+          "published_at": "2026-12-29T16:01:06+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-29T16:01:06+00:00",
+      "published_at": "2026-12-29T16:49:11.127545+00:00",
+      "created_at": "2026-12-29T16:49:11.127545+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/09/Copy-of-Copy-of-Copy-of-Copy-of-Copy-of-Mugshot-Template-7-1.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "01f5d7b9acde3feb",
+      "category": "Rochester NY",
+      "title": "Inmate dies inside Monroe County Jail; cause unknown",
+      "dek": "ROCHESTER, N.Y. (WROC) — A person incarcerated at the Monroe County Jail has died, the Monroe County Sheriff's Office confirmed Tuesday. County Jail deputies found the inmate Monday at 8:25 p.m. lying on the floor of his cell, unresponsive. A Code Blue was initiated, and medical",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Inmate dies inside Monroe County Jail; cause unknown. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — A person incarcerated at the Monroe County Jail has died, the Monroe County Sheriff's Office confirmed Tuesday. County Jail deputies found the inmate Monday at 8:25 p.m. lying on the floor of his cell, unresponsive. A Code Blue was initiated, and medical\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Inmate dies inside Monroe County Jail; cause unknown",
+          "url": "https://www.rochesterfirst.com/monroe-county-sheriffs-office/inmate-dies-inside-monroe-county-jail-cause-unknown/",
+          "published_at": "2026-12-29T15:58:08+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-29T15:58:08+00:00",
+      "published_at": "2026-12-29T16:49:11.127545+00:00",
+      "created_at": "2026-12-29T16:49:11.127545+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/03/Monroe-County-Jail-inmates.jpg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "2eaf622516930bef",
       "category": "Rochester NY",
@@ -331,8 +391,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:49:44+00:00",
-      "published_at": "2026-12-29T15:48:48.642806+00:00",
-      "created_at": "2026-12-29T15:48:48.642806+00:00",
+      "published_at": "2026-12-29T16:49:11.127545+00:00",
+      "created_at": "2026-12-29T16:49:11.127545+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/06/Seneca-Park-Zoo.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -351,8 +411,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:19:36+00:00",
-      "published_at": "2026-12-29T15:48:48.642806+00:00",
-      "created_at": "2026-12-29T15:48:48.642806+00:00",
+      "published_at": "2026-12-29T16:49:11.127545+00:00",
+      "created_at": "2026-12-29T16:49:11.127545+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-29-080324.png?w=561",
       "writer_mode": "automated-source-digest"
     },
@@ -371,49 +431,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:16:23+00:00",
-      "published_at": "2026-12-29T15:48:48.642806+00:00",
-      "created_at": "2026-12-29T15:48:48.642806+00:00",
+      "published_at": "2026-12-29T16:49:11.127545+00:00",
+      "created_at": "2026-12-29T16:49:11.127545+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-35.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "34867d4af3e70c03",
-      "category": "Rochester NY",
-      "title": "Happening today: Community-created ‘Flower City Fragments’ to be unveiled Tuesday morning",
-      "dek": "A new work of art called \"Flower City Fragments\" will be unveiled on Tuesday at Rochester City Hall. The post Happening today: Community-created ‘Flower City Fragments’ to be unveiled Tuesday morning appeared first on WHEC.com .",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: Happening today: Community-created ‘Flower City Fragments’ to be unveiled Tuesday morning. The publisher's available report summary says: A new work of art called \"Flower City Fragments\" will be unveiled on Tuesday at Rochester City Hall. The post Happening today: Community-created ‘Flower City Fragments’ to be unveiled Tuesday morning appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "Happening today: Community-created ‘Flower City Fragments’ to be unveiled Tuesday morning",
-          "url": "https://www.whec.com/top-news/happening-today-community-created-flower-city-fragments-to-be-unveiled-tuesday-morning/",
-          "published_at": "2026-12-29T13:00:00+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-29T13:00:00+00:00",
-      "published_at": "2026-12-29T15:48:48.642806+00:00",
-      "created_at": "2026-12-29T15:48:48.642806+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2024/03/Rochester-city-logo.jpg",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "fce5ff9b36deaad5",
-      "category": "Rochester NY",
-      "title": "First Alert Weather: Tracking some slushy conditions this morning",
-      "dek": "ROCHESTER, N.Y. – The nor’easter that brought major impacts to the east coast yesterday is bringing in some slushy snow to Western New York to start today. A coating to 2″ of wet snow at most is forecasted for Rochester down south through Livingston County, and 2-4″ at most is",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: First Alert Weather: Tracking some slushy conditions this morning. The publisher's available report summary says: ROCHESTER, N.Y. – The nor’easter that brought major impacts to the east coast yesterday is bringing in some slushy snow to Western New York to start today. A coating to 2″ of wet snow at most is forecasted for Rochester down south through Livingston County, and 2-4″ at most is\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "First Alert Weather: Tracking some slushy conditions this morning",
-          "url": "https://www.whec.com/weather-news/first-alert-weather-tracking-some-slushy-conditions-this-morning/",
-          "published_at": "2026-12-29T12:47:33+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-29T12:47:33+00:00",
-      "published_at": "2026-12-29T15:48:48.642806+00:00",
-      "created_at": "2026-12-29T15:48:48.642806+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Driving-Hazards-1607466318275.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -1097,7 +1117,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 41,
+  "article_count": 42,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -1108,7 +1128,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-29T15:48:48.642999+00:00",
+    "last_attempt_at": "2026-12-29T16:49:11.127700+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
