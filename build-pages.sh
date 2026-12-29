@@ -5,3 +5,6 @@ for file in index.html radio-player.css talent-config.js track-comments.js radio
   test -s "$file" || { echo "Missing radio asset $file" >&2; exit 1; }
   cp "$file" _site/
 done
+# Independent controller connection test; does not modify radio pages.
+mkdir -p _site/controller-diagnostic
+cp controller-diagnostic/index.html _site/controller-diagnostic/index.html
