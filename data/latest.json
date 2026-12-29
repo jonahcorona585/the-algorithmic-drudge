@@ -1,9 +1,18 @@
 {
-  "generated_at": "2026-12-29T14:50:20.138664+00:00",
+  "generated_at": "2026-12-29T15:48:48.568667+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "Woman steals delivery van outside Monroe County Jail shortly after release, police say",
+      "url": "https://13wham.com/news/local/woman-steals-delivery-truck-outside-monroe-county-jail-shortly-after-release-police-rochester-ny-sheriffs-office-gps-ankle-monitor-probation-new-york",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-29T15:12:56+00:00",
+      "summary": "A woman faces charges after she stole a delivery truck outside the Monroe County Jail shortly after her release from jail, according to the Rochester Police Department. The incident was captured on surveillance video.",
+      "image_url": "https://13wham.com/resources/media2/16x9/949/986/861x1/90/134452eb-469d-41aa-b94e-6584931df328-0_50BrookeSullivandeliveryvantheft.png"
+    },
     {
       "category": "Rochester NY",
       "title": "Ontario County’s Town of Richmond to vote Tuesday on disabled veterans property tax exemption",
@@ -28,7 +37,7 @@
       "url": "https://www.rochesterfirst.com/crime/rpd-woman-steals-delivery-truck-after-release-from-jail/",
       "publisher": "RochesterFirst",
       "published_at": "2026-12-29T13:19:36+00:00",
-      "summary": "Editor's Note: News 8 will be live-streaming RPD's press conference at 10 a.m. ROCHESTER, N.Y. (WROC) — A woman allegedly stole a delivery truck right outside the Monroe County Jail after she was released from custody. According to the Rochester Police Department, 36-year-old",
+      "summary": "ROCHESTER, N.Y. (WROC) — A woman allegedly stole a delivery truck right outside the Monroe County Jail after she was released from custody. According to the Rochester Police Department, 36-year-old Brooke Sullivan was released on December 23 with an ankle monitor. Shortly after",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-29-080324.png?w=561"
     },
     {
@@ -264,18 +273,29 @@
       "published_at": "2026-12-28T18:11:16+00:00",
       "summary": "The Ontario County Sheriff's Office is asking for help finding a missing woman.",
       "image_url": "https://13wham.com/resources/media2/322x429/322/986/0x0/90/97154afc-883c-40d0-8d80-dfc7b9a305d0-AshleyLathey.png?crop_fill=1&size=985x554"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Missing woman: Have you seen Ashley Lathey?",
-      "url": "https://www.rochesterfirst.com/missing-persons/missing-woman-have-you-seen-ashley-lathey/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-28T17:57:30+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — The Ontario County Sheriff's Office needs help searching for a missing woman who is believed to be in Rochester. According to deputies, 32-year-old Ashley Lathey was last heard from on December 19 during a phone call. None of her family members have been",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Ashley-Lathey.png?w=900"
     }
   ],
   "articles": [
+    {
+      "id": "2eaf622516930bef",
+      "category": "Rochester NY",
+      "title": "Woman steals delivery van outside Monroe County Jail shortly after release, police say",
+      "dek": "A woman faces charges after she stole a delivery truck outside the Monroe County Jail shortly after her release from jail, according to the Rochester Police Department. The incident was captured on surveillance video.",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Woman steals delivery van outside Monroe County Jail shortly after release, police say. The publisher's available report summary says: A woman faces charges after she stole a delivery truck outside the Monroe County Jail shortly after her release from jail, according to the Rochester Police Department. The incident was captured on surveillance video.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Woman steals delivery van outside Monroe County Jail shortly after release, police say",
+          "url": "https://13wham.com/news/local/woman-steals-delivery-truck-outside-monroe-county-jail-shortly-after-release-police-rochester-ny-sheriffs-office-gps-ankle-monitor-probation-new-york",
+          "published_at": "2026-12-29T15:12:56+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-29T15:12:56+00:00",
+      "published_at": "2026-12-29T15:48:48.642806+00:00",
+      "created_at": "2026-12-29T15:48:48.642806+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/949/986/861x1/90/134452eb-469d-41aa-b94e-6584931df328-0_50BrookeSullivandeliveryvantheft.png",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "f16df13dc23564c3",
       "category": "Rochester NY",
@@ -311,8 +331,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:49:44+00:00",
-      "published_at": "2026-12-29T14:50:20.218489+00:00",
-      "created_at": "2026-12-29T14:50:20.218489+00:00",
+      "published_at": "2026-12-29T15:48:48.642806+00:00",
+      "created_at": "2026-12-29T15:48:48.642806+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/06/Seneca-Park-Zoo.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -320,8 +340,8 @@
       "id": "5ed04213aa6ebfa5",
       "category": "Rochester NY",
       "title": "RPD: Woman steals delivery truck after release from jail",
-      "dek": "Editor's Note: News 8 will be live-streaming RPD's press conference at 10 a.m. ROCHESTER, N.Y. (WROC) — A woman allegedly stole a delivery truck right outside the Monroe County Jail after she was released from custody. According to the Rochester Police Department, 36-year-old",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: RPD: Woman steals delivery truck after release from jail. The publisher's available report summary says: Editor's Note: News 8 will be live-streaming RPD's press conference at 10 a.m. ROCHESTER, N.Y. (WROC) — A woman allegedly stole a delivery truck right outside the Monroe County Jail after she was released from custody. According to the Rochester Police Department, 36-year-old\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "dek": "ROCHESTER, N.Y. (WROC) — A woman allegedly stole a delivery truck right outside the Monroe County Jail after she was released from custody. According to the Rochester Police Department, 36-year-old Brooke Sullivan was released on December 23 with an ankle monitor. Shortly after",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: RPD: Woman steals delivery truck after release from jail. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — A woman allegedly stole a delivery truck right outside the Monroe County Jail after she was released from custody. According to the Rochester Police Department, 36-year-old Brooke Sullivan was released on December 23 with an ankle monitor. Shortly after\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
       "sources": [
         {
           "publisher": "RochesterFirst",
@@ -331,8 +351,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:19:36+00:00",
-      "published_at": "2026-12-29T14:50:20.218489+00:00",
-      "created_at": "2026-12-29T14:50:20.218489+00:00",
+      "published_at": "2026-12-29T15:48:48.642806+00:00",
+      "created_at": "2026-12-29T15:48:48.642806+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-29-080324.png?w=561",
       "writer_mode": "automated-source-digest"
     },
@@ -351,8 +371,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:16:23+00:00",
-      "published_at": "2026-12-29T14:50:20.218489+00:00",
-      "created_at": "2026-12-29T14:50:20.218489+00:00",
+      "published_at": "2026-12-29T15:48:48.642806+00:00",
+      "created_at": "2026-12-29T15:48:48.642806+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-35.png",
       "writer_mode": "automated-source-digest"
     },
@@ -371,8 +391,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:00:00+00:00",
-      "published_at": "2026-12-29T14:50:20.218489+00:00",
-      "created_at": "2026-12-29T14:50:20.218489+00:00",
+      "published_at": "2026-12-29T15:48:48.642806+00:00",
+      "created_at": "2026-12-29T15:48:48.642806+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2024/03/Rochester-city-logo.jpg",
       "writer_mode": "automated-source-digest"
     },
@@ -391,8 +411,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T12:47:33+00:00",
-      "published_at": "2026-12-29T14:50:20.218489+00:00",
-      "created_at": "2026-12-29T14:50:20.218489+00:00",
+      "published_at": "2026-12-29T15:48:48.642806+00:00",
+      "created_at": "2026-12-29T15:48:48.642806+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Driving-Hazards-1607466318275.png",
       "writer_mode": "automated-source-digest"
     },
@@ -1077,7 +1097,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 40,
+  "article_count": 41,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -1088,7 +1108,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-29T14:50:20.218704+00:00",
+    "last_attempt_at": "2026-12-29T15:48:48.642999+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
