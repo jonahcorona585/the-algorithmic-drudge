@@ -1,9 +1,18 @@
 {
-  "generated_at": "2026-12-29T22:35:59.932816+00:00",
+  "generated_at": "2026-12-29T23:08:36.482807+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "Part of East Main Street in Rochester closed due to RPD investigation",
+      "url": "https://www.whec.com/top-news/part-of-east-main-street-in-rochester-closed-due-to-rpd-investigation/",
+      "publisher": "News10NBC",
+      "published_at": "2026-12-29T22:59:46+00:00",
+      "summary": "ROCHESTER, N.Y. — News10NBC is working to learn more about a large police presence on East Main Street near Kansas and Akron Streets in Rochester. Rochester Police officers currently have part of East Main Street taped off. Our crew at the scene sees multiple officers and a K9",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-29T175239.640.png"
+    },
     {
       "category": "Rochester NY",
       "title": "Consumer Alert: Buying a used car soon? MLK Day may be the best day to get a deal",
@@ -19,7 +28,7 @@
       "url": "https://www.whec.com/local/happening-soon-rally-to-take-place-outside-federal-building-against-us-striking-cuba/",
       "publisher": "News10NBC",
       "published_at": "2026-12-29T21:17:52+00:00",
-      "summary": "ROCHESTER, N.Y. — Protesters are gathered on State Street to oppose what organizers describe as a precision-strike against Cuba. READ MORE: US strikes Cuba in a major escalation leading to a diplomatic rupture The group is currently gathered outside the Federal Building.",
+      "summary": "ROCHESTER, N.Y. — Protesters are gathered on State Street in Rochester to oppose what organizers describe as a precision-strike against Cuba. READ MORE: US strikes Cuba in a major escalation leading to a diplomatic rupture The group is currently gathered outside the Federal",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-29T171716.671.png"
     },
     {
@@ -204,15 +213,6 @@
     },
     {
       "category": "Rochester NY",
-      "title": "Video shows SUV destroyed in Gates train crash at Pixley and Hinchey roads, no one hurt",
-      "url": "https://www.whec.com/top-news/video-shows-suv-destroyed-in-gates-train-crash-at-pixley-and-hinchey-roads-no-one-hurt/",
-      "publisher": "News10NBC",
-      "published_at": "2026-12-29T10:24:59+00:00",
-      "summary": "A train hit an SUV stuck on the tracks at Pixley and Hinchey roads in Gates just before 11 Monday night, but no one was hurt. The post Video shows SUV destroyed in Gates train crash at Pixley and Hinchey roads, no one hurt appeared first on WHEC.com .",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-34.png"
-    },
-    {
-      "category": "Rochester NY",
       "title": "'It's disgraceful:' Local peace advocates say U.S. action in Cuba moves conflict in wrong direction",
       "url": "https://www.rochesterfirst.com/news/its-disgraceful-local-peace-advocates-say-u-s-action-in-cuba-moves-conflict-in-wrong-direction/",
       "publisher": "RochesterFirst",
@@ -277,6 +277,26 @@
   ],
   "articles": [
     {
+      "id": "0af5d2b1894b8861",
+      "category": "Rochester NY",
+      "title": "Part of East Main Street in Rochester closed due to RPD investigation",
+      "dek": "ROCHESTER, N.Y. — News10NBC is working to learn more about a large police presence on East Main Street near Kansas and Akron Streets in Rochester. Rochester Police officers currently have part of East Main Street taped off. Our crew at the scene sees multiple officers and a K9",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Part of East Main Street in Rochester closed due to RPD investigation. The publisher's available report summary says: ROCHESTER, N.Y. — News10NBC is working to learn more about a large police presence on East Main Street near Kansas and Akron Streets in Rochester. Rochester Police officers currently have part of East Main Street taped off. Our crew at the scene sees multiple officers and a K9\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Part of East Main Street in Rochester closed due to RPD investigation",
+          "url": "https://www.whec.com/top-news/part-of-east-main-street-in-rochester-closed-due-to-rpd-investigation/",
+          "published_at": "2026-12-29T22:59:46+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-29T22:59:46+00:00",
+      "published_at": "2026-12-29T23:08:36.545789+00:00",
+      "created_at": "2026-12-29T23:08:36.545789+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-29T175239.640.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
       "id": "acd3c6fb6535929e",
       "category": "Rochester NY",
       "title": "Consumer Alert: Buying a used car soon? MLK Day may be the best day to get a deal",
@@ -291,8 +311,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T22:11:16+00:00",
-      "published_at": "2026-12-29T22:36:00.006455+00:00",
-      "created_at": "2026-12-29T22:36:00.006455+00:00",
+      "published_at": "2026-12-29T23:08:36.545789+00:00",
+      "created_at": "2026-12-29T23:08:36.545789+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-29T170618.941.png",
       "writer_mode": "automated-source-digest"
     },
@@ -300,8 +320,8 @@
       "id": "c5d4ca702079169e",
       "category": "Rochester NY",
       "title": "HAPPENING NOW: Rally taking place outside Federal Building against US striking Cuba",
-      "dek": "ROCHESTER, N.Y. — Protesters are gathered on State Street to oppose what organizers describe as a precision-strike against Cuba. READ MORE: US strikes Cuba in a major escalation leading to a diplomatic rupture The group is currently gathered outside the Federal Building.",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: HAPPENING NOW: Rally taking place outside Federal Building against US striking Cuba. The publisher's available report summary says: ROCHESTER, N.Y. — Protesters are gathered on State Street to oppose what organizers describe as a precision-strike against Cuba. READ MORE: US strikes Cuba in a major escalation leading to a diplomatic rupture The group is currently gathered outside the Federal Building.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "dek": "ROCHESTER, N.Y. — Protesters are gathered on State Street in Rochester to oppose what organizers describe as a precision-strike against Cuba. READ MORE: US strikes Cuba in a major escalation leading to a diplomatic rupture The group is currently gathered outside the Federal",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: HAPPENING NOW: Rally taking place outside Federal Building against US striking Cuba. The publisher's available report summary says: ROCHESTER, N.Y. — Protesters are gathered on State Street in Rochester to oppose what organizers describe as a precision-strike against Cuba. READ MORE: US strikes Cuba in a major escalation leading to a diplomatic rupture The group is currently gathered outside the Federal\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
       "sources": [
         {
           "publisher": "News10NBC",
@@ -311,8 +331,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T21:17:52+00:00",
-      "published_at": "2026-12-29T22:36:00.006455+00:00",
-      "created_at": "2026-12-29T22:36:00.006455+00:00",
+      "published_at": "2026-12-29T23:08:36.545789+00:00",
+      "created_at": "2026-12-29T23:08:36.545789+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-29T171716.671.png",
       "writer_mode": "automated-source-digest"
     },
@@ -331,8 +351,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T20:40:20+00:00",
-      "published_at": "2026-12-29T22:36:00.006455+00:00",
-      "created_at": "2026-12-29T22:36:00.006455+00:00",
+      "published_at": "2026-12-29T23:08:36.545789+00:00",
+      "created_at": "2026-12-29T23:08:36.545789+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-5-Day-Tomorrow-22.png",
       "writer_mode": "automated-source-digest"
     },
@@ -571,8 +591,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:49:44+00:00",
-      "published_at": "2026-12-29T22:36:00.006455+00:00",
-      "created_at": "2026-12-29T22:36:00.006455+00:00",
+      "published_at": "2026-12-29T23:08:36.545789+00:00",
+      "created_at": "2026-12-29T23:08:36.545789+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/06/Seneca-Park-Zoo.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -591,29 +611,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:19:36+00:00",
-      "published_at": "2026-12-29T22:36:00.006455+00:00",
-      "created_at": "2026-12-29T22:36:00.006455+00:00",
+      "published_at": "2026-12-29T23:08:36.545789+00:00",
+      "created_at": "2026-12-29T23:08:36.545789+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-29-080324.png?w=561",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "2739e4408b1bb9cc",
-      "category": "Rochester NY",
-      "title": "RPD: Predicate felon steals delivery truck moments after she was released from jail",
-      "dek": "Rochester Police say a woman stole a delivery truck minutes after she was released from Monroe County Jail. The post RPD: Predicate felon steals delivery truck moments after she was released from jail appeared first on WHEC.com .",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: RPD: Predicate felon steals delivery truck moments after she was released from jail. The publisher's available report summary says: Rochester Police say a woman stole a delivery truck minutes after she was released from Monroe County Jail. The post RPD: Predicate felon steals delivery truck moments after she was released from jail appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "RPD: Predicate felon steals delivery truck moments after she was released from jail",
-          "url": "https://www.whec.com/local/rpd-predicate-felon-steals-delivery-truck-minutes-after-she-was-released-from-jail/",
-          "published_at": "2026-12-29T13:16:23+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-29T13:16:23+00:00",
-      "published_at": "2026-12-29T22:36:00.006455+00:00",
-      "created_at": "2026-12-29T22:36:00.006455+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-35.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -1308,7 +1308,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-29T22:36:00.006628+00:00",
+    "last_attempt_at": "2026-12-29T23:08:36.545962+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
