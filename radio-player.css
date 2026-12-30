@@ -115,3 +115,25 @@ nav svg{width:20px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:
 @media(max-width:350px){nav button{font-size:14px}}
 @media(orientation:portrait){body:before{background-position:75% center;background-image:linear-gradient(#06050588,#08080877 30%,#090909ee 70%),url(broad-street.webp)}}
 h1{text-wrap:balance;padding-inline:.08em}
+
+/* Original Rochester-inspired urban test-build link; fits the existing header row. */
+.station-heading{display:flex;align-items:baseline;gap:clamp(10px,2vw,32px);min-width:0}
+.gta585-launch{
+ position:relative;isolation:isolate;overflow:hidden;flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+ min-height:44px;width:clamp(132px,22vw,178px);padding:5px 24px 5px 9px;border:1px solid #f1ba70;border-radius:7px;
+ color:#fff6e5;text-decoration:none;background:linear-gradient(115deg,#100f19 8%,#312237 53%,#a45b4b 100%);
+ box-shadow:inset 0 0 0 1px #221927,0 2px 9px #0007
+}
+.gta585-city{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.9}
+.gta585-launch:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10101be8 0%,#17131ed8 42%,#17131e38 83%);z-index:-1}
+.gta585-launch:after{content:"";position:absolute;inset:-2px;background:linear-gradient(100deg,transparent 35%,#f9c58025 49%,transparent 62%);transform:translateX(-125%);pointer-events:none;animation:gta585-sweep 6s ease-in-out infinite}
+.gta585-wordmark{font:950 clamp(21px,3.4vmin,29px)/.93 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:-.04em;color:#fff4da;-webkit-text-stroke:.35px #211b2b;text-shadow:1px 2px #15101c,2px 3px #7d4d32;white-space:nowrap}
+.gta585-strap{display:flex;gap:4px;align-items:center;margin-top:4px;color:#ffdc9e;font:800 8px/1 system-ui,sans-serif;letter-spacing:.06em;white-space:nowrap;text-shadow:0 1px 3px #000}
+.gta585-strap em{font:800 7px/1 system-ui,sans-serif;letter-spacing:.035em;color:#18111c;background:#ffcb7a;border-radius:2px;padding:2px 3px}
+.gta585-arrow{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:#ffdc9e}
+.gta585-launch:hover{border-color:#fff3c9;box-shadow:0 0 14px #ffbd7140}
+.gta585-launch:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes gta585-sweep{0%,65%{transform:translateX(-125%)}90%,100%{transform:translateX(125%)}}
+@media(max-width:640px){.station-heading{flex-direction:column;align-items:flex-start;gap:3px}.station-heading span{font-size:10px;letter-spacing:.09em}header{gap:9px}.gta585-launch{width:132px}.gta585-wordmark{font-size:22px}}
+@media(max-width:360px){.station-heading b{font-size:26px}.station-heading span{font-size:9px}.gta585-launch{width:125px;padding-inline-start:7px}.gta585-strap{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.gta585-launch:after{animation:none;display:none}}
