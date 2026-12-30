@@ -54,7 +54,10 @@
 <label>Artist / creator name (5 uploads per UTC month)<input name="artist" required maxlength="100" autocomplete="nickname"></label><label>Track title<input name="title" required maxlength="140"></label>
 <label>Genre<select name="genre"><option>Hip-hop / Rap</option><option>R&B / Soul</option><option>Rock</option><option>Pop</option><option>Electronic</option><option>Jazz</option><option>Country / Folk</option><option>Other</option></select></label>
 <label>Audio file (MP3, M4A, AAC, WAV, OGG, FLAC or AIFF; max 50 MB per file)<input name="audio" type="file" accept=".mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.webm,.flac,.aiff,.aif,audio/mpeg,audio/mp4,audio/aac,audio/wav,audio/ogg,audio/webm,audio/flac" required></label>
-<label class="consent-line"><input type="checkbox" required> I created this recording or have permission to distribute it, and I grant 585 Radio permission to host and stream it on 585 Radio.</label><button type="submit">UPLOAD TRACK</button>
+<label class="consent-line"><input type="checkbox" required> I created this recording or have permission to distribute it, and I grant 585 Radio permission to host and stream it on 585 Radio.</label>
+<label class="consent-line"><input type="checkbox" name="gta585_permission" value="gta585-airplay-v1"> I confirm that I own or have authority to license both this recording and its underlying music, and I grant 585HipHop permission to include and play this track in GTA585, including its in-game radio and TVs.</label>
+<p class="community-note">Optional, non-exclusive permission for this track only. Leaving this unchecked does not affect 585 Radio airplay. To request removal from future GTA585 playback, contact the station.</p>
+<p class="community-note">Already uploaded a track? <a href="mailto:585hiphop@gmail.com?subject=Request%20for%20GTA585%20airplay%20approval">Request GTA585 airplay approval</a>. Include artist name, track title and ID if known, a signed statement confirming your authority over the recording and underlying music, and explicit GTA585 permission as described above. The station must verify the original uploader or rights holder before approving existing tracks; radio airplay is unchanged.</p><button type="submit">UPLOAD TRACK</button>
 <p class="community-note" id="artist-upload-policy">Each normalized artist name may upload up to 5 audio files per UTC calendar month. Capitalization and spacing do not give extra slots; deleting a track does not restore one. Artist names are self-reported, not verified identities, so different aliases are not linked.</p><p class="community-note" id="upload-status">Shared station upload allowance: 10 GB per UTC calendar month; an 8 GiB stored-audio safety cap also applies. Failed reservations count towards the monthly limit, and deleting a file does not reset it. Tracks can be removed after 30 days without a vote. Every listener may vote UP or DOWN on each song once every 24 hours. A song is automatically deleted when DOWN votes exceed 20% of UP votes. Uploading means you accept this community moderation rule.</p><p id="radio-upload-quota" class="upload-quota-live" role="status"></p><div id="upload-toast" class="upload-toast" role="status" aria-live="polite" aria-atomic="true"></div></form>
 </dialog><dialog id="more" aria-label="585 Radio"><form method="dialog"><button aria-label="Close">✕</button></form><h2>585 Radio</h2><p id="dj-live-status"></p><a href="advertise.html">Local ads</a> · <a href="privacy.html">Privacy</a><p><button id="open-dj-request">Request a DJ shout-out</button></p><details id="dj-request-inline"><summary>Request a $5 DJ shout-out</summary><div class="inline-dj"><h2>Sponsored DJ message</h2><div class="steps">
 <section class="step" aria-labelledby="availability-title">
@@ -692,7 +695,7 @@ form.querySelector('input[name="audio"]').addEventListener("change",()=>{pending
 form.addEventListener("submit",async e=>{
  e.preventDefault();
  let stage="checking the selected file";
- const fd=new FormData(form),file=fd.get("audio"),artist=String(fd.get("artist")??"").trim(),artistKey=artistQuotaKey(artist),title=String(fd.get("title")??"").trim();
+ const fd=new FormData(form),file=fd.get("audio"),artist=String(fd.get("artist")??"").trim(),artistKey=artistQuotaKey(artist),title=String(fd.get("title")??"").trim(),gta585Permission=fd.get("gta585_permission")==="gta585-airplay-v1";
  if(!ready()){uploadStatus.textContent="UPLOAD FAILED: Audio storage is not configured.";return;}
  if(!artistKey||!title){uploadStatus.textContent="Enter an artist name and track title before uploading.";return;}
  if(!file||!file.size){uploadStatus.textContent="Choose an audio file.";return;}
@@ -701,24 +704,27 @@ form.addEventListener("submit",async e=>{
    uploadStatus.textContent="This file already has an unused upload receipt for a different artist name. Restore that artist name to finish the submission, or select a new audio file.";
    return;
  }
+ if(pendingArtistUpload&&pendingArtistUpload.gta585Permission!==gta585Permission){uploadStatus.textContent="This saved audio receipt has a different game permission choice. Restore your previous choice to finish, or select a new audio file to submit with the changed permission. You may contact the station to request removal from future game playback.";return;}
  const lockedFields=[...form.querySelectorAll("input,select")].map(node=>({node,disabled:node.disabled}));lockedFields.forEach(({node})=>{node.disabled=true;});
  button.disabled=true;button.textContent="UPLOADING…";uploadStatus.textContent=pendingArtistUpload?"Finishing the saved audio upload…":"Uploading your track to the shared music library…";
  try{
    if(!pendingArtistUpload){
      stage="uploading the audio file";
-     const data=new FormData();data.append("category","talent");data.append("artist",artist);data.append("file",file,file.name);
+     if(gta585Permission){const status=await fetch(apiBase+"/",{cache:"no-store"});const info=await status.json();if(!status.ok||info.capabilities?.gta585Airplay!=="gta585-airplay-v1")throw new Error("Game permission service is not ready. Try again later or uncheck the optional permission to submit to radio only.");}
+     const data=new FormData();data.append("category","talent");data.append("artist",artist);data.append("file",file,file.name);if(gta585Permission)data.append("gta585_permission","gta585-airplay-v1");
      const up=await fetch(apiBase+"/api/upload",{method:"POST",body:data});const uploaded=await up.json().catch(()=>({}));
      if(!up.ok)throw new Error((uploaded.error||uploaded.message||"Audio storage rejected this file")+" (HTTP "+up.status+").");
      stage="checking the uploaded file receipt";
      const audioUrl=uploaded.url,receipt=uploaded.upload_receipt;
      if(!audioUrl||!receipt)throw new Error("The audio service returned no matching artist upload receipt. Refresh when the station API update is ready before trying again.");
-     pendingArtistUpload={artistKey,audioUrl,receipt};
+     if(gta585Permission&&uploaded.gta585_permission!==true)throw new Error("Game permission was not confirmed by the upload service. Contact the station before retrying this upload.");
+     pendingArtistUpload={artistKey,audioUrl,receipt,gta585Permission};
    }
    stage="saving the track to the public playlist";
    await request("/api/talent/tracks",{method:"POST",body:JSON.stringify({artist,title,genre:String(fd.get("genre")||"Independent"),public_url:pendingArtistUpload.audioUrl,upload_receipt:pendingArtistUpload.receipt})});
    window.dispatchEvent(new Event("585:points-changed"));
    pendingArtistUpload=null;
-   uploadStatus.textContent="Upload complete. Your track is live and remains available until its listener votes cross the removal threshold.";
+   uploadStatus.textContent="Upload complete. Your track is live and remains available until its listener votes cross the removal threshold."+(gta585Permission?" GTA585 airplay permission recorded.":" Radio only; no GTA585 permission granted.");
    showUploadComplete(title);form.reset();
    const before=player.getState();await load(!before.current&&(before.phase==="idle"||before.phase==="waiting"));refreshUploadQuota();
  }catch(err){
@@ -726,8 +732,8 @@ form.addEventListener("submit",async e=>{
    // verify the exact audio URL and artist/title against the public catalog.
    if(stage==="saving the track to the public playlist"&&pendingArtistUpload){
      try{
-       const catalog=await request("/api/talent/tracks");
-       if((catalog.tracks||[]).some(track=>track.public_url===pendingArtistUpload.audioUrl&&artistQuotaKey(track.artist)===artistKey&&String(track.title??"").trim()===title)){
+       const catalog=await request("/api/talent/tracks?receipt_check="+Date.now());
+       if((catalog.tracks||[]).some(track=>track.public_url===pendingArtistUpload.audioUrl&&artistQuotaKey(track.artist)===artistKey&&String(track.title??"").trim()===title&&(!pendingArtistUpload.gta585Permission||track.gta585_permission===true))){
          pendingArtistUpload=null;uploadStatus.textContent="Upload confirmed in the public playlist.";showUploadComplete(title);form.reset();await load(false);refreshUploadQuota();return;
        }
      }catch{}
