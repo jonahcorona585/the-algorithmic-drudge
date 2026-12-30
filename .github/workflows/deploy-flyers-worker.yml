@@ -45,6 +45,7 @@ jobs:
           node --check src/upload-quota.mjs
           node --check src/artist-quota.mjs
           python3 tests/gta585-permission-test.py
+          node tests/gta585-playback-test.mjs
           node --check src/radio-events.mjs
           node --check src/radio-user-avatar.mjs
           node tests/photo-world-test.mjs
@@ -153,4 +154,18 @@ jobs:
           set -euo pipefail
           curl -fsS --retry 5 --retry-delay 3 --retry-all-errors "https://585-radio-api.jonahsanchez83.workers.dev/api/radio/gta585-tracks?verify=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" -o /tmp/gta585-tracks.json
           curl -fsS --retry 5 --retry-delay 3 --retry-all-errors "https://585-radio-api.jonahsanchez83.workers.dev/api/talent/tracks?verify=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" -o /tmp/gta585-catalog.json
-          node -e 'const fs=require("fs"),d=JSON.parse(fs.readFileSync("/tmp/gta585-tracks.json")),c=JSON.parse(fs.readFileSync("/tmp/gta585-catalog.json"));const ids=new Set(["b7792089-1beb-42e5-8458-9749513e37f0","346ff40e-bf77-4b1e-b121-60bfc154a1c3"]);if(d.permission_version!=="gta585-airplay-v1"||!d.tracks.every(t=>t.gta585_permission===true&&!t.public_url&&!t.upload_receipt)||!Array.isArray(c.tracks)||!c.tracks.every(t=>typeof t.gta585_permission==="boolean")||[...ids].some(id=>c.tracks.some(t=>t.id===id&&!t.gta585_permission))||c.tracks.some(t=>t.created_at<"2026-12-30"&&!ids.has(t.id)&&t.gta585_permission))process.exit(1);console.log("GTA585 permission endpoint verified; authorized catalog rows:",d.tracks.length);'
+          node -e 'const fs=require("fs"),d=JSON.parse(fs.readFileSync("/tmp/gta585-tracks.json")),c=JSON.parse(fs.readFileSync("/tmp/gta585-catalog.json"));const ids=new Set(["b7792089-1beb-42e5-8458-9749513e37f0","346ff40e-bf77-4b1e-b121-60bfc154a1c3"]);if(d.permission_version!=="gta585-airplay-v1"||!d.tracks.every(t=>t.gta585_permission===true&&!t.public_url&&!t.upload_receipt&&t.audio_url===`https://585-radio-api.jonahsanchez83.workers.dev/api/game-tracks/${t.id}/audio`)||!Array.isArray(c.tracks)||!c.tracks.every(t=>typeof t.gta585_permission==="boolean")||[...ids].some(id=>c.tracks.some(t=>t.id===id&&!t.gta585_permission))||c.tracks.some(t=>t.created_at<"2026-12-30"&&!ids.has(t.id)&&t.gta585_permission))process.exit(1);console.log("GTA585 permission endpoint verified; authorized catalog rows:",d.tracks.length);'
+
+      - name: Verify approved game audio HEAD without fetching audio content
+        run: |
+          set -euo pipefail
+          origin="https://585-radio-api.jonahsanchez83.workers.dev"
+          for id in b7792089-1beb-42e5-8458-9749513e37f0 346ff40e-bf77-4b1e-b121-60bfc154a1c3; do
+            code="$(curl -sSI -o /tmp/game-head.txt -w '%{http_code}' "$origin/api/game-tracks/$id/audio?verify=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}")"
+            if [[ "$code" == "200" ]]; then grep -qi '^content-type: audio/' /tmp/game-head.txt; elif [[ "$code" != "404" ]]; then exit 1; fi
+          done
+          node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/gta585-catalog.json"));console.log(d.tracks.filter(t=>!t.gta585_permission).map(t=>t.id).join("\n"));' | while read -r id; do
+            if [[ -z "$id" ]]; then continue; fi
+            code="$(curl -sSI -o /dev/null -w '%{http_code}' "$origin/api/game-tracks/$id/audio?verify=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}")"
+            test "$code" = "404"
+          done
