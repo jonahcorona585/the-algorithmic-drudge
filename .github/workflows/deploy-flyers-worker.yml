@@ -44,6 +44,7 @@ jobs:
           node tests/radio-live-test.mjs
           node --check src/upload-quota.mjs
           node --check src/artist-quota.mjs
+          python3 tests/gta585-permission-test.py
           node --check src/radio-events.mjs
           node --check src/radio-user-avatar.mjs
           node tests/photo-world-test.mjs
@@ -146,3 +147,10 @@ jobs:
 
 
 
+
+      - name: Verify exact GTA585 permission flags on the live Worker
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 5 --retry-delay 3 --retry-all-errors "https://585-radio-api.jonahsanchez83.workers.dev/api/radio/gta585-tracks" -o /tmp/gta585-tracks.json
+          curl -fsS --retry 5 --retry-delay 3 --retry-all-errors "https://585-radio-api.jonahsanchez83.workers.dev/api/talent/tracks" -o /tmp/gta585-catalog.json
+          node -e 'const fs=require("fs"),d=JSON.parse(fs.readFileSync("/tmp/gta585-tracks.json")),c=JSON.parse(fs.readFileSync("/tmp/gta585-catalog.json"));const ids=new Set(["b7792089-1beb-42e5-8458-9749513e37f0","346ff40e-bf77-4b1e-b121-60bfc154a1c3"]);if(d.permission_version!=="gta585-airplay-v1"||!d.tracks.every(t=>t.gta585_permission===true&&!t.public_url&&!t.upload_receipt)||!Array.isArray(c.tracks)||!c.tracks.every(t=>typeof t.gta585_permission==="boolean")||[...ids].some(id=>c.tracks.some(t=>t.id===id&&!t.gta585_permission))||c.tracks.some(t=>t.created_at<"2026-12-30"&&!ids.has(t.id)&&t.gta585_permission))process.exit(1);console.log("GTA585 permission endpoint verified; authorized catalog rows:",d.tracks.length);'
