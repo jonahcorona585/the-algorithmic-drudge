@@ -4,6 +4,8 @@
 import { utcMonth } from "./upload-quota.mjs";
 export const ARTIST_MONTH_LIMIT=5;
 export const ARTIST_QUOTA_CAPABILITY="normalized-name-v1";
+export const GTA585_PERMISSION_VERSION="gta585-airplay-v1";
+export const parseGta585Permission=value=>value===GTA585_PERMISSION_VERSION;
 const error=(message,status)=>Object.assign(new Error(message),{status});
 const uuid=value=>typeof value==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(value);
 const talentKey=value=>typeof value==="string"&&/^talent\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\.[a-z0-9]{2,5}$/i.test(value);
@@ -42,18 +44,19 @@ export async function backfillArtistMonth(db,month){
      .bind(normalizeArtist(row.artist_name)||"legacy-unknown:"+row.upload_key,row.upload_key)));
  }
 }
-export async function reserveArtistUpload(db,{key,artist,receiptId,now=Date.now()}){
+export async function reserveArtistUpload(db,{key,artist,receiptId,gta585Permission=false,now=Date.now()}){
  const display=artistDisplay(artist),artistKey=normalizeArtist(artist),month=utcMonth(now);
  if(!display||!artistKey)throw error("Enter an artist name (1–100 characters) before uploading audio.",400);
  if(!talentKey(key)||!uuid(receiptId))throw error("An upload receipt could not be created.",503);
  await backfillArtistMonth(db,month);
  const created=new Date(now).toISOString();
+ const allowed=gta585Permission===true;
  // Single conditional D1/SQLite write: reservations count as soon as they
  // are made, so concurrent requests cannot both claim the fifth slot.
- const reservation=await db.prepare("INSERT INTO talent_artist_uploads (upload_key,receipt_id,artist_name,artist_key,month_key,state,created_at) SELECT ?,?,?,?,?,'reserved',? WHERE (SELECT COUNT(*) FROM talent_artist_uploads WHERE artist_key=? AND month_key=?)<? RETURNING upload_key,receipt_id,artist_key,month_key")
-   .bind(key,receiptId,display,artistKey,month,created,artistKey,month,ARTIST_MONTH_LIMIT).first();
+ const reservation=await db.prepare("INSERT INTO talent_artist_uploads (upload_key,receipt_id,artist_name,artist_key,month_key,state,created_at,gta585_permission,gta585_permission_version,gta585_permission_at) SELECT ?,?,?,?,?,'reserved',?,?,?,? WHERE (SELECT COUNT(*) FROM talent_artist_uploads WHERE artist_key=? AND month_key=?)<? RETURNING upload_key,receipt_id,artist_key,month_key")
+   .bind(key,receiptId,display,artistKey,month,created,allowed?1:0,allowed?GTA585_PERMISSION_VERSION:null,allowed?created:null,artistKey,month,ARTIST_MONTH_LIMIT).first();
  if(!reservation)throw capError(month);
- return {key,receiptId,artistKey,artistName:display,month};
+ return {key,receiptId,artistKey,artistName:display,month,gta585Permission:allowed};
 }
 export async function releaseArtistReservation(db,reservation){
  if(!reservation)return false;
