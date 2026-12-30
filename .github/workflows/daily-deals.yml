@@ -51,6 +51,7 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html report-news.html talent.html flyers.html classifieds.html deals.html deals.js liquor-bottles.svg classifieds.js talent-config.js report-config.js flyer-config.js styles.css app.js ads.js ads-config.js advertise.html privacy.html holiday-theme.js robots.txt sitemap.xml google976cdbbf0d99cc4d.html _site/
+          bash build-pages.sh
           cp -R assets _site/assets
           mkdir -p _site/assets/generated
           cp data/latest.json _site/data/latest.json
