@@ -1,16 +1,34 @@
 {
-  "generated_at": "2026-12-30T15:49:15.660017+00:00",
+  "generated_at": "2026-12-30T16:46:25.575678+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
     {
       "category": "Rochester NY",
+      "title": "MCSO, NYSP on scene of crash on Lyell Avenue and Mt. Hope Boulevard",
+      "url": "https://www.rochesterfirst.com/monroe-county-sheriffs-office/part-of-lyell-ave-mt-read-blvd-closed-after-reported-crash/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-30T16:32:52+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — News 8 is working to learn more after part of Lyell Avenue and Mt. Read Boulevard was blocked by deputies. This comes after hearing reports of a crash in the area. Our crews arrived at the scene and saw some Monroe County Sheriff's Office vehicles",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/snapshot-2026-12-30T113911.524.jpg?w=900"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Witness says car crashed into used Jeep on Lyell Avenue her daughter was about to buy",
+      "url": "https://www.whec.com/top-news/large-first-responder-scene-at-lyell-avenue-and-mount-read-boulevard-in-rochester/",
+      "publisher": "News10NBC",
+      "published_at": "2026-12-30T16:21:14+00:00",
+      "summary": "ROCHESTER, N.Y. — News10NBC is working to learn more about what a crash in the area of Lyell Avenue and Mount Read Boulevard in Rochester Wednesday. Our reporter sent photos, where you can see multiple firefighters, Monroe County sheriff’s deputies, State Police, and other first",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-30T111434.462.png"
+    },
+    {
+      "category": "Rochester NY",
       "title": "Spencerport FD working to rescue cow on Vroom Road",
       "url": "https://www.rochesterfirst.com/fire-department/spencerport-fd-working-to-rescue-cow-on-vroom-road/",
       "publisher": "RochesterFirst",
       "published_at": "2026-12-30T15:09:19+00:00",
-      "summary": "SPENCERPORT, N.Y. (WROC) — A rescue operation is underway on Vroom Road involving a cow Wednesday morning. According to the Spencerport Fire Department, they are waiting for Lollypop Farm to assist in the rescue. Details about the rescue and the situation the cow is in are",
+      "summary": "SPENCERPORT, N.Y. (WROC) — A rescue operation is underway on Vroom Road involving a cow Wednesday morning. According to the Spencerport Fire Department, they are unable to do anything, adding that the farmers know their animals best. Details about the rescue and the situation",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Spencerport-cow.jpg?w=900"
     },
     {
@@ -255,27 +273,49 @@
       "published_at": "2026-12-29T15:12:56+00:00",
       "summary": "A woman faces charges after she stole a delivery truck outside the Monroe County Jail shortly after her release from jail, according to the Rochester Police Department. The incident was captured on surveillance video.",
       "image_url": "https://13wham.com/resources/media2/16x9/1672/986/0x1/90/b6c06407-7c72-49ed-9402-285c57ccf5cb-NewsComposite_MugshotandVanScene.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Seneca Park Zoo announces 'Noon Year's Eve' celebration",
-      "url": "https://www.rochesterfirst.com/community/events/seneca-park-zoo-announces-noon-years-eve-celebration/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-29T13:49:44+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — Families are invited to ring in the new year at the Seneca Park Zoo's \"Noon Year's Eve\" celebration! On the afternoon of New Year's Eve, the Seneca Park Zoo will hold two ball drops at noon. During this event, there will also be a sparkling juice toast,",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/06/Seneca-Park-Zoo.jpg?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "RPD: Woman steals delivery truck after release from jail",
-      "url": "https://www.rochesterfirst.com/crime/rpd-woman-steals-delivery-truck-after-release-from-jail/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-29T13:19:36+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — A woman allegedly stole a delivery truck right outside the Monroe County Jail after she was released from custody. According to the Rochester Police Department, 36-year-old Brooke Sullivan was released on December 23 with an ankle monitor. Captain Bello",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-29-080324.png?w=561"
     }
   ],
   "articles": [
+    {
+      "id": "16762af2537c27bc",
+      "category": "Rochester NY",
+      "title": "MCSO, NYSP on scene of crash on Lyell Avenue and Mt. Hope Boulevard",
+      "dek": "ROCHESTER, N.Y. (WROC) — News 8 is working to learn more after part of Lyell Avenue and Mt. Read Boulevard was blocked by deputies. This comes after hearing reports of a crash in the area. Our crews arrived at the scene and saw some Monroe County Sheriff's Office vehicles",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: MCSO, NYSP on scene of crash on Lyell Avenue and Mt. Hope Boulevard. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — News 8 is working to learn more after part of Lyell Avenue and Mt. Read Boulevard was blocked by deputies. This comes after hearing reports of a crash in the area. Our crews arrived at the scene and saw some Monroe County Sheriff's Office vehicles\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "MCSO, NYSP on scene of crash on Lyell Avenue and Mt. Hope Boulevard",
+          "url": "https://www.rochesterfirst.com/monroe-county-sheriffs-office/part-of-lyell-ave-mt-read-blvd-closed-after-reported-crash/",
+          "published_at": "2026-12-30T16:32:52+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-30T16:32:52+00:00",
+      "published_at": "2026-12-30T16:46:25.635944+00:00",
+      "created_at": "2026-12-30T16:46:25.635944+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/snapshot-2026-12-30T113911.524.jpg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "4a0c42c185a5b33b",
+      "category": "Rochester NY",
+      "title": "Witness says car crashed into used Jeep on Lyell Avenue her daughter was about to buy",
+      "dek": "ROCHESTER, N.Y. — News10NBC is working to learn more about what a crash in the area of Lyell Avenue and Mount Read Boulevard in Rochester Wednesday. Our reporter sent photos, where you can see multiple firefighters, Monroe County sheriff’s deputies, State Police, and other first",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Witness says car crashed into used Jeep on Lyell Avenue her daughter was about to buy. The publisher's available report summary says: ROCHESTER, N.Y. — News10NBC is working to learn more about what a crash in the area of Lyell Avenue and Mount Read Boulevard in Rochester Wednesday. Our reporter sent photos, where you can see multiple firefighters, Monroe County sheriff’s deputies, State Police, and other first\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Witness says car crashed into used Jeep on Lyell Avenue her daughter was about to buy",
+          "url": "https://www.whec.com/top-news/large-first-responder-scene-at-lyell-avenue-and-mount-read-boulevard-in-rochester/",
+          "published_at": "2026-12-30T16:21:14+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-30T16:21:14+00:00",
+      "published_at": "2026-12-30T16:46:25.635944+00:00",
+      "created_at": "2026-12-30T16:46:25.635944+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-30T111434.462.png",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "0dcc77fb5363d7da",
       "category": "Rochester NY",
@@ -311,8 +351,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T12:31:48+00:00",
-      "published_at": "2026-12-30T15:49:15.745066+00:00",
-      "created_at": "2026-12-30T15:49:15.745066+00:00",
+      "published_at": "2026-12-30T16:46:25.635944+00:00",
+      "created_at": "2026-12-30T16:46:25.635944+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/THREAT-TRACKER-PICS-7.png",
       "writer_mode": "automated-source-digest"
     },
@@ -351,8 +391,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T12:05:04+00:00",
-      "published_at": "2026-12-30T15:49:15.745066+00:00",
-      "created_at": "2026-12-30T15:49:15.745066+00:00",
+      "published_at": "2026-12-30T16:46:25.635944+00:00",
+      "created_at": "2026-12-30T16:46:25.635944+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/04/sunrise-4-24-26.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -391,8 +431,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T11:06:43+00:00",
-      "published_at": "2026-12-30T15:49:15.745066+00:00",
-      "created_at": "2026-12-30T15:49:15.745066+00:00",
+      "published_at": "2026-12-30T16:46:25.635944+00:00",
+      "created_at": "2026-12-30T16:46:25.635944+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Hump-Day.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -411,8 +451,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T10:52:40+00:00",
-      "published_at": "2026-12-30T15:49:15.745066+00:00",
-      "created_at": "2026-12-30T15:49:15.745066+00:00",
+      "published_at": "2026-12-30T16:46:25.635944+00:00",
+      "created_at": "2026-12-30T16:46:25.635944+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Investigation-into-gun-report-on-East-Main-Street.png",
       "writer_mode": "automated-source-digest"
     },
@@ -434,26 +474,6 @@
       "published_at": "2026-12-30T03:52:35.995691+00:00",
       "created_at": "2026-12-30T03:52:35.995691+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/107cd82d-e5c1-4bd1-b86e-4f9dd6bdbb6a-videoframe_1511760.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "cd68d1e0dccea640",
-      "category": "Rochester NY",
-      "title": "Freight train derails in Seneca Falls due to mechanical failure, police say",
-      "dek": "A mechanical failure caused 10 freight cars to derail Tuesday evening in Seneca County, according to police, citing officials from Finger Lakes Railway.",
-      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Freight train derails in Seneca Falls due to mechanical failure, police say. The publisher's available report summary says: A mechanical failure caused 10 freight cars to derail Tuesday evening in Seneca County, according to police, citing officials from Finger Lakes Railway.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "13WHAM",
-          "title": "Freight train derails in Seneca Falls due to mechanical failure, police say",
-          "url": "https://13wham.com/news/local/freight-train-derailment-prompts-emergency-response-in-seneca-falls",
-          "published_at": "2026-12-30T01:59:36+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-30T01:59:36+00:00",
-      "published_at": "2026-12-30T15:49:15.745066+00:00",
-      "created_at": "2026-12-30T15:49:15.745066+00:00",
-      "image_url": "https://13wham.com/resources/media2/16x9/1809/986/110x1/90/7e8a491a-ad76-474e-8277-193a4f4fc903-videoframe_185052.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -1477,7 +1497,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 60,
+  "article_count": 61,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -1488,7 +1508,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-30T15:49:15.745266+00:00",
+    "last_attempt_at": "2026-12-30T16:46:25.636074+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
