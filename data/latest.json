@@ -1,9 +1,18 @@
 {
-  "generated_at": "2026-12-30T19:51:27.204903+00:00",
+  "generated_at": "2026-12-30T20:43:44.376142+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "GALLERY: Cleanup effort underway after freight train derails in Seneca Falls",
+      "url": "https://13wham.com/news/local/cleanup-effort-underway-after-freight-train-derailment-in-seneca-falls-ny-finger-lakes-railway",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-30T19:50:40+00:00",
+      "summary": "Workers spent Wednesday trying to to clear the railroad tracks near Oak and Rumsey streets in Seneca Falls after 10 cars from a Finger Lakes Railway train went off the tracks Tuesday night.",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/225a17ae-eacd-4ae9-aa91-1c7312046724-7_25THA7TRAINDERAILMENTSENECAFALLS.png"
+    },
     {
       "category": "Rochester NY",
       "title": "Hemlock Fire District in Livingston County to join Livonia Joint Fire District",
@@ -264,18 +273,29 @@
       "published_at": "2026-12-29T16:07:37+00:00",
       "summary": "The death of an inmate at the Monroe County Jail is under investigation, the Monroe County Sheriff's Office announced Tuesday.",
       "image_url": "https://13wham.com/resources/media2/16x9/1089/986/190x107/90/346e402c-9ec0-4b0b-ab64-2df2d094004d-pgiJail_0001_frame_111666.jpeg"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Inmate dies inside Monroe County Jail; cause unknown",
-      "url": "https://www.rochesterfirst.com/monroe-county-sheriffs-office/inmate-dies-inside-monroe-county-jail-cause-unknown/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-29T15:58:08+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — A person incarcerated at the Monroe County Jail has died, the Monroe County Sheriff's Office confirmed Tuesday. County Jail deputies found the inmate Monday at 8:25 p.m. lying on the floor of his cell, unresponsive. A Code Blue was initiated, and medical",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/03/Monroe-County-Jail-inmates.jpg?w=900"
     }
   ],
   "articles": [
+    {
+      "id": "507f60b23fe7b32e",
+      "category": "Rochester NY",
+      "title": "GALLERY: Cleanup effort underway after freight train derails in Seneca Falls",
+      "dek": "Workers spent Wednesday trying to to clear the railroad tracks near Oak and Rumsey streets in Seneca Falls after 10 cars from a Finger Lakes Railway train went off the tracks Tuesday night.",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: GALLERY: Cleanup effort underway after freight train derails in Seneca Falls. The publisher's available report summary says: Workers spent Wednesday trying to to clear the railroad tracks near Oak and Rumsey streets in Seneca Falls after 10 cars from a Finger Lakes Railway train went off the tracks Tuesday night.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "GALLERY: Cleanup effort underway after freight train derails in Seneca Falls",
+          "url": "https://13wham.com/news/local/cleanup-effort-underway-after-freight-train-derailment-in-seneca-falls-ny-finger-lakes-railway",
+          "published_at": "2026-12-30T19:50:40+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-30T19:50:40+00:00",
+      "published_at": "2026-12-30T20:43:44.433163+00:00",
+      "created_at": "2026-12-30T20:43:44.433163+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/225a17ae-eacd-4ae9-aa91-1c7312046724-7_25THA7TRAINDERAILMENTSENECAFALLS.png",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "fe4ac7e5ad24da0c",
       "category": "Rochester NY",
@@ -331,8 +351,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T17:30:59+00:00",
-      "published_at": "2026-12-30T19:51:27.267405+00:00",
-      "created_at": "2026-12-30T19:51:27.267405+00:00",
+      "published_at": "2026-12-30T20:43:44.433163+00:00",
+      "created_at": "2026-12-30T20:43:44.433163+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/3a069db4-23a6-457e-a2f8-c3fd62247bd1-2_55LYELL_MOUNTREADCRASH.png",
       "writer_mode": "automated-source-digest"
     },
@@ -411,8 +431,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T12:31:48+00:00",
-      "published_at": "2026-12-30T19:51:27.267405+00:00",
-      "created_at": "2026-12-30T19:51:27.267405+00:00",
+      "published_at": "2026-12-30T20:43:44.433163+00:00",
+      "created_at": "2026-12-30T20:43:44.433163+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/THREAT-TRACKER-PICS-7.png",
       "writer_mode": "automated-source-digest"
     },
@@ -451,8 +471,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T12:05:04+00:00",
-      "published_at": "2026-12-30T19:51:27.267405+00:00",
-      "created_at": "2026-12-30T19:51:27.267405+00:00",
+      "published_at": "2026-12-30T20:43:44.433163+00:00",
+      "created_at": "2026-12-30T20:43:44.433163+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/04/sunrise-4-24-26.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -491,8 +511,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T11:06:43+00:00",
-      "published_at": "2026-12-30T19:51:27.267405+00:00",
-      "created_at": "2026-12-30T19:51:27.267405+00:00",
+      "published_at": "2026-12-30T20:43:44.433163+00:00",
+      "created_at": "2026-12-30T20:43:44.433163+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Hump-Day.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -511,8 +531,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T10:52:40+00:00",
-      "published_at": "2026-12-30T19:51:27.267405+00:00",
-      "created_at": "2026-12-30T19:51:27.267405+00:00",
+      "published_at": "2026-12-30T20:43:44.433163+00:00",
+      "created_at": "2026-12-30T20:43:44.433163+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Investigation-into-gun-report-on-East-Main-Street.png",
       "writer_mode": "automated-source-digest"
     },
@@ -534,26 +554,6 @@
       "published_at": "2026-12-30T03:52:35.995691+00:00",
       "created_at": "2026-12-30T03:52:35.995691+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/107cd82d-e5c1-4bd1-b86e-4f9dd6bdbb6a-videoframe_1511760.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "cd68d1e0dccea640",
-      "category": "Rochester NY",
-      "title": "Freight train derails in Seneca Falls due to mechanical failure, police say",
-      "dek": "A mechanical failure caused 10 freight cars to derail Tuesday evening in Seneca County, according to police, citing officials from Finger Lakes Railway.",
-      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Freight train derails in Seneca Falls due to mechanical failure, police say. The publisher's available report summary says: A mechanical failure caused 10 freight cars to derail Tuesday evening in Seneca County, according to police, citing officials from Finger Lakes Railway.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "13WHAM",
-          "title": "Freight train derails in Seneca Falls due to mechanical failure, police say",
-          "url": "https://13wham.com/news/local/freight-train-derailment-prompts-emergency-response-in-seneca-falls",
-          "published_at": "2026-12-30T01:59:36+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-30T01:59:36+00:00",
-      "published_at": "2026-12-30T19:51:27.267405+00:00",
-      "created_at": "2026-12-30T19:51:27.267405+00:00",
-      "image_url": "https://13wham.com/resources/media2/16x9/1809/986/110x1/90/7e8a491a-ad76-474e-8277-193a4f4fc903-videoframe_185052.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -1588,7 +1588,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-30T19:51:27.267589+00:00",
+    "last_attempt_at": "2026-12-30T20:43:44.433280+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
