@@ -732,7 +732,7 @@ form.addEventListener("submit",async e=>{
    // verify the exact audio URL and artist/title against the public catalog.
    if(stage==="saving the track to the public playlist"&&pendingArtistUpload){
      try{
-       const catalog=await request("/api/talent/tracks");
+       const catalog=await request("/api/talent/tracks?receipt_check="+Date.now());
        if((catalog.tracks||[]).some(track=>track.public_url===pendingArtistUpload.audioUrl&&artistQuotaKey(track.artist)===artistKey&&String(track.title??"").trim()===title&&(!pendingArtistUpload.gta585Permission||track.gta585_permission===true))){
          pendingArtistUpload=null;uploadStatus.textContent="Upload confirmed in the public playlist.";showUploadComplete(title);form.reset();await load(false);refreshUploadQuota();return;
        }
