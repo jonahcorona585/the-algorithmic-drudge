@@ -269,7 +269,8 @@ assert.equal((await quotaResponse.json()).monthly_limit_bytes,UPLOAD_MONTH_MAX_B
 // The actual upload endpoint routes successful and failed reservations
 // through the same cumulative quota ledger. No R2 or D1 network calls.
 const upDb=new MemoryD1(),smallFile={name:"fixture.mp3",type:"audio/mpeg",size:4,arrayBuffer:async()=>new ArrayBuffer(4)};
-const uploadRequest={...request("/api/upload","POST"),formData:async()=>new Map([["file",smallFile],["category","talent"],["artist","Fixture Artist"]])};
+const formLike=entries=>{const m=new Map(entries);m.getAll=k=>entries.filter(([name])=>name===k).map(([,v])=>v);return m;};
+const uploadRequest={...request("/api/upload","POST"),formData:async()=>formLike([["file",smallFile],["category","talent"],["artist","Fixture Artist"]])};
 const okUpload=await worker.fetch(uploadRequest,{DB:upDb,UPLOADS:{put:async()=>{}}});
 assert.equal(okUpload.status,201);
 assert.equal(upDb.quota.monthly_uploaded_bytes,4);assert.equal(upDb.quota.stored_bytes,4);
@@ -324,7 +325,7 @@ assert.equal(await releaseArtistReservation(legacyDb,legacyReserve),true);
 
 const artistEndpointDb=new MemoryD1(),objects=new Set();let puts=0;
 const endpointEnv={DB:artistEndpointDb,UPLOADS:{put:async key=>{puts++;objects.add(key);},head:async key=>objects.has(key)?{size:4}:null}};
-const uploadFor=artist=>({...request("/api/upload","POST"),formData:async()=>new Map([["file",smallFile],["category","talent"],["artist",artist]])});
+const uploadFor=(artist,values=[])=>({...request("/api/upload","POST"),formData:async()=>formLike([["file",smallFile],["category","talent"],["artist",artist],...values.map(v=>["gta585_permission",v])])});
 const noArtist=await worker.fetch(uploadFor(""),endpointEnv);
 assert.equal(noArtist.status,400);assert.equal(puts,0);
 const receipts=[];
@@ -356,3 +357,15 @@ assert.equal(uncertainDb.artistReceipts.size,1,"ambiguous R2 failure retains con
 console.log("Artist quota tests passed: five atomic normalized-name uploads, distinct artist/month, migration backfill, no deletion refunds, single artist/key receipt, concurrent reuse, and Worker-level pre-storage enforcement.");
 
 
+
+// Explicit versioned check only; unknown, omitted or duplicate values fail closed.
+const permissionDb=new MemoryD1();const permEnv={DB:permissionDb,UPLOADS:{put:async()=>{},head:async()=>null}};
+for(const [i,values,expected] of [[1,[],false],[2,["gta585-airplay-v1"],true],[3,["true"],false],[4,["gta585-airplay-v1","gta585-airplay-v1"],false]]) {
+ const response=await worker.fetch(uploadFor("Permission Fixture "+i,values),permEnv);
+ assert.equal(response.status,201);const receipt=await response.json();assert.equal(receipt.gta585_permission,expected);
+ const published=await worker.fetch(request("/api/talent/tracks","POST",{artist:"Permission Fixture "+i,title:"Fixture "+i,public_url:receipt.url,upload_receipt:receipt.upload_receipt,gta585_permission:!expected}),permEnv);
+ assert.equal(published.status,201);const {id}=await published.json();const row=[...permissionDb.artistReceipts.values()].find(r=>r.track_id===id);
+ assert.equal(row.gta585_permission,Number(expected));assert.equal(row.gta585_permission_version,expected?"gta585-airplay-v1":null);
+ assert.equal(!!row.gta585_permission_at,expected);assert.equal(row.state,"consumed");
+}
+console.log("GTA585 explicit upload receipt permission passed: omitted, checked, invalid, duplicate, and spoofed publish values.");
