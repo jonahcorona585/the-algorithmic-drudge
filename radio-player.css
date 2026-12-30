@@ -125,16 +125,16 @@ h1{text-wrap:balance;padding-inline:.08em}
  box-shadow:inset 0 0 0 1px #ffe08750,0 0 7px #ffb43b88,0 3px 9px #0007;animation:gta585-beacon 2.8s ease-in-out infinite
 }
 .gta585-city{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:1}
-.gta585-launch:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#201226e0 0%,#2e1e34c9 41%,#351d2b25 86%);z-index:-1}
+.gta585-launch:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#19142cf2 0%,#251c36e4 35%,#281b3990 60%,#251b3010 100%);z-index:-1}
 .gta585-launch:after{content:"";position:absolute;inset:-2px;background:linear-gradient(100deg,transparent 35%,#ffeaa052 49%,transparent 62%);transform:translateX(-125%);pointer-events:none;animation:gta585-sweep 6s ease-in-out infinite}
-.gta585-wordmark{font:950 clamp(24px,3.7vmin,32px)/.93 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:-.04em;color:#fffdf3;-webkit-text-stroke:.35px #271b22;text-shadow:1px 2px #15101c,2px 3px #b36c35,0 0 6px #ffc96966;white-space:nowrap}
-.gta585-strap{display:flex;gap:4px;align-items:center;margin-top:4px;color:#fff0b6;font:850 9px/1 system-ui,sans-serif;letter-spacing:.06em;white-space:nowrap;text-shadow:0 1px 3px #000}
-.gta585-strap em{font:850 8px/1 system-ui,sans-serif;letter-spacing:.035em;color:#18111c;background:#ffcb7a;border-radius:2px;padding:2px 3px}
-.gta585-arrow{position:absolute;right:7px;top:9px;width:17px;height:17px;color:#fff0b6}
+.gta585-wordmark{display:flex;align-items:baseline;gap:3px;font:950 clamp(24px,3.7vmin,32px)/.93 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:-.04em;color:#fffdf3;-webkit-text-stroke:.35px #271b22;text-shadow:1px 2px #15101c,2px 3px #b36c35,0 0 6px #ffc96966;white-space:nowrap}
+.gta585-play{font:950 clamp(10px,1.5vmin,13px)/1 system-ui,sans-serif;color:#ffe7a6;letter-spacing:.035em;font-style:normal;-webkit-text-stroke:0;text-shadow:0 1px 3px #000}
+.gta585-strap{display:flex;align-items:center;margin-top:5px;color:#fff0b6;font:950 clamp(11px,1.6vmin,14px)/1 system-ui,sans-serif;letter-spacing:.08em;white-space:nowrap;text-shadow:1px 1px 1px #2a162b,0 0 5px #ffb24788}
+.gta585-arrow{position:absolute;right:7px;bottom:6px;width:15px;height:15px;color:#fff0b6}
 .gta585-launch:hover{border-color:#fff8d4;filter:brightness(1.08)}
 .gta585-launch:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes gta585-beacon{0%,100%{border-color:#ffe087;box-shadow:inset 0 0 0 1px #ffe08750,0 0 6px #ffb43b70,0 3px 9px #0007}50%{border-color:#fff7c6;box-shadow:inset 0 0 0 1px #fff7c6a0,0 0 13px #ffd13dcc,0 0 20px #ff8a362e,0 3px 9px #0007}}
 @keyframes gta585-sweep{0%,65%{transform:translateX(-125%)}90%,100%{transform:translateX(125%)}}
-@media(max-width:640px){.station-heading{flex-direction:column;align-items:flex-start;gap:3px}.station-heading span{font-size:10px;letter-spacing:.09em}header{gap:9px}.gta585-launch{width:148px}.gta585-wordmark{font-size:25px}}
-@media(max-width:360px){.station-heading b{font-size:26px}.station-heading span{font-size:9px}.gta585-launch{width:140px;padding-inline-start:8px}.gta585-strap{font-size:8px}}
+@media(max-width:640px){.station-heading{flex-direction:column;align-items:flex-start;gap:3px}.station-heading span{font-size:10px;letter-spacing:.09em}header{gap:9px}.gta585-launch{width:148px}.gta585-wordmark{font-size:23px}.gta585-play{font-size:10px}}
+@media(max-width:360px){.station-heading b{font-size:26px}.station-heading span{font-size:9px}.gta585-launch{width:140px;padding-inline-start:8px}.gta585-wordmark{font-size:21px}.gta585-strap{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.gta585-launch{animation:none}.gta585-launch:after{animation:none;display:none}}
