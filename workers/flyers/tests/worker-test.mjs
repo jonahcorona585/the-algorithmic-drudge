@@ -88,10 +88,10 @@ class MemoryD1{
    }
    if(sql.startsWith("INSERT INTO talent_artist_uploads")){
      assert.ok(sql.includes("SELECT COUNT(*)")&&sql.includes("artist_key=? AND month_key=?")&&sql.includes("RETURNING"),"artist cap is one conditional atomic reservation");
-     const [key,receipt,name,artist,month,created,matchArtist,matchMonth,max]=a;
+     const [key,receipt,name,artist,month,created,permission,version,permissionAt,matchArtist,matchMonth,max]=a;
      if([...this.artistReceipts.values()].filter(row=>row.artist_key===matchArtist&&row.month_key===matchMonth).length>=max)return null;
      if(this.artistReceipts.has(key))throw Error("duplicate key");
-     const row={upload_key:key,receipt_id:receipt,artist_name:name,artist_key:artist,month_key:month,state:"reserved",created_at:created};this.artistReceipts.set(key,row);return {...row};
+     const row={upload_key:key,receipt_id:receipt,artist_name:name,artist_key:artist,month_key:month,state:"reserved",created_at:created,gta585_permission:permission,gta585_permission_version:version,gta585_permission_at:permissionAt};this.artistReceipts.set(key,row);return {...row};
    }
    if(sql.startsWith("SELECT artist_key,state FROM talent_artist_uploads")){
      const row=this.artistReceipts.get(a[0]);return row?.receipt_id===a[1]?{...row}:null;
