@@ -1,9 +1,27 @@
 {
-  "generated_at": "2026-12-30T02:51:12.348639+00:00",
+  "generated_at": "2026-12-30T03:52:35.921695+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "Rochester rally condemns US military strike on Cuban naval base",
+      "url": "https://13wham.com/news/local/rochester-rally-condemns-us-military-strike-on-cuban-naval-base",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-30T03:39:52+00:00",
+      "summary": "Several dozen demonstrators gathered outside the Kenneth B. Keating Federal Building in downtown Rochester Tuesday evening to protest the recent U.S. military strike on a Cuban naval base.",
+      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/107cd82d-e5c1-4bd1-b86e-4f9dd6bdbb6a-videoframe_1511760.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Freight train derails in Seneca Falls due to mechanical failure, police say",
+      "url": "https://13wham.com/news/local/freight-train-derailment-prompts-emergency-response-in-seneca-falls",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-30T01:59:36+00:00",
+      "summary": "A mechanical failure caused 10 freight cars to derail Tuesday evening in Seneca County, according to police, citing officials from Finger Lakes Railway.",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/2d53ca86-3124-46d5-8210-57cce673e334-videoframe_307046.png"
+    },
     {
       "category": "Rochester NY",
       "title": "Police: Armed suspects assault man, rob Rochester collectibles store",
@@ -114,12 +132,12 @@
     },
     {
       "category": "Rochester NY",
-      "title": "No injuries reported after train strikes vehicle in Gates",
+      "title": "WATCH: Train strikes car stuck on railroad tracks in Gates",
       "url": "https://13wham.com/news/local/no-injuries-reported-after-train-strikes-vehicle-in-gates-pixley-hinchey-road-railroad-crossing-stuck-in-tracks",
       "publisher": "13WHAM",
       "published_at": "2026-12-29T17:18:47+00:00",
       "summary": "A driver was ticketed after a train struck a vehicle Monday night, according to the Gates Police Department.",
-      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/ece38db1-54f2-462a-b8e4-35cd47643eab-2_17GATESCARHITBYTRAIN.png"
+      "image_url": "https://13wham.com/resources/media2/16x9/923/986/356x131/90/ddb702d5-068a-42ff-8ebf-704cf6593f25-videoframe_3149.png"
     },
     {
       "category": "Rochester NY",
@@ -255,27 +273,49 @@
       "published_at": "2026-12-29T10:47:05+00:00",
       "summary": "ROCHESTER, N.Y. (WROC) — Dust off your ski gear — Bristol Mountain announced that it is opening on Tuesday! Bristol Mountain announced Monday that it will open one lift and three trails for advanced skiers and riders only. The mountain will be open for these skiers from 12 p.m.",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/01/Bristol-Mountain-skier-skis-skiing-ski-slope.jpg?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "'It's disgraceful:' Local peace advocates say U.S. action in Cuba moves conflict in wrong direction",
-      "url": "https://www.rochesterfirst.com/news/its-disgraceful-local-peace-advocates-say-u-s-action-in-cuba-moves-conflict-in-wrong-direction/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-29T03:59:17+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — While many across Rochester, including some Cuban Americans, have celebrated the recent U.S. airstrike on Cuba, others are calling it a poor decision and a step backward. \"It's disgraceful. President Trump has started another illegal war,\" said Dr.",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/vlcsnap-2026-12-28-22h58m47s333-e1798516754114.png?w=785"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Brighton girls top Gates-Chili in holiday tournament",
-      "url": "https://www.rochesterfirst.com/sports/girls-basketball/brighton-girls-top-gates-chili-in-holiday-tournament/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-29T03:51:00+00:00",
-      "summary": "GATES, N.Y. (WROC) — The Brighton girls basketball team defeated Gates Chili Monday night in the Gates Chili Spartans Holiday Tournament, winning 65-47. The Bruins led by double digits for much of the second half. A banked-in 3-pointer from Spartan forward Allison Amesbury",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-28-224637.png?w=612"
     }
   ],
   "articles": [
+    {
+      "id": "033f80c4177b2335",
+      "category": "Rochester NY",
+      "title": "Rochester rally condemns US military strike on Cuban naval base",
+      "dek": "Several dozen demonstrators gathered outside the Kenneth B. Keating Federal Building in downtown Rochester Tuesday evening to protest the recent U.S. military strike on a Cuban naval base.",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Rochester rally condemns US military strike on Cuban naval base. The publisher's available report summary says: Several dozen demonstrators gathered outside the Kenneth B. Keating Federal Building in downtown Rochester Tuesday evening to protest the recent U.S. military strike on a Cuban naval base.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Rochester rally condemns US military strike on Cuban naval base",
+          "url": "https://13wham.com/news/local/rochester-rally-condemns-us-military-strike-on-cuban-naval-base",
+          "published_at": "2026-12-30T03:39:52+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-30T03:39:52+00:00",
+      "published_at": "2026-12-30T03:52:35.995691+00:00",
+      "created_at": "2026-12-30T03:52:35.995691+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/107cd82d-e5c1-4bd1-b86e-4f9dd6bdbb6a-videoframe_1511760.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "cd68d1e0dccea640",
+      "category": "Rochester NY",
+      "title": "Freight train derails in Seneca Falls due to mechanical failure, police say",
+      "dek": "A mechanical failure caused 10 freight cars to derail Tuesday evening in Seneca County, according to police, citing officials from Finger Lakes Railway.",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Freight train derails in Seneca Falls due to mechanical failure, police say. The publisher's available report summary says: A mechanical failure caused 10 freight cars to derail Tuesday evening in Seneca County, according to police, citing officials from Finger Lakes Railway.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Freight train derails in Seneca Falls due to mechanical failure, police say",
+          "url": "https://13wham.com/news/local/freight-train-derailment-prompts-emergency-response-in-seneca-falls",
+          "published_at": "2026-12-30T01:59:36+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-30T01:59:36+00:00",
+      "published_at": "2026-12-30T03:52:35.995691+00:00",
+      "created_at": "2026-12-30T03:52:35.995691+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/2d53ca86-3124-46d5-8210-57cce673e334-videoframe_307046.png",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "3eb8b7e30ecbd950",
       "category": "Rochester NY",
@@ -311,8 +351,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T01:32:22+00:00",
-      "published_at": "2026-12-30T02:51:12.417294+00:00",
-      "created_at": "2026-12-30T02:51:12.417294+00:00",
+      "published_at": "2026-12-30T03:52:35.995691+00:00",
+      "created_at": "2026-12-30T03:52:35.995691+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-29-202824.png?w=617",
       "writer_mode": "automated-source-digest"
     },
@@ -411,8 +451,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T22:11:16+00:00",
-      "published_at": "2026-12-30T02:51:12.417294+00:00",
-      "created_at": "2026-12-30T02:51:12.417294+00:00",
+      "published_at": "2026-12-30T03:52:35.995691+00:00",
+      "created_at": "2026-12-30T03:52:35.995691+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-29T170618.941.png",
       "writer_mode": "automated-source-digest"
     },
@@ -451,8 +491,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T20:40:20+00:00",
-      "published_at": "2026-12-30T02:51:12.417294+00:00",
-      "created_at": "2026-12-30T02:51:12.417294+00:00",
+      "published_at": "2026-12-30T03:52:35.995691+00:00",
+      "created_at": "2026-12-30T03:52:35.995691+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-5-Day-Tomorrow-22.png",
       "writer_mode": "automated-source-digest"
     },
@@ -691,49 +731,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-29T13:49:44+00:00",
-      "published_at": "2026-12-30T02:51:12.417294+00:00",
-      "created_at": "2026-12-30T02:51:12.417294+00:00",
+      "published_at": "2026-12-30T03:52:35.995691+00:00",
+      "created_at": "2026-12-30T03:52:35.995691+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/06/Seneca-Park-Zoo.jpg?w=900",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "5ed04213aa6ebfa5",
-      "category": "Rochester NY",
-      "title": "RPD: Woman steals delivery truck after release from jail",
-      "dek": "ROCHESTER, N.Y. (WROC) — A woman allegedly stole a delivery truck right outside the Monroe County Jail after she was released from custody. According to the Rochester Police Department, 36-year-old Brooke Sullivan was released on December 23 with an ankle monitor. Captain Bello",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: RPD: Woman steals delivery truck after release from jail. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — A woman allegedly stole a delivery truck right outside the Monroe County Jail after she was released from custody. According to the Rochester Police Department, 36-year-old Brooke Sullivan was released on December 23 with an ankle monitor. Captain Bello\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "RPD: Woman steals delivery truck after release from jail",
-          "url": "https://www.rochesterfirst.com/crime/rpd-woman-steals-delivery-truck-after-release-from-jail/",
-          "published_at": "2026-12-29T13:19:36+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-29T13:19:36+00:00",
-      "published_at": "2026-12-30T02:51:12.417294+00:00",
-      "created_at": "2026-12-30T02:51:12.417294+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-29-080324.png?w=561",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "2739e4408b1bb9cc",
-      "category": "Rochester NY",
-      "title": "RPD: Predicate felon steals delivery truck moments after she was released from jail",
-      "dek": "Rochester Police say a woman stole a delivery truck minutes after she was released from Monroe County Jail. The post RPD: Predicate felon steals delivery truck moments after she was released from jail appeared first on WHEC.com .",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: RPD: Predicate felon steals delivery truck moments after she was released from jail. The publisher's available report summary says: Rochester Police say a woman stole a delivery truck minutes after she was released from Monroe County Jail. The post RPD: Predicate felon steals delivery truck moments after she was released from jail appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "RPD: Predicate felon steals delivery truck moments after she was released from jail",
-          "url": "https://www.whec.com/local/rpd-predicate-felon-steals-delivery-truck-minutes-after-she-was-released-from-jail/",
-          "published_at": "2026-12-29T13:16:23+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-29T13:16:23+00:00",
-      "published_at": "2026-12-30T02:51:12.417294+00:00",
-      "created_at": "2026-12-30T02:51:12.417294+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-35.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -1428,7 +1428,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-30T02:51:12.417480+00:00",
+    "last_attempt_at": "2026-12-30T03:52:35.995910+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
