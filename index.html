@@ -56,18 +56,6 @@
 </svg>
 <strong class="gta585-wordmark"><em class="gta585-play">PLAY</em> GTA585</strong><small class="gta585-strap">BETA NOW!</small><svg class="gta585-arrow" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M4 14 14 4M6 4h8v8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="square"/></svg>
 </a></header>
-<script id="gta585-device-launch">
-(function(){
-  // iPhone Safari can report a Mac desktop UA when "Request Desktop Website"
-  // is enabled. Only the touch-capable, handheld-sized Mac presentation is
-  // treated as iOS; desktop browsers keep the full-graphics launch.
-  var ua=navigator.userAgent||"", platform=navigator.platform||"";
-  var handheldMac=/Mac/i.test(platform+" "+ua)&&navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<=500;
-  var iphone=/iPhone|iPod/i.test(ua)||(!/iPad/i.test(ua)&&handheldMac);
-  var link=document.querySelector("a.gta585-launch");
-  if(iphone&&link){link.href="https://gta585.pages.dev/play.html?from=585radio";link.title="Open GTA585 compact graphics (full graphics under More)";link.setAttribute("aria-label","PLAY GTA585 BETA NOW! Opens compact graphics in a new tab");}
-})();
-</script>
 <main>
 <div class="cover" aria-hidden="true"><div class="vinyl">
 <div class="edition">FLOWER CITY &nbsp; ★ &nbsp; NEW YORK</div>
