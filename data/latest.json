@@ -1,9 +1,36 @@
 {
-  "generated_at": "2026-12-31T11:18:10.576236+00:00",
+  "generated_at": "2026-12-31T12:15:24.458804+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "Sunrise Smart Start: Electric vehicle crashes, RMSC Laser Show",
+      "url": "https://www.rochesterfirst.com/sunrise-smart-start/sunrise-smart-start-electric-vehicle-crashes-rmsc-laser-show/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-31T12:04:12+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — Stay up to date on the latest headlines in today's Sunrise Smart Start for Thursday, December 31, 2026. Weather forecast: Just assume it’s going to be warm New Year’s Eve is looking slightly warmer with a weak southwest flow. That also helps bring up",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/11/sunrise-11-2.jpg?w=900"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "12 people displaced after fire at Driving Park Ave. nail salon",
+      "url": "https://13wham.com/news/local/12-people-displaced-after-fire-at-driving-park-ave-nail-salon",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-31T11:47:24+00:00",
+      "summary": "Rochester, N.Y. — More than a dozen people displaced after a three-alarm fire at LA Nail Salon on Driving Park Avenue near Dewey Street shortly after midnight Thursday.",
+      "image_url": "https://13wham.com/resources/media2/16x9/2048/986/0x107/90/e7182531-17bd-43b0-b0f5-581960cdd4ce-drivingparkfire3.jpg"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Cause of fire at Ruggles St. home under investigation",
+      "url": "https://www.rochesterfirst.com/fire-department/cause-of-fire-at-ruggles-st-home-under-investigation/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-31T11:36:13+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — Firefighters are investigating the cause of a fire Thursday morning at a home on Ruggles Street. News 8 arrived at the scene and saw a fire engine and crews outside the house, with ladders extending to the upper floors. News 8 crews were told by",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/pro-OpbQofGS.jpeg?w=900"
+    },
     {
       "category": "Rochester NY",
       "title": "Weather forecast: Just assume it's going to be warm",
@@ -12,15 +39,6 @@
       "published_at": "2026-12-31T11:04:38+00:00",
       "summary": "ROCHESTER, NY (WROC) - New Year's Eve is looking slightly warmer with a weak southwest flow. That also helps bring up humidity a touch and there will be clouds around throughout the day. Expect highs in the upper 30s. The ball drops as temperatures get into the middle 20s",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/NYE.png?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Video captures attack and attempted robbery at collectibles store on East Main Street",
-      "url": "https://www.whec.com/top-news/video-captures-attack-and-attempted-robbery-at-collectibles-store-on-east-main-street/",
-      "publisher": "News10NBC",
-      "published_at": "2026-12-31T10:30:21+00:00",
-      "summary": "ROCHESTER, N.Y. — Surveillance video from a store on East Main Street near Akron Street captured an attack and attempted robbery on Tuesday night that left the owner injured. Flower City Collectibles, which sells trading cards, shared the video that shows two masked men entering",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Surveillance-video-from-Flower-City-Collectibles.png"
     },
     {
       "category": "Rochester NY",
@@ -177,15 +195,6 @@
     },
     {
       "category": "Rochester NY",
-      "title": "NY climate funding projects to help local communities prepare for weather events",
-      "url": "https://www.whec.com/local/ny-climate-funding-projects-to-help-local-communities-prepare-for-weather-events/",
-      "publisher": "News10NBC",
-      "published_at": "2026-12-30T21:56:32+00:00",
-      "summary": "The projects will take place in communities such as the City of Canandaigua, Rush, Carlton, among other places. The post NY climate funding projects to help local communities prepare for weather events appeared first on WHEC.com .",
-      "image_url": "https://www.whec.com/wp-content/uploads/2023/10/New-York-State.jpg"
-    },
-    {
-      "category": "Rochester NY",
       "title": "Baby cow rescued from manure pit at Ogden farm",
       "url": "https://13wham.com/news/local/cow-rescued-from-manure-pit-at-ogden-farm-vroom-road-spencerport-fire-district-rescue",
       "publisher": "13WHAM",
@@ -264,18 +273,69 @@
       "published_at": "2026-12-30T16:32:52+00:00",
       "summary": "ROCHESTER, N.Y. (WROC) — An MCSO pursuit of a suspect in a stolen car ended in a crash with three people hospitalized and several cars damaged outside of a Rochester auto shop. According to the Monroe County Sheriff's Office, around 10:45 a.m. Wednesday morning, they attempted",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/snapshot-2026-12-30T113911.524.jpg?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Calf rescued after falling into manure pit at Spencerport farm",
-      "url": "https://www.rochesterfirst.com/fire-department/spencerport-fd-working-to-rescue-cow-on-vroom-road/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-30T15:09:19+00:00",
-      "summary": "SPENCERPORT, N.Y. (WROC) — A calf that fell into a manure storage pit at a farm on Vroom Road Wednesday morning has been safely rescued. According to the Spencerport Fire Department, the calf fell into the pit underneath a barn. Firefighters made visual contact with the calf",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Spencerport-cow.jpg?w=900"
     }
   ],
   "articles": [
+    {
+      "id": "d4badb0be6b9cee8",
+      "category": "Rochester NY",
+      "title": "Sunrise Smart Start: Electric vehicle crashes, RMSC Laser Show",
+      "dek": "ROCHESTER, N.Y. (WROC) — Stay up to date on the latest headlines in today's Sunrise Smart Start for Thursday, December 31, 2026. Weather forecast: Just assume it’s going to be warm New Year’s Eve is looking slightly warmer with a weak southwest flow. That also helps bring up",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Sunrise Smart Start: Electric vehicle crashes, RMSC Laser Show. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — Stay up to date on the latest headlines in today's Sunrise Smart Start for Thursday, December 31, 2026. Weather forecast: Just assume it’s going to be warm New Year’s Eve is looking slightly warmer with a weak southwest flow. That also helps bring up\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Sunrise Smart Start: Electric vehicle crashes, RMSC Laser Show",
+          "url": "https://www.rochesterfirst.com/sunrise-smart-start/sunrise-smart-start-electric-vehicle-crashes-rmsc-laser-show/",
+          "published_at": "2026-12-31T12:04:12+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T12:04:12+00:00",
+      "published_at": "2026-12-31T12:15:24.536924+00:00",
+      "created_at": "2026-12-31T12:15:24.536924+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/11/sunrise-11-2.jpg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "f505843acd1774c2",
+      "category": "Rochester NY",
+      "title": "12 people displaced after fire at Driving Park Ave. nail salon",
+      "dek": "Rochester, N.Y. — More than a dozen people displaced after a three-alarm fire at LA Nail Salon on Driving Park Avenue near Dewey Street shortly after midnight Thursday.",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: 12 people displaced after fire at Driving Park Ave. nail salon. The publisher's available report summary says: Rochester, N.Y. — More than a dozen people displaced after a three-alarm fire at LA Nail Salon on Driving Park Avenue near Dewey Street shortly after midnight Thursday.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "12 people displaced after fire at Driving Park Ave. nail salon",
+          "url": "https://13wham.com/news/local/12-people-displaced-after-fire-at-driving-park-ave-nail-salon",
+          "published_at": "2026-12-31T11:47:24+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T11:47:24+00:00",
+      "published_at": "2026-12-31T12:15:24.536924+00:00",
+      "created_at": "2026-12-31T12:15:24.536924+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/2048/986/0x107/90/e7182531-17bd-43b0-b0f5-581960cdd4ce-drivingparkfire3.jpg",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "fe917e84ace94aa9",
+      "category": "Rochester NY",
+      "title": "Cause of fire at Ruggles St. home under investigation",
+      "dek": "ROCHESTER, N.Y. (WROC) — Firefighters are investigating the cause of a fire Thursday morning at a home on Ruggles Street. News 8 arrived at the scene and saw a fire engine and crews outside the house, with ladders extending to the upper floors. News 8 crews were told by",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Cause of fire at Ruggles St. home under investigation. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — Firefighters are investigating the cause of a fire Thursday morning at a home on Ruggles Street. News 8 arrived at the scene and saw a fire engine and crews outside the house, with ladders extending to the upper floors. News 8 crews were told by\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Cause of fire at Ruggles St. home under investigation",
+          "url": "https://www.rochesterfirst.com/fire-department/cause-of-fire-at-ruggles-st-home-under-investigation/",
+          "published_at": "2026-12-31T11:36:13+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T11:36:13+00:00",
+      "published_at": "2026-12-31T12:15:24.536924+00:00",
+      "created_at": "2026-12-31T12:15:24.536924+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/pro-OpbQofGS.jpeg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "783f1aa93c258f4c",
       "category": "Rochester NY",
@@ -291,29 +351,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T11:04:38+00:00",
-      "published_at": "2026-12-31T11:18:10.657885+00:00",
-      "created_at": "2026-12-31T11:18:10.657885+00:00",
+      "published_at": "2026-12-31T12:15:24.536924+00:00",
+      "created_at": "2026-12-31T12:15:24.536924+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/NYE.png?w=900",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "f4b9029db687a45e",
-      "category": "Rochester NY",
-      "title": "Video captures attack and attempted robbery at collectibles store on East Main Street",
-      "dek": "ROCHESTER, N.Y. — Surveillance video from a store on East Main Street near Akron Street captured an attack and attempted robbery on Tuesday night that left the owner injured. Flower City Collectibles, which sells trading cards, shared the video that shows two masked men entering",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: Video captures attack and attempted robbery at collectibles store on East Main Street. The publisher's available report summary says: ROCHESTER, N.Y. — Surveillance video from a store on East Main Street near Akron Street captured an attack and attempted robbery on Tuesday night that left the owner injured. Flower City Collectibles, which sells trading cards, shared the video that shows two masked men entering\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "Video captures attack and attempted robbery at collectibles store on East Main Street",
-          "url": "https://www.whec.com/top-news/video-captures-attack-and-attempted-robbery-at-collectibles-store-on-east-main-street/",
-          "published_at": "2026-12-31T10:30:21+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-31T10:30:21+00:00",
-      "published_at": "2026-12-31T11:18:10.657885+00:00",
-      "created_at": "2026-12-31T11:18:10.657885+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Surveillance-video-from-Flower-City-Collectibles.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -331,8 +371,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T10:21:47+00:00",
-      "published_at": "2026-12-31T11:18:10.657885+00:00",
-      "created_at": "2026-12-31T11:18:10.657885+00:00",
+      "published_at": "2026-12-31T12:15:24.536924+00:00",
+      "created_at": "2026-12-31T12:15:24.536924+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Driving-Park-1.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -371,29 +411,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T03:49:09+00:00",
-      "published_at": "2026-12-31T11:18:10.657885+00:00",
-      "created_at": "2026-12-31T11:18:10.657885+00:00",
+      "published_at": "2026-12-31T12:15:24.536924+00:00",
+      "created_at": "2026-12-31T12:15:24.536924+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/actualpkg.00_01_08_28.Still001.jpg?w=900",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "3114b918731fbf7e",
-      "category": "Rochester NY",
-      "title": "Flower City Collectibles owner injured in armed robbery over Pokemon cards on East Main",
-      "dek": "Rochester trading card shop owner Dimitri says gunmen assaulted him in an attempted Pokémon card robbery, threatened his dog, and fled with $60. Police are investigating using surveillance video.",
-      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Flower City Collectibles owner injured in armed robbery over Pokemon cards on East Main. The publisher's available report summary says: Rochester trading card shop owner Dimitri says gunmen assaulted him in an attempted Pokémon card robbery, threatened his dog, and fled with $60. Police are investigating using surveillance video.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "13WHAM",
-          "title": "Flower City Collectibles owner injured in armed robbery over Pokemon cards on East Main",
-          "url": "https://13wham.com/news/local/flower-city-collectibles-owner-injured-in-armed-robbery-over-pokemon-cards-on-east-main",
-          "published_at": "2026-12-31T03:46:06+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-31T03:46:06+00:00",
-      "published_at": "2026-12-31T11:18:10.657885+00:00",
-      "created_at": "2026-12-31T11:18:10.657885+00:00",
-      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/f8132482-a77b-40a8-8699-ad42b6ba801e-EASTMAIN5.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -454,26 +474,6 @@
       "published_at": "2026-12-31T03:52:15.818033+00:00",
       "created_at": "2026-12-31T03:52:15.818033+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/f2994450-1b7e-406c-b69c-48e3af16801a-videoframe_53119.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "f301384184f7f609",
-      "category": "Rochester NY",
-      "title": "Marion man faces 19 charges in alleged child sex abuse over seven years",
-      "dek": "ROCHESTER, N.Y. (WROC) — A Marion man is facing multiple felony charges following an investigation into the alleged sexual abuse of a juvenile over several years, according to the Wayne County Sheriff's Office. Jeffrey David Gray, 45, of Owls Nest Road in Marion, was arrested",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Marion man faces 19 charges in alleged child sex abuse over seven years. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — A Marion man is facing multiple felony charges following an investigation into the alleged sexual abuse of a juvenile over several years, according to the Wayne County Sheriff's Office. Jeffrey David Gray, 45, of Owls Nest Road in Marion, was arrested\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "Marion man faces 19 charges in alleged child sex abuse over seven years",
-          "url": "https://www.rochesterfirst.com/crime/marion-man-faces-19-charges-in-alleged-child-sex-abuse-over-seven-years/",
-          "published_at": "2026-12-31T02:21:28+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-31T02:21:28+00:00",
-      "published_at": "2026-12-31T11:18:10.657885+00:00",
-      "created_at": "2026-12-31T11:18:10.657885+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Untitled-December-30-2026-at-21.18.20.png?w=900",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -1868,7 +1868,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-31T11:18:10.658053+00:00",
+    "last_attempt_at": "2026-12-31T12:15:24.537142+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
