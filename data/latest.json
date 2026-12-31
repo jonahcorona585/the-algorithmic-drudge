@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T05:53:20.695780+00:00",
+  "generated_at": "2026-12-31T07:05:09.771517+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
@@ -291,8 +291,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T03:49:09+00:00",
-      "published_at": "2026-12-31T05:53:20.759895+00:00",
-      "created_at": "2026-12-31T05:53:20.759895+00:00",
+      "published_at": "2026-12-31T07:05:09.854273+00:00",
+      "created_at": "2026-12-31T07:05:09.854273+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/actualpkg.00_01_08_28.Still001.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -311,8 +311,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T03:46:06+00:00",
-      "published_at": "2026-12-31T05:53:20.759895+00:00",
-      "created_at": "2026-12-31T05:53:20.759895+00:00",
+      "published_at": "2026-12-31T07:05:09.854273+00:00",
+      "created_at": "2026-12-31T07:05:09.854273+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/f8132482-a77b-40a8-8699-ad42b6ba801e-EASTMAIN5.png",
       "writer_mode": "automated-source-digest"
     },
@@ -391,8 +391,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T02:21:28+00:00",
-      "published_at": "2026-12-31T05:53:20.759895+00:00",
-      "created_at": "2026-12-31T05:53:20.759895+00:00",
+      "published_at": "2026-12-31T07:05:09.854273+00:00",
+      "created_at": "2026-12-31T07:05:09.854273+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Untitled-December-30-2026-at-21.18.20.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -411,8 +411,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T02:09:56+00:00",
-      "published_at": "2026-12-31T05:53:20.759895+00:00",
-      "created_at": "2026-12-31T05:53:20.759895+00:00",
+      "published_at": "2026-12-31T07:05:09.854273+00:00",
+      "created_at": "2026-12-31T07:05:09.854273+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/ks1_d17fd0.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -451,8 +451,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T23:39:23+00:00",
-      "published_at": "2026-12-31T05:53:20.759895+00:00",
-      "created_at": "2026-12-31T05:53:20.759895+00:00",
+      "published_at": "2026-12-31T07:05:09.854273+00:00",
+      "created_at": "2026-12-31T07:05:09.854273+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/10/67237b076a5040.60913574.jpeg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -471,8 +471,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T23:35:48+00:00",
-      "published_at": "2026-12-31T05:53:20.759895+00:00",
-      "created_at": "2026-12-31T05:53:20.759895+00:00",
+      "published_at": "2026-12-31T07:05:09.854273+00:00",
+      "created_at": "2026-12-31T07:05:09.854273+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/29d276db-a156-4e7c-b04f-3e433759d8bc-davidphoto.jpg",
       "writer_mode": "automated-source-digest"
     },
@@ -1848,7 +1848,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-31T05:53:20.760059+00:00",
+    "last_attempt_at": "2026-12-31T07:05:09.854476+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
