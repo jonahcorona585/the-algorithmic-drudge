@@ -56,6 +56,18 @@
 </svg>
 <strong class="gta585-wordmark"><em class="gta585-play">PLAY</em> GTA585</strong><small class="gta585-strap">BETA NOW!</small><svg class="gta585-arrow" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M4 14 14 4M6 4h8v8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="square"/></svg>
 </a></header>
+<script id="gta585-device-launch">
+(function(){
+  // iPhone Safari can report a Mac desktop UA when "Request Desktop Website"
+  // is enabled. Only the touch-capable, handheld-sized Mac presentation is
+  // treated as iOS; desktop browsers keep the full-graphics launch.
+  var ua=navigator.userAgent||"", platform=navigator.platform||"";
+  var handheldMac=/Mac/i.test(platform+" "+ua)&&navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<=500;
+  var iphone=/iPhone|iPod/i.test(ua)||(!/iPad/i.test(ua)&&handheldMac);
+  var link=document.querySelector("a.gta585-launch");
+  if(iphone&&link){link.href="https://gta585.pages.dev/play.html?from=585radio";link.title="Open GTA585 compact graphics (full graphics under More)";link.setAttribute("aria-label","PLAY GTA585 BETA NOW! Opens compact graphics in a new tab");}
+})();
+</script>
 <main>
 <div class="cover" aria-hidden="true"><div class="vinyl">
 <div class="edition">FLOWER CITY &nbsp; ★ &nbsp; NEW YORK</div>
@@ -92,7 +104,7 @@
 <p class="community-note">Optional, non-exclusive permission for this track only. Leaving this unchecked does not affect 585 Radio airplay. To request removal from future GTA585 playback, contact the station.</p>
 <p class="community-note">Already uploaded a track? <a href="mailto:585hiphop@gmail.com?subject=Request%20for%20GTA585%20airplay%20approval">Request GTA585 airplay approval</a>. Include artist name, track title and ID if known, a signed statement confirming your authority over the recording and underlying music, and explicit GTA585 permission as described above. The station must verify the original uploader or rights holder before approving existing tracks; radio airplay is unchanged.</p><button type="submit">UPLOAD TRACK</button>
 <p class="community-note" id="artist-upload-policy">Each normalized artist name may upload up to 5 audio files per UTC calendar month. Capitalization and spacing do not give extra slots; deleting a track does not restore one. Artist names are self-reported, not verified identities, so different aliases are not linked.</p><p class="community-note" id="upload-status">Shared station upload allowance: 10 GB per UTC calendar month; an 8 GiB stored-audio safety cap also applies. Failed reservations count towards the monthly limit, and deleting a file does not reset it. Tracks can be removed after 30 days without a vote. Every listener may vote UP or DOWN on each song once every 24 hours. A song is automatically deleted when DOWN votes exceed 20% of UP votes. Uploading means you accept this community moderation rule.</p><p id="radio-upload-quota" class="upload-quota-live" role="status"></p><div id="upload-toast" class="upload-toast" role="status" aria-live="polite" aria-atomic="true"></div></form>
-</dialog><dialog id="more" aria-label="585 Radio"><form method="dialog"><button aria-label="Close">✕</button></form><h2>585 Radio</h2><p id="dj-live-status"></p><a href="advertise.html">Local ads</a> · <a href="privacy.html">Privacy</a><p><a href="https://gta585.pages.dev/about" target="_blank" rel="noopener noreferrer">Explore GTA585, a Rochester, NY video game</a></p><p><a href="https://gta585.pages.dev/play.html?from=585radio" target="_blank" rel="noopener noreferrer">GTA585 low-memory fallback (compact graphics)</a></p><p><a href="https://gta585-downtown.crispkelp32.chatgpt.site/play.html?from=585radio" target="_blank" rel="noopener noreferrer">GTA585 legacy backup (ChatGPT Sites)</a></p><p><button id="open-dj-request">Request a DJ shout-out</button></p><details id="dj-request-inline"><summary>Request a $5 DJ shout-out</summary><div class="inline-dj"><h2>Sponsored DJ message</h2><div class="steps">
+</dialog><dialog id="more" aria-label="585 Radio"><form method="dialog"><button aria-label="Close">✕</button></form><h2>585 Radio</h2><p id="dj-live-status"></p><a href="advertise.html">Local ads</a> · <a href="privacy.html">Privacy</a><p><a href="https://gta585.pages.dev/about" target="_blank" rel="noopener noreferrer">Explore GTA585, a Rochester, NY video game</a></p><p><a href="https://gta585.pages.dev/play-full.html?from=585radio" target="_blank" rel="noopener noreferrer">GTA585 full graphics (may reload on older phones)</a></p><p><a href="https://gta585.pages.dev/play.html?from=585radio" target="_blank" rel="noopener noreferrer">GTA585 low-memory fallback (compact graphics)</a></p><p><a href="https://gta585-downtown.crispkelp32.chatgpt.site/play.html?from=585radio" target="_blank" rel="noopener noreferrer">GTA585 legacy backup (ChatGPT Sites)</a></p><p><button id="open-dj-request">Request a DJ shout-out</button></p><details id="dj-request-inline"><summary>Request a $5 DJ shout-out</summary><div class="inline-dj"><h2>Sponsored DJ message</h2><div class="steps">
 <section class="step" aria-labelledby="availability-title">
 <div class="step-label">STEP 01 · CONFIRM FIRST</div><h2 id="availability-title">Check availability with the station.</h2>
 <p>Before paying, ask 585 Radio about ad availability, the proposed airing window, and any restrictions on your message. An availability confirmation is not final on-air approval.</p>
