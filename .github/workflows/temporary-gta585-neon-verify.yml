@@ -1,0 +1,42 @@
+name: Verify GTA585 neon radio CTA layout
+on:
+  push:
+    branches: [gta585-radio-neon-redesign]
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test actual Chromium rendering with local assets and no media access
+        run: |
+          npm install --prefix /tmp/gta585-layout --no-audit --no-fund playwright@1.55.0
+          export NODE_PATH=/tmp/gta585-layout/node_modules
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          mkdir -p /tmp/gta585-cta-screens
+          node <<'JS'
+          const {chromium}=require('playwright'),fs=require('fs');
+          let css=fs.readFileSync('radio-player.css','utf8');
+          for(const [file,type] of [['street-italic.ttf','font/ttf'],['broad-street.webp','image/webp'],['night-rochester.webp','image/webp']])css=css.replaceAll('url('+file+')','url(data:'+type+';base64,'+fs.readFileSync(file).toString('base64')+')');
+          const html=fs.readFileSync('index.html','utf8');const body=html.slice(html.indexOf('<body>'),html.indexOf('<dialog id="rotation"'));
+          const fixture='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'</style></head>'+body+'</body></html>';
+          const metrics=()=>{const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,w:r.width,h:r.height}};const a=document.querySelector('.gta585-launch'),c=rect('.gta585-launch'),brand=rect('.station-heading'),header=rect('header'),nav=rect('nav'),arrow=rect('.gta585-arrow'),word=rect('.gta585-wordmark'),strap=rect('.gta585-strap');return {href:a.href,target:a.target,label:a.innerText.replace(/\s+/g,' ').trim(),cta:c,brand,header,nav,arrow,word,strap,art:!!document.getElementById('gta585-rain-sky'),reduced:getComputedStyle(a,'::after').animationName,pulse:getComputedStyle(a).animationName,mainBg:getComputedStyle(document.body,'::before').backgroundImage.includes('data:image/webp'),contained:c.x>=header.x-.1&&c.right<=header.right+.1&&c.y>=header.y-.1&&c.bottom<=header.bottom+.1,overlap:brand.right>c.x+.5&&brand.x<c.right-.5,scrollX:document.documentElement.scrollWidth-innerWidth,scrollY:document.documentElement.scrollHeight-innerHeight};};
+          (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});
+          try{for(const [w,h] of [[320,568],[375,667],[390,844],[414,896],[768,1024],[844,390],[1280,720],[1440,900]]){
+            const p=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});await p.route('**/*',r=>r.abort());await p.setContent(fixture);await p.evaluate(()=>document.fonts.ready);
+            const o=await p.evaluate(metrics);console.log(w+'x'+h,JSON.stringify(o));
+            if(!o.art||!o.mainBg||!o.contained||o.overlap||o.cta.h<50||o.scrollX>1||o.scrollY>1||o.nav.bottom>h+1||o.href!=='https://gta585.pages.dev/play-full.html?from=585radio'||o.target!=='_blank'||o.label!=='PLAY GTA585 BETA NOW!'||o.reduced!=='none'||o.pulse!=='none'||o.strap.right>o.arrow.x+1||o.word.right>o.cta.right-3||o.word.bottom>o.arrow.y+1)throw Error('layout failed '+w+'x'+h);
+            if(w===390||w===1280)await p.screenshot({path:'/tmp/gta585-cta-screens/'+w+'x'+h+'.png'});
+            await p.emulateMedia({reducedMotion:'no-preference'});const motion=await p.evaluate(()=>[getComputedStyle(document.querySelector('.gta585-launch')).animationName,getComputedStyle(document.querySelector('.gta585-launch')).animationDuration]);if(motion[0]!=='gta585-beacon'||motion[1]!=='2.8s')throw Error('missing safe pulse');await p.close();
+          }} finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: radio-cta-mobile-desktop-screens
+          path: /tmp/gta585-cta-screens
+          retention-days: 2
