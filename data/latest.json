@@ -1,9 +1,27 @@
 {
-  "generated_at": "2026-12-31T01:38:01.095092+00:00",
+  "generated_at": "2026-12-31T02:50:52.836706+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "Marion man faces 19 charges in alleged child sex abuse over seven years",
+      "url": "https://www.rochesterfirst.com/crime/marion-man-faces-19-charges-in-alleged-child-sex-abuse-over-seven-years/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-31T02:21:28+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — A Marion man is facing multiple felony charges following an investigation into the alleged sexual abuse of a juvenile over several years, according to the Wayne County Sheriff's Office. Jeffrey David Gray, 45, of Owls Nest Road in Marion, was arrested",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Untitled-December-30-2026-at-21.18.20.png?w=900"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Weather 2026 wrapped: Broken records & notable events",
+      "url": "https://www.rochesterfirst.com/weather/weather-blog/weather-2026-wrapped-broken-records-notable-events/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-31T02:09:56+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — As we wind down 2026 and prepare for 2027, let's take a look back at all that Mother Nature accomplished this year. Average Temperatures Month Average Temp. in 2026 Departure from Normal January 23.0° -3.2° February 23.4° -4.0° March 39.4° +4.2° April",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/ks1_d17fd0.jpg?w=900"
+    },
     {
       "category": "Rochester NY",
       "title": "Free clothing exchange brings neighbors together in Rochester’s 19th Ward",
@@ -255,27 +273,49 @@
       "published_at": "2026-12-30T01:46:25+00:00",
       "summary": "Police are searching for several suspects after an armed robbery Tuesday evening at a collectibles store on the city's east side that left a man injured.",
       "image_url": "https://13wham.com/resources/media2/16x9/1652/986/267x1/90/5d5e2e2f-fdc8-486a-b693-e27e0a8375bf-videoframe_330926.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "RPD: Armed suspects force entry, rob East Main Street location",
-      "url": "https://www.rochesterfirst.com/news/rpd/rpd-armed-suspects-force-entry-rob-east-main-street-location/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-30T01:32:22+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — A Rochester man was hospitalized Tuesday evening after multiple armed suspects forced their way into an East Main Street location, beat him with a gun and stole merchandise, according to Rochester police. Officers responded to the area of 2136 E. Main",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-29-202824.png?w=617"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Stolen vehicle pursuit in Greece ends in crash, two arrests; one later accused in jail van theft",
-      "url": "https://www.rochesterfirst.com/greece/stolen-vehicle-pursuit-in-greece-ends-in-crash-two-arrests-one-later-accused-in-jail-van-theft/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-29T23:34:37+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — A Rochester woman accused of stealing a vehicle and leading police on a pursuit in Greece was arrested again two days later, after police say she stole a delivery van outside the Monroe County Jail. Greece police say officers received a license plate",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Untitled-December-29-2026-at-18.32.10.png?w=900"
     }
   ],
   "articles": [
+    {
+      "id": "f301384184f7f609",
+      "category": "Rochester NY",
+      "title": "Marion man faces 19 charges in alleged child sex abuse over seven years",
+      "dek": "ROCHESTER, N.Y. (WROC) — A Marion man is facing multiple felony charges following an investigation into the alleged sexual abuse of a juvenile over several years, according to the Wayne County Sheriff's Office. Jeffrey David Gray, 45, of Owls Nest Road in Marion, was arrested",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Marion man faces 19 charges in alleged child sex abuse over seven years. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — A Marion man is facing multiple felony charges following an investigation into the alleged sexual abuse of a juvenile over several years, according to the Wayne County Sheriff's Office. Jeffrey David Gray, 45, of Owls Nest Road in Marion, was arrested\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Marion man faces 19 charges in alleged child sex abuse over seven years",
+          "url": "https://www.rochesterfirst.com/crime/marion-man-faces-19-charges-in-alleged-child-sex-abuse-over-seven-years/",
+          "published_at": "2026-12-31T02:21:28+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T02:21:28+00:00",
+      "published_at": "2026-12-31T02:50:52.914167+00:00",
+      "created_at": "2026-12-31T02:50:52.914167+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Untitled-December-30-2026-at-21.18.20.png?w=900",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "3c1fc740cc3284b0",
+      "category": "Rochester NY",
+      "title": "Weather 2026 wrapped: Broken records & notable events",
+      "dek": "ROCHESTER, N.Y. (WROC) — As we wind down 2026 and prepare for 2027, let's take a look back at all that Mother Nature accomplished this year. Average Temperatures Month Average Temp. in 2026 Departure from Normal January 23.0° -3.2° February 23.4° -4.0° March 39.4° +4.2° April",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Weather 2026 wrapped: Broken records & notable events. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — As we wind down 2026 and prepare for 2027, let's take a look back at all that Mother Nature accomplished this year. Average Temperatures Month Average Temp. in 2026 Departure from Normal January 23.0° -3.2° February 23.4° -4.0° March 39.4° +4.2° April\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Weather 2026 wrapped: Broken records & notable events",
+          "url": "https://www.rochesterfirst.com/weather/weather-blog/weather-2026-wrapped-broken-records-notable-events/",
+          "published_at": "2026-12-31T02:09:56+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T02:09:56+00:00",
+      "published_at": "2026-12-31T02:50:52.914167+00:00",
+      "created_at": "2026-12-31T02:50:52.914167+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/ks1_d17fd0.jpg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "32724a353762abd3",
       "category": "Rochester NY",
@@ -311,8 +351,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T23:39:23+00:00",
-      "published_at": "2026-12-31T01:38:01.183707+00:00",
-      "created_at": "2026-12-31T01:38:01.183707+00:00",
+      "published_at": "2026-12-31T02:50:52.914167+00:00",
+      "created_at": "2026-12-31T02:50:52.914167+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/10/67237b076a5040.60913574.jpeg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -331,8 +371,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T23:35:48+00:00",
-      "published_at": "2026-12-31T01:38:01.183707+00:00",
-      "created_at": "2026-12-31T01:38:01.183707+00:00",
+      "published_at": "2026-12-31T02:50:52.914167+00:00",
+      "created_at": "2026-12-31T02:50:52.914167+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/29d276db-a156-4e7c-b04f-3e433759d8bc-davidphoto.jpg",
       "writer_mode": "automated-source-digest"
     },
@@ -391,8 +431,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T23:20:10+00:00",
-      "published_at": "2026-12-31T01:38:01.183707+00:00",
-      "created_at": "2026-12-31T01:38:01.183707+00:00",
+      "published_at": "2026-12-31T02:50:52.914167+00:00",
+      "created_at": "2026-12-31T02:50:52.914167+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/05/RPD-logo-resized.png",
       "writer_mode": "automated-source-digest"
     },
@@ -411,49 +451,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T22:42:23+00:00",
-      "published_at": "2026-12-31T01:38:01.183707+00:00",
-      "created_at": "2026-12-31T01:38:01.183707+00:00",
+      "published_at": "2026-12-31T02:50:52.914167+00:00",
+      "created_at": "2026-12-31T02:50:52.914167+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2023/01/RPD-Officer-Tony-Mazurkiewicz.jpg",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "8498fd1fa3f60d53",
-      "category": "Rochester NY",
-      "title": "Local fire departments adapt to challenges of electric vehicle crashes",
-      "dek": "ROCHESTER, N.Y. (WROC) — Electric vehicles can weigh thousands of pounds more than traditional cars, and their technology, first responders say, can present new challenges. Two local fire departments explain how they're tackling those challenges to keep themselves and drivers",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Local fire departments adapt to challenges of electric vehicle crashes. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — Electric vehicles can weigh thousands of pounds more than traditional cars, and their technology, first responders say, can present new challenges. Two local fire departments explain how they're tackling those challenges to keep themselves and drivers\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "Local fire departments adapt to challenges of electric vehicle crashes",
-          "url": "https://www.rochesterfirst.com/fire-department/local-fire-departments-adapt-to-challenges-of-electric-vehicle-crashes/",
-          "published_at": "2026-12-30T22:39:33+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-30T22:39:33+00:00",
-      "published_at": "2026-12-31T01:38:01.183707+00:00",
-      "created_at": "2026-12-31T01:38:01.183707+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/ev-mon.png?w=574",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "372c60238b79f81f",
-      "category": "Rochester NY",
-      "title": "Meet the man behind RMSC's Holiday Laser show",
-      "dek": "ROCHESTER, N.Y. (WROC) — As it has for nearly every Holiday Laser show this year, the line wrapped all the way around the Strasenburgh Planetarium's atrium as showtime approached. “It was really cool,\" Ned Northrup said after the show, which he took his granddaughter Adeye with",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Meet the man behind RMSC's Holiday Laser show. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — As it has for nearly every Holiday Laser show this year, the line wrapped all the way around the Strasenburgh Planetarium's atrium as showtime approached. “It was really cool,\" Ned Northrup said after the show, which he took his granddaughter Adeye with\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "Meet the man behind RMSC's Holiday Laser show",
-          "url": "https://www.rochesterfirst.com/news/features/meet-the-man-behind-rmscs-holiday-laser-show/",
-          "published_at": "2026-12-30T22:28:03+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-30T22:28:03+00:00",
-      "published_at": "2026-12-31T01:38:01.183707+00:00",
-      "created_at": "2026-12-31T01:38:01.183707+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/holiday-laser-e1798664114586.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -1788,7 +1788,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-31T01:38:01.183892+00:00",
+    "last_attempt_at": "2026-12-31T02:50:52.914354+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
