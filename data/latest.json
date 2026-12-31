@@ -1,16 +1,43 @@
 {
-  "generated_at": "2026-12-30T23:37:03.706956+00:00",
+  "generated_at": "2026-12-31T00:10:28.612021+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
     {
       "category": "Rochester NY",
-      "title": "Rochester comic shop puts Rochester on the map with exclusive Batman and Black Lightning comics",
-      "url": "https://www.rochesterfirst.com/news/rochester-comic-shop-puts-rochester-on-the-map-with-exclusive-batman-and-black-lightning-comics/",
+      "title": "Free clothing exchange brings neighbors together in Rochester’s 19th Ward",
+      "url": "https://13wham.com/news/local/free-clothing-exchange-brings-neighbors-together-in-rochesters-19th-ward",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-31T00:01:43+00:00",
+      "summary": "Free clothing exchange brings neighbors together in Rochester’s 19th Ward",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/81dc5dd0-0fc7-4058-872e-9f7703a7d444-videoframe_107299.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "New York retailers required to provide workers with emergency buttons in 2027",
+      "url": "https://www.rochesterfirst.com/new-york-state/new-york-retailers-required-to-provide-workers-with-emergency-buttons-in-2027/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-30T23:39:23+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — Some retail employees across New York will soon have access to a new tool to call for help during workplace emergencies. Beginning Jan. 1, 2027, private employers with 500 or more retail employees statewide will be required to provide workers with access",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/10/67237b076a5040.60913574.jpeg?w=900"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "' I was almost gone': Delivery driver recalls being dragged during van theft",
+      "url": "https://13wham.com/news/local/i-was-almost-gone-delivery-driver-recalls-being-dragged-during-van-theft",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-30T23:35:48+00:00",
+      "summary": "A Rochester delivery driver says he almost died after a woman, just released from Monroe County Jail with GPS monitoring and 25 prior arrests, allegedly stole his van and dragged him.",
+      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/29d276db-a156-4e7c-b04f-3e433759d8bc-davidphoto.jpg"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Rochester comic shop puts city on map with exclusive DC comics",
+      "url": "https://www.rochesterfirst.com/news/business/local-business/rochester-comic-shop-puts-rochester-on-the-map-with-exclusive-batman-and-black-lightning-comics/",
       "publisher": "RochesterFirst",
       "published_at": "2026-12-30T23:34:52+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — UC Universe Geek Emporium will be the only store in New York to carry a limited edition Batman and Black Lightning comic. Located in Rochester's 19th ward neighborhood, UC Universe Geek Emporium is accepting pre-orders of DC Power: Black Lightning 50th",
+      "summary": "UC Universe Geek Emporium will be the only store in New York to carry limited-edition Batman and Black Lightning comics. Located in Rochester's 19th Ward neighborhood, UC Universe Geek Emporium is accepting preorders for DC Power: Black Lightning 50th Anniversary Special #1 and",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/UC-UNIVERSE-EMPORIUM.jpg?w=900"
     },
     {
@@ -246,36 +273,89 @@
       "published_at": "2026-12-29T23:34:37+00:00",
       "summary": "ROCHESTER, N.Y. (WROC) — A Rochester woman accused of stealing a vehicle and leading police on a pursuit in Greece was arrested again two days later, after police say she stole a delivery van outside the Monroe County Jail. Greece police say officers received a license plate",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Untitled-December-29-2026-at-18.32.10.png?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Bright Spot: RRH leader earns second national honor of 2026",
-      "url": "https://13wham.com/news/local/bright-spot-rrh-rochester-regional-health-leader-earns-second-national-honor-of-2026-michael-rulffes-coo",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-29T23:22:50+00:00",
-      "summary": "Our Bright Spot shines on a local health care leader earning national recognition for his efforts to improve care in rural communities.",
-      "image_url": "https://13wham.com/resources/media2/2x3/2000/986/0x0/90/931afa9c-34ba-4b8e-8b82-b4a7c8c0d2ed-MichaelRulffes2.jpg?crop_fill=1&size=986x554"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "'No way this is real:' Teens help occupants escape SUV before train collision in Gates",
-      "url": "https://www.rochesterfirst.com/gates/no-way-this-is-real-teens-help-occupants-escape-suv-before-train-collision-in-gates/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-29T23:11:59+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — Two teenagers told News 8 they helped a driver and three passengers escape an SUV moments before a train struck the vehicle Monday night in Gates. Around 10:30 p.m. Monday, the driver of an SUV mistakenly drove onto the railroad tracks near the",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Screenshot-2026-12-29-180837-e1798585808236.png?w=436"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Rochester woman identified as victim of fatal Oswego County crash",
-      "url": "https://www.rochesterfirst.com/crime/police/rochester-woman-identified-as-victim-of-fatal-oswego-county-crash/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-29T19:59:17+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — A Rochester woman has been identified as the victim of a fatal two-vehicle crash in Oswego County, according to New York State Police. State Police said the crash happened Monday on State Route 3 in the town of Granby, west of County Route 8.",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/10/NYSP-troopers-sirens-cops-980-911-police-1.jpg?w=900"
     }
   ],
   "articles": [
+    {
+      "id": "32724a353762abd3",
+      "category": "Rochester NY",
+      "title": "Free clothing exchange brings neighbors together in Rochester’s 19th Ward",
+      "dek": "Free clothing exchange brings neighbors together in Rochester’s 19th Ward",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Free clothing exchange brings neighbors together in Rochester’s 19th Ward. The publisher's available report summary says: Free clothing exchange brings neighbors together in Rochester’s 19th Ward\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Free clothing exchange brings neighbors together in Rochester’s 19th Ward",
+          "url": "https://13wham.com/news/local/free-clothing-exchange-brings-neighbors-together-in-rochesters-19th-ward",
+          "published_at": "2026-12-31T00:01:43+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T00:01:43+00:00",
+      "published_at": "2026-12-31T00:10:28.669762+00:00",
+      "created_at": "2026-12-31T00:10:28.669762+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/81dc5dd0-0fc7-4058-872e-9f7703a7d444-videoframe_107299.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "b1a4f5856dd48eeb",
+      "category": "Rochester NY",
+      "title": "New York retailers required to provide workers with emergency buttons in 2027",
+      "dek": "ROCHESTER, N.Y. (WROC) — Some retail employees across New York will soon have access to a new tool to call for help during workplace emergencies. Beginning Jan. 1, 2027, private employers with 500 or more retail employees statewide will be required to provide workers with access",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: New York retailers required to provide workers with emergency buttons in 2027. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — Some retail employees across New York will soon have access to a new tool to call for help during workplace emergencies. Beginning Jan. 1, 2027, private employers with 500 or more retail employees statewide will be required to provide workers with access\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "New York retailers required to provide workers with emergency buttons in 2027",
+          "url": "https://www.rochesterfirst.com/new-york-state/new-york-retailers-required-to-provide-workers-with-emergency-buttons-in-2027/",
+          "published_at": "2026-12-30T23:39:23+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-30T23:39:23+00:00",
+      "published_at": "2026-12-31T00:10:28.669762+00:00",
+      "created_at": "2026-12-31T00:10:28.669762+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/10/67237b076a5040.60913574.jpeg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "d109eee42009b506",
+      "category": "Rochester NY",
+      "title": "' I was almost gone': Delivery driver recalls being dragged during van theft",
+      "dek": "A Rochester delivery driver says he almost died after a woman, just released from Monroe County Jail with GPS monitoring and 25 prior arrests, allegedly stole his van and dragged him.",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: ' I was almost gone': Delivery driver recalls being dragged during van theft. The publisher's available report summary says: A Rochester delivery driver says he almost died after a woman, just released from Monroe County Jail with GPS monitoring and 25 prior arrests, allegedly stole his van and dragged him.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "' I was almost gone': Delivery driver recalls being dragged during van theft",
+          "url": "https://13wham.com/news/local/i-was-almost-gone-delivery-driver-recalls-being-dragged-during-van-theft",
+          "published_at": "2026-12-30T23:35:48+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-30T23:35:48+00:00",
+      "published_at": "2026-12-31T00:10:28.669762+00:00",
+      "created_at": "2026-12-31T00:10:28.669762+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/29d276db-a156-4e7c-b04f-3e433759d8bc-davidphoto.jpg",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "8e1feee55cff87fa",
+      "category": "Rochester NY",
+      "title": "Rochester comic shop puts city on map with exclusive DC comics",
+      "dek": "UC Universe Geek Emporium will be the only store in New York to carry limited-edition Batman and Black Lightning comics. Located in Rochester's 19th Ward neighborhood, UC Universe Geek Emporium is accepting preorders for DC Power: Black Lightning 50th Anniversary Special #1 and",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Rochester comic shop puts city on map with exclusive DC comics. The publisher's available report summary says: UC Universe Geek Emporium will be the only store in New York to carry limited-edition Batman and Black Lightning comics. Located in Rochester's 19th Ward neighborhood, UC Universe Geek Emporium is accepting preorders for DC Power: Black Lightning 50th Anniversary Special #1 and\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Rochester comic shop puts city on map with exclusive DC comics",
+          "url": "https://www.rochesterfirst.com/news/business/local-business/rochester-comic-shop-puts-rochester-on-the-map-with-exclusive-batman-and-black-lightning-comics/",
+          "published_at": "2026-12-30T23:34:52+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-30T23:34:52+00:00",
+      "published_at": "2026-12-31T00:10:28.669762+00:00",
+      "created_at": "2026-12-31T00:10:28.669762+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/UC-UNIVERSE-EMPORIUM.jpg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "e8110cfbaac6a62d",
       "category": "Rochester NY",
@@ -311,8 +391,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T23:20:10+00:00",
-      "published_at": "2026-12-30T23:37:03.787916+00:00",
-      "created_at": "2026-12-30T23:37:03.787916+00:00",
+      "published_at": "2026-12-31T00:10:28.669762+00:00",
+      "created_at": "2026-12-31T00:10:28.669762+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/05/RPD-logo-resized.png",
       "writer_mode": "automated-source-digest"
     },
@@ -331,69 +411,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-30T22:42:23+00:00",
-      "published_at": "2026-12-30T23:37:03.787916+00:00",
-      "created_at": "2026-12-30T23:37:03.787916+00:00",
+      "published_at": "2026-12-31T00:10:28.669762+00:00",
+      "created_at": "2026-12-31T00:10:28.669762+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2023/01/RPD-Officer-Tony-Mazurkiewicz.jpg",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "8498fd1fa3f60d53",
-      "category": "Rochester NY",
-      "title": "Local fire departments adapt to challenges of electric vehicle crashes",
-      "dek": "ROCHESTER, N.Y. (WROC) — Electric vehicles can weigh thousands of pounds more than traditional cars, and their technology, first responders say, can present new challenges. Two local fire departments explain how they're tackling those challenges to keep themselves and drivers",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Local fire departments adapt to challenges of electric vehicle crashes. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — Electric vehicles can weigh thousands of pounds more than traditional cars, and their technology, first responders say, can present new challenges. Two local fire departments explain how they're tackling those challenges to keep themselves and drivers\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "Local fire departments adapt to challenges of electric vehicle crashes",
-          "url": "https://www.rochesterfirst.com/fire-department/local-fire-departments-adapt-to-challenges-of-electric-vehicle-crashes/",
-          "published_at": "2026-12-30T22:39:33+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-30T22:39:33+00:00",
-      "published_at": "2026-12-30T23:37:03.787916+00:00",
-      "created_at": "2026-12-30T23:37:03.787916+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/ev-mon.png?w=574",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "372c60238b79f81f",
-      "category": "Rochester NY",
-      "title": "Meet the man behind RMSC's Holiday Laser show",
-      "dek": "ROCHESTER, N.Y. (WROC) — As it has for nearly every Holiday Laser show this year, the line wrapped all the way around the Strasenburgh Planetarium's atrium as showtime approached. “It was really cool,\" Ned Northrup said after the show, which he took his granddaughter Adeye with",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Meet the man behind RMSC's Holiday Laser show. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — As it has for nearly every Holiday Laser show this year, the line wrapped all the way around the Strasenburgh Planetarium's atrium as showtime approached. “It was really cool,\" Ned Northrup said after the show, which he took his granddaughter Adeye with\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "Meet the man behind RMSC's Holiday Laser show",
-          "url": "https://www.rochesterfirst.com/news/features/meet-the-man-behind-rmscs-holiday-laser-show/",
-          "published_at": "2026-12-30T22:28:03+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-30T22:28:03+00:00",
-      "published_at": "2026-12-30T23:37:03.787916+00:00",
-      "created_at": "2026-12-30T23:37:03.787916+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/holiday-laser-e1798664114586.jpg?w=900",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "3b136e9cbd6d07ed",
-      "category": "Rochester NY",
-      "title": "NY climate funding projects to help local communities prepare for weather events",
-      "dek": "The projects will take place in communities such as the City of Canandaigua, Rush, Carlton, among other places. The post NY climate funding projects to help local communities prepare for weather events appeared first on WHEC.com .",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: NY climate funding projects to help local communities prepare for weather events. The publisher's available report summary says: The projects will take place in communities such as the City of Canandaigua, Rush, Carlton, among other places. The post NY climate funding projects to help local communities prepare for weather events appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "NY climate funding projects to help local communities prepare for weather events",
-          "url": "https://www.whec.com/local/ny-climate-funding-projects-to-help-local-communities-prepare-for-weather-events/",
-          "published_at": "2026-12-30T21:56:32+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-30T21:56:32+00:00",
-      "published_at": "2026-12-30T23:37:03.787916+00:00",
-      "created_at": "2026-12-30T23:37:03.787916+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2023/10/New-York-State.jpg",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -1717,7 +1737,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 72,
+  "article_count": 73,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -1728,7 +1748,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-30T23:37:03.788101+00:00",
+    "last_attempt_at": "2026-12-31T00:10:28.669879+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
