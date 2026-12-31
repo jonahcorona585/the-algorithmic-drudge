@@ -1,9 +1,27 @@
 {
-  "generated_at": "2026-12-31T14:28:13.888901+00:00",
+  "generated_at": "2026-12-31T15:21:21.535121+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "In memoriam: Remembering people who died in 2026 and their impact on Rochester",
+      "url": "https://www.whec.com/local/in-memoriam-remembering-people-who-died-in-2026-and-their-impact-on-rochester/",
+      "publisher": "News10NBC",
+      "published_at": "2026-12-31T15:15:03+00:00",
+      "summary": "The community said goodbye to Father Thomas Mull, Margaret ‘Midge’ Thomas, Dr. David Anderson, and other leaders this year. The post In memoriam: Remembering people who died in 2026 and their impact on Rochester appeared first on WHEC.com .",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/In-memorium-2026-thumbnail.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Four people displaced after an attic fire on Ruggles Street",
+      "url": "https://13wham.com/news/local/four-people-displaced-after-an-attic-fire-on-ruggles-street",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-31T14:45:16+00:00",
+      "summary": "Rochester, N.Y. — Four people were displaced after ant attic fire around 5:45 a.m. Thursday on Ruggles Street.",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/d64ab8ac-8db0-44cd-bc15-dc788b513078-RUGGLESSTFIRE8.png"
+    },
     {
       "category": "Rochester NY",
       "title": "First Alert Weather: Looking back on an eventful year in our weather, and a quiet but chilly end to it",
@@ -255,27 +273,49 @@
       "published_at": "2026-12-30T19:50:40+00:00",
       "summary": "Workers spent Wednesday trying to to clear the railroad tracks near Oak and Rumsey streets in Seneca Falls after 10 cars from a Finger Lakes Railway train went off the tracks Tuesday night.",
       "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/225a17ae-eacd-4ae9-aa91-1c7312046724-7_25THA7TRAINDERAILMENTSENECAFALLS.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "13WHAM's top stories of 2026",
-      "url": "https://13wham.com/news/local/13wham-top-stories-of-2026-tornado-severe-weather-monroe-orleans-seneca-wyoming-wayne-livingston-ontario-genesee-county-snow-rain-wind-storm-sam-nordquist-murder-rochester-finger-lakes-western-ny-new-york",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-30T17:54:30+00:00",
-      "summary": "Recapping the most-viewed stories of the year on 13WHAM.com.",
-      "image_url": "https://13wham.com/resources/media2/16x9/1280/986/center/90/d8fae5da-c4b3-41ec-ba25-afbb5af6e615-Sequence_JWALETCHWORTHSTORMDAMAGE_0001_frame_71233.jpeg"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Driver of stolen vehicle rams deputies' vehicles, causes crash at end of chase, police say",
-      "url": "https://13wham.com/news/local/driver-of-stolen-vehicle-rams-deputies-vehicles-causes-crash-at-end-of-chase-police-say",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-30T17:30:59+00:00",
-      "summary": "Rochester, N.Y. — Three people were hospitalized after the driver of a stolen vehicle caused a crash Wednesday morning while trying to evade deputies, according to the Monroe County Sheriff's Office.",
-      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/3a069db4-23a6-457e-a2f8-c3fd62247bd1-2_55LYELL_MOUNTREADCRASH.png"
     }
   ],
   "articles": [
+    {
+      "id": "ae6883b4f91eb199",
+      "category": "Rochester NY",
+      "title": "In memoriam: Remembering people who died in 2026 and their impact on Rochester",
+      "dek": "The community said goodbye to Father Thomas Mull, Margaret ‘Midge’ Thomas, Dr. David Anderson, and other leaders this year. The post In memoriam: Remembering people who died in 2026 and their impact on Rochester appeared first on WHEC.com .",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: In memoriam: Remembering people who died in 2026 and their impact on Rochester. The publisher's available report summary says: The community said goodbye to Father Thomas Mull, Margaret ‘Midge’ Thomas, Dr. David Anderson, and other leaders this year. The post In memoriam: Remembering people who died in 2026 and their impact on Rochester appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "In memoriam: Remembering people who died in 2026 and their impact on Rochester",
+          "url": "https://www.whec.com/local/in-memoriam-remembering-people-who-died-in-2026-and-their-impact-on-rochester/",
+          "published_at": "2026-12-31T15:15:03+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T15:15:03+00:00",
+      "published_at": "2026-12-31T15:21:21.606654+00:00",
+      "created_at": "2026-12-31T15:21:21.606654+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/In-memorium-2026-thumbnail.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "0107c58aa048cedc",
+      "category": "Rochester NY",
+      "title": "Four people displaced after an attic fire on Ruggles Street",
+      "dek": "Rochester, N.Y. — Four people were displaced after ant attic fire around 5:45 a.m. Thursday on Ruggles Street.",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Four people displaced after an attic fire on Ruggles Street. The publisher's available report summary says: Rochester, N.Y. — Four people were displaced after ant attic fire around 5:45 a.m. Thursday on Ruggles Street.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Four people displaced after an attic fire on Ruggles Street",
+          "url": "https://13wham.com/news/local/four-people-displaced-after-an-attic-fire-on-ruggles-street",
+          "published_at": "2026-12-31T14:45:16+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T14:45:16+00:00",
+      "published_at": "2026-12-31T15:21:21.606654+00:00",
+      "created_at": "2026-12-31T15:21:21.606654+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/d64ab8ac-8db0-44cd-bc15-dc788b513078-RUGGLESSTFIRE8.png",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "a08beba29d6e0a29",
       "category": "Rochester NY",
@@ -291,8 +331,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T13:04:57+00:00",
-      "published_at": "2026-12-31T14:28:13.947606+00:00",
-      "created_at": "2026-12-31T14:28:13.947606+00:00",
+      "published_at": "2026-12-31T15:21:21.606654+00:00",
+      "created_at": "2026-12-31T15:21:21.606654+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/new-years-eve-daypart-3.png",
       "writer_mode": "automated-source-digest"
     },
@@ -311,8 +351,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T12:34:35+00:00",
-      "published_at": "2026-12-31T14:28:13.947606+00:00",
-      "created_at": "2026-12-31T14:28:13.947606+00:00",
+      "published_at": "2026-12-31T15:21:21.606654+00:00",
+      "created_at": "2026-12-31T15:21:21.606654+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/2503/986/0x1/90/37f79112-2822-40e4-8ac6-1cd1d9067186-RPDLogo.png",
       "writer_mode": "automated-source-digest"
     },
@@ -331,8 +371,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T12:04:12+00:00",
-      "published_at": "2026-12-31T14:28:13.947606+00:00",
-      "created_at": "2026-12-31T14:28:13.947606+00:00",
+      "published_at": "2026-12-31T15:21:21.606654+00:00",
+      "created_at": "2026-12-31T15:21:21.606654+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/11/sunrise-11-2.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -351,49 +391,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T11:47:24+00:00",
-      "published_at": "2026-12-31T14:28:13.947606+00:00",
-      "created_at": "2026-12-31T14:28:13.947606+00:00",
+      "published_at": "2026-12-31T15:21:21.606654+00:00",
+      "created_at": "2026-12-31T15:21:21.606654+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/2048/986/0x107/90/e7182531-17bd-43b0-b0f5-581960cdd4ce-drivingparkfire3.jpg",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "fe917e84ace94aa9",
-      "category": "Rochester NY",
-      "title": "Cause of fire at Ruggles St. home under investigation",
-      "dek": "ROCHESTER, N.Y. (WROC) — Firefighters are investigating the cause of a fire Thursday morning at a home on Ruggles Street. News 8 arrived at the scene and saw a fire engine and crews outside the house, with ladders extending to the upper floors. News 8 crews were told by",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Cause of fire at Ruggles St. home under investigation. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — Firefighters are investigating the cause of a fire Thursday morning at a home on Ruggles Street. News 8 arrived at the scene and saw a fire engine and crews outside the house, with ladders extending to the upper floors. News 8 crews were told by\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "Cause of fire at Ruggles St. home under investigation",
-          "url": "https://www.rochesterfirst.com/fire-department/cause-of-fire-at-ruggles-st-home-under-investigation/",
-          "published_at": "2026-12-31T11:36:13+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-31T11:36:13+00:00",
-      "published_at": "2026-12-31T14:28:13.947606+00:00",
-      "created_at": "2026-12-31T14:28:13.947606+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/pro-OpbQofGS.jpeg?w=900",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "783f1aa93c258f4c",
-      "category": "Rochester NY",
-      "title": "Weather forecast: Just assume it's going to be warm",
-      "dek": "ROCHESTER, NY (WROC) - New Year's Eve is looking slightly warmer with a weak southwest flow. That also helps bring up humidity a touch and there will be clouds around throughout the day. Expect highs in the upper 30s. The ball drops as temperatures get into the middle 20s",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Weather forecast: Just assume it's going to be warm. The publisher's available report summary says: ROCHESTER, NY (WROC) - New Year's Eve is looking slightly warmer with a weak southwest flow. That also helps bring up humidity a touch and there will be clouds around throughout the day. Expect highs in the upper 30s. The ball drops as temperatures get into the middle 20s\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "Weather forecast: Just assume it's going to be warm",
-          "url": "https://www.rochesterfirst.com/weather/weather-forecasts/weather-forecast-just-assume-its-going-to-be-warm/",
-          "published_at": "2026-12-31T11:04:38+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-31T11:04:38+00:00",
-      "published_at": "2026-12-31T14:28:13.947606+00:00",
-      "created_at": "2026-12-31T14:28:13.947606+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/NYE.png?w=900",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -1868,7 +1868,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-31T14:28:13.947743+00:00",
+    "last_attempt_at": "2026-12-31T15:21:21.606815+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
