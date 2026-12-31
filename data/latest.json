@@ -1,9 +1,54 @@
 {
-  "generated_at": "2026-12-31T02:50:52.836706+00:00",
+  "generated_at": "2026-12-31T03:52:15.728867+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "Violent robbery in North Winton Village leads to calls for more security",
+      "url": "https://www.rochesterfirst.com/news/rpd/violent-robbery-in-north-winton-village-leads-to-calls-for-more-security/",
+      "publisher": "RochesterFirst",
+      "published_at": "2026-12-31T03:49:09+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — A violent robbery in Rochester's North Winton Village is prompting calls for increased security and a more proactive law enforcement presence in the neighborhood. Bryce Miller, co-chair of the North Winton Village Association, said he hopes to see",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/actualpkg.00_01_08_28.Still001.jpg?w=900"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Flower City Collectibles owner injured in armed robbery over Pokemon cards on East Main",
+      "url": "https://13wham.com/news/local/flower-city-collectibles-owner-injured-in-armed-robbery-over-pokemon-cards-on-east-main",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-31T03:46:06+00:00",
+      "summary": "Rochester trading card shop owner Dimitri says gunmen assaulted him in an attempted Pokémon card robbery, threatened his dog, and fled with $60. Police are investigating using surveillance video.",
+      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/f8132482-a77b-40a8-8699-ad42b6ba801e-EASTMAIN5.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Wayne County man arrested, accused of child sex abuse over seven years",
+      "url": "https://13wham.com/news/local/wayne-county-man-arrested-accused-of-child-sex-abuse-over-seven-years",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-31T03:21:02+00:00",
+      "summary": "Wayne County man arrested, accused of child sex abuse over seven years",
+      "image_url": "https://13wham.com/resources/media2/396x469/396/986/0x0/90/3acb95de-2146-47b3-8481-65ae35fb2a0b-arrestwaynecounty.jpg?crop_fill=1&size=982x552"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "RPD: Rochester man shot on Lake View Park, taken to hospital",
+      "url": "https://www.whec.com/top-news/rpd-rochester-man-shot-near-lake-view-park-taken-to-hospital/",
+      "publisher": "News10NBC",
+      "published_at": "2026-12-31T03:04:06+00:00",
+      "summary": "A 27-year-old Rochester man was shot and taken to Strong Memorial Hospital on Wednesday morning, police say. The post RPD: Rochester man shot on Lake View Park, taken to hospital appeared first on WHEC.com .",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-30T220144.553.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Rochester Knighthawks serve local veterans through Here for Our Heroes program",
+      "url": "https://13wham.com/news/local/rochester-knighthawks-serve-local-veterans-through-here-for-our-heroes-program",
+      "publisher": "13WHAM",
+      "published_at": "2026-12-31T03:04:05+00:00",
+      "summary": "Rochester Knighthawks serve local veterans through Here for Our Heroes program",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/f2994450-1b7e-406c-b69c-48e3af16801a-videoframe_53119.png"
+    },
     {
       "category": "Rochester NY",
       "title": "Marion man faces 19 charges in alleged child sex abuse over seven years",
@@ -60,12 +105,12 @@
     },
     {
       "category": "Rochester NY",
-      "title": "RPD: Two arrested after fight on South Clinton Ave that led to stabbing",
+      "title": "Two arrested after fight on South Clinton Ave that led to stabbing",
       "url": "https://www.whec.com/top-news/rpd-two-arrested-after-fight-on-south-clinton-ave-that-led-to-stabbing/",
       "publisher": "News10NBC",
       "published_at": "2026-12-30T23:20:10+00:00",
       "summary": "ROCHESTER, N.Y. — Rochester Police say two people were arrested after a fight that led to a stabbing on South Clinton Avenue early morning Wednesday. According to police, a 58-year-old man and a 34-year-old woman got into a fight at an apartment building on South Clinton Avenue",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/05/RPD-logo-resized.png"
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-30T212750.355.png"
     },
     {
       "category": "Rochester NY",
@@ -228,54 +273,109 @@
       "published_at": "2026-12-30T12:05:04+00:00",
       "summary": "ROCHESTER, N.Y. (WROC) — Stay up to date on the latest headlines in today's Sunrise Smart Start for Wednesday, December 30, 2026. Weather forecast: Very little snow expected in the long range Temperatures are in the upper 20s to middle 30s this afternoon. Expect partly cloudy",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/04/sunrise-4-24-26.png?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "City of Rochester's recycling do's and don'ts for holiday decorations",
-      "url": "https://13wham.com/news/local/city-of-rochesters-recycling-dos-and-donts-for-holiday-decorations",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-30T11:29:03+00:00",
-      "summary": "As Rochester residents pack up Christmas decorations, city officials are urging people to be mindful of how they dispose of garbage.",
-      "image_url": "https://13wham.com/resources/media2/16x9/1280/986/center/90/f0271040-dabd-4cb2-a060-25f81148a0c6-christmastrash2.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Weather forecast: New year, same weather",
-      "url": "https://www.rochesterfirst.com/weather/weather-forecasts/weather-forecast-very-little-snow-expected-in-the-long-range/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-30T11:06:43+00:00",
-      "summary": "ROCHESTER, NY (WROC) - Temperatures are in the upper 20s to middle 30s this afternoon. Expect partly cloudy skies throughout the day. Thursday is another mixed bag of clouds with numbers getting close to 40 degrees. High pressure and dry air wins out to start 2027. There will be",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Hump-Day.png?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Rochester rally condemns US military strike on Cuban naval base",
-      "url": "https://13wham.com/news/local/rochester-rally-condemns-us-military-strike-on-cuban-naval-base",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-30T03:39:52+00:00",
-      "summary": "Several dozen demonstrators gathered outside the Kenneth B. Keating Federal Building in downtown Rochester Tuesday evening to protest the recent U.S. military strike on a Cuban naval base.",
-      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/107cd82d-e5c1-4bd1-b86e-4f9dd6bdbb6a-videoframe_1511760.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Freight train derails in Seneca Falls due to mechanical failure, police say",
-      "url": "https://13wham.com/news/local/freight-train-derailment-prompts-emergency-response-in-seneca-falls",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-30T01:59:36+00:00",
-      "summary": "A mechanical failure caused 10 freight cars to derail Tuesday evening in Seneca County, according to police, citing officials from Finger Lakes Railway.",
-      "image_url": "https://13wham.com/resources/media2/16x9/1809/986/110x1/90/7e8a491a-ad76-474e-8277-193a4f4fc903-videoframe_185052.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Armed suspects rob Rochester collectibles store, assault man inside, police say",
-      "url": "https://13wham.com/news/local/police-armed-suspects-assault-man-rob-rochester-collectibles-store",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-30T01:46:25+00:00",
-      "summary": "Police are searching for several suspects after an armed robbery Tuesday evening at a collectibles store on the city's east side that left a man injured.",
-      "image_url": "https://13wham.com/resources/media2/16x9/1652/986/267x1/90/5d5e2e2f-fdc8-486a-b693-e27e0a8375bf-videoframe_330926.png"
     }
   ],
   "articles": [
+    {
+      "id": "0134e49d706c4a98",
+      "category": "Rochester NY",
+      "title": "Violent robbery in North Winton Village leads to calls for more security",
+      "dek": "ROCHESTER, N.Y. (WROC) — A violent robbery in Rochester's North Winton Village is prompting calls for increased security and a more proactive law enforcement presence in the neighborhood. Bryce Miller, co-chair of the North Winton Village Association, said he hopes to see",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Violent robbery in North Winton Village leads to calls for more security. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — A violent robbery in Rochester's North Winton Village is prompting calls for increased security and a more proactive law enforcement presence in the neighborhood. Bryce Miller, co-chair of the North Winton Village Association, said he hopes to see\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Violent robbery in North Winton Village leads to calls for more security",
+          "url": "https://www.rochesterfirst.com/news/rpd/violent-robbery-in-north-winton-village-leads-to-calls-for-more-security/",
+          "published_at": "2026-12-31T03:49:09+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T03:49:09+00:00",
+      "published_at": "2026-12-31T03:52:15.818033+00:00",
+      "created_at": "2026-12-31T03:52:15.818033+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/actualpkg.00_01_08_28.Still001.jpg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "3114b918731fbf7e",
+      "category": "Rochester NY",
+      "title": "Flower City Collectibles owner injured in armed robbery over Pokemon cards on East Main",
+      "dek": "Rochester trading card shop owner Dimitri says gunmen assaulted him in an attempted Pokémon card robbery, threatened his dog, and fled with $60. Police are investigating using surveillance video.",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Flower City Collectibles owner injured in armed robbery over Pokemon cards on East Main. The publisher's available report summary says: Rochester trading card shop owner Dimitri says gunmen assaulted him in an attempted Pokémon card robbery, threatened his dog, and fled with $60. Police are investigating using surveillance video.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Flower City Collectibles owner injured in armed robbery over Pokemon cards on East Main",
+          "url": "https://13wham.com/news/local/flower-city-collectibles-owner-injured-in-armed-robbery-over-pokemon-cards-on-east-main",
+          "published_at": "2026-12-31T03:46:06+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T03:46:06+00:00",
+      "published_at": "2026-12-31T03:52:15.818033+00:00",
+      "created_at": "2026-12-31T03:52:15.818033+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/f8132482-a77b-40a8-8699-ad42b6ba801e-EASTMAIN5.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "dc71ed173cc1fa39",
+      "category": "Rochester NY",
+      "title": "Wayne County man arrested, accused of child sex abuse over seven years",
+      "dek": "Wayne County man arrested, accused of child sex abuse over seven years",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Wayne County man arrested, accused of child sex abuse over seven years. The publisher's available report summary says: Wayne County man arrested, accused of child sex abuse over seven years\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Wayne County man arrested, accused of child sex abuse over seven years",
+          "url": "https://13wham.com/news/local/wayne-county-man-arrested-accused-of-child-sex-abuse-over-seven-years",
+          "published_at": "2026-12-31T03:21:02+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T03:21:02+00:00",
+      "published_at": "2026-12-31T03:52:15.818033+00:00",
+      "created_at": "2026-12-31T03:52:15.818033+00:00",
+      "image_url": "https://13wham.com/resources/media2/396x469/396/986/0x0/90/3acb95de-2146-47b3-8481-65ae35fb2a0b-arrestwaynecounty.jpg?crop_fill=1&size=982x552",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "ebba3f1f6d0e80a0",
+      "category": "Rochester NY",
+      "title": "RPD: Rochester man shot on Lake View Park, taken to hospital",
+      "dek": "A 27-year-old Rochester man was shot and taken to Strong Memorial Hospital on Wednesday morning, police say. The post RPD: Rochester man shot on Lake View Park, taken to hospital appeared first on WHEC.com .",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: RPD: Rochester man shot on Lake View Park, taken to hospital. The publisher's available report summary says: A 27-year-old Rochester man was shot and taken to Strong Memorial Hospital on Wednesday morning, police say. The post RPD: Rochester man shot on Lake View Park, taken to hospital appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "RPD: Rochester man shot on Lake View Park, taken to hospital",
+          "url": "https://www.whec.com/top-news/rpd-rochester-man-shot-near-lake-view-park-taken-to-hospital/",
+          "published_at": "2026-12-31T03:04:06+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T03:04:06+00:00",
+      "published_at": "2026-12-31T03:52:15.818033+00:00",
+      "created_at": "2026-12-31T03:52:15.818033+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-30T220144.553.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "9468bf5652a21f9c",
+      "category": "Rochester NY",
+      "title": "Rochester Knighthawks serve local veterans through Here for Our Heroes program",
+      "dek": "Rochester Knighthawks serve local veterans through Here for Our Heroes program",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Rochester Knighthawks serve local veterans through Here for Our Heroes program. The publisher's available report summary says: Rochester Knighthawks serve local veterans through Here for Our Heroes program\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Rochester Knighthawks serve local veterans through Here for Our Heroes program",
+          "url": "https://13wham.com/news/local/rochester-knighthawks-serve-local-veterans-through-here-for-our-heroes-program",
+          "published_at": "2026-12-31T03:04:05+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T03:04:05+00:00",
+      "published_at": "2026-12-31T03:52:15.818033+00:00",
+      "created_at": "2026-12-31T03:52:15.818033+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/f2994450-1b7e-406c-b69c-48e3af16801a-videoframe_53119.png",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "f301384184f7f609",
       "category": "Rochester NY",
@@ -291,29 +391,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T02:21:28+00:00",
-      "published_at": "2026-12-31T02:50:52.914167+00:00",
-      "created_at": "2026-12-31T02:50:52.914167+00:00",
+      "published_at": "2026-12-31T03:52:15.818033+00:00",
+      "created_at": "2026-12-31T03:52:15.818033+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Untitled-December-30-2026-at-21.18.20.png?w=900",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "3c1fc740cc3284b0",
-      "category": "Rochester NY",
-      "title": "Weather 2026 wrapped: Broken records & notable events",
-      "dek": "ROCHESTER, N.Y. (WROC) — As we wind down 2026 and prepare for 2027, let's take a look back at all that Mother Nature accomplished this year. Average Temperatures Month Average Temp. in 2026 Departure from Normal January 23.0° -3.2° February 23.4° -4.0° March 39.4° +4.2° April",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Weather 2026 wrapped: Broken records & notable events. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — As we wind down 2026 and prepare for 2027, let's take a look back at all that Mother Nature accomplished this year. Average Temperatures Month Average Temp. in 2026 Departure from Normal January 23.0° -3.2° February 23.4° -4.0° March 39.4° +4.2° April\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "Weather 2026 wrapped: Broken records & notable events",
-          "url": "https://www.rochesterfirst.com/weather/weather-blog/weather-2026-wrapped-broken-records-notable-events/",
-          "published_at": "2026-12-31T02:09:56+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-31T02:09:56+00:00",
-      "published_at": "2026-12-31T02:50:52.914167+00:00",
-      "created_at": "2026-12-31T02:50:52.914167+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/ks1_d17fd0.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -334,46 +414,6 @@
       "published_at": "2026-12-31T00:10:28.669762+00:00",
       "created_at": "2026-12-31T00:10:28.669762+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/81dc5dd0-0fc7-4058-872e-9f7703a7d444-videoframe_107299.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "b1a4f5856dd48eeb",
-      "category": "Rochester NY",
-      "title": "New York retailers required to provide workers with emergency buttons in 2027",
-      "dek": "ROCHESTER, N.Y. (WROC) — Some retail employees across New York will soon have access to a new tool to call for help during workplace emergencies. Beginning Jan. 1, 2027, private employers with 500 or more retail employees statewide will be required to provide workers with access",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: New York retailers required to provide workers with emergency buttons in 2027. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — Some retail employees across New York will soon have access to a new tool to call for help during workplace emergencies. Beginning Jan. 1, 2027, private employers with 500 or more retail employees statewide will be required to provide workers with access\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "New York retailers required to provide workers with emergency buttons in 2027",
-          "url": "https://www.rochesterfirst.com/new-york-state/new-york-retailers-required-to-provide-workers-with-emergency-buttons-in-2027/",
-          "published_at": "2026-12-30T23:39:23+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-30T23:39:23+00:00",
-      "published_at": "2026-12-31T02:50:52.914167+00:00",
-      "created_at": "2026-12-31T02:50:52.914167+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/10/67237b076a5040.60913574.jpeg?w=900",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "d109eee42009b506",
-      "category": "Rochester NY",
-      "title": "' I was almost gone': Delivery driver recalls being dragged during van theft",
-      "dek": "A Rochester delivery driver says he almost died after a woman, just released from Monroe County Jail with GPS monitoring and 25 prior arrests, allegedly stole his van and dragged him.",
-      "body": "A current Rochester-area report from 13WHAM is drawing attention to: ' I was almost gone': Delivery driver recalls being dragged during van theft. The publisher's available report summary says: A Rochester delivery driver says he almost died after a woman, just released from Monroe County Jail with GPS monitoring and 25 prior arrests, allegedly stole his van and dragged him.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "13WHAM",
-          "title": "' I was almost gone': Delivery driver recalls being dragged during van theft",
-          "url": "https://13wham.com/news/local/i-was-almost-gone-delivery-driver-recalls-being-dragged-during-van-theft",
-          "published_at": "2026-12-30T23:35:48+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-30T23:35:48+00:00",
-      "published_at": "2026-12-31T02:50:52.914167+00:00",
-      "created_at": "2026-12-31T02:50:52.914167+00:00",
-      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/29d276db-a156-4e7c-b04f-3e433759d8bc-davidphoto.jpg",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -414,46 +454,6 @@
       "published_at": "2026-12-30T23:37:03.787916+00:00",
       "created_at": "2026-12-30T23:37:03.787916+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/UC-UNIVERSE-EMPORIUM.jpg?w=900",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "ef6c0bddb5f0b142",
-      "category": "Rochester NY",
-      "title": "RPD: Two arrested after fight on South Clinton Ave that led to stabbing",
-      "dek": "ROCHESTER, N.Y. — Rochester Police say two people were arrested after a fight that led to a stabbing on South Clinton Avenue early morning Wednesday. According to police, a 58-year-old man and a 34-year-old woman got into a fight at an apartment building on South Clinton Avenue",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: RPD: Two arrested after fight on South Clinton Ave that led to stabbing. The publisher's available report summary says: ROCHESTER, N.Y. — Rochester Police say two people were arrested after a fight that led to a stabbing on South Clinton Avenue early morning Wednesday. According to police, a 58-year-old man and a 34-year-old woman got into a fight at an apartment building on South Clinton Avenue\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "RPD: Two arrested after fight on South Clinton Ave that led to stabbing",
-          "url": "https://www.whec.com/top-news/rpd-two-arrested-after-fight-on-south-clinton-ave-that-led-to-stabbing/",
-          "published_at": "2026-12-30T23:20:10+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-30T23:20:10+00:00",
-      "published_at": "2026-12-31T02:50:52.914167+00:00",
-      "created_at": "2026-12-31T02:50:52.914167+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/05/RPD-logo-resized.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "f2a2d58f6c9de530",
-      "category": "Rochester NY",
-      "title": "President Trump signs bill renaming Avon Post Office in memory of fallen RPD officer",
-      "dek": "President Donald Trump signed a law to rename the Avon Post Office in memory of fallen Rochester Police Officer Anthony Mazurkiewicz. The post President Trump signs bill renaming Avon Post Office in memory of fallen RPD officer appeared first on WHEC.com .",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: President Trump signs bill renaming Avon Post Office in memory of fallen RPD officer. The publisher's available report summary says: President Donald Trump signed a law to rename the Avon Post Office in memory of fallen Rochester Police Officer Anthony Mazurkiewicz. The post President Trump signs bill renaming Avon Post Office in memory of fallen RPD officer appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "President Trump signs bill renaming Avon Post Office in memory of fallen RPD officer",
-          "url": "https://www.whec.com/top-news/president-trump-signs-bill-renaming-avon-post-office-in-memory-of-fallen-rpd-officer/",
-          "published_at": "2026-12-30T22:42:23+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-30T22:42:23+00:00",
-      "published_at": "2026-12-31T02:50:52.914167+00:00",
-      "created_at": "2026-12-31T02:50:52.914167+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2023/01/RPD-Officer-Tony-Mazurkiewicz.jpg",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -1788,7 +1788,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2026-12-31T02:50:52.914354+00:00",
+    "last_attempt_at": "2026-12-31T03:52:15.818211+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
