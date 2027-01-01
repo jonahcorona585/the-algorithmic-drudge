@@ -1,9 +1,18 @@
 {
-  "generated_at": "2027-01-01T02:53:44.356308+00:00",
+  "generated_at": "2027-01-01T03:54:35.959567+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "Skylark Lounge to close after 15 years, with final New Year’s Eve sendoff in Rochester",
+      "url": "https://13wham.com/news/local/skylark-lounge-to-close-after-15-years-with-final-new-years-eve-sendoff-in-rochester-one-last-celebration-end-of-an-era-rochester-region",
+      "publisher": "13WHAM",
+      "published_at": "2027-01-01T03:38:02+00:00",
+      "summary": "Skylark Lounge hosts its final New Year’s Eve after 15 years on South Union Street. A sold-out, bittersweet sendoff as patrons mourn another Rochester live music venue closing, but still hope the scene endures.",
+      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/b6b55bf4-8b6e-4eaa-8a7f-4e525fe7b01d-SKYLARK3.png"
+    },
     {
       "category": "Rochester NY",
       "title": "First Day Hikes returns to New York for 16th year",
@@ -264,18 +273,29 @@
       "published_at": "2026-12-31T03:49:09+00:00",
       "summary": "ROCHESTER, N.Y. (WROC) — A violent robbery in Rochester's North Winton Village is prompting calls for increased security and a more proactive law enforcement presence in the neighborhood. Bryce Miller, co-chair of the North Winton Village Association, said he hopes to see",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/actualpkg.00_01_08_28.Still001.jpg?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Flower City Collectibles owner injured in armed robbery over Pokemon cards on East Main",
-      "url": "https://13wham.com/news/local/flower-city-collectibles-owner-injured-in-armed-robbery-over-pokemon-cards-on-east-main",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-31T03:46:06+00:00",
-      "summary": "Rochester trading card shop owner Dimitri says gunmen assaulted him in an attempted Pokémon card robbery, threatened his dog, and fled with $60. Police are investigating using surveillance video.",
-      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/f8132482-a77b-40a8-8699-ad42b6ba801e-EASTMAIN5.png"
     }
   ],
   "articles": [
+    {
+      "id": "476a9d07c83eb867",
+      "category": "Rochester NY",
+      "title": "Skylark Lounge to close after 15 years, with final New Year’s Eve sendoff in Rochester",
+      "dek": "Skylark Lounge hosts its final New Year’s Eve after 15 years on South Union Street. A sold-out, bittersweet sendoff as patrons mourn another Rochester live music venue closing, but still hope the scene endures.",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Skylark Lounge to close after 15 years, with final New Year’s Eve sendoff in Rochester. The publisher's available report summary says: Skylark Lounge hosts its final New Year’s Eve after 15 years on South Union Street. A sold-out, bittersweet sendoff as patrons mourn another Rochester live music venue closing, but still hope the scene endures.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Skylark Lounge to close after 15 years, with final New Year’s Eve sendoff in Rochester",
+          "url": "https://13wham.com/news/local/skylark-lounge-to-close-after-15-years-with-final-new-years-eve-sendoff-in-rochester-one-last-celebration-end-of-an-era-rochester-region",
+          "published_at": "2027-01-01T03:38:02+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-01T03:38:02+00:00",
+      "published_at": "2027-01-01T03:54:36.098519+00:00",
+      "created_at": "2027-01-01T03:54:36.098519+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/b6b55bf4-8b6e-4eaa-8a7f-4e525fe7b01d-SKYLARK3.png",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "70e37a1241327dcb",
       "category": "Rochester NY",
@@ -291,8 +311,8 @@
         }
       ],
       "publisher_feed_date": "2027-01-01T02:52:32+00:00",
-      "published_at": "2027-01-01T02:53:44.443311+00:00",
-      "created_at": "2027-01-01T02:53:44.443311+00:00",
+      "published_at": "2027-01-01T03:54:36.098519+00:00",
+      "created_at": "2027-01-01T03:54:36.098519+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/first-day-hikes-e1798759746509.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -431,8 +451,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T23:58:52+00:00",
-      "published_at": "2027-01-01T02:53:44.443311+00:00",
-      "created_at": "2027-01-01T02:53:44.443311+00:00",
+      "published_at": "2027-01-01T03:54:36.098519+00:00",
+      "created_at": "2027-01-01T03:54:36.098519+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/image_9c3edf.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -531,8 +551,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T22:38:07+00:00",
-      "published_at": "2027-01-01T02:53:44.443311+00:00",
-      "created_at": "2027-01-01T02:53:44.443311+00:00",
+      "published_at": "2027-01-01T03:54:36.098519+00:00",
+      "created_at": "2027-01-01T03:54:36.098519+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T173638.989.png",
       "writer_mode": "automated-source-digest"
     },
@@ -551,8 +571,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T22:30:47+00:00",
-      "published_at": "2027-01-01T02:53:44.443311+00:00",
-      "created_at": "2027-01-01T02:53:44.443311+00:00",
+      "published_at": "2027-01-01T03:54:36.098519+00:00",
+      "created_at": "2027-01-01T03:54:36.098519+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T172209.174.png",
       "writer_mode": "automated-source-digest"
     },
@@ -611,29 +631,9 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T21:30:55+00:00",
-      "published_at": "2027-01-01T02:53:44.443311+00:00",
-      "created_at": "2027-01-01T02:53:44.443311+00:00",
+      "published_at": "2027-01-01T03:54:36.098519+00:00",
+      "created_at": "2027-01-01T03:54:36.098519+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T162913.430.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "d8606f36e0b26322",
-      "category": "Rochester NY",
-      "title": "Subscriptions, budgets and daily habits: Three money moves to consider for the New Year",
-      "dek": "ROCHESTER, N.Y. — A recent Forbes survey found respondents said improving personal finance was more often than any other New Year’s resolution. So if you have money on your mind, here are three money moves to get you started. Evaluate subscriptions First, people should evaluate",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: Subscriptions, budgets and daily habits: Three money moves to consider for the New Year. The publisher's available report summary says: ROCHESTER, N.Y. — A recent Forbes survey found respondents said improving personal finance was more often than any other New Year’s resolution. So if you have money on your mind, here are three money moves to get you started. Evaluate subscriptions First, people should evaluate\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "Subscriptions, budgets and daily habits: Three money moves to consider for the New Year",
-          "url": "https://www.whec.com/top-news/subscriptions-budgets-and-daily-habits-three-money-moves-to-consider-for-the-new-year/",
-          "published_at": "2026-12-31T21:02:40+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-31T21:02:40+00:00",
-      "published_at": "2027-01-01T02:53:44.443311+00:00",
-      "created_at": "2027-01-01T02:53:44.443311+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/01/money.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -2248,7 +2248,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2027-01-01T02:53:44.443543+00:00",
+    "last_attempt_at": "2027-01-01T03:54:36.098709+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
