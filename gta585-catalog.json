@@ -1,0 +1,140 @@
+{
+  "date": "2027-01-01",
+  "products": [
+    {
+      "id": "3-strikes-x-galleria-filth-rochester-graffiti-snapback",
+      "name": "3 Strikes x Galleria Filth Rochester Graffiti Snapback",
+      "lines": [
+        "ROCHESTER",
+        "GRAFFITI SNAPBACK"
+      ],
+      "url": "https://galleriafilth.com/products/3-strikes-x-galleria-filth-rochester-graffiti-snapback",
+      "colors": [
+        "#111a26",
+        "#ffce78",
+        "#e8edf4"
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0827/5047/2467/files/AFD035EA-BD9B-4129-B91B-B04E2573AA57.jpg?v=1768602183&width=320"
+    },
+    {
+      "id": "neon-sign-logo-tee",
+      "name": "Neon Sign Logo Tee",
+      "lines": [
+        "NEON SIGN",
+        "LOGO TEE"
+      ],
+      "url": "https://galleriafilth.com/products/neon-sign-logo-tee",
+      "colors": [
+        "#111a26",
+        "#ff9dc7",
+        "#e8edf4"
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0827/5047/2467/files/FE500DEA-8627-48A9-B9BD-A936D054E3CB.png?v=1753389109&width=320"
+    },
+    {
+      "id": "north-side-shirt-collab-with-rmg",
+      "name": "“North Side” shirt collab with RMG",
+      "lines": [
+        "NORTH SIDE",
+        "RMG COLLAB SHIRT"
+      ],
+      "url": "https://galleriafilth.com/products/north-side-shirt-collab-with-rmg",
+      "colors": [
+        "#111a26",
+        "#acffcf",
+        "#e8edf4"
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0827/5047/2467/files/8CC02AD0-034E-4601-BEF0-FBF0431556A1.jpg?v=1768745224&width=320"
+    },
+    {
+      "id": "corner-store-series-hoodies",
+      "name": "Corner Store Series hoodies",
+      "lines": [
+        "CORNER STORE",
+        "SERIES HOODIES"
+      ],
+      "url": "https://galleriafilth.com/products/corner-store-series-hoodies",
+      "colors": [
+        "#111a26",
+        "#ffa070",
+        "#e8edf4"
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0827/5047/2467/files/IMG_6209.jpg?v=1797641000&width=320"
+    },
+    {
+      "id": "buck-50-olympics-snapback",
+      "name": "Buck 50 Olympics snapback",
+      "lines": [
+        "BUCK 50",
+        "OLYMPICS SNAPBACK"
+      ],
+      "url": "https://galleriafilth.com/products/buck-50-olympics-snapback",
+      "colors": [
+        "#111a26",
+        "#a4e5ff",
+        "#e8edf4"
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0827/5047/2467/files/8256C502-6A12-4935-BEC2-B5A97E9B69E7.jpg?v=1796495500&width=320"
+    },
+    {
+      "id": "corner-store-series-skully",
+      "name": "Corner Store Series skully",
+      "lines": [
+        "CORNER STORE",
+        "SERIES SKULLY"
+      ],
+      "url": "https://galleriafilth.com/products/corner-store-series-skully",
+      "colors": [
+        "#111a26",
+        "#ffcf5d",
+        "#e8edf4"
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0827/5047/2467/files/101CAEA7-9E89-4921-951E-6AFE3C23ABDD.png?v=1797641002&width=320"
+    },
+    {
+      "id": "brand-logo-crewneck",
+      "name": "Brand Logo crewneck",
+      "lines": [
+        "BRAND LOGO",
+        "CREWNECK"
+      ],
+      "url": "https://galleriafilth.com/products/brand-logo-crewneck",
+      "colors": [
+        "#111a26",
+        "#deb3ff",
+        "#e8edf4"
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0827/5047/2467/files/46781B18-BECD-4446-91F1-77DC24B26905.jpg?v=1740244687&width=320"
+    },
+    {
+      "id": "filthshow-2k25-shirt",
+      "name": "Filthshow 2k25 shirt",
+      "lines": [
+        "FILTHSHOW",
+        "2K25 SHIRT"
+      ],
+      "url": "https://galleriafilth.com/products/filthshow-2k25-shirt",
+      "colors": [
+        "#111a26",
+        "#f7f4ce",
+        "#e8edf4"
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0827/5047/2467/files/AC834832-B8DA-45E8-BBD4-EF6D1A4F241A.png?v=1757196339&width=320"
+    },
+    {
+      "id": "upstatenergy-snapback",
+      "name": "UPSTATENERGY snapback",
+      "lines": [
+        "UPSTATENERGY",
+        "SNAPBACK"
+      ],
+      "url": "https://galleriafilth.com/products/upstatenergy-snapback",
+      "colors": [
+        "#111a26",
+        "#a3f291",
+        "#e8edf4"
+      ],
+      "image": "https://cdn.shopify.com/s/files/1/0827/5047/2467/files/bb470898-88ed-41b4-87ce-4d027b60d60f.png?v=1786782146&width=320"
+    }
+  ]
+}
