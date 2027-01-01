@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T03:54:35.959567+00:00",
+  "generated_at": "2027-01-01T04:58:27.449517+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
@@ -311,8 +311,8 @@
         }
       ],
       "publisher_feed_date": "2027-01-01T02:52:32+00:00",
-      "published_at": "2027-01-01T03:54:36.098519+00:00",
-      "created_at": "2027-01-01T03:54:36.098519+00:00",
+      "published_at": "2027-01-01T04:58:27.530645+00:00",
+      "created_at": "2027-01-01T04:58:27.530645+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/first-day-hikes-e1798759746509.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -451,8 +451,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T23:58:52+00:00",
-      "published_at": "2027-01-01T03:54:36.098519+00:00",
-      "created_at": "2027-01-01T03:54:36.098519+00:00",
+      "published_at": "2027-01-01T04:58:27.530645+00:00",
+      "created_at": "2027-01-01T04:58:27.530645+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/image_9c3edf.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -551,8 +551,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T22:38:07+00:00",
-      "published_at": "2027-01-01T03:54:36.098519+00:00",
-      "created_at": "2027-01-01T03:54:36.098519+00:00",
+      "published_at": "2027-01-01T04:58:27.530645+00:00",
+      "created_at": "2027-01-01T04:58:27.530645+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T173638.989.png",
       "writer_mode": "automated-source-digest"
     },
@@ -571,8 +571,8 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T22:30:47+00:00",
-      "published_at": "2027-01-01T03:54:36.098519+00:00",
-      "created_at": "2027-01-01T03:54:36.098519+00:00",
+      "published_at": "2027-01-01T04:58:27.530645+00:00",
+      "created_at": "2027-01-01T04:58:27.530645+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T172209.174.png",
       "writer_mode": "automated-source-digest"
     },
@@ -631,9 +631,29 @@
         }
       ],
       "publisher_feed_date": "2026-12-31T21:30:55+00:00",
-      "published_at": "2027-01-01T03:54:36.098519+00:00",
-      "created_at": "2027-01-01T03:54:36.098519+00:00",
+      "published_at": "2027-01-01T04:58:27.530645+00:00",
+      "created_at": "2027-01-01T04:58:27.530645+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T162913.430.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "d8606f36e0b26322",
+      "category": "Rochester NY",
+      "title": "Subscriptions, budgets and daily habits: Three money moves to consider for the New Year",
+      "dek": "ROCHESTER, N.Y. — A recent Forbes survey found respondents said improving personal finance was more often than any other New Year’s resolution. So if you have money on your mind, here are three money moves to get you started. Evaluate subscriptions First, people should evaluate",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Subscriptions, budgets and daily habits: Three money moves to consider for the New Year. The publisher's available report summary says: ROCHESTER, N.Y. — A recent Forbes survey found respondents said improving personal finance was more often than any other New Year’s resolution. So if you have money on your mind, here are three money moves to get you started. Evaluate subscriptions First, people should evaluate\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Subscriptions, budgets and daily habits: Three money moves to consider for the New Year",
+          "url": "https://www.whec.com/top-news/subscriptions-budgets-and-daily-habits-three-money-moves-to-consider-for-the-new-year/",
+          "published_at": "2026-12-31T21:02:40+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T21:02:40+00:00",
+      "published_at": "2027-01-01T04:58:27.530645+00:00",
+      "created_at": "2027-01-01T04:58:27.530645+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/01/money.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -2237,7 +2257,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 98,
+  "article_count": 99,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -2248,7 +2268,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2027-01-01T03:54:36.098709+00:00",
+    "last_attempt_at": "2027-01-01T04:58:27.530871+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
