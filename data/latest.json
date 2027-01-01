@@ -1,9 +1,63 @@
 {
-  "generated_at": "2027-01-01T00:04:05.665046+00:00",
+  "generated_at": "2027-01-01T01:02:33.675210+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "Rochester man arrested after police chase ends in Penfield",
+      "url": "https://13wham.com/news/local/rochester-arrested-after-police-chase-ends-in-penfield-ontario-wayne-county-monroe-county-new-york-state-police-police-chase-wayne-county-jail",
+      "publisher": "13WHAM",
+      "published_at": "2027-01-01T00:52:15+00:00",
+      "summary": "Rochester man arrested after police chase ends in Penfield",
+      "image_url": "https://13wham.com/resources/media2/16x9/1280/986/center/90/7cf8c419-4f9e-4ee9-8423-cfc57815d023-NYSPimage.jpeg"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Rochester FD says 1 person is displaced after Laurel Street house fire",
+      "url": "https://www.whec.com/top-news/rochester-fd-says-one-person-is-displaced-after-a-laurel-street-house-fire/",
+      "publisher": "News10NBC",
+      "published_at": "2027-01-01T00:48:24+00:00",
+      "summary": "One person is displaced after the Rochester Fire Department battled a house fire on 4 Laurel St. on Thursday afternoon. The post Rochester FD says 1 person is displaced after Laurel Street house fire appeared first on WHEC.com .",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T193257.320.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Bright Spot: Hochul announces $10.7 in funding for affordable housing in Rochester",
+      "url": "https://13wham.com/news/local/bright-spot-hochul-announces-107-in-funding-for-affordable-housing-in-rochester-genesee-project-homeless-development-governor-kathy-hochul",
+      "publisher": "13WHAM",
+      "published_at": "2027-01-01T00:37:07+00:00",
+      "summary": "Bright Spot: Hochul announces $10.7 in funding for affordable housing in Rochester",
+      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/cab1e99e-ec62-4ce1-8cc6-b26a88999a9a-Rochesterapartment.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Repeat offender and teen face charges after stolen car chase that ended in Rochester",
+      "url": "https://13wham.com/news/local/repeat-offender-and-teen-face-charges-after-stolen-car-chase-that-ended-in-rochester-mount-read-boulevard-lyell-avenue-steel-street-monroe-county-jail-monroe-county-sheriffs-office",
+      "publisher": "13WHAM",
+      "published_at": "2027-01-01T00:19:04+00:00",
+      "summary": "Repeat offender and teen face charges after stolen car chase that ended in Rochester",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/91ee0ea4-4d3e-4637-9c3a-6227a7aabd25-LyellAvenuecrash.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "40-year-old man injured in Dewey Avenue shooting",
+      "url": "https://13wham.com/news/local/40-year-old-man-injured-in-dewey-avenue-shooting-new-years-eve-rochester-police-department-no-suspects-in-custody-strong-memorial-hospital",
+      "publisher": "13WHAM",
+      "published_at": "2027-01-01T00:13:37+00:00",
+      "summary": "40-year-old man injured in Dewey Avenue shooting",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/e04ee617-d878-42e4-9969-5e5a0ff21d4b-Rochesterpolicecarandvan.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Rochester man shot on Dewey Avenue, taken to hospital, RPD said",
+      "url": "https://www.whec.com/top-news/rochester-man-shot-on-dewey-avenue-taken-to-hospital-rpd-said/",
+      "publisher": "News10NBC",
+      "published_at": "2027-01-01T00:06:23+00:00",
+      "summary": "A 40-year-old Rochester man was shot at least once in the lower body on Dewey Avenue on Thursday afternoon. The post Rochester man shot on Dewey Avenue, taken to hospital, RPD said appeared first on WHEC.com .",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T194902.384.png"
+    },
     {
       "category": "Rochester NY",
       "title": "Man shot on Dewey Avenue, no suspect found: RPD",
@@ -219,81 +273,127 @@
       "published_at": "2026-12-31T03:21:02+00:00",
       "summary": "Wayne County man arrested, accused of child sex abuse over seven years",
       "image_url": "https://13wham.com/resources/media2/396x469/396/986/0x0/90/3acb95de-2146-47b3-8481-65ae35fb2a0b-arrestwaynecounty.jpg?crop_fill=1&size=982x552"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Rochester Knighthawks serve local veterans through Here for Our Heroes program",
-      "url": "https://13wham.com/news/local/rochester-knighthawks-serve-local-veterans-through-here-for-our-heroes-program",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-31T03:04:05+00:00",
-      "summary": "Rochester Knighthawks serve local veterans through Here for Our Heroes program",
-      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/f2994450-1b7e-406c-b69c-48e3af16801a-videoframe_53119.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Marion man faces 19 charges in alleged child sex abuse over seven years",
-      "url": "https://www.rochesterfirst.com/crime/marion-man-faces-19-charges-in-alleged-child-sex-abuse-over-seven-years/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-31T02:21:28+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — A Marion man is facing multiple felony charges following an investigation into the alleged sexual abuse of a juvenile over several years, according to the Wayne County Sheriff's Office. Jeffrey David Gray, 45, of Owls Nest Road in Marion, was arrested",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/Untitled-December-30-2026-at-21.18.20.png?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Weather 2026 wrapped: Broken records & notable events",
-      "url": "https://www.rochesterfirst.com/weather/weather-blog/weather-2026-wrapped-broken-records-notable-events/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-31T02:09:56+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — As we wind down 2026 and prepare for 2027, let's take a look back at all that Mother Nature accomplished this year. Average Temperatures Month Average Temp. in 2026 Departure from Normal January 23.0° -3.2° February 23.4° -4.0° March 39.4° +4.2° April",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/ks1_d17fd0.jpg?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Free clothing exchange brings neighbors together in Rochester’s 19th Ward",
-      "url": "https://13wham.com/news/local/free-clothing-exchange-brings-neighbors-together-in-rochesters-19th-ward",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-31T00:01:43+00:00",
-      "summary": "Free clothing exchange brings neighbors together in Rochester’s 19th Ward",
-      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/81dc5dd0-0fc7-4058-872e-9f7703a7d444-videoframe_107299.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "New York retailers required to provide workers with emergency buttons in 2027",
-      "url": "https://www.rochesterfirst.com/new-york-state/new-york-retailers-required-to-provide-workers-with-emergency-buttons-in-2027/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-30T23:39:23+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — Some retail employees across New York will soon have access to a new tool to call for help during workplace emergencies. Beginning Jan. 1, 2027, private employers with 500 or more retail employees statewide will be required to provide workers with access",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/10/67237b076a5040.60913574.jpeg?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "' I was almost gone': Delivery driver recalls being dragged during van theft",
-      "url": "https://13wham.com/news/local/i-was-almost-gone-delivery-driver-recalls-being-dragged-during-van-theft",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-30T23:35:48+00:00",
-      "summary": "A Rochester delivery driver says he almost died after a woman, just released from Monroe County Jail with GPS monitoring and 25 prior arrests, allegedly stole his van and dragged him.",
-      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/29d276db-a156-4e7c-b04f-3e433759d8bc-davidphoto.jpg"
     }
   ],
   "articles": [
     {
-      "id": "6958bfdca18ba0ce",
+      "id": "03fa56ec0c813d1a",
       "category": "Rochester NY",
-      "title": "Man shot on Dewey Avenue, no suspect found: RPD",
-      "dek": "ROCHESTER, N.Y. (WROC) — A man was shot on Thursday, reports the Rochester Police Department. At around 5:20 P.M., officers went to the 600 block of Dewey Ave for a report that a person was shot. Officers found a 40-year-old male resident who was shot at least once in the lower",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Man shot on Dewey Avenue, no suspect found: RPD. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — A man was shot on Thursday, reports the Rochester Police Department. At around 5:20 P.M., officers went to the 600 block of Dewey Ave for a report that a person was shot. Officers found a 40-year-old male resident who was shot at least once in the lower\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "title": "Rochester man arrested after police chase ends in Penfield",
+      "dek": "Rochester man arrested after police chase ends in Penfield",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Rochester man arrested after police chase ends in Penfield. The publisher's available report summary says: Rochester man arrested after police chase ends in Penfield\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
       "sources": [
         {
-          "publisher": "RochesterFirst",
-          "title": "Man shot on Dewey Avenue, no suspect found: RPD",
-          "url": "https://www.rochesterfirst.com/crime/man-shot-on-dewey-avenue-no-suspect-found-rpd/",
-          "published_at": "2026-12-31T23:58:52+00:00"
+          "publisher": "13WHAM",
+          "title": "Rochester man arrested after police chase ends in Penfield",
+          "url": "https://13wham.com/news/local/rochester-arrested-after-police-chase-ends-in-penfield-ontario-wayne-county-monroe-county-new-york-state-police-police-chase-wayne-county-jail",
+          "published_at": "2027-01-01T00:52:15+00:00"
         }
       ],
-      "publisher_feed_date": "2026-12-31T23:58:52+00:00",
-      "published_at": "2027-01-01T00:04:05.751228+00:00",
-      "created_at": "2027-01-01T00:04:05.751228+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/image_9c3edf.png?w=900",
+      "publisher_feed_date": "2027-01-01T00:52:15+00:00",
+      "published_at": "2027-01-01T01:02:33.849950+00:00",
+      "created_at": "2027-01-01T01:02:33.849950+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/1280/986/center/90/7cf8c419-4f9e-4ee9-8423-cfc57815d023-NYSPimage.jpeg",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "f422d41b516aa663",
+      "category": "Rochester NY",
+      "title": "Rochester FD says 1 person is displaced after Laurel Street house fire",
+      "dek": "One person is displaced after the Rochester Fire Department battled a house fire on 4 Laurel St. on Thursday afternoon. The post Rochester FD says 1 person is displaced after Laurel Street house fire appeared first on WHEC.com .",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Rochester FD says 1 person is displaced after Laurel Street house fire. The publisher's available report summary says: One person is displaced after the Rochester Fire Department battled a house fire on 4 Laurel St. on Thursday afternoon. The post Rochester FD says 1 person is displaced after Laurel Street house fire appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Rochester FD says 1 person is displaced after Laurel Street house fire",
+          "url": "https://www.whec.com/top-news/rochester-fd-says-one-person-is-displaced-after-a-laurel-street-house-fire/",
+          "published_at": "2027-01-01T00:48:24+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-01T00:48:24+00:00",
+      "published_at": "2027-01-01T01:02:33.849950+00:00",
+      "created_at": "2027-01-01T01:02:33.849950+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T193257.320.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "bb4f4bf197bd8241",
+      "category": "Rochester NY",
+      "title": "Bright Spot: Hochul announces $10.7 in funding for affordable housing in Rochester",
+      "dek": "Bright Spot: Hochul announces $10.7 in funding for affordable housing in Rochester",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Bright Spot: Hochul announces $10.7 in funding for affordable housing in Rochester. The publisher's available report summary says: Bright Spot: Hochul announces $10.7 in funding for affordable housing in Rochester\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Bright Spot: Hochul announces $10.7 in funding for affordable housing in Rochester",
+          "url": "https://13wham.com/news/local/bright-spot-hochul-announces-107-in-funding-for-affordable-housing-in-rochester-genesee-project-homeless-development-governor-kathy-hochul",
+          "published_at": "2027-01-01T00:37:07+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-01T00:37:07+00:00",
+      "published_at": "2027-01-01T01:02:33.849950+00:00",
+      "created_at": "2027-01-01T01:02:33.849950+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/cab1e99e-ec62-4ce1-8cc6-b26a88999a9a-Rochesterapartment.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "eb1619f2505e7efd",
+      "category": "Rochester NY",
+      "title": "Repeat offender and teen face charges after stolen car chase that ended in Rochester",
+      "dek": "Repeat offender and teen face charges after stolen car chase that ended in Rochester",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: Repeat offender and teen face charges after stolen car chase that ended in Rochester. The publisher's available report summary says: Repeat offender and teen face charges after stolen car chase that ended in Rochester\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "Repeat offender and teen face charges after stolen car chase that ended in Rochester",
+          "url": "https://13wham.com/news/local/repeat-offender-and-teen-face-charges-after-stolen-car-chase-that-ended-in-rochester-mount-read-boulevard-lyell-avenue-steel-street-monroe-county-jail-monroe-county-sheriffs-office",
+          "published_at": "2027-01-01T00:19:04+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-01T00:19:04+00:00",
+      "published_at": "2027-01-01T01:02:33.849950+00:00",
+      "created_at": "2027-01-01T01:02:33.849950+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/91ee0ea4-4d3e-4637-9c3a-6227a7aabd25-LyellAvenuecrash.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "77d1a41f5fd7c190",
+      "category": "Rochester NY",
+      "title": "40-year-old man injured in Dewey Avenue shooting",
+      "dek": "40-year-old man injured in Dewey Avenue shooting",
+      "body": "A current Rochester-area report from 13WHAM is drawing attention to: 40-year-old man injured in Dewey Avenue shooting. The publisher's available report summary says: 40-year-old man injured in Dewey Avenue shooting\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "13WHAM",
+          "title": "40-year-old man injured in Dewey Avenue shooting",
+          "url": "https://13wham.com/news/local/40-year-old-man-injured-in-dewey-avenue-shooting-new-years-eve-rochester-police-department-no-suspects-in-custody-strong-memorial-hospital",
+          "published_at": "2027-01-01T00:13:37+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-01T00:13:37+00:00",
+      "published_at": "2027-01-01T01:02:33.849950+00:00",
+      "created_at": "2027-01-01T01:02:33.849950+00:00",
+      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/e04ee617-d878-42e4-9969-5e5a0ff21d4b-Rochesterpolicecarandvan.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "d1c028d916bd03c5",
+      "category": "Rochester NY",
+      "title": "Rochester man shot on Dewey Avenue, taken to hospital, RPD said",
+      "dek": "A 40-year-old Rochester man was shot at least once in the lower body on Dewey Avenue on Thursday afternoon. The post Rochester man shot on Dewey Avenue, taken to hospital, RPD said appeared first on WHEC.com .",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Rochester man shot on Dewey Avenue, taken to hospital, RPD said. The publisher's available report summary says: A 40-year-old Rochester man was shot at least once in the lower body on Dewey Avenue on Thursday afternoon. The post Rochester man shot on Dewey Avenue, taken to hospital, RPD said appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Rochester man shot on Dewey Avenue, taken to hospital, RPD said",
+          "url": "https://www.whec.com/top-news/rochester-man-shot-on-dewey-avenue-taken-to-hospital-rpd-said/",
+          "published_at": "2027-01-01T00:06:23+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-01T00:06:23+00:00",
+      "published_at": "2027-01-01T01:02:33.849950+00:00",
+      "created_at": "2027-01-01T01:02:33.849950+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T194902.384.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -374,46 +474,6 @@
       "published_at": "2026-12-31T23:09:40.826002+00:00",
       "created_at": "2026-12-31T23:09:40.826002+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T180547.388.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "c8a66b7a0d9bf965",
-      "category": "Rochester NY",
-      "title": "‘Noon Year’s Eve’ at Seneca Park Zoo let families celebrate 2027 without staying up until midnight",
-      "dek": "ROCHESTER, N.Y. — Seneca Park Zoo celebrated New Year’s Eve Thursday by hosting “Noon Year’s Eve.” The zoo had two ball drops at noon at two different habitats at the zoo. The event also included animal encounters, a sparkling juice toast and family-friendly activities.",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: ‘Noon Year’s Eve’ at Seneca Park Zoo let families celebrate 2027 without staying up until midnight. The publisher's available report summary says: ROCHESTER, N.Y. — Seneca Park Zoo celebrated New Year’s Eve Thursday by hosting “Noon Year’s Eve.” The zoo had two ball drops at noon at two different habitats at the zoo. The event also included animal encounters, a sparkling juice toast and family-friendly activities.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "‘Noon Year’s Eve’ at Seneca Park Zoo let families celebrate 2027 without staying up until midnight",
-          "url": "https://www.whec.com/top-news/noon-years-eve-at-seneca-park-zoo-let-families-celebrate-2027-without-staying-up-until-midnight/",
-          "published_at": "2026-12-31T22:38:07+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-31T22:38:07+00:00",
-      "published_at": "2027-01-01T00:04:05.751228+00:00",
-      "created_at": "2027-01-01T00:04:05.751228+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T173638.989.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "cd170b3cfea6bf3b",
-      "category": "Rochester NY",
-      "title": "Video shows stolen truck crash on Lyell Avenue, causing at least $400,000 in damage Wednesday",
-      "dek": "A stolen truck being chased by deputies and state police crashed on Lyell Avenue Wednesday morning, clipping an SUV and slamming into parked cars at Rochester Auto Loft, where the owner said the damage totaled at least $400,000. The post Video shows stolen truck crash on Lyell",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: Video shows stolen truck crash on Lyell Avenue, causing at least $400,000 in damage Wednesday. The publisher's available report summary says: A stolen truck being chased by deputies and state police crashed on Lyell Avenue Wednesday morning, clipping an SUV and slamming into parked cars at Rochester Auto Loft, where the owner said the damage totaled at least $400,000. The post Video shows stolen truck crash on Lyell\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "Video shows stolen truck crash on Lyell Avenue, causing at least $400,000 in damage Wednesday",
-          "url": "https://www.whec.com/top-news/video-shows-stolen-truck-crash-on-lyell-avenue-causing-at-least-400000-in-damage-wednesday/",
-          "published_at": "2026-12-31T22:30:47+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-31T22:30:47+00:00",
-      "published_at": "2027-01-01T00:04:05.751228+00:00",
-      "created_at": "2027-01-01T00:04:05.751228+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T172209.174.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -2057,7 +2117,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 89,
+  "article_count": 92,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -2068,7 +2128,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2027-01-01T00:04:05.751468+00:00",
+    "last_attempt_at": "2027-01-01T01:02:33.850198+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
