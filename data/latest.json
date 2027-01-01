@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T01:02:33.675210+00:00",
+  "generated_at": "2027-01-01T02:05:14.540056+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
@@ -19,7 +19,7 @@
       "url": "https://www.whec.com/top-news/rochester-fd-says-one-person-is-displaced-after-a-laurel-street-house-fire/",
       "publisher": "News10NBC",
       "published_at": "2027-01-01T00:48:24+00:00",
-      "summary": "One person is displaced after the Rochester Fire Department battled a house fire on 4 Laurel St. on Thursday afternoon. The post Rochester FD says 1 person is displaced after Laurel Street house fire appeared first on WHEC.com .",
+      "summary": "One person has been displaced after the Rochester Fire Department battled a house fire at 4 Laurel St. on Thursday afternoon. The post Rochester FD says 1 person is displaced after Laurel Street house fire appeared first on WHEC.com .",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T193257.320.png"
     },
     {
@@ -397,6 +397,26 @@
       "writer_mode": "automated-source-digest"
     },
     {
+      "id": "6958bfdca18ba0ce",
+      "category": "Rochester NY",
+      "title": "Man shot on Dewey Avenue, no suspect found: RPD",
+      "dek": "ROCHESTER, N.Y. (WROC) — A man was shot on Thursday, reports the Rochester Police Department. At around 5:20 P.M., officers went to the 600 block of Dewey Ave for a report that a person was shot. Officers found a 40-year-old male resident who was shot at least once in the lower",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Man shot on Dewey Avenue, no suspect found: RPD. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — A man was shot on Thursday, reports the Rochester Police Department. At around 5:20 P.M., officers went to the 600 block of Dewey Ave for a report that a person was shot. Officers found a 40-year-old male resident who was shot at least once in the lower\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Man shot on Dewey Avenue, no suspect found: RPD",
+          "url": "https://www.rochesterfirst.com/crime/man-shot-on-dewey-avenue-no-suspect-found-rpd/",
+          "published_at": "2026-12-31T23:58:52+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T23:58:52+00:00",
+      "published_at": "2027-01-01T02:05:14.608067+00:00",
+      "created_at": "2027-01-01T02:05:14.608067+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/image_9c3edf.png?w=900",
+      "writer_mode": "automated-source-digest"
+    },
+    {
       "id": "efef2e682acb9ce4",
       "category": "Rochester NY",
       "title": "Rochester artist makes history with 2026 USPS Kwanzaa stamp",
@@ -477,6 +497,46 @@
       "writer_mode": "automated-source-digest"
     },
     {
+      "id": "c8a66b7a0d9bf965",
+      "category": "Rochester NY",
+      "title": "‘Noon Year’s Eve’ at Seneca Park Zoo let families celebrate 2027 without staying up until midnight",
+      "dek": "ROCHESTER, N.Y. — Seneca Park Zoo celebrated New Year’s Eve Thursday by hosting “Noon Year’s Eve.” The zoo had two ball drops at noon at two different habitats at the zoo. The event also included animal encounters, a sparkling juice toast and family-friendly activities.",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: ‘Noon Year’s Eve’ at Seneca Park Zoo let families celebrate 2027 without staying up until midnight. The publisher's available report summary says: ROCHESTER, N.Y. — Seneca Park Zoo celebrated New Year’s Eve Thursday by hosting “Noon Year’s Eve.” The zoo had two ball drops at noon at two different habitats at the zoo. The event also included animal encounters, a sparkling juice toast and family-friendly activities.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "‘Noon Year’s Eve’ at Seneca Park Zoo let families celebrate 2027 without staying up until midnight",
+          "url": "https://www.whec.com/top-news/noon-years-eve-at-seneca-park-zoo-let-families-celebrate-2027-without-staying-up-until-midnight/",
+          "published_at": "2026-12-31T22:38:07+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T22:38:07+00:00",
+      "published_at": "2027-01-01T02:05:14.608067+00:00",
+      "created_at": "2027-01-01T02:05:14.608067+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T173638.989.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "cd170b3cfea6bf3b",
+      "category": "Rochester NY",
+      "title": "Video shows stolen truck crash on Lyell Avenue, causing at least $400,000 in damage Wednesday",
+      "dek": "A stolen truck being chased by deputies and state police crashed on Lyell Avenue Wednesday morning, clipping an SUV and slamming into parked cars at Rochester Auto Loft, where the owner said the damage totaled at least $400,000. The post Video shows stolen truck crash on Lyell",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Video shows stolen truck crash on Lyell Avenue, causing at least $400,000 in damage Wednesday. The publisher's available report summary says: A stolen truck being chased by deputies and state police crashed on Lyell Avenue Wednesday morning, clipping an SUV and slamming into parked cars at Rochester Auto Loft, where the owner said the damage totaled at least $400,000. The post Video shows stolen truck crash on Lyell\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Video shows stolen truck crash on Lyell Avenue, causing at least $400,000 in damage Wednesday",
+          "url": "https://www.whec.com/top-news/video-shows-stolen-truck-crash-on-lyell-avenue-causing-at-least-400000-in-damage-wednesday/",
+          "published_at": "2026-12-31T22:30:47+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T22:30:47+00:00",
+      "published_at": "2027-01-01T02:05:14.608067+00:00",
+      "created_at": "2027-01-01T02:05:14.608067+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T172209.174.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
       "id": "a81ad774a0d00d28",
       "category": "Rochester NY",
       "title": "Rochester man accused of backing into State Police patrol car, leading troopers on chase",
@@ -514,6 +574,66 @@
       "published_at": "2026-12-31T22:10:45.834816+00:00",
       "created_at": "2026-12-31T22:10:45.834816+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/01/NYSP-troopers-cops.jpg?w=873",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "9eba2a11574d32c8",
+      "category": "Rochester NY",
+      "title": "Consumer Alert: StubHub buyers could pay $225 to seek refunds under 2027 arbitration policy",
+      "dek": "ROCHESTER, N.Y. — StubHub plans to charge customers $225 to start arbitration in 2027 if they want a refund. Customers will be giving up their right to sue when they click buy. The change comes after StubHub spent nearly $27 million on litigation costs this year. Much of that",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Consumer Alert: StubHub buyers could pay $225 to seek refunds under 2027 arbitration policy. The publisher's available report summary says: ROCHESTER, N.Y. — StubHub plans to charge customers $225 to start arbitration in 2027 if they want a refund. Customers will be giving up their right to sue when they click buy. The change comes after StubHub spent nearly $27 million on litigation costs this year. Much of that\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Consumer Alert: StubHub buyers could pay $225 to seek refunds under 2027 arbitration policy",
+          "url": "https://www.whec.com/top-news/consumer-alert-stubhub-buyers-could-pay-225-to-seek-refunds-under-2027-arbitration-policy/",
+          "published_at": "2026-12-31T21:30:55+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T21:30:55+00:00",
+      "published_at": "2027-01-01T02:05:14.608067+00:00",
+      "created_at": "2027-01-01T02:05:14.608067+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T162913.430.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "d8606f36e0b26322",
+      "category": "Rochester NY",
+      "title": "Subscriptions, budgets and daily habits: Three money moves to consider for the New Year",
+      "dek": "ROCHESTER, N.Y. — A recent Forbes survey found respondents said improving personal finance was more often than any other New Year’s resolution. So if you have money on your mind, here are three money moves to get you started. Evaluate subscriptions First, people should evaluate",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: Subscriptions, budgets and daily habits: Three money moves to consider for the New Year. The publisher's available report summary says: ROCHESTER, N.Y. — A recent Forbes survey found respondents said improving personal finance was more often than any other New Year’s resolution. So if you have money on your mind, here are three money moves to get you started. Evaluate subscriptions First, people should evaluate\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "Subscriptions, budgets and daily habits: Three money moves to consider for the New Year",
+          "url": "https://www.whec.com/top-news/subscriptions-budgets-and-daily-habits-three-money-moves-to-consider-for-the-new-year/",
+          "published_at": "2026-12-31T21:02:40+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T21:02:40+00:00",
+      "published_at": "2027-01-01T02:05:14.608067+00:00",
+      "created_at": "2027-01-01T02:05:14.608067+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/01/money.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "60da6ff6a1ee92db",
+      "category": "Rochester NY",
+      "title": "First Alert Weather: A chilly & quiet end to 2026; a little snow to start 2027",
+      "dek": "ROCHESTER, N.Y. – The 2026 year will end on a quiet note. We’ll see a partly cloudy sky become mostly cloudy late Thursday night. Temperatures will be dipping into the upper 20s, before climbing slightly toward morning. So grab that coat if you’re heading out for New Year’s Eve.",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: First Alert Weather: A chilly & quiet end to 2026; a little snow to start 2027. The publisher's available report summary says: ROCHESTER, N.Y. – The 2026 year will end on a quiet note. We’ll see a partly cloudy sky become mostly cloudy late Thursday night. Temperatures will be dipping into the upper 20s, before climbing slightly toward morning. So grab that coat if you’re heading out for New Year’s Eve.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "First Alert Weather: A chilly & quiet end to 2026; a little snow to start 2027",
+          "url": "https://www.whec.com/top-news/first-alert-weather-a-chilly-quiet-end-to-2026-a-little-snow-to-start-2027/",
+          "published_at": "2026-12-31T20:36:32+00:00"
+        }
+      ],
+      "publisher_feed_date": "2026-12-31T20:36:32+00:00",
+      "published_at": "2027-01-01T02:05:14.608067+00:00",
+      "created_at": "2027-01-01T02:05:14.608067+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Threat-Tracker-5-Day-Tomorrow-24.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -2117,7 +2237,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 92,
+  "article_count": 98,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -2128,7 +2248,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2027-01-01T01:02:33.850198+00:00",
+    "last_attempt_at": "2027-01-01T02:05:14.608295+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
