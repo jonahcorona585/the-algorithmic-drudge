@@ -1,12 +1,21 @@
 {
-  "generated_at": "2027-01-01T16:20:54.690331+00:00",
+  "generated_at": "2027-01-01T17:16:16.783469+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
     {
       "category": "Rochester NY",
-      "title": "2026 at the box office: Local moviegoers react to the year’s biggest films",
+      "title": "2026 in review: A look back at some of the biggest stories in Rochester",
+      "url": "https://www.whec.com/top-news/2026-in-review-a-look-back-at-some-of-the-biggest-stories-in-rochester/",
+      "publisher": "News10NBC",
+      "published_at": "2027-01-01T16:24:36+00:00",
+      "summary": "As 2027 begins, News10NBC is looking back at some of the biggest stories we covered in 2026. The post 2026 in review: A look back at some of the biggest stories in Rochester appeared first on WHEC.com .",
+      "image_url": "https://www.whec.com/wp-content/uploads/2027/01/Copy-of-Mugshot-Template-2027-01-01T112021.488.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "2026 at the box office: Local moviegoers react to the year’s top-grossing films",
       "url": "https://www.whec.com/local/2026-at-the-box-office-local-moviegoers-react-to-some-of-the-biggest-films-of-the-year/",
       "publisher": "News10NBC",
       "published_at": "2027-01-01T16:05:14+00:00",
@@ -264,35 +273,46 @@
       "published_at": "2026-12-31T22:38:07+00:00",
       "summary": "ROCHESTER, N.Y. — Seneca Park Zoo celebrated New Year’s Eve Thursday by hosting “Noon Year’s Eve.” The zoo had two ball drops at noon at two different habitats at the zoo. The event also included animal encounters, a sparkling juice toast and family-friendly activities.",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T173638.989.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Video shows stolen truck crash on Lyell Avenue, causing at least $400,000 in damage Wednesday",
-      "url": "https://www.whec.com/top-news/video-shows-stolen-truck-crash-on-lyell-avenue-causing-at-least-400000-in-damage-wednesday/",
-      "publisher": "News10NBC",
-      "published_at": "2026-12-31T22:30:47+00:00",
-      "summary": "A stolen truck being chased by deputies and state police crashed on Lyell Avenue Wednesday morning, clipping an SUV and slamming into parked cars at Rochester Auto Loft, where the owner said the damage totaled at least $400,000. The post Video shows stolen truck crash on Lyell",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T172209.174.png"
     }
   ],
   "articles": [
     {
-      "id": "ff32748a8d1c46c7",
+      "id": "404b26d6f70e844a",
       "category": "Rochester NY",
-      "title": "2026 at the box office: Local moviegoers react to the year’s biggest films",
-      "dek": "ROCHESTER, N.Y. — From Christopher Nolan’s “The Odyssey” to highly anticipated superhero movies like “Spider-Man: Brand New Day”, it’s been a massive year at the box office. Box office sales topped $10 billion in 2026 for the first time since 2019, according to IMDb. “Brand New",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: 2026 at the box office: Local moviegoers react to the year’s biggest films. The publisher's available report summary says: ROCHESTER, N.Y. — From Christopher Nolan’s “The Odyssey” to highly anticipated superhero movies like “Spider-Man: Brand New Day”, it’s been a massive year at the box office. Box office sales topped $10 billion in 2026 for the first time since 2019, according to IMDb. “Brand New\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "title": "2026 in review: A look back at some of the biggest stories in Rochester",
+      "dek": "As 2027 begins, News10NBC is looking back at some of the biggest stories we covered in 2026. The post 2026 in review: A look back at some of the biggest stories in Rochester appeared first on WHEC.com .",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: 2026 in review: A look back at some of the biggest stories in Rochester. The publisher's available report summary says: As 2027 begins, News10NBC is looking back at some of the biggest stories we covered in 2026. The post 2026 in review: A look back at some of the biggest stories in Rochester appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
       "sources": [
         {
           "publisher": "News10NBC",
-          "title": "2026 at the box office: Local moviegoers react to the year’s biggest films",
+          "title": "2026 in review: A look back at some of the biggest stories in Rochester",
+          "url": "https://www.whec.com/top-news/2026-in-review-a-look-back-at-some-of-the-biggest-stories-in-rochester/",
+          "published_at": "2027-01-01T16:24:36+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-01T16:24:36+00:00",
+      "published_at": "2027-01-01T17:16:16.869108+00:00",
+      "created_at": "2027-01-01T17:16:16.869108+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2027/01/Copy-of-Mugshot-Template-2027-01-01T112021.488.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "ff32748a8d1c46c7",
+      "category": "Rochester NY",
+      "title": "2026 at the box office: Local moviegoers react to the year’s top-grossing films",
+      "dek": "ROCHESTER, N.Y. — From Christopher Nolan’s “The Odyssey” to highly anticipated superhero movies like “Spider-Man: Brand New Day”, it’s been a massive year at the box office. Box office sales topped $10 billion in 2026 for the first time since 2019, according to IMDb. “Brand New",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: 2026 at the box office: Local moviegoers react to the year’s top-grossing films. The publisher's available report summary says: ROCHESTER, N.Y. — From Christopher Nolan’s “The Odyssey” to highly anticipated superhero movies like “Spider-Man: Brand New Day”, it’s been a massive year at the box office. Box office sales topped $10 billion in 2026 for the first time since 2019, according to IMDb. “Brand New\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "2026 at the box office: Local moviegoers react to the year’s top-grossing films",
           "url": "https://www.whec.com/local/2026-at-the-box-office-local-moviegoers-react-to-some-of-the-biggest-films-of-the-year/",
           "published_at": "2027-01-01T16:05:14+00:00"
         }
       ],
       "publisher_feed_date": "2027-01-01T16:05:14+00:00",
-      "published_at": "2027-01-01T16:20:54.781143+00:00",
-      "created_at": "2027-01-01T16:20:54.781143+00:00",
+      "published_at": "2027-01-01T17:16:16.869108+00:00",
+      "created_at": "2027-01-01T17:16:16.869108+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2027/01/Biggest-movies-in-2026.png",
       "writer_mode": "automated-source-digest"
     },
@@ -411,8 +431,8 @@
         }
       ],
       "publisher_feed_date": "2027-01-01T13:07:31+00:00",
-      "published_at": "2027-01-01T16:20:54.781143+00:00",
-      "created_at": "2027-01-01T16:20:54.781143+00:00",
+      "published_at": "2027-01-01T17:16:16.869108+00:00",
+      "created_at": "2027-01-01T17:16:16.869108+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2027/01/Gun-that-RPD-says-they-recovered-after-running-after-driver.png",
       "writer_mode": "automated-source-digest"
     },
@@ -431,8 +451,8 @@
         }
       ],
       "publisher_feed_date": "2027-01-01T12:52:08+00:00",
-      "published_at": "2027-01-01T16:20:54.781143+00:00",
-      "created_at": "2027-01-01T16:20:54.781143+00:00",
+      "published_at": "2027-01-01T17:16:16.869108+00:00",
+      "created_at": "2027-01-01T17:16:16.869108+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2027/01/GRAF-Futurecast-Wide-1.png",
       "writer_mode": "automated-source-digest"
     },
@@ -451,8 +471,8 @@
         }
       ],
       "publisher_feed_date": "2027-01-01T12:47:41+00:00",
-      "published_at": "2027-01-01T16:20:54.781143+00:00",
-      "created_at": "2027-01-01T16:20:54.781143+00:00",
+      "published_at": "2027-01-01T17:16:16.869108+00:00",
+      "created_at": "2027-01-01T17:16:16.869108+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2027/01/Skylark-Lounge.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -471,8 +491,8 @@
         }
       ],
       "publisher_feed_date": "2027-01-01T12:24:37+00:00",
-      "published_at": "2027-01-01T16:20:54.781143+00:00",
-      "created_at": "2027-01-01T16:20:54.781143+00:00",
+      "published_at": "2027-01-01T17:16:16.869108+00:00",
+      "created_at": "2027-01-01T17:16:16.869108+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2021/12/Rochester_Sunrise.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -2377,7 +2397,7 @@
       "writer_mode": "automated-source-digest"
     }
   ],
-  "article_count": 105,
+  "article_count": 106,
   "feed_errors": [
     {
       "category": "Rochester NY",
@@ -2388,7 +2408,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2027-01-01T16:20:54.781345+00:00",
+    "last_attempt_at": "2027-01-01T17:16:16.869341+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
