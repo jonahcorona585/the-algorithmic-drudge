@@ -1,9 +1,54 @@
 {
-  "generated_at": "2027-01-01T12:15:12.968829+00:00",
+  "generated_at": "2027-01-01T13:34:46.669444+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "RPD: Man speeds off during traffic stop and hits parked cars, faces multiple charges",
+      "url": "https://www.whec.com/top-news/rpd-man-speeds-off-during-traffic-stop-and-hits-parked-cars-faces-multiple-charges/",
+      "publisher": "News10NBC",
+      "published_at": "2027-01-01T13:07:31+00:00",
+      "summary": "A man is facing charges after Rochester Police say he sped off during a traffic stop, hit two parked cars, and was found with a gun. The post RPD: Man speeds off during traffic stop and hits parked cars, faces multiple charges appeared first on WHEC.com .",
+      "image_url": "https://www.whec.com/wp-content/uploads/2027/01/Gun-that-RPD-says-they-recovered-after-running-after-driver.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "First Alert Weather: 2027 kicks off on a chilly note with a little snow",
+      "url": "https://www.whec.com/weather-news/first-alert-weather-2027-kicks-off-on-a-chilly-note-with-some-snow/",
+      "publisher": "News10NBC",
+      "published_at": "2027-01-01T12:52:08+00:00",
+      "summary": "ROCHESTER, N.Y. – Happy New Year! After a wild year in terms of our weather in 2026, 2027 will begin on a chilly note with a little bit of snow. It won’t add much to our seasonal snowfall total, however, and with no big impacts over the next few days we will stay Green on […]",
+      "image_url": "https://www.whec.com/wp-content/uploads/2027/01/GRAF-Futurecast-Wide-1.png"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Skylark Lounge closes for good after New Year's celebration",
+      "url": "https://www.rochesterfirst.com/news/business/local-business/skylark-lounge-closes-for-good-after-new-years-celebration/",
+      "publisher": "RochesterFirst",
+      "published_at": "2027-01-01T12:47:41+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — The Skylark Lounge has officially closed its doors before the start of the new year. The bar on Union Street closed Thursday night. It ended its nearly 15-year run with a sold-out New Year's Eve celebration. Patrons and employees gathered during the New",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2027/01/Skylark-Lounge.png?w=900"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "Sunrise Smart Start: New Year's Day, Kwanzaa stamp",
+      "url": "https://www.rochesterfirst.com/sunrise-smart-start/sunrise-smart-start-new-years-day-kwanzaa-stamp/",
+      "publisher": "RochesterFirst",
+      "published_at": "2027-01-01T12:24:37+00:00",
+      "summary": "ROCHESTER, N.Y. (WROC) — Stay up to date on the latest headlines in today's Sunrise Smart Start for Friday, January 1, 2027! Weather forecast: 2027 is already trending warm Happy New Year! Expect clouds to increase throughout the day as a weak system approaches from the west.",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2021/12/Rochester_Sunrise.jpg?w=900"
+    },
+    {
+      "category": "Rochester NY",
+      "title": "SEE PHOTOS: New Year’s celebrations in Rochester and around the world",
+      "url": "https://www.whec.com/local/see-photos-new-years-celebrations-in-rochester-and-around-the-world/",
+      "publisher": "News10NBC",
+      "published_at": "2027-01-01T12:16:38+00:00",
+      "summary": "From downtown Rochester to Europe and Asia, people gathered to ring in 2027. See the photos. The post SEE PHOTOS: New Year’s celebrations in Rochester and around the world appeared first on WHEC.com .",
+      "image_url": "https://www.whec.com/wp-content/uploads/2027/01/New-Years-celebrations-thumbnail.png"
+    },
     {
       "category": "Rochester NY",
       "title": "RPD: 'Reckless' driver crashes into parked cars, fights officers during arrest",
@@ -24,7 +69,7 @@
     },
     {
       "category": "Rochester NY",
-      "title": "RPD: Woman hurt during fight at house party with 100 people on Herald Street",
+      "title": "Woman hurt during fight at house party with 100 people on Herald Street",
       "url": "https://www.whec.com/top-news/rpd-woman-hurt-during-fight-at-house-party-with-100-people-on-herald-street/",
       "publisher": "News10NBC",
       "published_at": "2027-01-01T09:31:42+00:00",
@@ -228,54 +273,109 @@
       "published_at": "2026-12-31T19:57:38+00:00",
       "summary": "BRIGHTON, N.Y. (WROC) — The Town of Brighton now fully supports County Executive Adam Bello and Mayor Malik Evans' lawsuit against the federal government to nullify the order renaming Lake Ontario to Lake America. On Thursday, the Town Board unanimously adopted a 'Memorializing",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/10/Waves-seagulls-Lake-Ontario-rotated.jpg?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Brighton approves 100% veterans property tax exemption",
-      "url": "https://www.rochesterfirst.com/brighton/brighton-approves-100-veterans-property-tax-exemption/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-31T18:47:08+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — On New Year's Eve, the Town of Brighton announced it has enacted a 100% veterans property tax exemption. The exemption was recently authorized by New York State and applies to the primary home of veterans who have a 100% permanent disability caused by",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2024/06/BRIGHTON.png?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Four people displaced after an attic fire on Ruggles Street",
-      "url": "https://13wham.com/news/local/four-people-displaced-after-an-attic-fire-on-ruggles-street",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-31T14:45:16+00:00",
-      "summary": "Rochester, N.Y. — Four people were displaced after ant attic fire around 5:45 a.m. Thursday on Ruggles Street.",
-      "image_url": "https://13wham.com/resources/media2/16x9/768/986/center/90/d64ab8ac-8db0-44cd-bc15-dc788b513078-RUGGLESSTFIRE8.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Occupied home on Murray Street struck by gunfire",
-      "url": "https://13wham.com/news/local/occupied-home-struck-on-murray-street-struck-by-gunfire",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-31T12:34:35+00:00",
-      "summary": "Rochester, N.Y. — An occupied home was hit by gunfire in the area of Lyell Avenue and Murray Street Wednesday night.",
-      "image_url": "https://13wham.com/resources/media2/16x9/2503/986/0x1/90/37f79112-2822-40e4-8ac6-1cd1d9067186-RPDLogo.png"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "Sunrise Smart Start: Electric vehicle crashes, RMSC Laser Show",
-      "url": "https://www.rochesterfirst.com/sunrise-smart-start/sunrise-smart-start-electric-vehicle-crashes-rmsc-laser-show/",
-      "publisher": "RochesterFirst",
-      "published_at": "2026-12-31T12:04:12+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — Stay up to date on the latest headlines in today's Sunrise Smart Start for Thursday, December 31, 2026. Weather forecast: Just assume it’s going to be warm New Year’s Eve is looking slightly warmer with a weak southwest flow. That also helps bring up",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/11/sunrise-11-2.jpg?w=900"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "12 people displaced after fire at Driving Park Ave. nail salon",
-      "url": "https://13wham.com/news/local/12-people-displaced-after-fire-at-driving-park-ave-nail-salon",
-      "publisher": "13WHAM",
-      "published_at": "2026-12-31T11:47:24+00:00",
-      "summary": "Rochester, N.Y. — More than a dozen people displaced after a three-alarm fire at LA Nail Salon on Driving Park Avenue near Dewey Street shortly after midnight Thursday.",
-      "image_url": "https://13wham.com/resources/media2/16x9/2048/986/0x107/90/e7182531-17bd-43b0-b0f5-581960cdd4ce-drivingparkfire3.jpg"
     }
   ],
   "articles": [
+    {
+      "id": "5f6d63d11b20b839",
+      "category": "Rochester NY",
+      "title": "RPD: Man speeds off during traffic stop and hits parked cars, faces multiple charges",
+      "dek": "A man is facing charges after Rochester Police say he sped off during a traffic stop, hit two parked cars, and was found with a gun. The post RPD: Man speeds off during traffic stop and hits parked cars, faces multiple charges appeared first on WHEC.com .",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: RPD: Man speeds off during traffic stop and hits parked cars, faces multiple charges. The publisher's available report summary says: A man is facing charges after Rochester Police say he sped off during a traffic stop, hit two parked cars, and was found with a gun. The post RPD: Man speeds off during traffic stop and hits parked cars, faces multiple charges appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "RPD: Man speeds off during traffic stop and hits parked cars, faces multiple charges",
+          "url": "https://www.whec.com/top-news/rpd-man-speeds-off-during-traffic-stop-and-hits-parked-cars-faces-multiple-charges/",
+          "published_at": "2027-01-01T13:07:31+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-01T13:07:31+00:00",
+      "published_at": "2027-01-01T13:34:46.762672+00:00",
+      "created_at": "2027-01-01T13:34:46.762672+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2027/01/Gun-that-RPD-says-they-recovered-after-running-after-driver.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "a6381c394e948347",
+      "category": "Rochester NY",
+      "title": "First Alert Weather: 2027 kicks off on a chilly note with a little snow",
+      "dek": "ROCHESTER, N.Y. – Happy New Year! After a wild year in terms of our weather in 2026, 2027 will begin on a chilly note with a little bit of snow. It won’t add much to our seasonal snowfall total, however, and with no big impacts over the next few days we will stay Green on […]",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: First Alert Weather: 2027 kicks off on a chilly note with a little snow. The publisher's available report summary says: ROCHESTER, N.Y. – Happy New Year! After a wild year in terms of our weather in 2026, 2027 will begin on a chilly note with a little bit of snow. It won’t add much to our seasonal snowfall total, however, and with no big impacts over the next few days we will stay Green on […]\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "First Alert Weather: 2027 kicks off on a chilly note with a little snow",
+          "url": "https://www.whec.com/weather-news/first-alert-weather-2027-kicks-off-on-a-chilly-note-with-some-snow/",
+          "published_at": "2027-01-01T12:52:08+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-01T12:52:08+00:00",
+      "published_at": "2027-01-01T13:34:46.762672+00:00",
+      "created_at": "2027-01-01T13:34:46.762672+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2027/01/GRAF-Futurecast-Wide-1.png",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "7c467c7c5dfa5b0d",
+      "category": "Rochester NY",
+      "title": "Skylark Lounge closes for good after New Year's celebration",
+      "dek": "ROCHESTER, N.Y. (WROC) — The Skylark Lounge has officially closed its doors before the start of the new year. The bar on Union Street closed Thursday night. It ended its nearly 15-year run with a sold-out New Year's Eve celebration. Patrons and employees gathered during the New",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Skylark Lounge closes for good after New Year's celebration. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — The Skylark Lounge has officially closed its doors before the start of the new year. The bar on Union Street closed Thursday night. It ended its nearly 15-year run with a sold-out New Year's Eve celebration. Patrons and employees gathered during the New\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Skylark Lounge closes for good after New Year's celebration",
+          "url": "https://www.rochesterfirst.com/news/business/local-business/skylark-lounge-closes-for-good-after-new-years-celebration/",
+          "published_at": "2027-01-01T12:47:41+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-01T12:47:41+00:00",
+      "published_at": "2027-01-01T13:34:46.762672+00:00",
+      "created_at": "2027-01-01T13:34:46.762672+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2027/01/Skylark-Lounge.png?w=900",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "1c1c1c1f4283f43c",
+      "category": "Rochester NY",
+      "title": "Sunrise Smart Start: New Year's Day, Kwanzaa stamp",
+      "dek": "ROCHESTER, N.Y. (WROC) — Stay up to date on the latest headlines in today's Sunrise Smart Start for Friday, January 1, 2027! Weather forecast: 2027 is already trending warm Happy New Year! Expect clouds to increase throughout the day as a weak system approaches from the west.",
+      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Sunrise Smart Start: New Year's Day, Kwanzaa stamp. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — Stay up to date on the latest headlines in today's Sunrise Smart Start for Friday, January 1, 2027! Weather forecast: 2027 is already trending warm Happy New Year! Expect clouds to increase throughout the day as a weak system approaches from the west.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "RochesterFirst",
+          "title": "Sunrise Smart Start: New Year's Day, Kwanzaa stamp",
+          "url": "https://www.rochesterfirst.com/sunrise-smart-start/sunrise-smart-start-new-years-day-kwanzaa-stamp/",
+          "published_at": "2027-01-01T12:24:37+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-01T12:24:37+00:00",
+      "published_at": "2027-01-01T13:34:46.762672+00:00",
+      "created_at": "2027-01-01T13:34:46.762672+00:00",
+      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2021/12/Rochester_Sunrise.jpg?w=900",
+      "writer_mode": "automated-source-digest"
+    },
+    {
+      "id": "2a6b16a4838f2fd1",
+      "category": "Rochester NY",
+      "title": "SEE PHOTOS: New Year’s celebrations in Rochester and around the world",
+      "dek": "From downtown Rochester to Europe and Asia, people gathered to ring in 2027. See the photos. The post SEE PHOTOS: New Year’s celebrations in Rochester and around the world appeared first on WHEC.com .",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: SEE PHOTOS: New Year’s celebrations in Rochester and around the world. The publisher's available report summary says: From downtown Rochester to Europe and Asia, people gathered to ring in 2027. See the photos. The post SEE PHOTOS: New Year’s celebrations in Rochester and around the world appeared first on WHEC.com .\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "SEE PHOTOS: New Year’s celebrations in Rochester and around the world",
+          "url": "https://www.whec.com/local/see-photos-new-years-celebrations-in-rochester-and-around-the-world/",
+          "published_at": "2027-01-01T12:16:38+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-01T12:16:38+00:00",
+      "published_at": "2027-01-01T13:34:46.762672+00:00",
+      "created_at": "2027-01-01T13:34:46.762672+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2027/01/New-Years-celebrations-thumbnail.png",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "73efa208860c446e",
       "category": "Rochester NY",
@@ -291,8 +391,8 @@
         }
       ],
       "publisher_feed_date": "2027-01-01T11:11:00+00:00",
-      "published_at": "2027-01-01T12:15:13.054052+00:00",
-      "created_at": "2027-01-01T12:15:13.054052+00:00",
+      "published_at": "2027-01-01T13:34:46.762672+00:00",
+      "created_at": "2027-01-01T13:34:46.762672+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2027/01/RPD-Exchange-St.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -317,46 +417,6 @@
       "writer_mode": "automated-source-digest"
     },
     {
-      "id": "4939a9ab7a8261b5",
-      "category": "Rochester NY",
-      "title": "RPD: Woman hurt during fight at house party with 100 people on Herald Street",
-      "dek": "ROCHESTER, N.Y. — Rochester Police say a woman was hurt after a fight broke out at a New Year’s Eve house party with about 100 people. Officers say they responded to the house on Herald Street near North Street just before 1 a.m. and found a woman bleeding among the group.",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: RPD: Woman hurt during fight at house party with 100 people on Herald Street. The publisher's available report summary says: ROCHESTER, N.Y. — Rochester Police say a woman was hurt after a fight broke out at a New Year’s Eve house party with about 100 people. Officers say they responded to the house on Herald Street near North Street just before 1 a.m. and found a woman bleeding among the group.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "RPD: Woman hurt during fight at house party with 100 people on Herald Street",
-          "url": "https://www.whec.com/top-news/rpd-woman-hurt-during-fight-at-house-party-with-100-people-on-herald-street/",
-          "published_at": "2027-01-01T09:31:42+00:00"
-        }
-      ],
-      "publisher_feed_date": "2027-01-01T09:31:42+00:00",
-      "published_at": "2027-01-01T12:15:13.054052+00:00",
-      "created_at": "2027-01-01T12:15:13.054052+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2027/01/Herald-Street-house-party.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "56f012eeb7c1ce31",
-      "category": "Rochester NY",
-      "title": "Weather forecast: 2027 is already trending warm",
-      "dek": "ROCHESTER, NY (WROC) - Happy New Year! Expect clouds to increase throughout the day as a weak system approaches from the west. Temperatures will climb right back up into the upper 30s. Expect a few isolated rain and snow showers overnight into Saturday morning. With temperatures",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Weather forecast: 2027 is already trending warm. The publisher's available report summary says: ROCHESTER, NY (WROC) - Happy New Year! Expect clouds to increase throughout the day as a weak system approaches from the west. Temperatures will climb right back up into the upper 30s. Expect a few isolated rain and snow showers overnight into Saturday morning. With temperatures\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "Weather forecast: 2027 is already trending warm",
-          "url": "https://www.rochesterfirst.com/weather/weather-forecasts/weather-forecast-2027-is-already-trending-warm/",
-          "published_at": "2027-01-01T09:24:18+00:00"
-        }
-      ],
-      "publisher_feed_date": "2027-01-01T09:24:18+00:00",
-      "published_at": "2027-01-01T12:15:13.054052+00:00",
-      "created_at": "2027-01-01T12:15:13.054052+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2027/01/New-Scene.png?w=900",
-      "writer_mode": "automated-source-digest"
-    },
-    {
       "id": "476a9d07c83eb867",
       "category": "Rochester NY",
       "title": "Skylark Lounge to close after 15 years, with final New Year’s Eve sendoff in Rochester",
@@ -374,26 +434,6 @@
       "published_at": "2027-01-01T03:54:36.098519+00:00",
       "created_at": "2027-01-01T03:54:36.098519+00:00",
       "image_url": "https://13wham.com/resources/media2/16x9/1920/986/center/90/b6b55bf4-8b6e-4eaa-8a7f-4e525fe7b01d-SKYLARK3.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "70e37a1241327dcb",
-      "category": "Rochester NY",
-      "title": "First Day Hikes returns to New York for 16th year",
-      "dek": "ROCHESTER, N.Y. (WROC) — The New York State Office of Parks has a suggestion for people wanting an active way to kick off 2027. First Day Hikes, a joint effort between New York Parks, Department of Environmental Conservation and Canal Corporation, invites New Yorkers to ring in",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: First Day Hikes returns to New York for 16th year. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — The New York State Office of Parks has a suggestion for people wanting an active way to kick off 2027. First Day Hikes, a joint effort between New York Parks, Department of Environmental Conservation and Canal Corporation, invites New Yorkers to ring in\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "First Day Hikes returns to New York for 16th year",
-          "url": "https://www.rochesterfirst.com/recreation/first-day-hikes-returns-to-new-york-for-16th-year/",
-          "published_at": "2027-01-01T02:52:32+00:00"
-        }
-      ],
-      "publisher_feed_date": "2027-01-01T02:52:32+00:00",
-      "published_at": "2027-01-01T12:15:13.054052+00:00",
-      "created_at": "2027-01-01T12:15:13.054052+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/first-day-hikes-e1798759746509.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -517,26 +557,6 @@
       "writer_mode": "automated-source-digest"
     },
     {
-      "id": "6958bfdca18ba0ce",
-      "category": "Rochester NY",
-      "title": "Man shot on Dewey Avenue, no suspect found: RPD",
-      "dek": "ROCHESTER, N.Y. (WROC) — A man was shot on Thursday, reports the Rochester Police Department. At around 5:20 P.M., officers went to the 600 block of Dewey Ave for a report that a person was shot. Officers found a 40-year-old male resident who was shot at least once in the lower",
-      "body": "A current Rochester-area report from RochesterFirst is drawing attention to: Man shot on Dewey Avenue, no suspect found: RPD. The publisher's available report summary says: ROCHESTER, N.Y. (WROC) — A man was shot on Thursday, reports the Rochester Police Department. At around 5:20 P.M., officers went to the 600 block of Dewey Ave for a report that a person was shot. Officers found a 40-year-old male resident who was shot at least once in the lower\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "RochesterFirst",
-          "title": "Man shot on Dewey Avenue, no suspect found: RPD",
-          "url": "https://www.rochesterfirst.com/crime/man-shot-on-dewey-avenue-no-suspect-found-rpd/",
-          "published_at": "2026-12-31T23:58:52+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-31T23:58:52+00:00",
-      "published_at": "2027-01-01T12:15:13.054052+00:00",
-      "created_at": "2027-01-01T12:15:13.054052+00:00",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2026/12/image_9c3edf.png?w=900",
-      "writer_mode": "automated-source-digest"
-    },
-    {
       "id": "efef2e682acb9ce4",
       "category": "Rochester NY",
       "title": "Rochester artist makes history with 2026 USPS Kwanzaa stamp",
@@ -614,26 +634,6 @@
       "published_at": "2026-12-31T23:09:40.826002+00:00",
       "created_at": "2026-12-31T23:09:40.826002+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T180547.388.png",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "c8a66b7a0d9bf965",
-      "category": "Rochester NY",
-      "title": "‘Noon Year’s Eve’ at Seneca Park Zoo let families celebrate 2027 without staying up until midnight",
-      "dek": "ROCHESTER, N.Y. — Seneca Park Zoo celebrated New Year’s Eve Thursday by hosting “Noon Year’s Eve.” The zoo had two ball drops at noon at two different habitats at the zoo. The event also included animal encounters, a sparkling juice toast and family-friendly activities.",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: ‘Noon Year’s Eve’ at Seneca Park Zoo let families celebrate 2027 without staying up until midnight. The publisher's available report summary says: ROCHESTER, N.Y. — Seneca Park Zoo celebrated New Year’s Eve Thursday by hosting “Noon Year’s Eve.” The zoo had two ball drops at noon at two different habitats at the zoo. The event also included animal encounters, a sparkling juice toast and family-friendly activities.\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "‘Noon Year’s Eve’ at Seneca Park Zoo let families celebrate 2027 without staying up until midnight",
-          "url": "https://www.whec.com/top-news/noon-years-eve-at-seneca-park-zoo-let-families-celebrate-2027-without-staying-up-until-midnight/",
-          "published_at": "2026-12-31T22:38:07+00:00"
-        }
-      ],
-      "publisher_feed_date": "2026-12-31T22:38:07+00:00",
-      "published_at": "2027-01-01T12:15:13.054052+00:00",
-      "created_at": "2027-01-01T12:15:13.054052+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2026/12/Copy-of-Mugshot-Template-2026-12-31T173638.989.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -2288,7 +2288,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2027-01-01T12:15:13.054271+00:00",
+    "last_attempt_at": "2027-01-01T13:34:46.762849+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
