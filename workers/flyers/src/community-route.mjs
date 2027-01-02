@@ -1,6 +1,6 @@
 import {authRoute} from "./community-auth.mjs";
 import {parkRoute} from "./community-park.mjs";
-const origins=new Set(["https://jonahcorona585.github.io","https://585radio.pages.dev","http://localhost:8080","http://localhost:8788"]);
+const origins=new Set(["https://jonahcorona585.github.io","https://585radio.pages.dev","https://585hiphop.com","https://www.585hiphop.com","http://localhost:8080","http://localhost:8788"]);
 let saltPromise;
 async function rateSalt(db){
  if(!saltPromise)saltPromise=(async()=>{
