@@ -1,10 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="585 Radio">
-<title>585 Radio — Rochester, New York</title>
-<rect width="512" height="512" rx="76" fill="#101011"/>
-<rect x="24" y="24" width="464" height="464" rx="54" fill="none" stroke="#ff572c" stroke-width="10"/>
-<path d="M60 99h62m15 0h27m187 0h101" stroke="#ff572c" stroke-width="12" stroke-linecap="round"/>
-<g stroke="#f6f2e9" stroke-width="11" stroke-linecap="round"><path d="M195 99V74m21 25V54m21 45V36m21 63V65m21 34V47m21 52V75m21 24V59"/></g>
-<text x="256" y="285" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="182" font-weight="900" letter-spacing="-12" fill="#f6f2e9">585</text>
-<rect x="51" y="313" width="410" height="122" rx="15" fill="#ff572c"/>
-<text x="256" y="402" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="91" font-weight="900" letter-spacing="-3" fill="#101011">RADIO</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">585 Hip Hop Radio</title>
+  <desc id="desc">Original gold 585 block numerals and a compact radio equalizer on a charcoal square.</desc>
+  <rect width="512" height="512" rx="76" fill="#11100e"/>
+  <rect x="16" y="16" width="480" height="480" rx="62" fill="none" stroke="#ffcf32" stroke-width="12"/>
+  <g fill="#ffcf32" transform="translate(0 115) scale(1 1.18)">
+    <path id="five" d="M40 0h124v36H77v38h46c26 0 41 16 41 43v30c0 28-16 45-42 45H40v-37h75c8 0 12-4 12-12v-18c0-8-4-12-12-12H40Z"/>
+    <path fill-rule="evenodd" d="M225 0h62c25 0 39 15 39 40v25c0 15-7 24-17 31 10 7 17 16 17 31v25c0 25-14 40-39 40h-62c-25 0-39-15-39-40v-25c0-15 7-24 17-31-10-7-17-16-17-31V40c0-25 14-40 39-40Zm4 36c-5 0-8 3-8 9v24c0 6 3 9 8 9h54c5 0 8-3 8-9V45c0-6-3-9-8-9Zm0 78c-5 0-8 3-8 9v24c0 6 3 9 8 9h54c5 0 8-3 8-9v-24c0-6-3-9-8-9Z"/>
+    <path d="M348 0h124v36h-87v38h46c26 0 41 16 41 43v30c0 28-16 45-42 45h-82v-37h75c8 0 12-4 12-12v-18c0-8-4-12-12-12h-75Z"/>
+  </g>
+  <g fill="#ffcf32">
+    <rect x="146" y="409" width="30" height="29" rx="7"/>
+    <rect x="192" y="391" width="30" height="47" rx="7"/>
+    <rect x="238" y="371" width="36" height="67" rx="7"/>
+    <rect x="290" y="391" width="30" height="47" rx="7"/>
+    <rect x="336" y="409" width="30" height="29" rx="7"/>
+  </g>
+  <rect x="225" y="64" width="62" height="11" rx="5.5" fill="#fbf6e7"/>
 </svg>
