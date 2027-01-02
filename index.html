@@ -29,7 +29,7 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"585 Radio","url":"https://585radio.pages.dev/","logo":"https://585radio.pages.dev/favicon.svg","sameAs":["https://is.gd/585radio"]}</script><link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
 <link rel="stylesheet" href="radio-player.css?v=roc5-gta585-neon">
-<link rel="stylesheet" href="radio-event-ads.css?v=1">
+<link rel="stylesheet" href="radio-event-ads.css?v=2">
 </head><body>
 <header><div class="station-heading"><b>585 <i>RADIO</i></b><span>ROCHESTER, NY</span></div>
 <a class="gta585-launch" href="https://gta585-downtown.crispkelp32.chatgpt.site/explore/play.html?release=98&amp;spawn=galleria&amp;from=585radio" title="Open the latest GTA585 beta" target="_blank" rel="noopener noreferrer" aria-label="PLAY GTA585 BETA NOW! Opens the public game in a new tab">
@@ -123,12 +123,24 @@
       <label>Public description<textarea id="event-ad-details" required maxlength="280" rows="3"></textarea></label>
       <label>Public information or ticket link (optional)<input id="event-ad-url" type="url" maxlength="400" placeholder="https://"></label>
       <label>Contact email (private)<input id="event-ad-contact" required type="email" maxlength="140"></label>
+      <div class="event-ad-artwork" aria-labelledby="event-ad-artwork-title">
+        <label id="event-ad-artwork-title" for="event-ad-file">Advertisement flyer / artwork (optional)</label>
+        <input id="event-ad-file" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/pdf" aria-describedby="event-ad-file-help event-ad-file-status">
+        <p id="event-ad-file-help" class="community-note">One PNG, JPG, WebP or PDF, up to 5 MB. Select a public-ready flyer only, not a payment receipt or identity document. Your file stays on your device until you choose to share or email it.</p>
+        <p id="event-ad-file-status" role="status" aria-live="polite"></p>
+        <img id="event-ad-file-preview" alt="Selected advertisement artwork preview" hidden>
+        <button type="button" id="event-ad-remove-file" hidden>Remove selected file</button>
+      </div>
       <label class="event-ad-confirm"><input id="event-ad-confirm" type="checkbox" required> I confirmed availability and business-payment eligibility, verified the recipient myself, and sent $5. I understand this is not payment verification or approval.</label>
       <p class="community-note">No card numbers, passwords, codes, receipt screenshots or other sensitive details. Requests are not stored or emailed automatically.</p>
       <button type="submit">Prepare review email</button>
     </form>
     <p id="event-ad-request-status" role="status" aria-live="polite"></p>
-    <div id="event-ad-draft" hidden><p>Review this private request. Nothing was sent or posted. Open your email app and send it yourself.</p><textarea id="event-ad-preview" readonly aria-label="Review email draft" rows="7"></textarea><a id="event-ad-mail" href="mailto:585hiphop@gmail.com">Open email app ↗</a> · <button type="button" id="event-ad-copy-draft">Copy request</button></div>
+    <div id="event-ad-draft" hidden><p>Review this private request. Nothing was sent or posted. Open your email app and send it yourself.</p>
+      <p id="event-ad-attachment-help" class="community-note" hidden>To deliver your artwork, choose Share draft + file (when available), select your email app, and address it to <strong>585hiphop@gmail.com</strong>. Or open the email draft below, manually attach the selected file from your device, then send. Opening an email draft does not attach a file automatically.</p>
+      <textarea id="event-ad-preview" readonly aria-label="Review email draft" rows="7"></textarea>
+      <button type="button" id="event-ad-share-file" hidden>Share draft + file ↗</button>
+      <div class="event-ad-draft-actions"><a id="event-ad-mail" href="mailto:585hiphop@gmail.com">Open email app ↗</a> · <button type="button" id="event-ad-copy-draft">Copy request</button></div></div>
   </details>
 </dialog>
 <dialog id="rotation" aria-label="In rotation"><form method="dialog"><button aria-label="Close">✕</button></form><h2>In rotation</h2><div id="talent-list">Loading playlist…</div></dialog><dialog id="upload" aria-label="Submit music"><form method="dialog"><button aria-label="Close">✕</button></form><h2>Submit music</h2><form class="community-form" id="upload-form">
@@ -858,4 +870,4 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-track]")) docum
 function openPanel(){const id=location.hash.slice(1);if(["upload","rotation","more","advertise"].includes(id))document.getElementById(id==="advertise"?"more":id).showModal();}
 window.addEventListener("hashchange",openPanel);openPanel();
 </script><script src="radio-stripe-links.js"></script><script type="module" src="./radio-ad-request.js?v=2"></script>
-<script>document.getElementById('open-dj-request')?.addEventListener('click',()=>{const d=document.getElementById('dj-request-inline');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}});</script><script type="module" src="./radio-event-ads.js?v=1"></script></body></html>
+<script>document.getElementById('open-dj-request')?.addEventListener('click',()=>{const d=document.getElementById('dj-request-inline');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}});</script><script type="module" src="./radio-event-ads.js?v=2"></script></body></html>

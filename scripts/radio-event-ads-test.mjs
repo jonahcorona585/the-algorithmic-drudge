@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {approvedListings,buildEventDraft,CATEGORIES} from '../radio-event-ads.js';
+import {approvedListings,buildEventDraft,CATEGORIES,validateArtwork,MAX_ARTWORK_BYTES} from '../radio-event-ads.js';
 const now=Date.parse('2027-01-02T12:00:00Z'),base={id:'synthetic-1',category:'events',approved:true,paymentVerified:true,title:'Synthetic event',sponsor:'Fixture only',when:'Fixture date and location',details:'Fixture listing, not live',publishFrom:'2027-01-02T11:00:00Z',publishUntil:'2027-01-02T13:00:00Z',url:'https://example.com/'};
 assert.equal(Object.keys(CATEGORIES).length,4);
 assert.deepEqual(approvedListings([base,{...base,id:'pending',approved:false},{...base,id:'unpaid',paymentVerified:false},{...base,id:'expired',publishUntil:'2027-01-02T11:00:00Z'},{...base,id:'future',publishFrom:'2027-01-02T13:00:00Z'}],'events',now).map(a=>a.id),['synthetic-1']);
@@ -10,3 +10,14 @@ const fields={category:'music',title:'Fixture show',sponsor:'Fixture',when:'Fixt
 const d=buildEventDraft(fields);assert(d.preview.includes('$5.00 to $TheJonahCorona'));assert(d.preview.includes('PRIVATE REVIEW DETAILS — DO NOT PUBLISH'));assert(d.preview.includes('Music & nightlife'));assert(d.mailto.startsWith('mailto:585hiphop@gmail.com?'));
 assert.throws(()=>buildEventDraft({...fields,confirmed:false}));assert.throws(()=>buildEventDraft({...fields,url:'javascript:alert(1)'}));assert.throws(()=>buildEventDraft({...fields,reference:'1234567891011'}));
 console.log('PASS event ad categories, exact manual payment name/amount, strict verified-approval and publication-window gates, private draft/no automatic post, URL sanitization');
+
+const PNG=[137,80,78,71,13,10,26,10],JPG=[255,216,255,224],WEBP=[82,73,70,70,0,0,0,0,87,69,66,80],PDF=[37,80,68,70,45,49,46,55];
+const fixture=(name,type,bytes=PNG)=>new File([Uint8Array.from(bytes)],name,{type});
+for(const [f,mime] of [[fixture('fixture.PNG','image/png'),'image/png'],[fixture('photo.jpeg','image/jpeg',JPG),'image/jpeg'],[fixture('web.webp','',WEBP),'image/webp'],[fixture('poster.pdf','application/octet-stream',PDF),'application/pdf']])assert.equal(await validateArtwork(f),mime);
+for(const f of [fixture('bad.jpg','image/png'),fixture('bad.png','image/png',PDF),fixture('bad.svg','image/svg+xml'),fixture('bad.constructor',''),fixture('bad.pdf.exe','application/pdf',PDF),fixture('zero.png','image/png',[]),new File([new Uint8Array(MAX_ARTWORK_BYTES+1)],'large.png',{type:'image/png'})])await assert.rejects(validateArtwork(f));
+const boundary=new Uint8Array(MAX_ARTWORK_BYTES);boundary.set(PNG);assert.equal(await validateArtwork(new File([boundary],'limit.png',{type:'image/png'})),'image/png');
+const attached=buildEventDraft({...fields,hasArtwork:true});
+assert(attached.preview.includes('intend to include a separate flyer attachment'));assert(!attached.preview.includes('file://'));
+assert(!d.preview.includes('separate flyer attachment'));
+assert(attached.mailto.startsWith('mailto:585hiphop@gmail.com?'));assert(attached.body.includes('PRIVATE REVIEW DETAILS — DO NOT PUBLISH'));
+console.log('PASS optional artwork size/type/signature validation, case-insensitive extension, generic/blank MIME fallback, private draft attachment note; no automatic upload.');
