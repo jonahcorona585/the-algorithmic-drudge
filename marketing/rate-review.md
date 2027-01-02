@@ -1,6 +1,6 @@
 # Advertising rate review
 
-Generated: 2027-01-01T13:16:12.837286+00:00
+Generated: 2027-01-02T13:08:28.543401+00:00
 
 No verified audience count supplied. Keep pricing flexible and accept advertiser offers without a fixed minimum.
 
