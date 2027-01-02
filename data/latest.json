@@ -1,9 +1,18 @@
 {
-  "generated_at": "2027-01-02T16:03:29.883723+00:00",
+  "generated_at": "2027-01-02T16:38:16.858549+00:00",
   "publisher_feed_only": false,
   "ai_generated_content": false,
   "predictions": false,
   "sources": [
+    {
+      "category": "Rochester NY",
+      "title": "First Alert Weather: Tracking a calm afternoon as winds die down",
+      "url": "https://www.whec.com/top-news/first-alert-weather-tracking-a-calm-afternoon-as-winds-die-down/",
+      "publisher": "News10NBC",
+      "published_at": "2027-01-02T16:29:54+00:00",
+      "summary": "ROCHESTER, N.Y. – A calm first weekend to start 2027 is upon us. This afternoon will be fair as the low to our southeast backs off and a system of high pressure strengthens to our north. This new pattern of high pressure will bring seasonably cool temperatures all weekend long",
+      "image_url": "https://www.whec.com/wp-content/uploads/2027/01/OutdoorProjectsForecast-1750941347752.png"
+    },
     {
       "category": "Rochester NY",
       "title": "First Alert Weather: Tracking a very calm weekend ahead, along with some warming temperatures.",
@@ -264,18 +273,29 @@
       "published_at": "2027-01-01T14:35:39+00:00",
       "summary": "Ontario County sheriff, undersheriff begin second terms",
       "image_url": "https://13wham.com/resources/media2/16x9/5725/986/225x615/90/174962f9-6b5c-4cbe-8077-526ef9501fa5-IMG_06591.JPG"
-    },
-    {
-      "category": "Rochester NY",
-      "title": "False CPS reports in Orleans County leads to man's arrest",
-      "url": "https://www.rochesterfirst.com/crime/false-cps-reports-in-orleans-county-leads-to-mans-arrest/",
-      "publisher": "RochesterFirst",
-      "published_at": "2027-01-01T14:23:55+00:00",
-      "summary": "ROCHESTER, N.Y. (WROC) — A man from Orleans County is facing charges after he allegedly made false reports to Child Protective Services. The Orleans County Sheriff's Office launched its investigation after multiple reports sent to the NYS Central Register of Child Abuse and",
-      "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2027/01/Brandon-Baker.png?w=900"
     }
   ],
   "articles": [
+    {
+      "id": "fd32ceee0305999a",
+      "category": "Rochester NY",
+      "title": "First Alert Weather: Tracking a calm afternoon as winds die down",
+      "dek": "ROCHESTER, N.Y. – A calm first weekend to start 2027 is upon us. This afternoon will be fair as the low to our southeast backs off and a system of high pressure strengthens to our north. This new pattern of high pressure will bring seasonably cool temperatures all weekend long",
+      "body": "A current Rochester-area report from News10NBC is drawing attention to: First Alert Weather: Tracking a calm afternoon as winds die down. The publisher's available report summary says: ROCHESTER, N.Y. – A calm first weekend to start 2027 is upon us. This afternoon will be fair as the low to our southeast backs off and a system of high pressure strengthens to our north. This new pattern of high pressure will bring seasonably cool temperatures all weekend long\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
+      "sources": [
+        {
+          "publisher": "News10NBC",
+          "title": "First Alert Weather: Tracking a calm afternoon as winds die down",
+          "url": "https://www.whec.com/top-news/first-alert-weather-tracking-a-calm-afternoon-as-winds-die-down/",
+          "published_at": "2027-01-02T16:29:54+00:00"
+        }
+      ],
+      "publisher_feed_date": "2027-01-02T16:29:54+00:00",
+      "published_at": "2027-01-02T16:38:16.939961+00:00",
+      "created_at": "2027-01-02T16:38:16.939961+00:00",
+      "image_url": "https://www.whec.com/wp-content/uploads/2027/01/OutdoorProjectsForecast-1750941347752.png",
+      "writer_mode": "automated-source-digest"
+    },
     {
       "id": "516eafd44c94f5b8",
       "category": "Rochester NY",
@@ -291,8 +311,8 @@
         }
       ],
       "publisher_feed_date": "2027-01-02T12:36:13+00:00",
-      "published_at": "2027-01-02T16:03:29.983236+00:00",
-      "created_at": "2027-01-02T16:03:29.983236+00:00",
+      "published_at": "2027-01-02T16:38:16.939961+00:00",
+      "created_at": "2027-01-02T16:38:16.939961+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2027/01/Weekend-Forecast-Daypart-2.png",
       "writer_mode": "automated-source-digest"
     },
@@ -311,8 +331,8 @@
         }
       ],
       "publisher_feed_date": "2027-01-02T04:04:36+00:00",
-      "published_at": "2027-01-02T16:03:29.983236+00:00",
-      "created_at": "2027-01-02T16:03:29.983236+00:00",
+      "published_at": "2027-01-02T16:38:16.939961+00:00",
+      "created_at": "2027-01-02T16:38:16.939961+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2027/01/EZ-PASS.png?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -551,8 +571,8 @@
         }
       ],
       "publisher_feed_date": "2027-01-01T22:02:01+00:00",
-      "published_at": "2027-01-02T16:03:29.983236+00:00",
-      "created_at": "2027-01-02T16:03:29.983236+00:00",
+      "published_at": "2027-01-02T16:38:16.939961+00:00",
+      "created_at": "2027-01-02T16:38:16.939961+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2026/04/Ontario-County-sheriffs-office-logo.png",
       "writer_mode": "automated-source-digest"
     },
@@ -591,8 +611,8 @@
         }
       ],
       "publisher_feed_date": "2027-01-01T21:38:29+00:00",
-      "published_at": "2027-01-02T16:03:29.983236+00:00",
-      "created_at": "2027-01-02T16:03:29.983236+00:00",
+      "published_at": "2027-01-02T16:38:16.939961+00:00",
+      "created_at": "2027-01-02T16:38:16.939961+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2025/08/Genenva-PD-cops-Geneva-Police-Department.jpg?w=900",
       "writer_mode": "automated-source-digest"
     },
@@ -611,8 +631,8 @@
         }
       ],
       "publisher_feed_date": "2027-01-01T21:25:42+00:00",
-      "published_at": "2027-01-02T16:03:29.983236+00:00",
-      "created_at": "2027-01-02T16:03:29.983236+00:00",
+      "published_at": "2027-01-02T16:38:16.939961+00:00",
+      "created_at": "2027-01-02T16:38:16.939961+00:00",
       "image_url": "https://www.whec.com/wp-content/uploads/2027/01/Copy-of-Mugshot-Template-2027-01-01T161737.713.png",
       "writer_mode": "automated-source-digest"
     },
@@ -634,26 +654,6 @@
       "published_at": "2027-01-01T21:35:49.614051+00:00",
       "created_at": "2027-01-01T21:35:49.614051+00:00",
       "image_url": "https://www.rochesterfirst.com/wp-content/uploads/sites/66/2027/01/Screenshot-2027-01-01-144926.png?w=603",
-      "writer_mode": "automated-source-digest"
-    },
-    {
-      "id": "d8442696d37bc720",
-      "category": "Rochester NY",
-      "title": "First Alert Weather: Tracking the first snow of the new year",
-      "dek": "ROCHESTER, N.Y. – It won’t be much, but we’re tracking our first minor snowfall of the new year Friday night into Saturday morning. A fast moving, fairly weak system will continue to spread snow showers into the region Friday night, tapering for the most part by early Saturday",
-      "body": "A current Rochester-area report from News10NBC is drawing attention to: First Alert Weather: Tracking the first snow of the new year. The publisher's available report summary says: ROCHESTER, N.Y. – It won’t be much, but we’re tracking our first minor snowfall of the new year Friday night into Saturday morning. A fast moving, fairly weak system will continue to spread snow showers into the region Friday night, tapering for the most part by early Saturday\n\nThis 585 News digest is based only on the information supplied in the publisher's current report. It does not add unverified details, speculate about causes or outcomes, or present the publisher's reporting as independent 585 News eyewitness coverage.\n\nReaders should consult the original report for the publisher's complete coverage and any updates. 585 News will refresh its Rochester news desk as new local reporting becomes available.",
-      "sources": [
-        {
-          "publisher": "News10NBC",
-          "title": "First Alert Weather: Tracking the first snow of the new year",
-          "url": "https://www.whec.com/top-news/first-alert-weather-tracking-the-first-snow-of-the-new-year/",
-          "published_at": "2027-01-01T21:08:38+00:00"
-        }
-      ],
-      "publisher_feed_date": "2027-01-01T21:08:38+00:00",
-      "published_at": "2027-01-02T16:03:29.983236+00:00",
-      "created_at": "2027-01-02T16:03:29.983236+00:00",
-      "image_url": "https://www.whec.com/wp-content/uploads/2027/01/Weekend-Forecast-Daypart-1.png",
       "writer_mode": "automated-source-digest"
     },
     {
@@ -2848,7 +2848,7 @@
   "article_generation": {
     "provider": "Local source-digest fallback",
     "model": "gemini-3.5-flash-lite",
-    "last_attempt_at": "2027-01-02T16:03:29.983522+00:00",
+    "last_attempt_at": "2027-01-02T16:38:16.940202+00:00",
     "new_articles_this_run": 6,
     "free_tier_only": true,
     "source_digest_fallback": true,
