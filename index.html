@@ -29,6 +29,7 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"585 Radio","url":"https://585radio.pages.dev/","logo":"https://585radio.pages.dev/favicon.svg","sameAs":["https://is.gd/585radio"]}</script><link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
 <link rel="stylesheet" href="radio-player.css?v=roc5-gta585-neon">
+<link rel="stylesheet" href="radio-event-ads.css?v=1">
 </head><body>
 <header><div class="station-heading"><b>585 <i>RADIO</i></b><span>ROCHESTER, NY</span></div>
 <a class="gta585-launch" href="https://gta585-downtown.crispkelp32.chatgpt.site/explore/play.html?release=98&amp;spawn=galleria&amp;from=585radio" title="Open the latest GTA585 beta" target="_blank" rel="noopener noreferrer" aria-label="PLAY GTA585 BETA NOW! Opens the public game in a new tab">
@@ -90,7 +91,46 @@
 <button id="unmute-station" hidden>Unmute</button>
 <div class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h5l6-5v16l-6-5H2z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14" stroke="currentColor" stroke-width="2" fill="none"/></svg><input type="range" id="volume" min="0" max="1" step=".01" value="1" aria-label="Volume"></div>
 </section></main>
-<nav><button data-open="rotation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h13M3 11h10M3 17h7M18 10v8a3 3 0 1 1-3-3h3M18 10l4 2"/></svg>In rotation</button><button data-open="upload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Submit music</button><button data-open="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h1m6 0h1m6 0h1"/></svg>More</button></nav>
+<footer class="radio-bottom"><nav><button data-open="rotation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h13M3 11h10M3 17h7M18 10v8a3 3 0 1 1-3-3h3M18 10l4 2"/></svg>In rotation</button><button data-open="upload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Submit music</button><button data-open="more" class="station-info">Station info</button></nav>
+<section id="event-ad-bottom" aria-labelledby="event-ad-title">
+  <div class="event-ad-top"><h2 id="event-ad-title">ADVERTISEMENTS · ROCHESTER</h2><span>$5 per placement</span></div>
+  <div class="event-ad-categories" role="group" aria-label="Rochester advertisement categories">
+    <button type="button" data-event-category="events">Local events</button>
+    <button type="button" data-event-category="music">Music &amp; nightlife</button>
+    <button type="button" data-event-category="arts">Arts &amp; community</button>
+    <button type="button" data-event-category="food">Food &amp; business</button>
+  </div>
+</section>
+</footer>
+<dialog id="event-ad-catalog" aria-labelledby="event-ad-heading">
+  <form method="dialog"><button type="submit" aria-label="Close advertisements">✕</button></form>
+  <div class="event-ad-kicker">585 RADIO · APPROVED ADVERTISEMENTS</div>
+  <h2 id="event-ad-heading">Rochester advertisements</h2>
+  <p id="event-ad-status" role="status" aria-live="polite">Loading approved listings…</p>
+  <div id="event-ad-list" aria-label="Approved paid listings"></div>
+  <details id="event-ad-submit"><summary>Place an ad · $5</summary>
+    <p>First confirm availability and business-payment eligibility with 585 Radio. After confirmation, manually send $5 to the Cash App name below. Jonah verifies payment and approves the exact listing and display dates before it appears.</p>
+    <div class="event-ad-pay"><label for="event-ad-handle">Cash App name</label><div class="event-ad-pay-row"><input id="event-ad-handle" value="$TheJonahCorona" readonly aria-label="Cash App name"><button type="button" id="event-ad-copy-handle">Copy</button></div>
+      <p><a href="mailto:585hiphop@gmail.com?subject=585%20Radio%20event%20ad%20availability">Ask about availability</a> · <a href="https://cash.app/$TheJonahCorona" target="_blank" rel="noopener noreferrer">Open Cash App ↗</a></p>
+      <label for="event-ad-reference">Payment note (private)</label><div class="event-ad-pay-row"><input id="event-ad-reference" maxlength="64" required autocomplete="off"><button type="button" id="event-ad-copy-note">Copy note</button></div>
+      <p class="community-note">Verify recipient and $5 amount yourself. This page does not take payments or verify payment. Do not send money before confirmation.</p>
+    </div>
+    <form id="event-ad-form" autocomplete="off" method="post" action="#">
+      <label>Category<select id="event-ad-category" required><option value="events">Local events</option><option value="music">Music &amp; nightlife</option><option value="arts">Arts &amp; community</option><option value="food">Food &amp; business</option></select></label>
+      <label>Public event or listing title<input id="event-ad-name" required maxlength="100"></label>
+      <label>Public organizer / business<input id="event-ad-sponsor" required maxlength="80"></label>
+      <label>Event date, time and Rochester location<input id="event-ad-when" required maxlength="160"></label>
+      <label>Public description<textarea id="event-ad-details" required maxlength="280" rows="3"></textarea></label>
+      <label>Public information or ticket link (optional)<input id="event-ad-url" type="url" maxlength="400" placeholder="https://"></label>
+      <label>Contact email (private)<input id="event-ad-contact" required type="email" maxlength="140"></label>
+      <label class="event-ad-confirm"><input id="event-ad-confirm" type="checkbox" required> I confirmed availability and business-payment eligibility, verified the recipient myself, and sent $5. I understand this is not payment verification or approval.</label>
+      <p class="community-note">No card numbers, passwords, codes, receipt screenshots or other sensitive details. Requests are not stored or emailed automatically.</p>
+      <button type="submit">Prepare review email</button>
+    </form>
+    <p id="event-ad-request-status" role="status" aria-live="polite"></p>
+    <div id="event-ad-draft" hidden><p>Review this private request. Nothing was sent or posted. Open your email app and send it yourself.</p><textarea id="event-ad-preview" readonly aria-label="Review email draft" rows="7"></textarea><a id="event-ad-mail" href="mailto:585hiphop@gmail.com">Open email app ↗</a> · <button type="button" id="event-ad-copy-draft">Copy request</button></div>
+  </details>
+</dialog>
 <dialog id="rotation" aria-label="In rotation"><form method="dialog"><button aria-label="Close">✕</button></form><h2>In rotation</h2><div id="talent-list">Loading playlist…</div></dialog><dialog id="upload" aria-label="Submit music"><form method="dialog"><button aria-label="Close">✕</button></form><h2>Submit music</h2><form class="community-form" id="upload-form">
 <label>Artist / creator name (5 uploads per UTC month)<input name="artist" required maxlength="100" autocomplete="nickname"></label><label>Track title<input name="title" required maxlength="140"></label>
 <label>Genre<select name="genre"><option>Hip-hop / Rap</option><option>R&B / Soul</option><option>Rock</option><option>Pop</option><option>Electronic</option><option>Jazz</option><option>Country / Folk</option><option>Other</option></select></label>
@@ -100,7 +140,7 @@
 <p class="community-note">Optional, non-exclusive permission for this track only. Leaving this unchecked does not affect 585 Radio airplay. To request removal from future GTA585 playback, contact the station.</p>
 <p class="community-note">Already uploaded a track? <a href="mailto:585hiphop@gmail.com?subject=Request%20for%20GTA585%20airplay%20approval">Request GTA585 airplay approval</a>. Include artist name, track title and ID if known, a signed statement confirming your authority over the recording and underlying music, and explicit GTA585 permission as described above. The station must verify the original uploader or rights holder before approving existing tracks; radio airplay is unchanged.</p><button type="submit">UPLOAD TRACK</button>
 <p class="community-note" id="artist-upload-policy">Each normalized artist name may upload up to 5 audio files per UTC calendar month. Capitalization and spacing do not give extra slots; deleting a track does not restore one. Artist names are self-reported, not verified identities, so different aliases are not linked.</p><p class="community-note" id="upload-status">Shared station upload allowance: 10 GB per UTC calendar month; an 8 GiB stored-audio safety cap also applies. Failed reservations count towards the monthly limit, and deleting a file does not reset it. Tracks can be removed after 30 days without a vote. Every listener may vote UP or DOWN on each song once every 24 hours. A song is automatically deleted when DOWN votes exceed 20% of UP votes. Uploading means you accept this community moderation rule.</p><p id="radio-upload-quota" class="upload-quota-live" role="status"></p><div id="upload-toast" class="upload-toast" role="status" aria-live="polite" aria-atomic="true"></div></form>
-</dialog><dialog id="more" aria-label="585 Radio"><form method="dialog"><button aria-label="Close">✕</button></form><h2>585 Radio</h2><p id="dj-live-status"></p><a href="advertise.html">Local ads</a> · <a href="privacy.html">Privacy</a><p>Discover Rochester, New York independent hip-hop and local gaming in one place. Listen to 585 Radio or explore downtown Rochester in GTA585, a free, independent open-world video game.</p><p><a href="https://gta585.pages.dev/about" target="_blank" rel="noopener noreferrer">GTA585: Rochester, NY video game and how to play</a></p><p><a href="https://gta585-downtown.crispkelp32.chatgpt.site/explore/play.html?quality=high&amp;release=98&amp;spawn=galleria&amp;from=585radio" target="_blank" rel="noopener noreferrer">GTA585 full graphics (may reload on older phones)</a></p><p><a href="https://gta585-downtown.crispkelp32.chatgpt.site/explore/play.html?quality=low&amp;release=98&amp;spawn=galleria&amp;from=585radio" target="_blank" rel="noopener noreferrer">GTA585 low-memory fallback (compact graphics)</a></p><p><a href="https://gta585-downtown.crispkelp32.chatgpt.site/explore/play.html?release=98&amp;spawn=galleria&amp;lighting=night" target="_blank" rel="noopener noreferrer">GTA585 downtown night flight</a></p><p><button id="open-dj-request">Request a DJ shout-out</button></p><details id="dj-request-inline"><summary>Request a $5 DJ shout-out</summary><div class="inline-dj"><h2>Sponsored DJ message</h2><div class="steps">
+</dialog><dialog id="more" aria-label="585 Radio"><form method="dialog"><button aria-label="Close">✕</button></form><h2>585 Radio</h2><p id="dj-live-status"></p><a href="advertise.html">Other advertising programs</a> · <a href="privacy.html">Privacy</a><p>Discover Rochester, New York independent hip-hop and local gaming in one place. Listen to 585 Radio or explore downtown Rochester in GTA585, a free, independent open-world video game.</p><p><a href="https://gta585.pages.dev/about" target="_blank" rel="noopener noreferrer">GTA585: Rochester, NY video game and how to play</a></p><p><a href="https://gta585-downtown.crispkelp32.chatgpt.site/explore/play.html?quality=high&amp;release=98&amp;spawn=galleria&amp;from=585radio" target="_blank" rel="noopener noreferrer">GTA585 full graphics (may reload on older phones)</a></p><p><a href="https://gta585-downtown.crispkelp32.chatgpt.site/explore/play.html?quality=low&amp;release=98&amp;spawn=galleria&amp;from=585radio" target="_blank" rel="noopener noreferrer">GTA585 low-memory fallback (compact graphics)</a></p><p><a href="https://gta585-downtown.crispkelp32.chatgpt.site/explore/play.html?release=98&amp;spawn=galleria&amp;lighting=night" target="_blank" rel="noopener noreferrer">GTA585 downtown night flight</a></p><p><button id="open-dj-request">Request a DJ shout-out</button></p><details id="dj-request-inline"><summary>Request a $5 DJ shout-out</summary><div class="inline-dj"><h2>Sponsored DJ message</h2><div class="steps">
 <section class="step" aria-labelledby="availability-title">
 <div class="step-label">STEP 01 · CONFIRM FIRST</div><h2 id="availability-title">Check availability with the station.</h2>
 <p>Before paying, ask 585 Radio about ad availability, the proposed airing window, and any restrictions on your message. An availability confirmation is not final on-air approval.</p>
@@ -818,4 +858,4 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-track]")) docum
 function openPanel(){const id=location.hash.slice(1);if(["upload","rotation","more","advertise"].includes(id))document.getElementById(id==="advertise"?"more":id).showModal();}
 window.addEventListener("hashchange",openPanel);openPanel();
 </script><script src="radio-stripe-links.js"></script><script type="module" src="./radio-ad-request.js?v=2"></script>
-<script>document.getElementById('open-dj-request')?.addEventListener('click',()=>{const d=document.getElementById('dj-request-inline');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}});</script></body></html>
+<script>document.getElementById('open-dj-request')?.addEventListener('click',()=>{const d=document.getElementById('dj-request-inline');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}});</script><script type="module" src="./radio-event-ads.js?v=1"></script></body></html>

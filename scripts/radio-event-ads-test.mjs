@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {approvedListings,buildEventDraft,CATEGORIES} from '../radio-event-ads.js';
+const now=Date.parse('2027-01-02T12:00:00Z'),base={id:'synthetic-1',category:'events',approved:true,paymentVerified:true,title:'Synthetic event',sponsor:'Fixture only',when:'Fixture date and location',details:'Fixture listing, not live',publishFrom:'2027-01-02T11:00:00Z',publishUntil:'2027-01-02T13:00:00Z',url:'https://example.com/'};
+assert.equal(Object.keys(CATEGORIES).length,4);
+assert.deepEqual(approvedListings([base,{...base,id:'pending',approved:false},{...base,id:'unpaid',paymentVerified:false},{...base,id:'expired',publishUntil:'2027-01-02T11:00:00Z'},{...base,id:'future',publishFrom:'2027-01-02T13:00:00Z'}],'events',now).map(a=>a.id),['synthetic-1']);
+assert.equal(approvedListings([{...base,url:'javascript:alert(1)'}],'events',now)[0].url,'');
+assert.equal(approvedListings([base],'food',now).length,0);
+assert.equal(approvedListings(null,'events',now).length,0);
+const fields={category:'music',title:'Fixture show',sponsor:'Fixture',when:'Fixture date, time and location',details:'Fixture info',contact:'fixture@example.com',reference:'585AD-FIXTURE',url:'https://example.com/',confirmed:true};
+const d=buildEventDraft(fields);assert(d.preview.includes('$5.00 to $TheJonahCorona'));assert(d.preview.includes('PRIVATE REVIEW DETAILS — DO NOT PUBLISH'));assert(d.preview.includes('Music & nightlife'));assert(d.mailto.startsWith('mailto:585hiphop@gmail.com?'));
+assert.throws(()=>buildEventDraft({...fields,confirmed:false}));assert.throws(()=>buildEventDraft({...fields,url:'javascript:alert(1)'}));assert.throws(()=>buildEventDraft({...fields,reference:'1234567891011'}));
+console.log('PASS event ad categories, exact manual payment name/amount, strict verified-approval and publication-window gates, private draft/no automatic post, URL sanitization');

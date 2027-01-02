@@ -24,6 +24,7 @@ jobs:
         run: |
           node scripts/radio-player-test.mjs
           node --experimental-default-type=module scripts/radio-ad-request-test.mjs
+          node --experimental-default-type=module scripts/radio-event-ads-test.mjs
           node --experimental-default-type=module workers/flyers/tests/worker-test.mjs
           node --check workers/flyers/src/index.js
           node --check workers/flyers/src/radio-dj.mjs
